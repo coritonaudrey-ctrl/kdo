@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on suit les sabbats, on choisit des potions et des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on choisit des potions et des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -116,13 +116,41 @@ header{background:var(--deep)}
 
 /* sabbats */
 #sabbats{background:var(--bg)}
-.sab{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sab li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card)}
-.sab li b{font:400 18px "Uncial Antiqua",serif}
-.sab li span{color:var(--mut);font-size:15px}
-.sab li em{font-style:normal;font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap}
-.sab li.nx{background:var(--moss);outline:2px solid var(--leaf)}
-.sab li.nx em{color:var(--leaf)}
+.yr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.yrw{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+.yrw .nd{cursor:pointer}
+.yrw .nd:focus-visible{outline:none}
+.yrw .nd:focus-visible circle.o,.yrw .nd:hover circle.o{stroke:#f7f0d6;stroke-width:3}
+.sabd{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,30px);border-top:6px solid var(--sc)}
+.sabd .k{font-weight:800;color:var(--sc);font-size:15px}
+.sabd h3{font-size:clamp(34px,4.6vw,50px);color:var(--moon);margin:4px 0 4px}
+.sabd .dt{font-size:18px;font-weight:700;margin:0 0 14px}
+.sabd .dt em{font-style:normal;color:var(--sc)}
+.sabd h4{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin:16px 0 4px}
+.sabd p{margin:0 0 8px}
+.sabd ul{margin:0;padding-left:1.2em}
+.sabd ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.sabd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.sabd dt{font-weight:800;color:var(--mut)}
+.sabd dd{margin:0}
+.why{margin-top:clamp(32px,5vw,56px)}
+.why h3{font-size:clamp(26px,3.4vw,36px);color:var(--moon);margin-bottom:8px}
+.whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.whys div{background:var(--deep);border-radius:14px;padding:18px}
+.whys b{display:block;font-size:18px;color:var(--ember);margin-bottom:6px;line-height:1.25}
+.whys p{margin:0;color:var(--mut);font-size:15.5px}
+.heirs{display:grid;gap:8px}
+.heir{display:grid;grid-template-columns:8em 2em minmax(0,1fr);gap:10px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 14px}
+.heir b{font:400 18px "Uncial Antiqua",serif}
+.heir i{color:var(--ember);font-style:normal;font-weight:800;text-align:center}
+.heir span{color:var(--mut);font-size:15.5px}
+.heir span strong{color:var(--ink)}
+.honest{margin-top:22px;border-left:4px solid var(--leaf);padding:4px 0 4px 16px;max-width:60em}
+.honest b{color:var(--leaf)}
+.honest p{margin:6px 0 0;color:var(--mut)}
+@media(max-width:960px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.yr{grid-template-columns:1fr}}
+@media(max-width:560px){.whys{grid-template-columns:1fr}.heir{grid-template-columns:minmax(0,1fr)}.heir i{display:none}}
 
 /* potions */
 #potions{background:var(--deep)}
@@ -190,8 +218,8 @@ footer{background:var(--deep);text-align:center;color:var(--mut);font-size:15px}
 footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);margin-bottom:4px}
 
 @media(max-width:960px){.rits{grid-template-columns:repeat(2,minmax(0,1fr))}.seasons4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hero,.draw,.cyc,.psy,.cwrap{grid-template-columns:1fr}.scene{max-width:620px;margin:0 auto}.draw .ocard{max-width:250px}.sab{grid-template-columns:1fr}}
-@media(max-width:600px){.rits{grid-template-columns:1fr}.three{gap:8px}.slot .ocard .nm{font-size:13px}.slot .ocard .s{display:none}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.sab li{grid-template-columns:minmax(0,1fr) auto}.sab li span{grid-column:1/-1;grid-row:2}.two,.three-in{grid-template-columns:1fr}}
+@media(max-width:860px){.hero,.draw,.cyc,.psy,.cwrap{grid-template-columns:1fr}.scene{max-width:620px;margin:0 auto}.draw .ocard{max-width:250px}}
+@media(max-width:600px){.rits{grid-template-columns:1fr}.three{gap:8px}.slot .ocard .nm{font-size:13px}.slot .ocard .s{display:none}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three-in{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -330,8 +358,32 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 <section class="band panel" id="sabbats" role="tabpanel" aria-labelledby="t-sabbats">
  <div class="in">
   <h2>La roue de l'année</h2>
-  <p class="lead">Les huit sabbats, du solstice d'hiver à Samhain.</p>
-  <ul class="sab" id="sab-list"></ul>
+  <p class="lead">Huit fêtes qui suivent le soleil : deux solstices, deux équinoxes, et quatre fêtes du feu entre les deux. Touche une fête sur la roue pour lire son histoire.</p>
+  <div class="yr">
+   <div>
+    <svg class="yrw" id="yrw" viewBox="0 0 440 440" role="group" aria-label="Roue des huit sabbats"></svg>
+    <p class="note" style="text-align:center">Le petit soleil montre où nous en sommes dans l'année.</p>
+   </div>
+   <article class="sabd" id="sabd" aria-live="polite"></article>
+  </div>
+
+  <div class="why">
+   <h3>Pourquoi les païens fêtaient-ils tout ça ?</h3>
+   <p class="lead" style="margin-bottom:18px">Avant l'électricité et les supermarchés, la vie entière dépendait du soleil et des saisons. Marquer ces moments de l'année, c'était à la fois un calendrier, une assurance et une fête.</p>
+   <div class="whys">
+    <div><b>Pour savoir quand faire quoi</b><p>Semer, mettre les bêtes au pré, moissonner, abattre avant l'hiver. Sans calendrier écrit, les fêtes servaient de repères que tout le monde partageait.</p></div>
+    <div><b>Pour conjurer la peur du noir</b><p>Quand les jours raccourcissent, rien ne garantit, dans l'esprit des anciens, que le soleil reviendra. Allumer des feux au cœur de l'hiver, c'est l'aider à renaître.</p></div>
+    <div><b>Pour remercier et demander</b><p>On offrait les premiers fruits, le premier pain, une part du festin aux dieux, aux esprits de la terre et aux ancêtres, pour que la prochaine récolte soit bonne.</p></div>
+    <div><b>Pour se retrouver</b><p>Les fêtes étaient des foires, des assemblées, des mariages et des règlements de comptes. Elles soudaient une communauté qui devait survivre ensemble à l'hiver.</p></div>
+   </div>
+   <h3 style="margin-top:clamp(28px,4vw,40px)">Ce qu'il reste de ces fêtes aujourd'hui</h3>
+   <p class="lead" style="margin-bottom:16px">L'Église a souvent posé ses fêtes sur les dates que les gens célébraient déjà. Beaucoup de nos traditions viennent de là.</p>
+   <div class="heirs" id="heirs"></div>
+   <div class="honest">
+    <b>Ce qui est ancien, ce qui est moderne</b>
+    <p>Les quatre fêtes du feu (Samhain, Imbolc, Beltane, Lughnasadh) sont attestées dans les textes irlandais du Moyen Âge, et les solstices étaient observés bien avant : le tombeau de Newgrange, en Irlande, est orienté vers le lever du soleil au solstice d'hiver depuis environ 3200 avant notre ère. Mais la roue à huit fêtes, telle qu'on la connaît, a été assemblée au milieu du XXe siècle en Angleterre, par les fondateurs de la Wicca et du druidisme moderne. Les noms Ostara, Litha et Mabon datent des années 1970. Aucun peuple ancien ne fêtait ces huit dates ensemble.</p>
+   </div>
+  </div>
   <p class="note">Ostara, Litha, Mabon et Yule suivent les équinoxes et solstices : la date peut bouger d'un jour selon l'année.</p>
  </div>
 </section>
@@ -514,21 +566,121 @@ const calcCycle = () => {
 
 /* ---------- sabbats ---------- */
 const SAB = [
- ['Imbolc',1,1,'Retour de la lumière : bougies, lait, nettoyage'],
- ['Ostara',2,20,'Équinoxe de printemps : graines, œufs, équilibre'],
- ['Beltane',4,1,'Fête du feu et des fleurs : désir, joie, couronnes'],
- ['Litha',5,21,'Solstice d\'été : le jour le plus long, herbes de la Saint-Jean'],
- ['Lughnasadh',7,1,'Premières moissons : pain, partage, gratitude'],
- ['Mabon',8,22,'Équinoxe d\'automne : récolte, pommes, bilan'],
- ['Samhain',9,31,'Le voile est fin : ancêtres, citrouilles, nouvel an des sorcières'],
- ['Yule',11,21,'Solstice d\'hiver : la nuit la plus longue, le soleil renaît']
+ {n:'Yule', m:11, d:21, k:'Solstice d\'hiver', c:'#8f7fd0', sea:0,
+  sub:'La nuit la plus longue, le soleil renaît',
+  why:'C\'est la nuit la plus longue de l\'année. Pour des peuples qui vivaient au rythme du jour, c\'était le point le plus inquiétant de l\'hiver : à partir de là, la lumière revient. On fêtait donc la renaissance du soleil. C\'était aussi le moment des festins, car les bêtes abattues avant les grands froids donnaient de la viande fraîche, et la bière ou le vin de l\'automne étaient prêts.',
+  hist:'Le mot vient de Jól, une fête germanique et scandinave du milieu de l\'hiver qui durait plusieurs jours. Bien avant, le tombeau de Newgrange en Irlande (vers 3200 av. J.-C.) laisse entrer le soleil levant jusqu\'au fond de sa chambre, seulement autour du solstice d\'hiver. À Rome, décembre était le mois des Saturnales, où l\'on festoyait et s\'offrait des cadeaux.',
+  trad:['La bûche de Yule, qu\'on faisait brûler longtemps dans l\'âtre, devenue notre bûche de Noël en gâteau','Le houx, le gui et le sapin : des plantes qui restent vertes quand tout meurt, signes que la vie continue','Veiller toute la nuit pour accueillir le premier lever de soleil'],
+  heir:'Noël', heirTxt:'fixé au 25 décembre à Rome au IVe siècle, tout près du solstice',
+  col:'Rouge, vert, or, blanc', pl:'Houx, gui, sapin, lierre, cannelle, orange', food:'Vin chaud, pain d\'épices, oranges, noix',
+  rit:['Le soir de Yule, éteins toutes les lumières et reste quelques minutes dans le noir.','Allume une seule bougie et regarde la flamme grandir dans la pièce.','Écris ce que tu veux voir revenir avec la lumière dans l\'année qui vient.','Si tu peux, regarde le soleil se lever le lendemain matin.']},
+ {n:'Imbolc', m:1, d:1, k:'Fête du feu', c:'#cfc6f0', sea:0,
+  sub:'Le premier frémissement du printemps',
+  why:'Au milieu de l\'hiver, c\'est le moment où les brebis commencent à mettre bas et où le lait revient. Après des mois de privations, c\'est le premier vrai signe que la vie repart. On purifiait les maisons et on rallumait les feux pour appeler la lumière qui grandit.',
+  hist:'C\'est une fête irlandaise liée à Brigid, déesse du feu, de la poésie, de la forge et des sources. L\'Église en a fait sainte Brigitte, fêtée le 1er février, et l\'on garde encore en Irlande la tradition de la croix de Brigid tressée en jonc. On rapproche souvent le nom de l\'irlandais « i mbolg », « dans le ventre », pour les brebis pleines, mais cette origine est discutée.',
+  trad:['Une bougie allumée à chaque fenêtre','La croix de Brigid, tressée en jonc et accrochée au-dessus de la porte pour protéger la maison','Le grand ménage, ancêtre du ménage de printemps'],
+  heir:'La Chandeleur', heirTxt:'le 2 février, avec ses cierges bénis et ses crêpes rondes et dorées comme le soleil',
+  col:'Blanc, jaune pâle, vert tendre', pl:'Perce-neige, romarin, jonc, saule', food:'Crêpes, lait, beurre, miel',
+  rit:['Fais un vrai ménage d\'une pièce, fenêtre ouverte.','Allume une bougie blanche sur le rebord de la fenêtre.','Note une idée, un projet ou un talent que tu veux réveiller.','Fais des crêpes, et garde la première pour quelqu\'un que tu aimes.']},
+ {n:'Ostara', m:2, d:20, k:'Équinoxe de printemps', c:'#9fd18a', sea:1,
+  sub:'Le jour égale la nuit, la vie repart',
+  why:'Le jour et la nuit ont la même durée, puis la lumière l\'emporte. C\'est le temps des semailles, des naissances au troupeau, des premières fleurs. On célèbre la fertilité de la terre et l\'équilibre retrouvé.',
+  hist:'Au VIIIe siècle, le moine anglais Bède le Vénérable écrit que le mois d\'avril tient son nom d\'une déesse, Eostre, qui aurait aussi donné le mot anglais Easter. On ne sait presque rien d\'autre d\'elle. Le nom « Ostara » vient du linguiste Jacob Grimm, au XIXe siècle, et la fête en tant que sabbat date des années 1970.',
+  trad:['Les œufs, symbole de la vie qui sort de sa coquille, qu\'on peint et qu\'on cache','Le lièvre, animal de la fertilité, devenu le lapin de Pâques','Planter des graines, se promener pour voir les premiers bourgeons'],
+  heir:'Pâques', heirTxt:'fêtée le premier dimanche après la première pleine lune qui suit l\'équinoxe : une fête chrétienne réglée sur la lune',
+  col:'Vert tendre, jaune, rose pâle', pl:'Jonquille, primevère, violette, jeunes pousses', food:'Œufs, graines germées, pain au lait, salades',
+  rit:['Plante quelques graines dans un pot (basilic, radis, fleurs).','Pour chaque graine, dis à voix haute un projet que tu veux faire grandir.','Peins ou décore un œuf, et pose-le près du pot.','Arrose-les en pensant à tes projets jusqu\'à Beltane.']},
+ {n:'Beltane', m:4, d:1, k:'Fête du feu', c:'#e86a8a', sea:1,
+  sub:'Le grand feu de mai, le désir et les fleurs',
+  why:'C\'est le début de la belle saison. On menait les troupeaux vers les pâturages d\'été et l\'on voulait les protéger des maladies et des mauvais sorts. C\'est aussi une fête de la fertilité, de l\'amour et du désir, au moment où toute la nature fleurit.',
+  hist:'Un glossaire irlandais du IXe siècle raconte qu\'on allumait deux grands feux et qu\'on faisait passer le bétail entre les deux pour le protéger. La nuit précédente, le 30 avril, est en Allemagne la nuit de Walpurgis, où l\'on disait que les sorcières se réunissaient sur les montagnes.',
+  trad:['L\'arbre ou le mât de mai, autour duquel on dansait','Se laver le visage avec la rosée du 1er mai à l\'aube, pour la beauté','Les couronnes de fleurs, les premiers amours, les mariages de printemps'],
+  heir:'Le 1er mai', heirTxt:'avec le muguet qu\'on s\'offre pour porter bonheur',
+  col:'Rouge, rose, vert vif, blanc', pl:'Aubépine, muguet, lilas, rose, bouleau', food:'Fraises, fleurs comestibles, lait, miel',
+  rit:['Au réveil, passe tes mains dans l\'herbe mouillée et touche ton visage avec la rosée.','Tresse une petite couronne ou un bouquet de fleurs.','Écris un désir, sans le juger, sur un papier rouge.','Garde-le sous ton oreiller jusqu\'à la prochaine pleine lune.']},
+ {n:'Litha', m:5, d:21, k:'Solstice d\'été', c:'#f2cf5b', sea:2,
+  sub:'Le jour le plus long, le soleil à son sommet',
+  why:'Le soleil est au plus haut, la nature est à son plus fort. Mais dès le lendemain, les jours raccourcissent : on célèbre la puissance de la lumière tout en sachant qu\'elle va décliner. On allumait de grands feux pour la soutenir.',
+  hist:'Stonehenge, en Angleterre, est aligné sur le lever du soleil au solstice d\'été et sur son coucher au solstice d\'hiver. Le nom Litha vient de Bède, qui désigne ainsi les mois de juin et juillet chez les Anglo-Saxons. En France, les feux de la Saint-Jean, le 24 juin, ont gardé cette tradition jusqu\'à aujourd\'hui.',
+  trad:['Les feux de la Saint-Jean, au-dessus desquels on sautait pour se purifier','Les herbes de la Saint-Jean, cueillies ce jour-là, réputées plus puissantes : millepertuis, armoise, sureau','Veiller pour la nuit la plus courte'],
+  heir:'La Saint-Jean', heirTxt:'le 24 juin, avec ses grands feux, et la Fête de la musique le 21',
+  col:'Or, jaune, orange, bleu ciel', pl:'Millepertuis, armoise, lavande, sureau, camomille', food:'Fruits rouges, miel, pain, herbes fraîches',
+  rit:['Ramasse un petit bouquet d\'herbes et de fleurs du jardin ou d\'une balade.','Fais-le sécher la tête en bas, attaché par un ruban.','Pendant qu\'il sèche, note ce que tu as accompli depuis Yule.','Garde-le jusqu\'au solstice d\'hiver, et brûle-le alors en sécurité pour fermer la boucle.']},
+ {n:'Lughnasadh', m:7, d:1, k:'Fête du feu', c:'#e0a33a', sea:2,
+  sub:'La première moisson, le premier pain',
+  why:'C\'est le début de la moisson. Juillet était souvent le mois le plus dur, quand les réserves de l\'an passé étaient épuisées et que le nouveau blé n\'était pas encore rentré. La première gerbe était une délivrance : on remerciait, on partageait, et on espérait que le reste de la récolte serait bon.',
+  hist:'Dans la légende irlandaise, le dieu Lug aurait créé cette fête en souvenir de sa mère adoptive Tailtiu, morte d\'épuisement après avoir défriché les plaines d\'Irlande pour les rendre cultivables. On y tenait de grandes assemblées avec des jeux, des courses, des foires et des mariages. La ville de Lyon, Lugdunum, porte le nom de Lug.',
+  trad:['Faire le premier pain avec le nouveau blé et l\'offrir','Les foires, les jeux et les concours','Les poupées de paille faites avec la dernière gerbe'],
+  heir:'Lammas', heirTxt:'en Angleterre, la « messe du pain », où l\'on bénissait le pain du premier blé',
+  col:'Or, orange, brun, jaune blé', pl:'Blé, maïs, tournesol, coquelicot', food:'Pain, mûres, maïs, bière',
+  rit:['Fais un pain, une brioche ou un gâteau avec tes mains.','Pendant que tu pétris, pense à ce que tu as semé cette année et qui commence à donner.','Partage-le avec quelqu\'un.','Garde un petit morceau et pose-le dehors, pour remercier la terre.']},
+ {n:'Mabon', m:8, d:22, k:'Équinoxe d\'automne', c:'#ff8a5c', sea:3,
+  sub:'La seconde récolte, l\'équilibre avant l\'ombre',
+  why:'Le jour et la nuit sont à nouveau égaux, puis la nuit l\'emporte. C\'est la récolte des fruits, du raisin et des pommes. On fait le bilan de ce que l\'année a donné, on remplit les réserves et l\'on se prépare à rentrer à l\'intérieur.',
+  hist:'Il n\'existe pas de fête ancienne appelée Mabon : le nom a été choisi dans les années 1970, d\'après Mabon ap Modron, un personnage des légendes galloises. Mais les fêtes des vendanges et les repas de fin de moisson, eux, sont très anciens dans toute l\'Europe.',
+  trad:['Les vendanges et leurs fêtes','Le repas de fin de moisson, offert à ceux qui ont travaillé','Cueillir les pommes, faire des confitures et des conserves'],
+  heir:'Les vendanges et la Saint-Michel', heirTxt:'le 29 septembre, ancienne date de fin des récoltes et de paiement des fermages',
+  col:'Orange, bordeaux, brun, or', pl:'Pomme, vigne, noisette, feuilles mortes', food:'Pommes, raisin, courges, noix, cidre',
+  rit:['Coupe une pomme en deux à l\'horizontale : tu verras une étoile à cinq branches.','Pour chaque branche, écris une chose pour laquelle tu dis merci cette année.','Écris aussi une chose que tu veux laisser partir avec les feuilles.','Mange la pomme, et pose le papier des choses à laisser sous un arbre.']},
+ {n:'Samhain', m:9, d:31, k:'Fête du feu', c:'#c2334b', sea:3,
+  sub:'Le voile est fin, la nuit des ancêtres',
+  why:'C\'est la fin de la saison claire. Les troupeaux redescendaient des pâturages et l\'on abattait les bêtes qu\'on ne pourrait pas nourrir l\'hiver. On croyait que, cette nuit-là, la frontière entre le monde des vivants et celui des morts et des esprits s\'ouvrait. On honorait les ancêtres et on se protégeait des esprits errants.',
+  hist:'Dans les récits irlandais du Moyen Âge, Samhain est le moment où les tertres des êtres de l\'autre monde, les síd, s\'ouvrent. On la présente souvent comme le nouvel an celtique, ce qui reste une interprétation. Au IXe siècle, l\'Église fixe la Toussaint au 1er novembre, puis le jour des morts au 2. Les Irlandais partis en Amérique y ont emporté Halloween, et les navets creusés sont devenus des citrouilles.',
+  trad:['Les lanternes creusées dans des navets, puis dans des citrouilles','Laisser une place à table et un peu de nourriture pour les défunts','Se déguiser pour se cacher des esprits'],
+  heir:'Halloween et la Toussaint', heirTxt:'All Hallows\' Eve, la veille de la Toussaint, puis le jour des morts où l\'on fleurit les tombes',
+  col:'Noir, orange, rouge sombre, violet', pl:'Armoise, sauge, chrysanthème, if', food:'Courge, pomme, châtaigne, pain des morts',
+  rit:['Allume une bougie près d\'une photo ou d\'un objet d\'une personne disparue.','Écris-lui une lettre : ce que tu lui dois, ce que tu ne lui as pas dit.','Pose une petite part de ton repas à côté de la bougie.','Relis la lettre, puis garde-la ou brûle-la en sécurité.']}
 ];
 const today0 = midnight(now);
-const sabs = SAB.map(([n,m,d,t]) => { let dt = new Date(now.getFullYear(), m, d); if (dt < today0) dt = new Date(now.getFullYear()+1, m, d); return {n, t, dt, m, d}; });
+const sabs = SAB.map(s => { let dt = new Date(now.getFullYear(), s.m, s.d); if (dt < today0) dt = new Date(now.getFullYear()+1, s.m, s.d); return {...s, dt}; });
 const nextSab = sabs.reduce((a, b) => a.dt <= b.dt ? a : b);
 $('f-sab').textContent = nextSab.n;
 $('f-sab-s').textContent = `${fmt(nextSab.dt,{day:'numeric',month:'long'})}, ${inDays(daysTo(nextSab.dt))}`;
-$('sab-list').innerHTML = sabs.map(s => `<li class="${s === nextSab ? 'nx' : ''}"><b>${s.n}</b><span>${fmt(new Date(2001,s.m,s.d),{day:'numeric',month:'long'})} · ${s.t}</span><em>${daysTo(s.dt) === 0 ? "aujourd'hui" : 'J-' + daysTo(s.dt)}</em></li>`).join('');
+const yFrac = (m, d) => { const y0 = new Date(2001, 11, 21), x = new Date(2001, m, d); let f = (x - y0) / DAY / 365; return (f % 1 + 1) % 1; };
+const todayF = (() => { const y = now.getFullYear(); let a = new Date(y, 11, 21); if (a > today0) a = new Date(y - 1, 11, 21); return ((today0 - a) / DAY / 365) % 1; })();
+let selSab = nextSab.n;
+const drawYear = () => {
+ const C = 220, R = 126, P = (r, f) => { const t = (f - .25) * 2 * Math.PI; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
+ let s = `<circle cx="${C}" cy="${C}" r="212" fill="#170b1c"/>`;
+ // ciel : moitié sombre (hiver) / claire (été)
+ s += `<path d="M${C-R} ${C}A${R} ${R} 0 0 1 ${C+R} ${C}Z" fill="#2a1a3a"/><path d="M${C-R} ${C}A${R} ${R} 0 0 0 ${C+R} ${C}Z" fill="#3b2a2a"/>`;
+ s += `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#523460" stroke-width="18"/>`;
+ sabs.forEach(x => { const [a,b] = P(R, yFrac(x.m, x.d)); s += `<path d="M${C} ${C}L${a} ${b}" stroke="#523460" stroke-width="2"/>`; });
+ s += `<text x="${C}" y="${C-56}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">la moitié sombre</text><text x="${C}" y="${C+66}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">la moitié claire</text>`;
+ const [sx, sy] = P(R, todayF);
+ s += `<g aria-hidden="true"><circle cx="${sx}" cy="${sy}" r="9" fill="#f2cf5b"/>${[0,1,2,3,4,5,6,7].map(i => { const t = i * Math.PI / 4; return `<path d="M${sx + 12*Math.cos(t)} ${sy + 12*Math.sin(t)}L${sx + 17*Math.cos(t)} ${sy + 17*Math.sin(t)}" stroke="#f2cf5b" stroke-width="2.5" stroke-linecap="round"/>`; }).join('')}</g>`;
+ sabs.forEach(x => {
+  const f = yFrac(x.m, x.d), [a,b] = P(R, f), [lx,ly] = P(R + 26, f), cx = Math.cos((f - .25) * 2 * Math.PI), an = cx > .3 ? 'start' : cx < -.3 ? 'end' : 'middle', on = x.n === selSab, big = /Solstice|Équinoxe/.test(x.k);
+  s += `<g class="nd" tabindex="0" role="button" data-n="${x.n}" aria-pressed="${on}" aria-label="${x.n}, ${x.k}"><circle cx="${lx}" cy="${ly}" r="34" fill="transparent"/><circle class="o" cx="${a}" cy="${b}" r="${on ? 17 : big ? 13 : 10}" fill="${x.c}" stroke="#170b1c" stroke-width="3"/>
+   <text x="${an === 'start' ? lx - 8 : an === 'end' ? lx + 8 : lx}" y="${ly+5}" text-anchor="${an}" font-family="Uncial Antiqua, serif" font-size="${on ? 17 : 15}" fill="${on ? x.c : '#f4ecdf'}">${x.n}</text></g>`;
+ });
+ const S = sabs.find(x => x.n === selSab);
+ s += `<text x="${C}" y="${C+6}" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="20" fill="#f7f0d6">${daysTo(S.dt) === 0 ? "Aujourd'hui" : 'J-' + daysTo(S.dt)}</text>`;
+ $('yrw').innerHTML = s;
+};
+const drawSab = () => {
+ const x = sabs.find(s => s.n === selSab), box = $('sabd'), dd = daysTo(x.dt);
+ box.style.setProperty('--sc', x.c);
+ box.innerHTML = `<span class="k">${x.k} · ${SEA[x.sea].n} du cycle</span><h3>${x.n}</h3>
+  <p class="dt">${fmt(new Date(2001,x.m,x.d),{day:'numeric',month:'long'})} · <em>${dd === 0 ? "aujourd'hui" : inDays(dd)}</em> · ${x.sub}</p>
+  <h4>Pourquoi on le fêtait</h4><p>${x.why}</p>
+  <h4>Ce que dit l'histoire</h4><p>${x.hist}</p>
+  <h4>Les traditions</h4><ul>${x.trad.map(t => `<li>${t}</li>`).join('')}</ul>
+  <h4>Un rituel pour toi</h4><ol>${x.rit.map(t => `<li>${t}</li>`).join('')}</ol>
+  <dl><dt>Ce qu'il en reste</dt><dd>${x.heir}, ${x.heirTxt}</dd><dt>Couleurs</dt><dd>${x.col}</dd><dt>Plantes</dt><dd>${x.pl}</dd><dt>À table</dt><dd>${x.food}</dd></dl>
+  <div class="row"><button class="btn" type="button" id="b-sab">Noter ce sabbat dans mon carnet</button></div>`;
+};
+const pickSab = (n, focus) => { selSab = n; drawYear(); drawSab(); if (focus) document.querySelector(`#yrw .nd[data-n="${n}"]`)?.focus(); };
+$('yrw').addEventListener('click', e => { const g = e.target.closest('.nd'); if (g) pickSab(g.dataset.n); });
+$('yrw').addEventListener('keydown', e => {
+ const g = e.target.closest('.nd'); if (!g) return;
+ const i = SAB.findIndex(s => s.n === g.dataset.n);
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSab(g.dataset.n, true); }
+ else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pickSab(SAB[(i + 1) % 8].n, true); }
+ else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pickSab(SAB[(i + 7) % 8].n, true); }
+});
+$('heirs').innerHTML = SAB.map(x => `<div class="heir"><b style="color:${x.c}">${x.n}</b><i>→</i><span><strong>${x.heir}</strong>, ${x.heirTxt}</span></div>`).join('');
+drawYear(); drawSab();
 
 $('today').textContent = fmt(now, {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(/^./, c => c.toUpperCase());
 $('f-moon').textContent = `${illum} %`;
@@ -712,6 +864,7 @@ document.addEventListener('click', e => {
  if (t.id === 'b-three' || t.id === 'b-three2') drawThree();
  if (t.id === 'b-keep') prefill(`Oracle : ${dc[0]}`, 'tirage', '', `${fmt(now,{weekday:'long',day:'numeric',month:'long'})}, ${stamp()}.\n${dc[0]} : ${dc[1]}\n\n${dc[2]}\n`);
  if (t.id === 'b-keep3' && lastThree) prefill('Tirage du Ça, du Surmoi et du Moi', 'tirage', '', 'Ma question : \n\n' + lastThree.map((i,k) => `${POS[k]} : ${O[i][0]}. ${O[i][1]}`).join('\n') + '\n\nCe que j\'en retiens : ');
+ if (t.id === 'b-sab') { const x = sabs.find(v => v.n === selSab); prefill(x.n, 'sort', x.k, `${x.sub}.\n\nCe que j'ai fait pour ${x.n} : `); }
  if (t.dataset.r != null) { const r = RIT[+t.dataset.r]; prefill(r.n, 'sort', INST[r.i].n, `${r.why}\n\nCe qui est venu : `); }
 });
 addEventListener('claude:export', e => e.detail.setRows('#list', entries.map(x => ({Titre: x.title, Type: TYPES[x.type] || 'Note', Intention: x.int || '', Date: new Date(x.at).toLocaleDateString('fr-FR'), Lune: x.moon || '', Texte: x.text || ''}))));
