@@ -4,30 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kdo — D'autres économies sont possibles</title>
-  <meta name="claude:search" content="Application web d'éducation populaire sur l'économie. On y lit des fiches qui déconstruisent les idées reçues sur le capitalisme, on découvre des alternatives concrètes (coopératives, communs, Sécurité sociale, AMAP), on fait un quiz et on trouve des pistes pour agir. Fond crème, accents orangés, cartes claires.">
+  <meta name="claude:search" content="Application web d'éducation populaire sur l'économie, en style affiche aux couleurs vives. On suit un parcours en trois étapes (comprendre les idées reçues sur le capitalisme, découvrir des alternatives concrètes comme les coopératives et les communs, agir), avec une carte, un quiz et un mode atelier pour animer des séances en groupe.">
   <meta name="description" content="Application d'éducation populaire : comprendre l'économie capitaliste et découvrir des alternatives qui fonctionnent déjà.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip" href="#app">Aller au contenu</a>
   <header class="topbar">
-    <a href="#accueil" class="logo">kdo<span>.</span></a>
-    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#comprendre">Comprendre</a>
-      <a href="#alternatives">Alternatives</a>
-      <a href="#quiz">Quiz</a>
-      <a href="#carte">Carte</a>
-      <a href="#atelier">Atelier</a>
-      <a href="#agir">Agir</a>
-      <a href="#sources">Sources</a>
-    </nav>
+    <a href="#accueil" class="logo" data-nav="accueil">kdo<span>.</span></a>
+    <nav class="nav" aria-label="Navigation principale"></nav>
   </header>
 
   <main id="app" tabindex="-1"></main>
 
+  <div id="more" class="more-sheet" hidden></div>
+  <nav class="tabbar" aria-label="Navigation"></nav>
+
   <footer class="footer">
-    <p>Kdo, un outil libre d'éducation populaire. Chaque fiche cite ses sources : vérifiez, discutez, contredisez.</p>
+    <div class="wrap">
+      <a href="#accueil" class="logo">kdo<span>.</span></a>
+      <nav class="footer-links" aria-label="Plan du site"></nav>
+      <p>Un outil libre d'éducation populaire. Chaque fiche cite ses sources : vérifiez, discutez, contredisez.</p>
+    </div>
   </footer>
 
   <script src="js/data.js"></script>

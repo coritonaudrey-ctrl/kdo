@@ -13,66 +13,178 @@
     <h3>Sources</h3>
     <ul class="sources">${sources.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
+  /* ---------- Rubriques : couleur, icône, place dans le parcours ---------- */
+
+  const ICONS = {
+    accueil: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
+    comprendre: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z",
+    alternatives: "M12 21v-9M12 12c0-4-3-7-8-7 0 4 3 7 8 7zM12 12c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6z",
+    agir: "M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14",
+    carte: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    quiz: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01",
+    atelier: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
+    sources: "M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V4.5M20 19v3H6.5",
+    plus: "M5 12h.01M12 12h.01M19 12h.01"
+  };
+
+  const icon = (name, size = 24) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+
+  const SECTIONS = [
+    { id: "comprendre", label: "Comprendre", color: "#e0412c", step: 1,
+      desc: "Déconstruire 7 idées reçues sur l'économie, faits et sources à l'appui." },
+    { id: "alternatives", label: "Alternatives", color: "#0f8a5f", step: 2,
+      desc: "12 organisations qui fonctionnent déjà autrement, avec leurs limites." },
+    { id: "agir", label: "Agir", color: "#d6246e", step: 3,
+      desc: "Passer de la réflexion à l'action, seul ou à plusieurs." },
+    { id: "carte", label: "Carte", color: "#2463d6",
+      desc: "Trouver des exemples et des pistes près de chez soi." },
+    { id: "quiz", label: "Quiz", color: "#7442d8",
+      desc: "8 questions pour tester ses connaissances." },
+    { id: "atelier", label: "Atelier", color: "#b45309",
+      desc: "Animer une séance de 45 minutes en groupe, pas à pas." },
+    { id: "sources", label: "Sources", color: "#475569",
+      desc: "Une bibliographie pour aller plus loin." }
+  ];
+  const sec = (id) => SECTIONS.find((s) => s.id === id);
+  const PATH = SECTIONS.filter((s) => s.step);
+
+  /* Bandeau en haut de chaque page : où suis-je ? */
+  function band(id, title, lead, crumbs = []) {
+    const s = sec(id);
+    const trail = [`<a href="#accueil">Accueil</a>`, ...(crumbs.length ? [`<a href="#${s.id}">${esc(s.label)}</a>`] : []), ...crumbs.map(esc)];
+    const step = s.step ? `<span class="band-step">Étape ${s.step} sur 3 du parcours</span>` : "";
+    return `
+      <header class="band" style="--c:${s.color}">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Fil d'Ariane">${trail.join(`<span aria-hidden="true">›</span>`)}</nav>
+          <div class="band-row">
+            <span class="band-ico">${icon(id, 34)}</span>
+            <div>
+              ${step}
+              <h1>${esc(title)}</h1>
+              ${lead ? `<p class="band-lead">${esc(lead)}</p>` : ""}
+            </div>
+          </div>
+        </div>
+      </header>`;
+  }
+
+  /* Le parcours en 3 étapes, rappelé sous le bandeau */
+  function pathBar(current) {
+    return `
+      <ol class="pathbar" aria-label="Parcours">
+        ${PATH.map((s) => `
+          <li class="${s.id === current ? "here" : ""}" style="--c:${s.color}">
+            <a href="#${s.id}"${s.id === current ? ` aria-current="page"` : ""}>
+              <b>${s.step}</b><span>${esc(s.label)}</span>
+            </a>
+          </li>`).join("")}
+      </ol>`;
+  }
+
+  /* Liens précédent / suivant entre fiches */
+  function pager(items, index, base, noun) {
+    const prev = items[index - 1], next = items[index + 1];
+    return `
+      <nav class="pager" aria-label="Autres ${noun}s">
+        ${prev ? `<a href="#${base}/${prev.id}"><small>← ${noun} précédente</small><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}
+        <span class="pager-count">${noun} ${index + 1} sur ${items.length}</span>
+        ${next ? `<a class="next" href="#${base}/${next.id}"><small>${noun} suivante →</small><strong>${esc(next.title)}</strong></a>` : "<span></span>"}
+      </nav>`;
+  }
+
+  const sectionTile = (s, big) => `
+    <a class="tile${big ? " big" : ""}" href="#${s.id}" style="--c:${s.color}">
+      ${s.step ? `<b class="tile-step">${s.step}</b>` : ""}
+      ${icon(s.id, big ? 40 : 30)}
+      <strong>${esc(s.label)}</strong>
+      <span>${esc(s.desc)}</span>
+    </a>`;
+
   /* ---------- Pages ---------- */
 
   function home() {
     return `
       <section class="hero">
-        <h1>L'économie, ça se discute.<br><em>D'autres modèles existent déjà.</em></h1>
-        <p class="lead">Kdo est un outil d'éducation populaire pour comprendre comment fonctionne l'économie capitaliste,
-        questionner les idées reçues et découvrir des organisations qui marchent selon d'autres règles :
-        coopératives, communs, Sécurité sociale, monnaies locales…</p>
-        <div class="cta-row">
-          <a class="btn" href="#comprendre">Déconstruire les idées reçues</a>
-          <a class="btn secondary" href="#alternatives">Voir les alternatives</a>
-          <a class="btn secondary" href="#quiz">Tester ses connaissances</a>
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hero-kicker">Éducation populaire</p>
+            <h1>L'économie, ça se discute. D'autres modèles existent déjà.</h1>
+            <p class="hero-lead">Comprendre comment fonctionne l'économie capitaliste, questionner les idées reçues
+            et découvrir des organisations qui marchent selon d'autres règles.</p>
+            <div class="cta-row">
+              <a class="btn light" href="#comprendre">Commencer le parcours →</a>
+              <a class="btn ghost" href="#atelier">Animer un atelier</a>
+            </div>
+          </div>
+          <div class="mosaic" aria-label="Rubriques">
+            ${SECTIONS.slice(0, 6).map((s) => sectionTile(s)).join("")}
+          </div>
         </div>
       </section>
-      <section class="stats">
-        ${STATS.map((s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}
+
+      <section class="wrap block">
+        <h2>Le parcours en 3 étapes</h2>
+        <p class="lead">Suivez-les dans l'ordre, ou piochez ce qui vous intéresse.</p>
+        <div class="path-cards">
+          ${PATH.map((s) => sectionTile(s, true)).join(`<span class="path-arrow" aria-hidden="true">→</span>`)}
+        </div>
       </section>
-      <section>
-        <h2>Comment utiliser Kdo ?</h2>
-        <div class="grid">
-          <div class="card"><h3>1. Comprendre</h3><p>Sept fiches pour examiner les grandes notions : marché, profit, croissance, propriété, travail…</p></div>
-          <div class="card"><h3>2. Découvrir</h3><p>Des alternatives concrètes, avec leurs points forts <strong>et</strong> leurs limites. Pas de solution miracle.</p></div>
-          <div class="card"><h3>3. Débattre</h3><p>Chaque fiche se termine par une question pour lancer la discussion en groupe.</p></div>
-          <div class="card"><h3>4. Agir</h3><p>Des pistes simples pour passer de la réflexion à l'action, seul ou à plusieurs.</p></div>
+
+      <section class="stats-band">
+        <div class="wrap stats">
+          ${STATS.map((s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}
+        </div>
+      </section>
+
+      <section class="wrap block">
+        <h2>Les outils</h2>
+        <div class="tools">
+          ${SECTIONS.filter((s) => !s.step).map((s) => sectionTile(s)).join("")}
         </div>
       </section>`;
   }
 
   function notionsList() {
-    return `
-      <h1>Comprendre</h1>
-      <p class="lead">Les idées reçues sur l'économie passent souvent pour des lois naturelles.
-      Ces fiches les confrontent aux faits et à la recherche.</p>
-      <div class="grid" style="margin-top:1.5rem">
-        ${NOTIONS.map((n) => `
-          <article class="card">
-            <h3>${esc(n.title)}</h3>
-            <p>${esc(n.summary)}</p>
-            <a class="more" href="#comprendre/${n.id}">Lire la fiche →</a>
-          </article>`).join("")}
+    return band("comprendre", "Comprendre",
+      "Les idées reçues sur l'économie passent souvent pour des lois naturelles. Ces fiches les confrontent aux faits et à la recherche.") + `
+      <div class="wrap block">
+        ${pathBar("comprendre")}
+        <div class="grid">
+          ${NOTIONS.map((n, i) => `
+            <a class="card link-card" href="#comprendre/${n.id}" style="--c:${sec("comprendre").color}">
+              <span class="num">${i + 1}</span>
+              <h3>${esc(n.title)}</h3>
+              <p class="myth-line">${esc(n.myth)}</p>
+              <span class="more">Lire la fiche →</span>
+            </a>`).join("")}
+        </div>
       </div>`;
   }
 
   function notionDetail(id) {
-    const n = NOTIONS.find((x) => x.id === id);
-    if (!n) return notFound();
-    return `
-      <article class="detail">
-        <a class="back" href="#comprendre">← Toutes les fiches</a>
-        <h1>${esc(n.title)}</h1>
-        <p class="lead">${esc(n.summary)}</p>
+    const i = NOTIONS.findIndex((x) => x.id === id);
+    if (i < 0) return notFound();
+    const n = NOTIONS[i];
+    const alt = ALTERNATIVES.find((a) => a.id === n.alt);
+    return band("comprendre", n.title, n.summary, [n.title]) + `
+      <div class="wrap block">
         <div class="cols">
-          <div class="box myth"><h3>L'idée reçue</h3><p>${esc(n.myth)}</p></div>
+          <div class="box myth"><h3>L'idée reçue</h3><p class="quote">${esc(n.myth)}</p></div>
           <div class="box reality"><h3>Ce que disent les faits</h3>${list(n.reality)}</div>
         </div>
         <div class="question"><strong>Pour en débattre :</strong> ${esc(n.question)}</div>
-        <p><a class="btn" href="#atelier/${n.id}">Animer cette fiche en atelier</a></p>
+        <div class="next-up">
+          ${alt ? `<a class="next-card" href="#alternatives/${alt.id}" style="--c:${sec("alternatives").color}">
+            ${icon("alternatives", 28)}<span><small>Et ensuite ? Une alternative liée</small><strong>${esc(alt.title)}</strong></span></a>` : ""}
+          <a class="next-card" href="#atelier/${n.id}" style="--c:${sec("atelier").color}">
+            ${icon("atelier", 28)}<span><small>En groupe</small><strong>Animer cette fiche en atelier</strong></span></a>
+        </div>
         ${sourcesBlock(n.sources)}
-      </article>`;
+        ${pager(NOTIONS, i, "comprendre", "Fiche")}
+      </div>`;
   }
 
   let currentCategory = "Toutes";
@@ -82,74 +194,84 @@
     const items = currentCategory === "Toutes"
       ? ALTERNATIVES
       : ALTERNATIVES.filter((a) => a.category === currentCategory);
-    return `
-      <h1>Des alternatives qui fonctionnent</h1>
-      <p class="lead">Ces organisations existent, emploient des gens et rendent des services, parfois depuis des décennies.
-      Chaque fiche présente aussi leurs limites : c'est en les connaissant qu'on peut les améliorer.</p>
-      <div class="filters" role="group" aria-label="Filtrer par thème">
-        ${categories.map((c) => `<button class="chip${c === currentCategory ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
-      </div>
-      <div class="grid">
-        ${items.map((a) => `
-          <article class="card">
-            <span class="tag">${esc(a.category)}</span>
-            <h3>${esc(a.title)}</h3>
-            <p>${esc(a.summary)}</p>
-            <a class="more" href="#alternatives/${a.id}">Découvrir →</a>
-          </article>`).join("")}
+    return band("alternatives", "Des alternatives qui fonctionnent",
+      "Ces organisations existent, emploient des gens et rendent des services, parfois depuis des décennies. Chaque fiche présente aussi leurs limites.") + `
+      <div class="wrap block">
+        ${pathBar("alternatives")}
+        <div class="filters" role="group" aria-label="Filtrer par thème">
+          ${categories.map((c) => `<button class="chip${c === currentCategory ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+        <div class="grid">
+          ${items.map((a) => `
+            <a class="card link-card" href="#alternatives/${a.id}" style="--c:${sec("alternatives").color}">
+              <span class="tag">${esc(a.category)}</span>
+              <h3>${esc(a.title)}</h3>
+              <p>${esc(a.summary)}</p>
+              <span class="more">Découvrir →</span>
+            </a>`).join("")}
+        </div>
       </div>`;
   }
 
   function alternativeDetail(id) {
-    const a = ALTERNATIVES.find((x) => x.id === id);
-    if (!a) return notFound();
-    return `
-      <article class="detail">
-        <a class="back" href="#alternatives">← Toutes les alternatives</a>
-        <span class="tag" style="display:inline-block;margin-left:.5rem">${esc(a.category)}</span>
-        <h1>${esc(a.title)}</h1>
-        <p class="lead">${esc(a.summary)}</p>
+    const i = ALTERNATIVES.findIndex((x) => x.id === id);
+    if (i < 0) return notFound();
+    const a = ALTERNATIVES[i];
+    const notions = NOTIONS.filter((n) => n.alt === a.id);
+    const places = PLACES.filter((p) => p.link === a.id);
+    return band("alternatives", a.title, a.summary, [a.title]) + `
+      <div class="wrap block">
+        <span class="tag">${esc(a.category)}</span>
         <h2>Comment ça marche ?</h2>
-        <p>${esc(a.how)}</p>
+        <p class="body-text">${esc(a.how)}</p>
         <div class="cols">
           <div class="box plus"><h3>Points forts</h3>${list(a.plus)}</div>
           <div class="box limits"><h3>Limites et débats</h3>${list(a.limits)}</div>
         </div>
+        <div class="next-up">
+          ${notions.map((n) => `<a class="next-card" href="#comprendre/${n.id}" style="--c:${sec("comprendre").color}">
+            ${icon("comprendre", 28)}<span><small>L'idée reçue que ça bouscule</small><strong>${esc(n.title)}</strong></span></a>`).join("")}
+          ${places.length ? `<a class="next-card" href="#carte" data-focus-place="${places[0].id}" style="--c:${sec("carte").color}">
+            ${icon("carte", 28)}<span><small>Voir sur la carte</small><strong>${esc(places.map((p) => p.town).join(", "))}</strong></span></a>` : ""}
+          <a class="next-card" href="#agir" style="--c:${sec("agir").color}">
+            ${icon("agir", 28)}<span><small>Étape 3</small><strong>Comment agir ?</strong></span></a>
+        </div>
         ${sourcesBlock(a.sources)}
-      </article>`;
+        ${pager(ALTERNATIVES, i, "alternatives", "Fiche")}
+      </div>`;
   }
 
   const quizState = { index: 0, score: 0, answered: false };
 
   function quiz() {
     const total = QUIZ.length;
+    const head = band("quiz", "Quiz", "8 questions pour tester ce que vous savez, et apprendre au passage.");
     if (quizState.index >= total) {
       const ratio = quizState.score / total;
       const msg = ratio === 1 ? "Parfait ! Vous pourriez animer un atelier."
         : ratio >= 0.5 ? "Bien joué ! Les fiches vous aideront à aller plus loin."
         : "C'est un bon début : les fiches sont là pour ça.";
-      return `
-        <section class="quiz">
-          <h1>Résultat : ${quizState.score} / ${total}</h1>
+      return head + `
+        <div class="wrap block quiz">
+          <p class="score">${quizState.score}<small> / ${total}</small></p>
           <p class="lead">${msg}</p>
           <div class="cta-row">
             <button class="btn" data-action="restart">Recommencer</button>
-            <a class="btn secondary" href="#alternatives">Explorer les alternatives</a>
+            <a class="btn secondary" href="#comprendre">Lire les fiches</a>
           </div>
-        </section>`;
+        </div>`;
     }
     const item = QUIZ[quizState.index];
-    return `
-      <section class="quiz">
-        <h1>Quiz</h1>
+    return head + `
+      <div class="wrap block quiz">
         <div class="progress" aria-hidden="true"><div style="width:${(quizState.index / total) * 100}%"></div></div>
-        <p><strong>Question ${quizState.index + 1} sur ${total}</strong></p>
+        <p class="muted"><strong>Question ${quizState.index + 1} sur ${total}</strong> · score : ${quizState.score}</p>
         <h2 style="margin-top:.25rem">${esc(item.q)}</h2>
         <div class="options">
-          ${item.options.map((o, i) => `<button class="option" data-option="${i}">${esc(o)}</button>`).join("")}
+          ${item.options.map((o, i) => `<button class="option" data-option="${i}"><b>${"ABC"[i]}</b>${esc(o)}</button>`).join("")}
         </div>
         <div id="feedback" aria-live="polite"></div>
-      </section>`;
+      </div>`;
   }
 
   function answerQuiz(choice) {
@@ -166,43 +288,46 @@
     });
     const last = quizState.index === QUIZ.length - 1;
     app.querySelector("#feedback").innerHTML = `
-      <div class="explain">
+      <div class="explain ${good ? "good" : "bad"}">
         <p><strong>${good ? "Bonne réponse !" : "Pas tout à fait."}</strong> ${esc(item.explain)}</p>
-        <button class="btn" data-action="next">${last ? "Voir mon résultat" : "Question suivante"}</button>
+        <button class="btn" data-action="next">${last ? "Voir mon résultat" : "Question suivante →"}</button>
       </div>`;
   }
 
   function act() {
-    return `
-      <h1>Agir</h1>
-      <p class="lead">Les alternatives ne tombent pas du ciel : elles sont construites par des gens ordinaires.
-      Voici des pistes, du plus simple au plus engageant.</p>
-      <ol class="steps" style="margin-top:1.5rem">
-        ${ACTIONS.map((a) => `<li><h3>${esc(a.title)}</h3><p style="margin:0">${esc(a.text)}</p></li>`).join("")}
-      </ol>
-      <div class="note">
-        <strong>Animer un atelier ?</strong> Le <a href="#atelier">mode atelier</a> vous guide pas à pas :
-        idée reçue, faits, débat, alternative concrète et pistes d'action, avec un minuteur pour chaque étape.
+    return band("agir", "Agir",
+      "Les alternatives ne tombent pas du ciel : elles sont construites par des gens ordinaires. Voici des pistes, du plus simple au plus engageant.") + `
+      <div class="wrap block">
+        ${pathBar("agir")}
+        <ol class="steps">
+          ${ACTIONS.map((a) => `<li><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></li>`).join("")}
+        </ol>
+        <div class="next-up">
+          <a class="next-card" href="#carte" style="--c:${sec("carte").color}">
+            ${icon("carte", 28)}<span><small>Près de chez vous</small><strong>Ouvrir la carte</strong></span></a>
+          <a class="next-card" href="#atelier" style="--c:${sec("atelier").color}">
+            ${icon("atelier", 28)}<span><small>En groupe</small><strong>Animer un atelier</strong></span></a>
+        </div>
       </div>`;
   }
 
   function sources() {
-    return `
-      <h1>Pour aller plus loin</h1>
-      <p class="lead">Kdo est un point de départ. Ces lectures permettent d'approfondir, et parfois de se contredire entre elles.
-      L'esprit critique s'applique aussi aux alternatives.</p>
-      <div class="grid" style="margin-top:1.5rem">
-        ${READINGS.map((r) => `
-          <article class="card">
-            <span class="tag">${r.year}</span>
-            <h3>${esc(r.title)}</h3>
-            <p><strong>${esc(r.author)}</strong></p>
-            <p>${esc(r.note)}</p>
-          </article>`).join("")}
-      </div>
-      <div class="note">
-        <strong>Une erreur, une source à ajouter ?</strong> Le contenu de Kdo est dans le fichier <code>js/data.js</code> :
-        chacun peut le corriger et l'enrichir.
+    return band("sources", "Pour aller plus loin",
+      "Kdo est un point de départ. Ces lectures permettent d'approfondir, et parfois de se contredire entre elles.") + `
+      <div class="wrap block">
+        <div class="grid">
+          ${READINGS.map((r) => `
+            <article class="card book">
+              <span class="tag">${r.year}</span>
+              <h3>${esc(r.title)}</h3>
+              <p><strong>${esc(r.author)}</strong></p>
+              <p>${esc(r.note)}</p>
+            </article>`).join("")}
+        </div>
+        <div class="note">
+          <strong>Une erreur, une source à ajouter ?</strong> Le contenu de Kdo est dans le fichier <code>js/data.js</code> :
+          chacun peut le corriger et l'enrichir.
+        </div>
       </div>`;
   }
 
@@ -296,9 +421,9 @@
   function mapPage() {
     const categories = ["Toutes", ...Object.keys(CATEGORY_COLORS)];
     const cityName = mapState.me && mapState.me.city ? mapState.me.name : "";
-    return `
-      <h1>La carte des alternatives</h1>
-      <p class="lead">Des exemples emblématiques partout en France, et des pistes pour trouver ceux qui existent près de chez vous.</p>
+    return band("carte", "La carte des alternatives",
+      "Des exemples emblématiques partout en France, et des pistes pour trouver ceux qui existent près de chez vous.") + `
+      <div class="wrap block">
       <div class="map-controls">
         <label for="city">Où habitez-vous ?</label>
         <select id="city">
@@ -322,7 +447,8 @@
           <a class="more" href="${d.url}" target="_blank" rel="noopener">Ouvrir le site →</a></article>`).join("")}
       </div>
       <p class="note">Cette carte montre une sélection d'exemples, pas un recensement complet. Votre ville n'est pas dans la liste ?
-      Touchez directement la carte. Votre position reste dans votre navigateur et n'est envoyée nulle part.</p>`;
+      Touchez directement la carte. Votre position reste dans votre navigateur et n'est envoyée nulle part.</p>
+      </div>`;
   }
 
   function setMe(me) {
@@ -421,20 +547,25 @@
   }
 
   function workshopPicker() {
-    return `
-      <h1>Mode atelier</h1>
-      <p class="lead">Animez une séance d'éducation populaire d'environ 45 minutes à partir d'une fiche.
-      Le déroulé s'affiche en plein écran, avec un minuteur et des consignes pour l'animateur ou l'animatrice.</p>
-      <div class="grid" style="margin-top:1.5rem">
-        ${NOTIONS.map((n) => `
-          <article class="card">
-            <h3>${esc(n.title)}</h3>
-            <p>${esc(n.summary)}</p>
-            <a class="more" href="#atelier/${n.id}">Lancer l'atelier →</a>
-          </article>`).join("")}
-      </div>
-      <div class="note"><strong>Raccourcis clavier :</strong> → étape suivante, ← étape précédente,
-      T démarrer ou arrêter le minuteur, F plein écran, Échap quitter.</div>`;
+    return band("atelier", "Mode atelier",
+      "Animez une séance d'éducation populaire d'environ 45 minutes à partir d'une fiche, en plein écran, avec un minuteur et des consignes.") + `
+      <div class="wrap block">
+        <ol class="flow">
+          ${["L'idée reçue", "Les faits", "Débat", "Une alternative", "Et nous ?"].map((t, i) =>
+            `<li><b>${i + 1}</b>${t}</li>`).join("")}
+        </ol>
+        <h2>Choisissez un sujet</h2>
+        <div class="grid">
+          ${NOTIONS.map((n) => `
+            <a class="card link-card" href="#atelier/${n.id}" style="--c:${sec("atelier").color}">
+              <h3>${esc(n.title)}</h3>
+              <p>${esc(n.summary)}</p>
+              <span class="more">Lancer l'atelier →</span>
+            </a>`).join("")}
+        </div>
+        <div class="note"><strong>Raccourcis clavier :</strong> → étape suivante, ← étape précédente,
+        T démarrer ou arrêter le minuteur, F plein écran, Échap quitter.</div>
+      </div>`;
   }
 
   const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -534,7 +665,7 @@
   }
 
   function notFound() {
-    return `<h1>Page introuvable</h1><p><a href="#accueil">Retour à l'accueil</a></p>`;
+    return `<div class="wrap block"><h1>Page introuvable</h1><p><a href="#accueil">Retour à l'accueil</a></p></div>`;
   }
 
   /* ---------- Routeur ---------- */
@@ -556,11 +687,14 @@
     document.body.classList.toggle("in-workshop", page === "atelier" && !!id);
     app.innerHTML = (pages[page] || notFound)();
 
-    document.querySelectorAll(".nav a").forEach((a) => {
-      a.classList.toggle("active", a.getAttribute("href") === "#" + page);
+    const s = sec(page);
+    document.documentElement.style.setProperty("--section", s ? s.color : "#e0412c");
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      const on = a.dataset.nav === page || (a.dataset.nav === "plus" && MORE.includes(page));
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    document.querySelector(".nav").classList.remove("open");
-    document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
+    closeMore();
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
@@ -577,6 +711,8 @@
       refreshMap();
       return;
     }
+    const focusPlace = e.target.closest("[data-focus-place]");
+    if (focusPlace) mapState.selected = focusPlace.dataset.focusPlace;
     const place = e.target.closest("[data-place]");
     if (place) {
       mapState.selected = place.dataset.place;
@@ -644,12 +780,33 @@
     if (a) { e.preventDefault(); workshopAction(a); }
   });
 
-  const toggle = document.querySelector(".menu-toggle");
-  toggle.addEventListener("click", () => {
-    const nav = document.querySelector(".nav");
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
+  /* ---------- Navigation ---------- */
+
+  const TABS = ["accueil", "comprendre", "alternatives"];
+  const MORE = ["agir", "carte", "quiz", "atelier", "sources"];
+  const navLink = (id, label, cls) =>
+    `<a href="#${id}" data-nav="${id}" class="${cls}" style="--c:${sec(id) ? sec(id).color : "#16161d"}">${icon(id, 20)}<span>${label}</span></a>`;
+
+  document.querySelector(".nav").innerHTML = SECTIONS.map((s) => navLink(s.id, s.label, "nav-link")).join("");
+  document.querySelector(".tabbar").innerHTML =
+    TABS.map((id) => navLink(id, id === "accueil" ? "Accueil" : sec(id).label, "tab")).join("") +
+    `<button class="tab" data-nav="plus" aria-expanded="false" aria-controls="more">${icon("plus", 20)}<span>Plus</span></button>`;
+  document.querySelector("#more").innerHTML = MORE.map((id) => sectionTile(sec(id))).join("");
+  document.querySelector(".footer-links").innerHTML =
+    [`<a href="#accueil">Accueil</a>`, ...SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`)].join("");
+
+  const moreBtn = document.querySelector("[data-nav=plus]");
+  const moreSheet = document.querySelector("#more");
+  function closeMore() {
+    moreSheet.hidden = true;
+    moreBtn.setAttribute("aria-expanded", "false");
+  }
+  moreBtn.addEventListener("click", () => {
+    const open = moreSheet.hidden;
+    moreSheet.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreSheet.hidden) closeMore(); });
 
   window.addEventListener("hashchange", route);
   route();
