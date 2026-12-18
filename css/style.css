@@ -156,3 +156,32 @@ h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
 .note { background: var(--accent-soft); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; }
 
 .footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 2rem 1rem; border-top: 1px solid var(--line); }
+
+/* Carte */
+.muted { color: var(--muted); }
+.map-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+.map-controls label { font-weight: 600; }
+.map-controls select {
+  font-size: 16px; padding: .55rem .8rem; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); min-height: 44px;
+}
+.dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; vertical-align: -1px; }
+.map-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
+.map-wrap { background: #e7eef2; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+#map { display: block; width: 100%; height: auto; cursor: crosshair; }
+#map .land { fill: #f4f1ea; stroke: #cfc8bb; stroke-width: 1; }
+#map .land.home { fill: #fffdf8; stroke: #a8a091; stroke-width: 1.4; }
+#map .marker { cursor: pointer; outline: none; }
+#map .marker circle { stroke: #fff; stroke-width: 2.5; transition: r .15s; }
+#map .marker:hover circle, #map .marker:focus circle { stroke: var(--ink); }
+#map .marker.selected circle { stroke: var(--ink); stroke-width: 3; }
+#map .me circle { fill: var(--ink); }
+#map .me .halo { fill: rgba(31, 29, 26, .15); }
+#map .me text { font: 600 15px system-ui, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.map-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; min-height: 10rem; }
+.map-panel p { margin: .4rem 0; }
+.hint { color: var(--muted); }
+.near { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; gap: .4rem; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; margin-right: .4rem; }
+a.chip { text-decoration: none; color: var(--ink); }

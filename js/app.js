@@ -206,6 +206,139 @@
       </div>`;
   }
 
+  /* ---------- Carte ---------- */
+
+  const mapState = { me: null, selected: null, category: "Toutes" };
+  try {
+    const saved = JSON.parse(localStorage.getItem("kdo-me"));
+    if (saved && typeof saved.lat === "number") mapState.me = saved;
+  } catch (e) { /* stockage indisponible : pas grave */ }
+
+  const project = (lat, lon) => [
+    (lon - GEO.bbox.w) * GEO.k * GEO.scale,
+    (GEO.bbox.n - lat) * GEO.scale
+  ];
+  const unproject = (x, y) => ({
+    lon: x / (GEO.k * GEO.scale) + GEO.bbox.w,
+    lat: GEO.bbox.n - y / GEO.scale
+  });
+
+  function distanceKm(a, b) {
+    const r = Math.PI / 180;
+    const h = Math.sin((b.lat - a.lat) * r / 2) ** 2 +
+      Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
+  }
+
+  function visiblePlaces() {
+    return mapState.category === "Toutes" ? PLACES : PLACES.filter((p) => p.category === mapState.category);
+  }
+
+  function mapSvg() {
+    const shapes = GEO.shapes.map((s) =>
+      `<path d="${s.d}" class="${s.home ? "land home" : "land"}"><title>${esc(s.name)}</title></path>`).join("");
+    const markers = visiblePlaces().map((p) => {
+      const [x, y] = project(p.lat, p.lon);
+      const sel = mapState.selected === p.id;
+      return `<g class="marker${sel ? " selected" : ""}" data-place="${p.id}" tabindex="0" role="button"
+        aria-label="${esc(p.name + ", " + p.town)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+        <circle r="${sel ? 11 : 8}" fill="${CATEGORY_COLORS[p.category]}"></circle>
+        <title>${esc(p.name + " — " + p.town)}</title></g>`;
+    }).join("");
+    let me = "";
+    if (mapState.me) {
+      const [x, y] = project(mapState.me.lat, mapState.me.lon);
+      me = `<g class="me" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+        <circle r="14" class="halo"></circle><circle r="6"></circle>
+        <text y="-18" text-anchor="middle">${esc(mapState.me.name)}</text></g>`;
+    }
+    return `<svg id="map" viewBox="0 0 ${GEO.width} ${GEO.height}" role="img"
+      aria-label="Carte de France des alternatives">${shapes}${me}${markers}</svg>`;
+  }
+
+  function placePanel() {
+    const p = PLACES.find((x) => x.id === mapState.selected);
+    if (!p) {
+      return `<p class="hint">Touchez un point pour découvrir une alternative,
+        ou touchez la carte pour indiquer où vous habitez.</p>`;
+    }
+    const dist = mapState.me ? ` · à ${Math.round(distanceKm(mapState.me, p))} km de ${esc(mapState.me.name)}` : "";
+    return `
+      <span class="tag" style="background:${CATEGORY_COLORS[p.category]};color:#fff">${esc(p.category)}</span>
+      <h3 style="margin-top:.5rem">${esc(p.name)}</h3>
+      <p class="muted">${esc(p.town)}${dist}</p>
+      <p>${esc(p.text)}</p>
+      ${p.link ? `<a href="#alternatives/${p.link}">Lire la fiche →</a>` : ""}`;
+  }
+
+  function nearbyBlock() {
+    if (!mapState.me) {
+      return `<p class="muted">Choisissez votre ville ci-dessus, ou touchez la carte, pour voir
+        les exemples les plus proches et lancer une recherche dans votre coin.</p>`;
+    }
+    const near = PLACES.map((p) => ({ p, d: distanceKm(mapState.me, p) }))
+      .sort((a, b) => a.d - b.d).slice(0, 4);
+    const where = mapState.me.city ? mapState.me.name : `${mapState.me.lat.toFixed(3)},${mapState.me.lon.toFixed(3)}`;
+    return `
+      <h3>Les exemples les plus proches de ${esc(mapState.me.name)}</h3>
+      <ul class="near">
+        ${near.map(({ p, d }) => `<li><button class="linklike" data-place="${p.id}">${esc(p.name)}</button>
+          <span class="muted">${esc(p.town)} · ${Math.round(d)} km</span></li>`).join("")}
+      </ul>
+      <h3>Chercher autour de ${esc(mapState.me.name)}</h3>
+      <p class="muted">Ces liens ouvrent OpenStreetMap, la carte libre et collaborative, dans un nouvel onglet.</p>
+      <div class="filters">
+        ${LOCAL_SEARCHES.map((q) => `<a class="chip" target="_blank" rel="noopener"
+          href="https://www.openstreetmap.org/search?query=${encodeURIComponent(q + " " + where)}">${esc(q)}</a>`).join("")}
+      </div>`;
+  }
+
+  function mapPage() {
+    const categories = ["Toutes", ...Object.keys(CATEGORY_COLORS)];
+    const cityName = mapState.me && mapState.me.city ? mapState.me.name : "";
+    return `
+      <h1>La carte des alternatives</h1>
+      <p class="lead">Des exemples emblématiques partout en France, et des pistes pour trouver ceux qui existent près de chez vous.</p>
+      <div class="map-controls">
+        <label for="city">Où habitez-vous ?</label>
+        <select id="city">
+          <option value="">Choisir une ville…</option>
+          ${CITIES.map((c) => `<option${c.name === cityName ? " selected" : ""}>${esc(c.name)}</option>`).join("")}
+        </select>
+        ${mapState.me ? `<button class="chip" data-action="forget-me">Effacer ma position</button>` : ""}
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer la carte">
+        ${categories.map((c) => `<button class="chip${c === mapState.category ? " active" : ""}" data-mapcat="${esc(c)}">
+          ${c === "Toutes" ? "" : `<i class="dot" style="background:${CATEGORY_COLORS[c]}"></i>`}${esc(c)}</button>`).join("")}
+      </div>
+      <div class="map-layout">
+        <div class="map-wrap">${mapSvg()}</div>
+        <aside class="map-panel" id="panel" aria-live="polite">${placePanel()}</aside>
+      </div>
+      <section class="detail" style="margin-top:1rem" id="nearby">${nearbyBlock()}</section>
+      <h2>Les réseaux qui recensent les alternatives</h2>
+      <div class="grid">
+        ${DIRECTORIES.map((d) => `<article class="card"><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
+          <a class="more" href="${d.url}" target="_blank" rel="noopener">Ouvrir le site →</a></article>`).join("")}
+      </div>
+      <p class="note">Cette carte montre une sélection d'exemples, pas un recensement complet. Votre ville n'est pas dans la liste ?
+      Touchez directement la carte. Votre position reste dans votre navigateur et n'est envoyée nulle part.</p>`;
+  }
+
+  function setMe(me) {
+    mapState.me = me;
+    try {
+      if (me) localStorage.setItem("kdo-me", JSON.stringify(me));
+      else localStorage.removeItem("kdo-me");
+    } catch (e) { /* stockage indisponible */ }
+    app.innerHTML = mapPage();
+  }
+
+  function refreshMap() {
+    app.querySelector(".map-wrap").innerHTML = mapSvg();
+    app.querySelector("#panel").innerHTML = placePanel();
+  }
+
   function notFound() {
     return `<h1>Page introuvable</h1><p><a href="#accueil">Retour à l'accueil</a></p>`;
   }
@@ -220,6 +353,7 @@
       comprendre: () => (id ? notionDetail(id) : notionsList()),
       alternatives: () => (id ? alternativeDetail(id) : alternativesList()),
       quiz: quiz,
+      carte: mapPage,
       agir: act,
       sources: sources
     };
@@ -237,6 +371,31 @@
   /* ---------- Événements ---------- */
 
   app.addEventListener("click", (e) => {
+    const mapCat = e.target.closest("[data-mapcat]");
+    if (mapCat) {
+      mapState.category = mapCat.dataset.mapcat;
+      app.querySelectorAll("[data-mapcat]").forEach((b) => b.classList.toggle("active", b === mapCat));
+      refreshMap();
+      return;
+    }
+    const place = e.target.closest("[data-place]");
+    if (place) {
+      mapState.selected = place.dataset.place;
+      refreshMap();
+      if (place.tagName === "BUTTON") app.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const svg = e.target.closest("#map");
+    if (svg) {
+      const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const { lat, lon } = unproject(pt.x, pt.y);
+      setMe({ name: "Ma position", lat, lon, city: false });
+      return;
+    }
+    if (e.target.closest("[data-action=forget-me]")) {
+      setMe(null);
+      return;
+    }
     const chip = e.target.closest("[data-cat]");
     if (chip) {
       currentCategory = chip.dataset.cat;
@@ -257,6 +416,23 @@
         Object.assign(quizState, { index: 0, score: 0, answered: false });
       }
       app.innerHTML = quiz();
+    }
+  });
+
+  app.addEventListener("change", (e) => {
+    if (e.target.id !== "city") return;
+    const c = CITIES.find((x) => x.name === e.target.value);
+    setMe(c ? { name: c.name, lat: c.lat, lon: c.lon, city: true } : null);
+  });
+
+  app.addEventListener("keydown", (e) => {
+    const m = e.target.closest && e.target.closest(".marker");
+    if (m && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      mapState.selected = m.dataset.place;
+      refreshMap();
+      const again = app.querySelector(`.marker[data-place="${m.dataset.place}"]`);
+      if (again) again.focus();
     }
   });
 

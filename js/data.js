@@ -408,3 +408,51 @@ const READINGS = [
   { author: "Mariana Mazzucato", title: "L'État entrepreneur", year: 2013, note: "Le rôle de l'investissement public dans l'innovation." },
   { author: "Alain Supiot", title: "L'Esprit de Philadelphie", year: 2010, note: "La justice sociale face au marché total." }
 ];
+
+/* Carte : quelques exemples emblématiques (sélection, pas un recensement) */
+const PLACES = [
+  { id: "scopti", name: "Scop-TI (thés 1336)", town: "Gémenos", lat: 43.295, lon: 5.628, category: "Travail", text: "Usine de thé reprise en coopérative par ses salariés en 2014, après 1 336 jours de lutte.", link: "scopti" },
+  { id: "acome", name: "Acome", town: "Mortain-Bocage", lat: 48.648, lon: -0.94, category: "Travail", text: "Fabricant de câbles, l'une des plus grandes Scop de France.", link: "scop" },
+  { id: "ambiance-bois", name: "Ambiance Bois", town: "Faux-la-Montagne", lat: 45.75, lon: 1.93, category: "Travail", text: "Scierie et construction bois sur le plateau de Millevaches, gérée collectivement par ses salariés depuis 1988.", link: "scop" },
+  { id: "mondragon", name: "Mondragon", town: "Arrasate (Espagne)", lat: 43.064, lon: -2.49, category: "Travail", text: "Le plus grand groupe coopératif du Pays basque, fondé en 1956.", link: "mondragon" },
+  { id: "amap", name: "Première AMAP de France", town: "Ollioules", lat: 43.139, lon: 5.847, category: "Alimentation", text: "C'est ici qu'est née la première AMAP française, en 2001.", link: "amap" },
+  { id: "caisse", name: "Caisse alimentaire commune", town: "Montpellier", lat: 43.611, lon: 3.877, category: "Alimentation", text: "Expérimentation d'une sécurité sociale de l'alimentation, lancée en 2023.", link: "ssa" },
+  { id: "eusko", name: "L'eusko", town: "Bayonne", lat: 43.493, lon: -1.475, category: "Finance", text: "Monnaie locale du Pays basque français, lancée en 2013, l'une des plus importantes d'Europe.", link: "monnaie" },
+  { id: "gonette", name: "La Gonette", town: "Lyon", lat: 45.757, lon: 4.832, category: "Finance", text: "Monnaie locale citoyenne de la région lyonnaise.", link: "monnaie" },
+  { id: "nef", name: "La Nef", town: "Vaulx-en-Velin", lat: 45.778, lon: 4.92, category: "Finance", text: "Coopérative de finances solidaires qui publie la liste des projets qu'elle finance.", link: "banques" },
+  { id: "village-vertical", name: "Le Village Vertical", town: "Villeurbanne", lat: 45.771, lon: 4.88, category: "Logement", text: "Coopérative d'habitants pionnière en France, ouverte en 2013.", link: "logement" },
+  { id: "budget-paris", name: "Budget participatif", town: "Paris", lat: 48.857, lon: 2.352, category: "Démocratie", text: "Depuis 2014, les habitants proposent et votent des projets financés par la ville.", link: "budget" },
+  { id: "enercoop", name: "Enercoop", town: "Paris", lat: 48.885, lon: 2.40, category: "Énergie", text: "Fournisseur d'électricité renouvelable organisé en coopérative (Scic), créé en 2005.", link: null },
+  { id: "familistere", name: "Familistère de Guise", town: "Guise", lat: 49.899, lon: 3.628, category: "Histoire", text: "Cité ouvrière fondée par Jean-Baptiste Godin. L'usine a été gérée en association coopérative de 1880 à 1968.", link: null },
+  { id: "lip", name: "Lip", town: "Besançon", lat: 47.238, lon: 6.024, category: "Histoire", text: "En 1973, les salariés de l'horlogerie relancent eux-mêmes la production : « On fabrique, on vend, on se paie ».", link: null }
+];
+
+const CATEGORY_COLORS = {
+  "Travail": "#c2410c", "Alimentation": "#15803d", "Finance": "#7c3aed",
+  "Logement": "#0369a1", "Démocratie": "#be185d", "Énergie": "#ca8a04", "Histoire": "#57534e"
+};
+
+/* Villes proposées pour « près de chez moi » */
+const CITIES = [
+  ["Ajaccio", 41.919, 8.739], ["Amiens", 49.894, 2.296], ["Angers", 47.478, -0.563], ["Avignon", 43.949, 4.806],
+  ["Bayonne", 43.493, -1.475], ["Besançon", 47.238, 6.024], ["Bordeaux", 44.838, -0.579], ["Brest", 48.39, -4.486],
+  ["Caen", 49.183, -0.371], ["Clermont-Ferrand", 45.777, 3.087], ["Dijon", 47.322, 5.041], ["Grenoble", 45.188, 5.724],
+  ["La Rochelle", 46.16, -1.151], ["Le Havre", 49.494, 0.108], ["Lille", 50.629, 3.057], ["Limoges", 45.833, 1.262],
+  ["Lyon", 45.764, 4.835], ["Marseille", 43.296, 5.37], ["Metz", 49.119, 6.175], ["Montpellier", 43.611, 3.877],
+  ["Nancy", 48.692, 6.184], ["Nantes", 47.218, -1.554], ["Nice", 43.71, 7.262], ["Orléans", 47.903, 1.909],
+  ["Paris", 48.857, 2.352], ["Pau", 43.295, -0.371], ["Perpignan", 42.699, 2.895], ["Poitiers", 46.58, 0.34],
+  ["Reims", 49.258, 4.032], ["Rennes", 48.117, -1.678], ["Rouen", 49.443, 1.099], ["Strasbourg", 48.573, 7.752],
+  ["Toulon", 43.124, 5.928], ["Toulouse", 43.605, 1.444], ["Tours", 47.394, 0.685]
+].map(([name, lat, lon]) => ({ name, lat, lon }));
+
+/* Recherches à lancer près de chez soi (OpenStreetMap) */
+const LOCAL_SEARCHES = ["AMAP", "épicerie coopérative", "jardin partagé", "ressourcerie", "recyclerie", "tiers-lieu"];
+
+/* Réseaux qui recensent les alternatives partout en France */
+const DIRECTORIES = [
+  { name: "Les Scop et Scic", url: "https://www.les-scop.coop/", text: "Le réseau des coopératives de travail, avec ses unions régionales." },
+  { name: "Miramap", url: "https://miramap.org/", text: "Le mouvement des AMAP et ses réseaux régionaux." },
+  { name: "Mouvement Sol", url: "https://sol-monnaies-locales.org/", text: "Le réseau des monnaies locales citoyennes." },
+  { name: "ESS France", url: "https://www.ess-france.org/", text: "La chambre française de l'économie sociale et solidaire." },
+  { name: "Habitat participatif France", url: "https://www.habitatparticipatif-france.fr/", text: "Coopératives d'habitants et projets d'habitat partagé." }
+];
