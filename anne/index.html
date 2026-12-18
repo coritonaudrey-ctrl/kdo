@@ -83,7 +83,7 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .opts button[aria-pressed=true]{background:var(--red);color:#fff}
 .vnote{color:var(--mut);font-size:14px;margin:18px 0 0}
 #affaires{background:var(--blush)}
-.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.lists{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
 .lst{background:var(--card);border-top:6px solid var(--red);padding:18px 20px 20px}
 .lst.dog{border-top-color:var(--gold)}
 .lst header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
@@ -97,6 +97,7 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .lst li input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .lst.dog li input{accent-color:#c99a1e}
 .who{font-style:normal;font-weight:800;font-size:12.5px;padding:2px 8px;background:var(--blush);color:var(--acc);margin-inline-start:auto;flex:none}.who.mk{background:var(--gold);color:#2a0f13}
+.lst li.grp{display:block;border:0;font:400 20px 'Yeseva One',Georgia,serif;padding:18px 0 4px;color:var(--acc)}
 .lst li.ok span{text-decoration:line-through;color:var(--mut)}
 .lst li button{width:40px;height:40px;border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer;flex:none}
 .lst li button:hover{color:var(--acc)}
@@ -406,21 +407,21 @@ drawBons();
 
 /* affaires */
 const LISTS=[
- ['nous','Nos affaires','',['Chargeur de téléphone','Écouteurs','Trousse de toilette','Brosse à dents','Pyjama','Vêtements de rechange','Pull chaud et bonnet','Médicaments','Papiers d\'identité','Billet de train','Clés','Les cadeaux','Jeux 🌶️']],
+ ['nous','Nos affaires','',['Tenue de réveillon pour le 24|Vêtements','Tenue de fête pour le Nouvel An|Vêtements','Chaussures de rando|Vêtements','Pantalon de rando|Vêtements','Veste imperméable pour la rando et les balades|Vêtements','Bonnet, gants et écharpe|Vêtements','Pulls chauds|Vêtements','Jeans et pantalons|Vêtements','T-shirts et hauts|Vêtements','Sous-vêtements et chaussettes pour 16 jours, ou 8 et une lessive|Vêtements','Chaussettes chaudes pour les balades|Vêtements','Pyjama et chaussons pour le cocooning|Vêtements','Chaussures de ville|Vêtements','Draps et housse de couette|Maison','Taies d\'oreiller|Maison','Serviettes de bain|Maison','Plaid pour le cocooning|Maison','Trousse de toilette|Toilette','Brosse à dents|Toilette','Médicaments|Toilette','Papiers de la voiture|Voiture','Câble de charge pour la voiture|Voiture','Raclette à givre|Voiture','Encas et bouteille d\'eau|Voiture','Playlist de la route|Voiture','Chargeur de téléphone|Le reste','Écouteurs|Le reste','Papiers d\'identité|Le reste','Clés|Le reste','Les cadeaux|Le reste','Jeux 🌶️|Le reste']],
  ['chiens','Banshee et Maiko','dog',['Croquettes|Les deux','Friandises|Les deux','Panier|Les deux','Laisses et harnais|Les deux','Gamelles|Les deux','Sacs à crottes|Les deux','Muselière|Maiko','Manteau, en hiver|Maiko']]
 ];
 let AF={},adb=null;
-const afItems=key=>{const L=LISTS.find(l=>l[0]===key);const pre=key==='chiens'?'c2':key,base=L[3].map((x,i)=>{const[t,who]=x.split('|');return{id:pre+'-'+i,t,who,...(AF[pre+'-'+i]||{})}});const extra=Object.entries(AF).filter(([id,v])=>v&&v.liste===key&&typeof v.t==='string').map(([id,v])=>({id,...v})).sort((a,b)=>(a.at||0)-(b.at||0));return[...base,...extra].filter(x=>!x.gone)};
+const afItems=key=>{const L=LISTS.find(l=>l[0]===key);const pre=key==='chiens'?'c2':'n2',base=L[3].map((x,i)=>{const[t,who]=x.split('|');return{id:pre+'-'+i,t,who,...(AF[pre+'-'+i]||{})}});const extra=Object.entries(AF).filter(([id,v])=>v&&v.liste===key&&typeof v.t==='string').map(([id,v])=>({id,...v})).sort((a,b)=>(a.at||0)-(b.at||0));return[...base,...extra].filter(x=>!x.gone)};
 const drawAff=()=>{const box=$('aff');const focus=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
  const vals={};box.querySelectorAll('form input').forEach(i=>vals[i.id]=i.value);
  box.innerHTML=LISTS.map(([key,name,cls])=>{const it=afItems(key),done=it.filter(x=>x.ok).length;
-  return`<div class="lst ${cls}"><header><h3>${esc(name)}</h3><span class="cnt">${done} / ${it.length} dans le sac</span></header><div class="prog"><i style="width:${it.length?done/it.length*100:0}%"></i></div><ul>${it.map(x=>`<li class="${x.ok?'ok':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}" ${x.ok?'checked':''}><span>${esc(x.t)}</span>${x.who?`<em class="who ${x.who==='Maiko'?'mk':''}">${esc(x.who)}</em>`:''}</label><button type="button" data-rm="${esc(x.id)}" aria-label="Retirer ${esc(x.t)}">×</button></li>`).join('')}</ul><form data-l="${key}"><input id="add-${key}" maxlength="60" placeholder="Ajouter une affaire" aria-label="Ajouter une affaire à ${esc(name)}"><button class="mini" type="submit">Ajouter</button></form><div class="foot">${done===it.length&&it.length?'<span class="done">♥ Tout est prêt</span>':'<span></span>'}<button class="mini" type="button" data-reset="${key}">Tout décocher</button></div></div>`}).join('');
+  return`<div class="lst ${cls}"><header><h3>${esc(name)}</h3><span class="cnt">${done} / ${it.length} dans le sac</span></header><div class="prog"><i style="width:${it.length?done/it.length*100:0}%"></i></div><ul>${it.map((x,k)=>`${key==='nous'&&(x.who||'Ajouts')!==((it[k-1]||{}).who||(k?'Ajouts':''))?`<li class="grp">${esc(x.who||'Ajouts')}</li>`:''}<li class="${x.ok?'ok':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}" ${x.ok?'checked':''}><span>${esc(x.t)}</span>${x.who&&key!=='nous'?`<em class="who ${x.who==='Maiko'?'mk':''}">${esc(x.who)}</em>`:''}</label><button type="button" data-rm="${esc(x.id)}" aria-label="Retirer ${esc(x.t)}">×</button></li>`).join('')}</ul><form data-l="${key}"><input id="add-${key}" maxlength="60" placeholder="Ajouter une affaire" aria-label="Ajouter une affaire à ${esc(name)}"><button class="mini" type="submit">Ajouter</button></form><div class="foot">${done===it.length&&it.length?'<span class="done">♥ Tout est prêt</span>':'<span></span>'}<button class="mini" type="button" data-reset="${key}">Tout décocher</button></div></div>`}).join('');
  Object.entries(vals).forEach(([i,v])=>{if($(i))$(i).value=v});if(focus&&$(focus))$(focus).focus()};
 const saveAf=async(id,v)=>{AF={...AF,[id]:v};drawAff();if(adb){try{await adb.doc('affaires/'+id).set(v)}catch(e){$('aff-msg').textContent='La liste ne s\'est pas enregistrée, réessaie.'}}else st.set('aff',AF)};
 const delAf=async id=>{const n={...AF};delete n[id];AF=n;drawAff();if(adb){try{await adb.doc('affaires/'+id).delete()}catch(e){}}else st.set('aff',AF)};
 $('aff').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;saveAf(id,{...(AF[id]||{}),ok:c.checked})});
 $('aff').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),z=e.target.closest('[data-reset]');
- if(r){const id=r.dataset.rm;if(/^(nous|c2)-\d+$/.test(id))saveAf(id,{gone:true});else delAf(id)}
+ if(r){const id=r.dataset.rm;if(/^(n2|c2)-\d+$/.test(id))saveAf(id,{gone:true});else delAf(id)}
  if(z){afItems(z.dataset.reset).filter(x=>x.ok).forEach(x=>saveAf(x.id,{...(AF[x.id]||{}),ok:false}))}});
 $('aff').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form[data-l]');if(!f)return;const inp=f.querySelector('input'),t=inp.value.trim();if(!t)return;
  const id='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);inp.value='';saveAf(id,{liste:f.dataset.l,t,ok:false,at:Date.now()});$(inp.id)?.focus()});
