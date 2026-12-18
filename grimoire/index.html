@@ -31,6 +31,9 @@ header.top .hand{font-size:21px;margin-left:auto}
 main{flex:1;overflow-y:auto}
 section[role=tabpanel]{padding:clamp(20px,3.5vw,48px) max(4vw,16px) 96px;max-width:1300px;margin:0 auto}
 section[hidden]{display:none}
+section.sl{animation:inR .28s ease-out}section.sr{animation:inL .28s ease-out}
+@keyframes inR{from{transform:translateX(40px);opacity:.3}}@keyframes inL{from{transform:translateX(-40px);opacity:.3}}
+main{touch-action:pan-y}
 button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sage);flex:none;margin:0}
@@ -579,12 +582,20 @@ const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}
 const TABS=[['accueil',"Aujourd'hui"],['roue','La roue'],['cueillette','Cueillette'],['ateliers','Ateliers'],['souffle','Souffle libre'],['budget','Budget'],['semaine','Semaine'],['menus','Menus'],['projets','Mes projets']];
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="p-${k}" data-k="${k}">${n}</button>`).join('');
 const R={};
-function show(k){if(k==='vie')k='projets';if(!TABS.some(t=>t[0]===k))k='accueil';
+function show(k){if(k==='vie')k='projets';if(!TABS.some(t=>t[0]===k))k='accueil';{const pn=$('p-'+k);pn.classList.remove('sl','sr');if(swDir&&!matchMedia('(prefers-reduced-motion: reduce)').matches){void pn.offsetWidth;pn.classList.add(swDir>0?'sl':'sr')}swDir=0}
  for(const[t]of TABS){$('p-'+t).hidden=t!==k;$('t-'+t).setAttribute('aria-selected',t===k)}
  $('t-'+k).scrollIntoView({block:'nearest',inline:'nearest'});document.querySelector('main').scrollTop=0;R[k]?.()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){if(location.hash!=='#'+b.dataset.k)location.hash=b.dataset.k;else show(b.dataset.k)}});
 $('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=TABS.findIndex(t=>t[0]===e.target.dataset.k),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];location.hash=n;$('t-'+n).focus()});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+/* glisser à gauche ou à droite pour changer d'onglet */
+let swDir=0;
+{let x0=0,y0=0,t0=0,ok=false;const main=document.querySelector('main');
+ main.addEventListener('touchstart',e=>{const el=e.target;ok=e.touches.length===1&&!el.closest('input,textarea,select,.scroll,.cal,.wave,[role=dialog]');if(!ok)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ main.addEventListener('touchend',e=>{if(!ok)return;ok=false;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>700)return;
+  const cur=(location.hash.slice(1)||'accueil').replace('vie','projets'),i=Math.max(0,TABS.findIndex(t=>t[0]===cur)),n=i+(dx<0?1:-1);
+  if(n<0||n>=TABS.length)return;swDir=dx<0?1:-1;location.hash=TABS[n][0]},{passive:true});}
 
 /* ---------- wheel / sabbats ---------- */
 const doy=(m,d)=>(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5;
