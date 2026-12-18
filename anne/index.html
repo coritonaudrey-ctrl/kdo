@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pour Anne</title>
-<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail, avec une carte illustrée et un cœur entre deux villes. On y suit le programme des vacances jour par jour, le compte à rebours des retrouvailles et un mot doux par jour. On y coche la liste des affaires à emporter, pour soi et pour les chiens, et on garde ses souvenirs en photos dans un album façon polaroïd. Façon lettre d'amour ou carnet de couple.">
+<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail, avec une carte illustrée et un cœur entre deux villes. On y suit le programme des vacances jour par jour, le compte à rebours des retrouvailles et un mot doux et un jeu de couple par jour. On y coche la liste des affaires à emporter, pour soi et pour les chiens, et on garde ses souvenirs en photos dans un album façon polaroïd. Façon lettre d'amour ou carnet de couple.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,19 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .bon:hover{background:var(--blush)}
 .bon.used{border-style:solid;border-color:var(--line);opacity:.62}
 .bon.used::after{content:"Utilisé";position:absolute;top:14px;right:-6px;background:var(--gold);color:#2a0f13;font-weight:800;font-size:14px;padding:4px 10px;transform:rotate(4deg)}
+#jeux{background:var(--deep);color:#fff}
+#jeux .lead{color:#e8c9c9}
+.jtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.jtabs button{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:8px 16px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.jtabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0f13}
+.jcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;background:#fff;color:#2a0f13;padding:clamp(22px,4vw,44px);max-width:900px;transform:rotate(-.6deg)}
+.jcard .pim{font-size:clamp(44px,7vw,72px);line-height:1;min-width:1.2em;text-align:center}
+.jcard small{display:block;font-weight:800;color:#c8231a;font-size:14px;margin-bottom:6px}
+.jcard p{margin:0;font:400 clamp(22px,3vw,32px)/1.3 "Yeseva One",Georgia,serif}
+.jact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.jact .prim{background:var(--gold);color:#2a0f13}.jact .prim:hover{background:#ffe08a}
+#jeux .note{color:#e8c9c9}
+@media(max-width:480px){.jcard{grid-template-columns:1fr}}
 .rdv{background:var(--blush)}
 #vacances{background:var(--bg)}
 .vtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:8px}
@@ -169,7 +182,7 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
    <div class="half" aria-label="Saint-Nazaire, puis environ 170 kilomètres jusqu'à Mayenne, puis environ 170 kilomètres jusqu'à Rouen">
     <span>Saint-Nazaire</span><i></i><span>Mayenne<small>pile au milieu</small></span><i></i><span>Rouen</span>
    </div>
-   <nav class="jump"><a href="#vacances">Nos vacances</a><a href="#retrouvailles">Retrouvailles</a><a href="#mot">Mot doux</a><a href="#bons">Bons</a><a href="#affaires">Nos affaires</a><a href="#rendez-vous">Rendez-vous</a></nav>
+   <nav class="jump"><a href="#vacances">Nos vacances</a><a href="#retrouvailles">Retrouvailles</a><a href="#mot">Mot doux</a><a href="#bons">Bons</a><a href="#jeux">Jeux 🌶️</a><a href="#affaires">Nos affaires</a><a href="#rendez-vous">Rendez-vous</a></nav>
   </div>
   <svg viewBox="0 0 520 360" role="img" aria-label="Une carte dessinée : à gauche l'estuaire de la Loire avec le pont et un phare, à droite la Seine et la cathédrale de Rouen, reliées par une route en pointillés avec un gros cœur au milieu">
    <rect x="0" y="0" width="520" height="360" fill="#ffe6e2"/>
@@ -273,6 +286,21 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
   <h2>Tes bons à échanger</h2>
   <p class="lead">Valables sans date limite. Touche un bon quand tu veux l'utiliser, il se tamponne tout seul.</p>
   <div class="bons" id="bonlist"></div>
+ </div>
+</section>
+
+<section class="band" id="jeux">
+ <div class="in">
+  <h2>Nos jeux du moment 🌶️</h2>
+  <p class="lead">Une carte pour pimenter la soirée. Choisis le niveau, tire une carte, et pas le droit de tricher.</p>
+  <div class="jtabs" role="group" aria-label="Niveau des jeux">
+   <button id="j-0" data-n="0" aria-pressed="false">Tendre</button>
+   <button id="j-1" data-n="1" aria-pressed="true">Coquin 🌶️</button>
+   <button id="j-2" data-n="2" aria-pressed="false">Très coquin 🌶️🌶️</button>
+  </div>
+  <div class="jcard" aria-live="polite"><div class="pim" id="j-pim" aria-hidden="true">🌶️</div><div><small id="j-lab">Le jeu de la soirée</small><p id="j-txt"></p></div></div>
+  <div class="jact"><button class="prim" id="j-next">Tirer une autre carte</button></div>
+  <p class="note">Le jeu de la soirée change chaque jour. Les règles d'or : on dit oui avec envie, ou on passe sans se justifier.</p>
  </div>
 </section>
 
@@ -403,6 +431,20 @@ let used=st.get('bons',{});
 const drawBons=()=>{$('bonlist').innerHTML=B.map(([id,t,d])=>{const u=used[id];return`<button class="bon${u?' used':''}" id="${id}" aria-pressed="${!!u}"><b>${esc(t)}</b><small>${esc(d)}</small><em>${u?'Utilisé le '+esc(new Date(u).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' · toucher pour le remettre':'Bon pour 1 · toucher pour l\'utiliser'}</em></button>`}).join('')};
 $('bonlist').addEventListener('click',e=>{const b=e.target.closest('.bon');if(!b)return;if(used[b.id])delete used[b.id];else used[b.id]=Date.now();st.set('bons',used);drawBons();$(b.id).focus()});
 drawBons();
+
+/* jeux */
+const J=[
+ ['Raconte le moment où tu as compris que c\'était sérieux entre nous.','Écris un petit mot doux et cache-le quelque part, l\'autre a jusqu\'à demain pour le trouver.','Cinq minutes à se regarder dans les yeux sans parler. Le premier qui rit fait la vaisselle.','Chacun dit trois choses qu\'il aime chez l\'autre, sans le droit de répéter.','Slow dans le salon, sur la chanson de notre choix.','Racontez-vous votre plus beau souvenir de nous deux, chacun le sien.','Câlin de deux minutes, téléphones posés à l\'autre bout de la pièce.','Prévoyez ensemble notre prochaine escapade, rien que nous deux.'],
+ ['Massage de dix minutes : l\'autre choisit la musique, toi tu choisis l\'huile.','Embrasse l\'autre à un endroit qu\'il n\'attend pas.','Action ou vérité version coquine : trois tours chacun.','Bain ou douche à deux, bougies obligatoires.','Dis à l\'oreille de l\'autre ce que tu as envie de lui faire ce soir.','Pendant le film, chaque baiser à l\'écran vaut un baiser dans le canapé.','Choisis la tenue que l\'autre portera ce soir, juste pour toi.','Un baiser pour chaque bonne réponse : quiz sur nos souvenirs.'],
+ ['Ce soir, l\'autre décide de tout pendant une heure.','Les yeux bandés : devine où tu reçois les bisous.','Strip-quiz : une mauvaise réponse, un vêtement en moins.','Écris une envie sur un papier, l\'autre la lit à voix haute.','Le jeu du glaçon : à toi de choisir le chemin.','Raconte ton souvenir le plus chaud de nous deux, dans les détails.','Massage intégral, sans le droit de toucher en retour.','Choisis une pièce de la maison où on ne l\'a jamais fait.']
+];
+const JLAB=['Tendre','Coquin','Très coquin'],JPIM=['♥','🌶️','🌶️🌶️'];
+let jn=st.get('jeu',1);if(![0,1,2].includes(jn))jn=1;let ji=null;
+const jday=Math.floor(today()/864e5);
+const drawJ=()=>{const l=J[jn],i=ji==null?jday%l.length:ji;$('j-txt').textContent=l[i];$('j-pim').textContent=JPIM[jn];$('j-lab').textContent=(ji==null?'Le jeu de la soirée':'Une autre carte')+' · '+JLAB[jn];document.querySelectorAll('.jtabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===jn))};
+document.querySelectorAll('.jtabs button').forEach(b=>b.addEventListener('click',()=>{jn=+b.dataset.n;ji=null;st.set('jeu',jn);drawJ()}));
+$('j-next').addEventListener('click',()=>{const l=J[jn],cur=ji==null?jday%l.length:ji;let k;do k=Math.floor(Math.random()*l.length);while(k===cur);ji=k;drawJ()});
+drawJ();
 
 /* affaires */
 const LISTS=[
