@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Chaque jour, un tableau de bord propose un rituel du jour à cocher, un suivi d'humeur et d'énergie avec des conseils, une intention, les sept prochains jours, un mois en un coup d'œil et une collection de cartes, plus la préparation pas à pas de chaque sabbat. Façon livre des ombres, oracle et calendrier lunaire.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Chaque jour, un tableau de bord propose un rituel du jour à cocher, un suivi d'humeur et d'énergie avec des conseils, une intention, les sept prochains jours, un mois en un coup d'œil et une collection de cartes, plus la préparation pas à pas de chaque sabbat, des intentions de nouvelle lune à relire à la pleine lune et un bilan de chaque lunaison. Installable comme application de bureau avec rappels. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -317,6 +318,35 @@ li.ok .tick svg{opacity:1}
 @media(max-width:860px){.tgrid,.pcols{grid-template-columns:1fr}.coll{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:600px){.month{gap:1px;height:150px}.dbar .dn{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.shoot{animation:shoot 9s linear infinite;opacity:0}@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}97%{opacity:0;transform:translate(-160px,70px)}100%{opacity:0}}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.liphase{margin:0;font-weight:700;color:var(--moon);background:var(--deep);border-radius:12px;padding:10px 14px;border-left:4px solid var(--ember)}
+.ilist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ilist li{background:var(--deep);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.ilist li b{font-size:16.5px}
+.ilist li.acc b{color:var(--leaf)}
+.ilist li.let b{color:var(--mut);text-decoration:line-through}
+.ilist .st{display:flex;flex-wrap:wrap;gap:6px}
+.ilist .st button{font-size:13.5px;font-weight:700;min-height:36px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:transparent}
+.ilist .st button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#14240f}
+.ilist .st button.x{margin-left:auto;color:var(--mut)}
+.liform{display:flex;gap:8px;background:none;padding:0}
+.liform input{flex:1}
+.bsw button{min-height:38px;font-size:14px;padding:4px 12px}
+.bfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bfig div{background:var(--deep);border-radius:12px;padding:10px;text-align:center}
+.bfig b{display:block;font:400 clamp(24px,3vw,32px)/1.1 "Uncial Antiqua",serif;color:var(--ember)}
+.bfig span{font-size:13.5px;color:var(--mut)}
+.insight{margin:0;font-size:17px;font-weight:700;color:var(--moon)}
+.bseas{display:grid;gap:6px}
+.bseas div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14.5px}
+.bseas i{display:block;height:12px;border-radius:99px;background:var(--sc)}
+.bseas em{font-style:normal;font-weight:800;text-align:right}
+.appbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.appbar[hidden]{display:none}
+.appbar p{margin:0;color:var(--mut);font-size:14.5px}
+.rem{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.rem label{min-width:10em}
+@media(max-width:600px){.bfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* rituels */
 #rituels{background:var(--moss)}
 #rituels .lead{color:#dfe9d6}
@@ -390,6 +420,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
     <li><b id="f-sab">…</b><span id="f-sab-t">Prochain sabbat</span><small id="f-sab-s">&nbsp;</small></li>
    </ul>
    <nav class="jump" aria-label="Aller à"><a href="#oracle">Ma carte du jour</a><a href="#cycle">Ma saison</a><a href="#yoga">Ma séance</a></nav>
+   <div class="appbar" id="appbar" hidden></div>
   </div>
   <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
    <title id="scene-t">Un chaudron fumant entre deux bougies, sous la lune du jour</title>
@@ -461,6 +492,27 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
   </div>
 
   <div class="prepbox" id="prep-home" hidden></div>
+
+  <div class="tgrid">
+   <article class="tcardx" id="lunint">
+    <div class="mhead"><h2>Intentions de la lunaison</h2><p class="hint" id="li-span">&nbsp;</p></div>
+    <p class="liphase" id="li-phase">&nbsp;</p>
+    <ul class="ilist" id="li-list"></ul>
+    <form id="li-f" class="liform" novalidate>
+     <label for="li-in" class="sr">Nouvelle intention</label>
+     <input id="li-in" maxlength="140" placeholder="Pendant cette lune, je…">
+     <button class="btn solid" type="submit">Poser</button>
+    </form>
+   </article>
+   <article class="tcardx" id="bilan">
+    <div class="mhead"><h2>Bilan de lunaison</h2><div class="chips bsw" id="bi-sw" role="group" aria-label="Période du bilan"><button type="button" data-b="0" aria-pressed="true">En cours</button><button type="button" data-b="1" aria-pressed="false">Précédente</button></div></div>
+    <p class="hint" id="bi-span">&nbsp;</p>
+    <div class="bfig" id="bi-fig"></div>
+    <p class="insight" id="bi-ins">&nbsp;</p>
+    <div class="bseas" id="bi-sea"></div>
+    <p class="hint" id="bi-more">&nbsp;</p>
+   </article>
+  </div>
 
   <div class="tgrid">
    <article class="tcardx" id="intent">
@@ -706,7 +758,7 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
-let yogaReady = false, cuisineReady = false, todayReady = false, tabHook = null;
+let yogaReady = false, cuisineReady = false, todayReady = false, lunReady = false, tabHook = null;
 const dbReady = (async () => { try { return await window.claude?.use?.('db') || null; } catch { return null; } })();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TABK = ['accueil','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
@@ -830,7 +882,7 @@ const calcCycle = () => {
   $('cy-out').innerHTML = `Tu es au <b>jour ${myDay}</b> de ton cycle, en <b>${esc(SEA[mySea].n.toLowerCase())}</b>, pendant que la lune est en ${esc(SEA[moonSea(a0)].n.toLowerCase())}. Prochaines règles vers le <b>${esc(fmt(nextP,{weekday:'long',day:'numeric',month:'long'}))}</b>, ${esc(inDays(daysTo(nextP)))}, ${esc(lune)}.`
    + (since >= myLen ? ` <span style="color:var(--mut)">(Calculé à partir d'une date de plus d'un cycle : mets-la à jour à tes prochaines règles.)</span>` : '');
  }
- drawSeason(); drawWheel(); drawRits(); if (yogaReady) { drawYoga(); if (!PL) plIdle(); } if (cuisineReady) drawCuisine(); if (todayReady) { drawDaily(); drawWeek(); drawMonth(); } $('liq') && ($('liq').style.fill = SEA[curSea()].c);
+ drawSeason(); drawWheel(); drawRits(); if (yogaReady) { drawYoga(); if (!PL) plIdle(); } if (cuisineReady) drawCuisine(); if (todayReady) { drawDaily(); drawWeek(); drawMonth(); } if (lunReady) drawBilan(); $('liq') && ($('liq').style.fill = SEA[curSea()].c);
 };
 
 /* ---------- sabbats ---------- */
@@ -1376,11 +1428,12 @@ const TASKS = () => {
   {id:'intention', t:'Poser ton intention', d:'Une phrase et trois mercis', go:() => { $('intent').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); $('in-int').focus({preventScroll:true}); }},
   {id:'yoga', t:`Bouger : ${yg.n}`, d:`${yg.t}, séance guidée avec ambiance sonore`, go:() => goYoga(yg.k)},
   {id:'soin', t:`Te nourrir : ${rec.n}`, d:'La recette de ta saison du jour', go:() => goCui()},
-  {id:'ame', t:`Rituel de l'âme : ${rit.n}`, d:`${INST[rit.i].n} · ${rit.w}`, go:() => { rk = rit.i; drawRits(); show('rituels'); }}
+  {id:'ame', t:`Rituel de l'âme : ${rit.n}`, d:`${INST[rit.i].n} · ${rit.w}`, go:() => { rk = rit.i; drawRits(); show('rituels'); }},
+  ...(a0 < 3.7 || Math.abs(a0 - SYN/2) < 1.5 ? [{id:'lune', t: a0 < 3.7 ? 'Poser tes intentions de nouvelle lune' : 'Relire tes intentions à la pleine lune', d:'Le rendez-vous du mois avec toi-même', go:() => { $('lunint').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }}] : [])
  ];
 };
 let tasksNow = [];
-const tick = (id, on = true) => { const d = day(TODAY), s = new Set(d.ticks); if (on) s.add(id); else s.delete(id); if (s.size === d.ticks.length && on === d.ticks.includes(id)) return; d.ticks = [...s]; saveDay(TODAY); drawDaily(); drawMonth(); };
+const tick = (id, on = true) => { if (lunReady) setTimeout(drawBilan); const d = day(TODAY), s = new Set(d.ticks); if (on) s.add(id); else s.delete(id); if (s.size === d.ticks.length && on === d.ticks.includes(id)) return; d.ticks = [...s]; saveDay(TODAY); drawDaily(); drawMonth(); };
 const okDay = k => (JOURS[k]?.ticks?.length || 0) >= 3;
 const streakN = () => { let n = 0, d = new Date(today0); if (!okDay(dk(d))) d.setDate(d.getDate() - 1); while (okDay(dk(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
 const LV = [[0,'Apprentie sorcière'],[3,'Cueilleuse d\'herbes'],[7,'Herboriste'],[14,'Gardienne du chaudron'],[28,'Sorcière de la lune'],[56,'Tisseuse de cycles'],[100,'Grande prêtresse']];
@@ -1417,7 +1470,7 @@ $('checkin').addEventListener('click', e => {
  else if (b.dataset.sym) { const s = new Set(d.sym); s.has(b.dataset.sym) ? s.delete(b.dataset.sym) : s.add(b.dataset.sym); d.sym = [...s]; }
  else return;
  const sel = b.dataset.mood ? `[data-mood="${b.dataset.mood}"]` : b.dataset.nrg ? `[data-nrg="${b.dataset.nrg}"]` : `[data-sym="${b.dataset.sym}"]`;
- saveDay(TODAY); drawCheck(); $('checkin').querySelector(sel)?.focus();
+ saveDay(TODAY); drawCheck(); $('checkin').querySelector(sel)?.focus(); if (lunReady) drawBilan();
  if (d.mood || d.nrg) tick('humeur'); else drawMonth();
 });
 const fillIntent = () => { const d = day(TODAY); $('in-int').value = d.int || ''; ['in-g1','in-g2','in-g3'].forEach((id, i) => $(id).value = d.grat[i] || ''); $('in-q').textContent = `La question de ta carte du jour : ${dc[2]}`; };
@@ -1464,6 +1517,140 @@ const H = now.getHours();
 $('greet').textContent = H < 5 ? 'Bonne nuit, sorcière.' : H < 12 ? 'Bonjour, sorcière.' : H < 18 ? 'Bel après-midi, sorcière.' : 'Bonsoir, sorcière.';
 const drawToday = () => { drawDaily(); drawCheck(); fillIntent(); drawWeek(); drawMonth(); drawColl(); drawPrepHome(); };
 drawToday(); todayReady = true;
+/* ---------- lunaison : intentions et bilan ---------- */
+const nmStart = new Date(now.getTime() - a0 * DAY), lunKey = dk(nmStart);
+const nmPrev = new Date(nmStart.getTime() - SYN * DAY), nmNext = new Date(nmStart.getTime() + SYN * DAY);
+let LUNES = {};
+try { LUNES = JSON.parse(localStorage.getItem('grimoire-lunes') || '{}'); } catch {}
+const lun = k => LUNES[k] || (LUNES[k] = {k, int: []});
+const saveLun = k => { try { localStorage.setItem('grimoire-lunes', JSON.stringify(LUNES)); } catch {} dbReady.then(db => db && db.doc('lunes/' + k).set(LUNES[k]).catch(() => {})); };
+const ST = [['chemin','En chemin'],['acc','Accomplie'],['let','Je la lâche']];
+const drawLunInt = () => {
+ const L = lun(lunKey), ph = a0 < 3.7 ? 0 : a0 < 13 ? 1 : a0 < 16.6 ? 2 : 3;
+ $('li-span').textContent = `Du ${fmt(nmStart,{day:'numeric',month:'short'})} au ${fmt(nmNext,{day:'numeric',month:'short'})}`;
+ $('li-phase').textContent = [
+  L.int.length ? 'Nouvelle lune : tes intentions sont posées. Relis-les chaque soir.' : 'C\'est la nouvelle lune : le meilleur moment pour poser jusqu\'à trois intentions pour le mois.',
+  L.int.length ? 'La lune grandit : fais un petit pas concret pour chacune de tes intentions.' : 'La lune grandit, il est encore temps de poser tes intentions pour cette lunaison.',
+  L.int.length ? 'Pleine lune : relis tes intentions. Où en es-tu ? Marque celles qui sont accomplies.' : 'Pleine lune : note ce qui s\'est éclairé pour toi, et pose une intention pour la fin du cycle.',
+  L.int.length ? 'La lune décroît : garde ce qui avance, lâche ce qui ne te sert plus.' : 'La lune décroît : temps de trier. Tes prochaines intentions viendront à la nouvelle lune.'][ph];
+ $('li-list').innerHTML = L.int.map((x, i) => `<li class="${x.st}"><b>${esc(x.t)}</b><div class="st">${ST.map(([k,l]) => `<button type="button" data-li="${i}" data-st="${k}" aria-pressed="${x.st === k}">${l}</button>`).join('')}<button type="button" class="x" data-li="${i}" data-st="del" aria-label="Effacer cette intention">Effacer</button></div></li>`).join('') || '<li class="hint" style="background:none;padding:0">Aucune intention pour cette lune pour l\'instant.</li>';
+ $('li-f').hidden = L.int.length >= 5;
+};
+$('li-f').addEventListener('submit', e => { e.preventDefault(); const t = $('li-in').value.trim(); if (!t) return $('li-in').focus(); lun(lunKey).int.push({t, st:'chemin', at: Date.now()}); $('li-in').value = ''; saveLun(lunKey); drawLunInt(); if (a0 < 3.7 || Math.abs(a0 - SYN/2) < 1.5) tick('lune'); else drawDaily(); $('li-in').focus(); });
+$('li-list').addEventListener('click', e => {
+ const b = e.target.closest('[data-st]'); if (!b) return; const L = lun(lunKey), i = +b.dataset.li;
+ if (b.dataset.st === 'del') L.int.splice(i, 1); else L.int[i].st = b.dataset.st;
+ saveLun(lunKey); drawLunInt();
+ if (Math.abs(a0 - SYN/2) < 1.5 && b.dataset.st !== 'del') tick('lune');
+});
+let bsel = 0;
+const seaOn = d => {
+ const d0 = parseDate($('cy-last').value);
+ if (d0) { const since = Math.round((midnight(d) - d0) / DAY), cd = ((since % myLen) + myLen) % myLen + 1; return cycSea(cd, myLen, myDur); }
+ return moonSea(age(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21).getTime()));
+};
+const drawBilan = () => {
+ const s = bsel ? nmPrev : nmStart, e = bsel ? nmStart : now, days = [];
+ for (let d = midnight(s); d <= midnight(e); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) days.push(d);
+ const js = days.map(d => [d, JOURS[dk(d)]]);
+ const noted = js.filter(([, j]) => j && (j.mood || j.nrg)), en = js.filter(([, j]) => j?.nrg);
+ const avg = en.length ? en.reduce((a, [, j]) => a + j.nrg, 0) / en.length : 0;
+ const magic = js.filter(([d]) => okDay(dk(d))).length, merci = js.reduce((a, [, j]) => a + (j?.grat || []).filter(g => g && g.trim()).length, 0);
+ const cnt = arr => { const m = {}; arr.forEach(x => m[x] = (m[x] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+ const moods = cnt(noted.map(([, j]) => j.mood).filter(Boolean)), syms = cnt(js.flatMap(([, j]) => j?.sym || []));
+ $('bi-span').textContent = bsel ? `Lunaison du ${fmt(nmPrev,{day:'numeric',month:'long'})} au ${fmt(nmStart,{day:'numeric',month:'long'})}` : `Depuis la nouvelle lune du ${fmt(nmStart,{day:'numeric',month:'long'})}, jour ${Math.floor(a0) + 1} sur 29`;
+ $('bi-fig').innerHTML = [[noted.length,'jours notés'],[avg ? avg.toFixed(1) : '–','énergie moyenne'],[magic,'jours de magie'],[merci,'mercis écrits']].map(([v,l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+ const bySea = SEA.map((x, i) => { const v = en.filter(([d]) => seaOn(d) === i); return {i, n: v.length, a: v.length ? v.reduce((a, [, j]) => a + j.nrg, 0) / v.length : 0}; });
+ const withData = bySea.filter(x => x.n);
+ $('bi-sea').innerHTML = withData.length ? bySea.map(x => `<div style="--sc:${SEA[x.i].c}"><span>${SEA[x.i].n.replace(' intérieur','')}</span><i style="width:${x.a / 5 * 100}%;opacity:${x.n ? 1 : .2}"></i><em>${x.n ? x.a.toFixed(1) : '–'}</em></div>`).join('') : '';
+ let ins = '';
+ if (!noted.length) ins = bsel ? 'Rien de noté pendant cette lunaison.' : 'Note ton humeur et ton énergie chaque jour : ton bilan se remplira tout seul.';
+ else {
+  const m = MOODS.find(x => x[0] === moods[0]?.[0]);
+  ins = m ? `Ton humeur la plus fréquente : ${m[1].toLowerCase()}.` : 'Merci de t\'être écoutée.';
+  if (withData.length >= 2) { const hi = withData.reduce((a, b) => a.a >= b.a ? a : b), lo = withData.reduce((a, b) => a.a <= b.a ? a : b); if (hi.i !== lo.i) ins += ` Ton énergie est la plus haute en ${SEA[hi.i].n.replace(' intérieur','').toLowerCase()} et la plus basse en ${SEA[lo.i].n.replace(' intérieur','').toLowerCase()}.`; }
+ }
+ $('bi-ins').textContent = ins;
+ const L = LUNES[dk(s)], acc = L?.int?.filter(x => x.st === 'acc').length || 0;
+ const symTxt = syms.slice(0, 3).map(([k, n]) => `${SYMS.find(x => x[0] === k)?.[1].toLowerCase()} (${n})`).join(', ');
+ $('bi-more').textContent = [symTxt && `Ce que ton corps a dit le plus : ${symTxt}.`, L?.int?.length ? `Intentions : ${acc} accomplie${acc > 1 ? 's' : ''} sur ${L.int.length}.` : ''].filter(Boolean).join(' ') || '\u00a0';
+};
+$('bi-sw').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; bsel = +b.dataset.b; $('bi-sw').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBilan(); });
+drawLunInt(); drawBilan(); lunReady = true;
+dbReady.then(db => db && db.collection('lunes').onSnapshot(snap => {
+ snap.docs.forEach(s => { const r = s.data(); if (!r?.k) return; const loc = LUNES[r.k]; LUNES[r.k] = loc && loc.int.length >= (r.int || []).length && (loc.int[0]?.at || 0) >= (r.int?.[0]?.at || 0) && JSON.stringify(loc) !== JSON.stringify(r) ? loc : r; });
+ try { localStorage.setItem('grimoire-lunes', JSON.stringify(LUNES)); } catch {}
+ if (!snap.metadata?.fromCache) Object.keys(LUNES).forEach(k => { if (LUNES[k].int.length && !snap.docs.some(s => s.id === k)) db.doc('lunes/' + k).set(LUNES[k]).catch(() => {}); });
+ drawLunInt(); drawBilan(); drawDaily();
+}, () => {}));
+
+/* ---------- application de bureau : icône, rappels, barre des menus ---------- */
+const drawIcon = () => {
+ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+ g.fillStyle = '#24122b'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, 256, 256, 56) : g.rect(0, 0, 256, 256); g.fill();
+ g.fillStyle = '#f7f0d6'; g.beginPath(); g.arc(128, 112, 70, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#24122b'; g.beginPath(); g.arc(158, 96, 62, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#9fd18a'; g.beginPath(); g.ellipse(128, 206, 72, 14, 0, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#ff8a5c'; [[190,60,5],[206,150,4],[60,58,4]].forEach(([x,y,r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
+ return c.toDataURL('image/png');
+};
+const trayIcon = () => {
+ const c = document.createElement('canvas'); c.width = c.height = 36; const g = c.getContext('2d');
+ g.fillStyle = '#000'; g.beginPath(); g.arc(18, 18, 14, 0, Math.PI * 2); g.fill();
+ g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(25, 14, 12, 0, Math.PI * 2); g.fill();
+ return c.toDataURL('image/png');
+};
+let REMH = 20;
+try { REMH = +(localStorage.getItem('grimoire-remh') || 20); } catch {}
+(async () => {
+ let desk = null; try { desk = await window.claude?.use?.('desktop'); } catch {}
+ const bar = $('appbar');
+ if (!desk) return;
+ if (!desk.notification) {
+  const st = await desk.install?.state?.().catch(() => 'unavailable');
+  if (st === 'available' || (st === 'installed' && desk.install.open)) {
+   bar.hidden = false;
+   bar.innerHTML = `<button class="btn" type="button" id="app-go">${st === 'installed' ? 'Ouvrir l\'application' : 'Installer comme application'}</button><p>${st === 'installed' ? 'Ton grimoire est installé sur cet ordinateur.' : 'Avec sa propre fenêtre, une lune dans la barre des menus et des rappels le soir.'}</p>`;
+   $('app-go').addEventListener('click', () => desk.install[st === 'installed' ? 'open' : 'request']().catch(() => {}));
+  }
+  return;
+ }
+ desk.app.dock.setIcon(drawIcon()).catch(() => {});
+ const left = () => tasksNow.length - day(TODAY).ticks.filter(t => tasksNow.some(x => x.id === t)).length;
+ const badge = () => desk.app.dock.setBadge(left() ? String(left()) : '').catch(() => {});
+ const setTray = () => desk.tray.set({icon: trayIcon(), title: `${illum} %`, toolTip: `${PHN[pi]} · ${SEA[curSea()].n}`, menu: [
+  {label: `${PHN[pi]}, éclairée à ${illum} %`, enabled: false},
+  {label: `${SEA[curSea()].n} · ${SEA[curSea()].arch}`, enabled: false},
+  {type: 'separator'},
+  {label: 'Ma carte du jour', click: () => { desk.window.show(); show('oracle'); }},
+  {label: `Mon rituel du jour (${tasksNow.length - left()}/${tasksNow.length})`, click: () => { desk.window.show(); show('accueil'); }},
+  {label: 'Une séance de yoga', click: () => { desk.window.show(); show('yoga'); }},
+  {label: 'Mon carnet', click: () => { desk.window.show(); show('carnet'); }}
+ ]}).catch(() => {});
+ const perms = await desk.permissions.state().catch(() => ({}));
+ bar.hidden = false;
+ const drawBar = p => {
+  const on = p.notifications === 'granted';
+  bar.innerHTML = `<div class="rem"><label>Rappel du soir<select id="rem-h">${[18,19,20,21,22].map(h => `<option value="${h}"${h === REMH ? ' selected' : ''}>${h} h</option>`).join('')}</select></label>${on ? '' : `<button class="btn" type="button" id="rem-on">Activer les rappels et la lune dans la barre des menus</button>`}</div><p>${on ? 'Rappels activés : un mot le soir si ton rituel n\'est pas fini, et aux nouvelles et pleines lunes.' : p.notifications === 'denied' ? 'Rappels refusés.' : 'Le grimoire peut te faire signe le soir.'}</p>${p.notifications === 'denied' ? '<button class="btn" type="button" id="rem-man">Autorisations</button>' : ''}`;
+  $('rem-h').addEventListener('change', e => { REMH = +e.target.value; try { localStorage.setItem('grimoire-remh', REMH); } catch {} });
+  $('rem-on')?.addEventListener('click', async () => { const r = await desk.permissions.request(['notifications', 'menu-bar']).catch(() => p); drawBar(r); if (r['menu-bar'] === 'granted') setTray(); });
+  $('rem-man')?.addEventListener('click', () => desk.permissions.manage().then(() => desk.permissions.state()).then(drawBar).catch(() => {}));
+ };
+ drawBar(perms);
+ if (perms['menu-bar'] === 'granted') setTray();
+ badge();
+ const sent = k => { try { if (localStorage.getItem('grimoire-notif-' + k)) return true; localStorage.setItem('grimoire-notif-' + k, '1'); } catch {} return false; };
+ const notify = body => desk.permissions.state('notifications').then(s => s === 'granted' && desk.notification.show({body})).catch(() => {});
+ const check = () => {
+  const n = new Date(), k = dk(n); badge();
+  if (n.getHours() >= REMH && left() && !sent('soir-' + k)) notify(`Ton rituel du jour t'attend : encore ${left()} geste${left() > 1 ? 's' : ''}. ${SEA[curSea()].n}, ${PHN[pi].toLowerCase()}.`);
+  if (a0 < 1 && !sent('nl-' + k)) notify('C\'est la nouvelle lune. Pose tes intentions pour la lunaison qui commence.');
+  if (Math.abs(a0 - SYN / 2) < .6 && !sent('pl-' + k)) notify('C\'est la pleine lune. Relis tes intentions et note ce qui s\'est éclairé.');
+  const dd = daysTo(nextSab.dt); if ((dd === 7 || dd === 1 || dd === 0) && !sent('sab-' + nextSab.n + dd + k)) notify(dd ? `${nextSab.n} arrive ${inDays(dd)}. Ta préparation t'attend dans le grimoire.` : `Belle fête de ${nextSab.n} !`);
+ };
+ setInterval(check, 60000); setTimeout(check, 5000);
+ document.addEventListener('click', () => setTimeout(() => { badge(); if (perms['menu-bar'] === 'granted') setTray(); }, 300));
+})();
 if (location.hash === '#oracle') tabHook('oracle');
 // synchronisation avec la base
 dbReady.then(db => {
