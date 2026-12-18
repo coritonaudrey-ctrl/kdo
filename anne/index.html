@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Anne</title>
+<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail avec une carte illustrée : un phare et un pont d'un côté, une cathédrale de l'autre, et un cœur pile au milieu de la route. On y règle le compte à rebours des prochaines retrouvailles, on lit un mot doux différent chaque jour, on utilise des bons à échanger et on pioche des idées de rendez-vous dans chaque ville. Façon carte de Saint-Valentin, lettre d'amour ou carnet de couple à distance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#e2453a,#a8261e);--deep:light-dark(#3a0d12,#1a0709);--bg:light-dark(#fff,#160a0c);--ink:light-dark(#2a0f13,#f8ecec);--blush:light-dark(#ffe6e2,#2a1215);--card:light-dark(#fff,#331a1d);--line:light-dark(#f6c9c2,#4a2529);--mut:light-dark(#6e4e51,#c8acaf);--acc:light-dark(#c8231a,#ff8a7d);--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--red);color:#fff;padding-bottom:clamp(24px,3vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.ded{display:inline-block;background:#fff;color:var(--deep);font-weight:800;padding:6px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.sub{font-size:18px;margin:16px 0 0;max-width:34em}
+.half{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:22px 0 0;font-weight:800;font-size:15px}
+.half i{height:3px;background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 14px)}
+.half span:nth-child(3){background:#fff;color:var(--red);padding:4px 10px}
+.half small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.jump a{border:2px solid #fff;padding:8px 14px;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:none}
+.jump a:hover{background:#fff;color:var(--red)}
+.hero svg{width:100%;height:auto;display:block}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:40em}
+#retrouvailles{background:var(--deep);color:#fff}
+#retrouvailles .lead{color:#e8c9c9}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.big{font:400 clamp(90px,16vw,190px)/.9 "Yeseva One",Georgia,serif;color:var(--gold)}
+.big small{display:block;font:600 clamp(18px,2.4vw,24px)/1.3 "DM Sans",sans-serif;color:#fff;margin-top:12px}
+.form{display:grid;gap:14px;background:#ffffff14;padding:20px}
+.form label{font-weight:600;display:grid;gap:6px}
+.form input,.form select{font:16px "DM Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid #ffffff55;background:#fff;color:#2a0f13}
+.where{display:flex;flex-wrap:wrap;gap:8px}
+.where button,.btn{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.where button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0f13}
+.mot{background:var(--blush)}
+.letter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;background:var(--card);border:2px solid var(--line);padding:clamp(20px,4vw,44px);max-width:900px}
+.letter svg{width:clamp(56px,9vw,96px);height:auto}
+.letter p{font:400 clamp(24px,3.4vw,36px)/1.3 "Yeseva One",Georgia,serif;margin:0 0 18px}
+.letter .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mut);font-size:14px}
+.btn{color:var(--acc)}
+.btn:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.bon{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 16px;background:var(--card);border:2px dashed var(--red);text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:150px}
+.bon b{font:400 22px/1.15 "Yeseva One",Georgia,serif}
+.bon small{color:var(--mut);font-size:14.5px;flex:1}
+.bon em{font-style:normal;font-weight:800;font-size:13px;color:var(--acc)}
+.bon:hover{background:var(--blush)}
+.bon.used{border-style:solid;border-color:var(--line);opacity:.62}
+.bon.used::after{content:"Utilisé";position:absolute;top:14px;right:-6px;background:var(--gold);color:#2a0f13;font-weight:800;font-size:14px;padding:4px 10px;transform:rotate(4deg)}
+.rdv{background:var(--blush)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
+.col{background:var(--card);border-top:6px solid var(--red)}
+.col.mid{border-top-color:var(--gold);outline:2px solid var(--gold)}
+.col header{padding:18px 20px 10px}
+.col h3{font-size:clamp(24px,2.8vw,30px)}
+.col header small{color:var(--acc);font-weight:800;font-size:14px}
+.col ul{list-style:none;margin:0;padding:0 20px 18px;display:grid;gap:12px}
+.col li b{display:block;font-weight:800}
+.col li span{color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:14px;margin:16px 0 0}
+footer.band{background:var(--red);color:#fff;text-align:center;font-size:15px}
+footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:block;margin-bottom:6px}
+@media(max-width:820px){.hero,.cd{grid-template-columns:1fr}.hero svg{max-width:560px}.cols{grid-template-columns:1fr}}
+@media(max-width:480px){.letter{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.beat{animation:beat 1.6s ease-in-out infinite;transform-origin:260px 175px}@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}36%{transform:scale(1.08)}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <span class="ded">Joyeux Noël mon amour</span>
+   <h1>Pour Anne, de Saint-Nazaire à Rouen</h1>
+   <p class="sub">340 km à vol d'oiseau entre nos deux villes. Et pile au milieu, il y a nous.</p>
+   <div class="half" aria-label="Saint-Nazaire, puis environ 170 kilomètres jusqu'à Mayenne, puis environ 170 kilomètres jusqu'à Rouen">
+    <span>Saint-Nazaire</span><i></i><span>Mayenne<small>pile au milieu</small></span><i></i><span>Rouen</span>
+   </div>
+   <nav class="jump"><a href="#retrouvailles">Retrouvailles</a><a href="#mot">Mot doux</a><a href="#bons">Bons</a><a href="#rendez-vous">Rendez-vous</a></nav>
+  </div>
+  <svg viewBox="0 0 520 360" role="img" aria-label="Une carte dessinée : à gauche l'estuaire de la Loire avec le pont et un phare, à droite la Seine et la cathédrale de Rouen, reliées par une route en pointillés avec un gros cœur au milieu">
+   <rect x="0" y="0" width="520" height="360" fill="#ffe6e2"/>
+   <!-- mer à gauche -->
+   <path d="M0 0h70q-20 60 10 110q30 50 -10 110q-30 60 10 140H0z" fill="#9fd3e0"/>
+   <path d="M14 60q14 -6 28 0M10 150q14 -6 28 0M18 260q14 -6 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <!-- Loire -->
+   <path d="M60 250q60 -10 110 10t130 30" stroke="#9fd3e0" stroke-width="14" fill="none" stroke-linecap="round"/>
+   <!-- Seine -->
+   <path d="M520 70q-50 20 -80 10t-70 30q-30 20 -40 0" stroke="#9fd3e0" stroke-width="12" fill="none" stroke-linecap="round"/>
+   <!-- pont de Saint-Nazaire -->
+   <path d="M70 252q40 -40 80 0" stroke="#3a0d12" stroke-width="3" fill="none"/>
+   <path d="M90 240v14M110 234v20M130 240v14" stroke="#3a0d12" stroke-width="2"/>
+   <!-- phare -->
+   <path d="M44 236l6 -60h12l6 60z" fill="#fff" stroke="#3a0d12" stroke-width="2"/>
+   <path d="M47 210h18l-1 10h-16zM49 190h14l-1 9h-12z" fill="#e2453a"/>
+   <rect x="49" y="166" width="14" height="10" fill="#ffd166" stroke="#3a0d12" stroke-width="2"/>
+   <path d="M56 162l-5 4h10z" fill="#3a0d12"/>
+   <path d="M64 170l34 -12v24z" fill="#ffd166" opacity=".6"/>
+   <!-- cathédrale de Rouen -->
+   <g fill="#fff" stroke="#3a0d12" stroke-width="2" stroke-linejoin="round">
+    <rect x="404" y="120" width="70" height="56"/>
+    <path d="M430 120v-20l9 -12l9 12v20z"/>
+    <path d="M439 88l0 -46l-4 0l4 -14l4 14l-4 0" />
+    <rect x="392" y="104" width="16" height="72"/><path d="M392 104l8 -14l8 14z"/>
+    <rect x="470" y="104" width="16" height="72"/><path d="M470 104l8 -14l8 14z"/>
+   </g>
+   <circle cx="439" cy="140" r="9" fill="#e2453a" stroke="#3a0d12" stroke-width="2"/>
+   <path d="M428 176v-18q11 -12 22 0v18z" fill="#3a0d12"/>
+   <!-- route -->
+   <path d="M82 200Q170 120 260 175T432 190" stroke="#3a0d12" stroke-width="3.5" fill="none" stroke-dasharray="9 8" stroke-linecap="round"/>
+   <circle cx="82" cy="200" r="7" fill="#3a0d12"/><circle cx="432" cy="190" r="7" fill="#3a0d12"/>
+   <!-- coeur -->
+   <g class="beat">
+    <path d="M260 214c-30 -22 -52 -38 -52 -60c0 -14 11 -25 25 -25c11 0 20 7 27 16c7 -9 16 -16 27 -16c14 0 25 11 25 25c0 22 -22 38 -52 60z" fill="#e2453a" stroke="#3a0d12" stroke-width="3"/>
+    <path d="M226 148q4 -10 14 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+   </g>
+   <!-- étiquettes -->
+   <g font-family="DM Sans,sans-serif" font-weight="800" font-size="15" fill="#3a0d12">
+    <text x="96" y="292">Saint-Nazaire</text>
+    <text x="412" y="216" text-anchor="middle">Rouen</text>
+    <text x="260" y="244" text-anchor="middle">Mayenne</text>
+   </g>
+   <text x="260" y="262" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#6e4e51">pile entre nous deux</text>
+   <text x="120" y="140" font-family="DM Sans,sans-serif" font-size="13" fill="#6e4e51" transform="rotate(-24 120 140)">≈ 170 km</text>
+   <text x="318" y="214" font-family="DM Sans,sans-serif" font-size="13" fill="#6e4e51" transform="rotate(6 318 214)">≈ 170 km</text>
+   <text x="460" y="62" font-family="DM Sans,sans-serif" font-size="12" font-style="italic" fill="#4a8fa3">la Seine</text>
+   <text x="200" y="300" font-family="DM Sans,sans-serif" font-size="12" font-style="italic" fill="#4a8fa3">la Loire</text>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="retrouvailles">
+ <div class="in cd">
+  <div>
+   <h2>Nos prochaines retrouvailles</h2>
+   <p class="lead">Mets la date du prochain week-end ensemble : le compteur fait le reste.</p>
+   <div class="big" id="days" aria-live="polite">?<small>Choisis une date pour lancer le compte à rebours.</small></div>
+  </div>
+  <div class="form">
+   <label for="date">On se retrouve le
+    <input type="date" id="date">
+   </label>
+   <div>
+    <div style="font-weight:600;margin-bottom:6px" id="where-l">Et on se retrouve…</div>
+    <div class="where" role="group" aria-labelledby="where-l">
+     <button id="w-sn" data-w="à Saint-Nazaire" aria-pressed="false">À Saint-Nazaire</button>
+     <button id="w-mid" data-w="pile au milieu, à Mayenne" aria-pressed="false">Pile au milieu</button>
+     <button id="w-rouen" data-w="à Rouen" aria-pressed="false">À Rouen</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band mot" id="mot">
+ <div class="in">
+  <h2>Le mot doux du jour</h2>
+  <p class="lead">Un nouveau chaque matin. Et si un seul ne suffit pas, il y en a d'autres.</p>
+  <div class="letter">
+   <svg viewBox="0 0 96 80" aria-hidden="true"><rect x="3" y="10" width="90" height="66" fill="#fff" stroke="#3a0d12" stroke-width="3"/><path d="M3 10l45 36l45 -36" fill="none" stroke="#3a0d12" stroke-width="3"/><path d="M48 58c-8 -6 -14 -10 -14 -16c0 -4 3 -7 7 -7c3 0 5 2 7 4c2 -2 4 -4 7 -4c4 0 7 3 7 7c0 6 -6 10 -14 16z" fill="#e2453a"/></svg>
+   <div>
+    <p id="msg">Tu es ma personne préférée, dans toutes les villes.</p>
+    <div class="meta"><span id="msg-n"></span><button class="btn" id="next">Un autre mot doux</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="bons">
+ <div class="in">
+  <h2>Tes bons à échanger</h2>
+  <p class="lead">Valables sans date limite. Touche un bon quand tu veux l'utiliser, il se tamponne tout seul.</p>
+  <div class="bons" id="bonlist"></div>
+ </div>
+</section>
+
+<section class="band rdv" id="rendez-vous">
+ <div class="in">
+  <h2>Nos idées de rendez-vous</h2>
+  <p class="lead">Chez toi, chez moi, ou à mi-chemin : de quoi remplir les prochains week-ends.</p>
+  <div class="cols" id="cols"></div>
+  <p class="note">Pour les horaires et les tarifs, mieux vaut vérifier sur place avant de partir.</p>
+ </div>
+</section>
+
+<footer class="band"><div class="in"><b>Je t'aime, Anne.</b>Noël 2026 · d'un bout à l'autre de la route</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const st={get(k,d){try{const v=localStorage.getItem('anne:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('anne:'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+
+/* compte à rebours */
+const di=$('date'),btns=[...document.querySelectorAll('.where button')];
+let where=st.get('where','');
+const drawDays=()=>{
+ const v=di.value,big=$('days');
+ if(!v){big.innerHTML='?<small>Choisis une date pour lancer le compte à rebours.</small>';return}
+ const[y,m,d]=v.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-today())/864e5);
+ const w=where?' '+where:'';
+ if(n>1)big.innerHTML=`${n}<small>dodos avant de te serrer dans mes bras${esc(w)}.</small>`;
+ else if(n===1)big.innerHTML=`1<small>dodo, plus qu'un seul. On se voit demain${esc(w)}.</small>`;
+ else if(n===0)big.innerHTML=`0<small>C'est aujourd'hui ! On se retrouve${esc(w)}.</small>`;
+ else big.innerHTML='♥<small>C\'était trop bien. On remet ça quand ? Choisis la prochaine date.</small>';
+};
+di.value=st.get('date','');
+btns.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.w===where);b.addEventListener('click',()=>{where=where===b.dataset.w?'':b.dataset.w;st.set('where',where);btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===where));drawDays()})});
+di.addEventListener('input',()=>{st.set('date',di.value);drawDays()});
+drawDays();
+
+/* mots doux */
+const M=[
+ "Tu es ma personne préférée, dans toutes les villes.",
+ "340 km, c'est rien du tout quand c'est toi au bout.",
+ "J'aime ton rire. Celui du téléphone, et encore plus celui en vrai.",
+ "Chaque kilomètre vers toi est un kilomètre heureux.",
+ "Je pense à toi en me réveillant. Et aussi un peu tout le temps après.",
+ "Avec toi, même un péage devient romantique.",
+ "Tu me manques déjà, et pourtant je te connais par cœur.",
+ "Mon endroit préféré au monde, c'est à côté de toi.",
+ "Merci d'être exactement toi.",
+ "Je garde tous nos messages comme des petits trésors.",
+ "Tu rends les dimanches soirs plus doux, même quand on se quitte.",
+ "Si je pouvais, je plierais la carte pour que Saint-Nazaire touche Rouen.",
+ "Ta voix au téléphone, c'est mon meilleur moment de la journée.",
+ "Tu es mon point de départ et mon point d'arrivée.",
+ "Je t'aime un peu plus à chaque retrouvaille.",
+ "On a la Loire, la Seine, et entre les deux, nous.",
+ "Tu es belle quand tu es fatiguée, belle quand tu ris, belle tout court.",
+ "Le meilleur bruit du monde : ta clé dans la serrure.",
+ "Je compte les jours, mais je ne compte pas l'amour.",
+ "Avec toi, je me sens à la maison, peu importe la ville.",
+ "Pense à boire un verre d'eau. Et pense à moi aussi.",
+ "Tu as le don de rendre tout plus simple et plus joli.",
+ "Je t'enverrais bien un câlin par la poste, mais je préfère le livrer en main propre.",
+ "Notre histoire vaut tous les allers-retours.",
+ "Bonne journée mon amour. Tu vas tout déchirer.",
+ "Tu es mon plus beau trajet.",
+ "Chaque au revoir, c'est juste un à très vite.",
+ "J'ai hâte de toutes nos prochaines fois.",
+ "Je t'aime plus que les crêpes. Et c'est beaucoup.",
+ "Il me tarde de te voir sourire en vrai.",
+ "Toi + moi, c'est ma formule préférée."
+];
+const start=Math.floor((today()-new Date(today().getFullYear(),0,0))/864e5)%M.length;
+let mi=start;
+const drawMsg=()=>{$('msg').textContent=M[mi];$('msg-n').textContent=mi===start?'Le mot du jour':'Bonus'};
+$('next').addEventListener('click',()=>{mi=(mi+1)%M.length;if(mi===start)mi=(mi+1)%M.length;drawMsg()});
+drawMsg();
+
+/* bons */
+const B=[
+ ['b1','Un massage','Dos, épaules, pieds : tu choisis, je m\'exécute, aussi longtemps que tu veux.'],
+ ['b2','Un petit-déj au lit','Croissants, jus d\'orange, et pas le droit de te lever.'],
+ ['b3','Une soirée film, ton choix','Même celui que tu as déjà vu dix fois. Sans soupirer, promis.'],
+ ['b4','Un dîner en amoureux','Au resto ou cuisiné par mes soins, avec bougies.'],
+ ['b5','Je fais la route','Ce week-end, c\'est moi qui conduis jusqu\'à toi, sans discuter.'],
+ ['b6','Un appel sans fin','Une soirée au téléphone jusqu\'à ce que l\'un de nous s\'endorme.'],
+ ['b7','Une journée surprise','Je prépare tout, tu n\'as qu\'à te laisser porter.'],
+ ['b9','Un câlin illimité','Valable n\'importe quand, n\'importe où, aussi longtemps que tu veux.']
+];
+let used=st.get('bons',{});
+const drawBons=()=>{$('bonlist').innerHTML=B.map(([id,t,d])=>{const u=used[id];return`<button class="bon${u?' used':''}" id="${id}" aria-pressed="${!!u}"><b>${esc(t)}</b><small>${esc(d)}</small><em>${u?'Utilisé le '+esc(new Date(u).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' · toucher pour le remettre':'Bon pour 1 · toucher pour l\'utiliser'}</em></button>`}).join('')};
+$('bonlist').addEventListener('click',e=>{const b=e.target.closest('.bon');if(!b)return;if(used[b.id])delete used[b.id];else used[b.id]=Date.now();st.set('bons',used);drawBons();$(b.id).focus()});
+drawBons();
+
+/* rendez-vous */
+const R=[
+ ['Saint-Nazaire','Les pieds dans l\'Atlantique','',[
+  ['Le toit de la base sous-marine','Monter sur la terrasse panoramique pour voir le port et l\'estuaire au coucher du soleil.'],
+  ['Escal\'Atlantic','Se promener dans un paquebot reconstitué, comme pour une croisière à deux.'],
+  ['Le sentier des douaniers','Longer la côte de crique en crique, jusqu\'aux plages.'],
+  ['Une virée au Croisic','Le port, les maisons de pêcheurs, et un plateau de fruits de mer.']]],
+ ['Mayenne et alentours','Pile au milieu','mid',[
+  ['Le château de Mayenne','Un château millénaire au-dessus de la rivière, et la vue sur la ville.'],
+  ['Le chemin de halage','Marcher ou pédaler main dans la main le long de la Mayenne.'],
+  ['Sainte-Suzanne','Une cité médiévale classée parmi les plus beaux villages de France.'],
+  ['Jublains','Les vestiges gallo-romains d\'un théâtre et d\'une forteresse, à deux pas de Mayenne.']]],
+ ['Rouen','Au bord de la Seine','',[
+  ['Le Gros-Horloge','Flâner sous l\'horloge et dans les rues à pans de bois du vieux Rouen.'],
+  ['La côte Sainte-Catherine','Grimper pour la plus belle vue sur la ville et les boucles de la Seine.'],
+  ['Le Jardin des Plantes','Une balade entre les serres tropicales quand il fait gris.'],
+  ['Le musée des Beaux-Arts','Les impressionnistes, dont les cathédrales de Monet, en accès libre.']]]
+];
+$('cols').innerHTML=R.map(([t,s,c,l])=>`<div class="col ${c}"><header><small>${esc(s)}</small><h3>${esc(t)}</h3></header><ul>${l.map(([b,d])=>`<li><b>${esc(b)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
