@@ -15,6 +15,7 @@ const STATS = [
 const NOTIONS = [
   {
     id: "marche",
+    alt: "ssa",
     title: "Le marché",
     summary: "Le marché n'est pas un phénomène naturel : c'est une institution construite par des lois.",
     myth: "« Le marché s'autorégule : moins l'État intervient, mieux c'est. »",
@@ -31,6 +32,7 @@ const NOTIONS = [
   },
   {
     id: "profit",
+    alt: "scop",
     title: "Le profit",
     summary: "Le profit est une manière parmi d'autres de répartir la richesse produite.",
     myth: "« Le profit, c'est la juste récompense du risque pris par l'investisseur. »",
@@ -47,6 +49,7 @@ const NOTIONS = [
   },
   {
     id: "croissance",
+    alt: "amap",
     title: "La croissance",
     summary: "Le PIB mesure la production marchande, pas le bien-être ni l'état de la planète.",
     myth: "« Plus de croissance, c'est forcément mieux pour tout le monde. »",
@@ -65,6 +68,7 @@ const NOTIONS = [
   },
   {
     id: "propriete",
+    alt: "communs-nat",
     title: "La propriété",
     summary: "Entre « tout privé » et « tout État », il existe une troisième voie : les communs.",
     myth: "« Ce qui appartient à tout le monde n'appartient à personne : seul le privé gère bien. »",
@@ -81,6 +85,7 @@ const NOTIONS = [
   },
   {
     id: "travail",
+    alt: "secu",
     title: "Le travail",
     summary: "Le travail n'est pas une marchandise : c'est écrit noir sur blanc dans le droit international.",
     myth: "« Le salaire, c'est simplement le prix du travail fixé par l'offre et la demande. »",
@@ -97,6 +102,7 @@ const NOTIONS = [
   },
   {
     id: "tina",
+    alt: "mondragon",
     title: "« Il n'y a pas d'alternative »",
     summary: "Nos économies sont déjà mixtes : le capitalisme n'en est qu'une partie.",
     myth: "« There is no alternative » (formule associée à Margaret Thatcher).",
@@ -113,6 +119,7 @@ const NOTIONS = [
   },
   {
     id: "concurrence",
+    alt: "communs-num",
     title: "La concurrence",
     summary: "La concurrence tend souvent vers la concentration, et la coopération est aussi un moteur.",
     myth: "« La concurrence garantit les prix bas et l'innovation. »",
