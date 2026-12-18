@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des enchaînements de yoga illustrés, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -200,6 +200,46 @@ header{background:var(--deep)}
 @media(max-width:960px){.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.poses{grid-template-columns:1fr}.breath{grid-template-columns:1fr}}
 
+.player{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);background:var(--deep);border-radius:20px;padding:clamp(16px,3vw,28px);margin-bottom:18px;align-items:center}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;display:block;border-radius:14px;background:radial-gradient(circle at 70% 25%,#3a2550 0,#24122b 60%)}
+.ring{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ring i{display:block;height:100%;width:0;background:var(--sc,var(--leaf));border-radius:99px}
+.pk{margin:0;color:var(--sc,var(--leaf));font-weight:800;font-size:15px}
+.pinfo h3{font-size:clamp(28px,3.6vw,40px);color:var(--moon);margin:4px 0 8px}
+.ptxt{margin:0;min-height:3em}
+.clock{font:400 clamp(30px,4vw,44px) "Uncial Antiqua",serif;color:var(--sc,var(--leaf));margin:10px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl .btn:disabled{opacity:.4;cursor:default;background:transparent;color:var(--ember)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px;align-items:end}
+.opts input[type=range]{padding:0;min-height:44px;accent-color:var(--ember)}
+.opts .chk{display:flex;align-items:center;gap:8px;grid-column:1/-1;font-weight:700}
+.opts .chk[hidden]{display:none}
+.opts .chk input{width:22px;height:22px;min-height:0;accent-color:var(--ember)}
+@media(max-width:760px){.player{grid-template-columns:1fr}}
+/* cuisine */
+#cuisine{background:var(--deep)}
+.cuhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,28px);background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);border-top:6px solid var(--sc);margin-bottom:18px}
+.cuhead h3{font-size:clamp(28px,3.6vw,40px);color:var(--moon)}
+.cuhead .k{color:var(--sc);font-weight:800;font-size:15px}
+.cuhead p{margin:6px 0 0}
+.cuhead h4{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin-bottom:6px}
+.cuhead ul{margin:0;padding-left:1.1em;color:var(--mut);font-size:15.5px}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rec{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.rec svg{width:100%;height:auto;display:block}
+.rec .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rec h3{font-size:22px;color:var(--moon)}
+.rec .meta{display:flex;flex-wrap:wrap;gap:6px}
+.rec .meta span{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line)}
+.rec .why{margin:0;font-size:15px;color:var(--mut)}
+.rec .why b{color:var(--sc)}
+.rec h4{font:800 14px "Alegreya Sans",sans-serif;color:var(--sc);margin-top:4px}
+.rec ul,.rec ol{margin:0;padding-left:1.2em;font-size:15.5px}
+.rec button{margin-top:auto;align-self:flex-start;font-size:14.5px;min-height:40px;padding:6px 14px}
+@media(max-width:960px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.cuhead{grid-template-columns:1fr 1fr}.cuhead>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.recs,.cuhead{grid-template-columns:1fr}}
+.sub3{font-size:clamp(22px,3vw,30px);color:var(--moon);margin:28px 0 12px}
 /* rituels */
 #rituels{background:var(--moss)}
 #rituels .lead{color:#dfe9d6}
@@ -258,7 +298,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 </head>
 <body>
 
-<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
+<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-cuisine" aria-controls="cuisine" aria-selected="false" tabindex="-1">Cuisine</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
 
 <header class="band panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
  <div class="in hero">
@@ -438,6 +478,31 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
   <p class="lead">Des enchaînements courts, à faire sur un tapis ou un tapis de bain. Choisis-en un pour ta saison du cycle, ou pour ce qui te gêne aujourd'hui.</p>
   <div class="chips" id="yg-f" role="group" aria-label="Enchaînement"></div>
   <div class="yhead" id="yhead"></div>
+  <div class="player" id="player">
+   <div class="stage">
+    <svg id="stage" viewBox="0 0 120 100" role="img" aria-label="Illustration de la posture en cours"></svg>
+    <div class="ring"><i id="pl-bar"></i></div>
+   </div>
+   <div class="pinfo">
+    <p class="pk" id="pl-step">Séance guidée</p>
+    <h3 id="pl-name">Prête pour la séance ?</h3>
+    <p id="pl-txt" class="ptxt">Lance la séance : la posture s'anime, un minuteur te guide et une ambiance sonore t'accompagne. Mets ton téléphone à côté du tapis.</p>
+    <p class="clock" id="pl-clock" aria-live="off">&nbsp;</p>
+    <div class="ctrl">
+     <button class="btn solid" type="button" id="pl-go">Lancer la séance</button>
+     <button class="btn" type="button" id="pl-prev" aria-label="Posture précédente" disabled>Précédente</button>
+     <button class="btn" type="button" id="pl-next" aria-label="Posture suivante" disabled>Suivante</button>
+     <button class="btn" type="button" id="pl-stop" disabled>Arrêter</button>
+    </div>
+    <div class="opts">
+     <label>Ambiance<select id="pl-amb"><option value="bol">Bol chantant</option><option value="pluie">Pluie douce</option><option value="ocean">Vagues</option><option value="nappe">Nappe cosmique</option><option value="rien">Silence</option></select></label>
+     <label>Volume<input type="range" id="pl-vol" min="0" max="100" value="55"></label>
+     <label class="chk" id="pl-voice-l" hidden><input type="checkbox" id="pl-voice" checked> Voix qui guide</label>
+    </div>
+    <p class="note" id="pl-yt"></p>
+   </div>
+  </div>
+  <h3 class="sub3">Les postures, une par une</h3>
   <ol class="poses" id="poses"></ol>
   <div class="breath">
    <div>
@@ -448,6 +513,17 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
    <div class="brw"><div class="orb" id="orb"><span id="br-t">Prête ?</span></div></div>
   </div>
   <p class="warn" style="color:var(--mut)"><b>Doucement :</b> jamais jusqu'à la douleur, et toujours en respirant. Si tu es enceinte, blessée, si tu as mal au dos, à la nuque ou de la tension, demande conseil à un professionnel de santé ou à un professeur de yoga avant de commencer.</p>
+ </div>
+</section>
+
+<section class="band panel" id="cuisine" role="tabpanel" aria-labelledby="t-cuisine">
+ <div class="in">
+  <h2>La cuisine du cycle</h2>
+  <p class="lead">Des recettes simples pour chaque saison intérieure. L'idée : écouter ce dont le corps a envie à chaque moment du cycle, et le nourrir en conséquence.</p>
+  <div class="chips" id="cu-f" role="group" aria-label="Saison du cycle"></div>
+  <div class="cuhead" id="cuhead"></div>
+  <div class="recs" id="recs"></div>
+  <p class="note">La cuisine selon le cycle est une approche de bien-être, et la recherche scientifique sur le sujet reste limitée. Les nutriments indiqués sont bien présents dans ces aliments ; pour le reste, mange selon ta faim et tes envies. Si tu suis un régime particulier ou as des carences, demande l'avis d'un professionnel de santé.</p>
  </div>
 </section>
 
@@ -494,9 +570,9 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
-let yogaReady = false;
+let yogaReady = false, cuisineReady = false;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TABK = ['accueil','cycle','oracle','rituels','yoga','sabbats','potions','carnet'];
+const TABK = ['accueil','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
 const show = (k, focus) => {
  if (!TABK.includes(k)) k = 'accueil';
  TABK.forEach(x => { const on = x === k; $(x).hidden = !on; const t = $('t-' + x); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
@@ -616,7 +692,7 @@ const calcCycle = () => {
   $('cy-out').innerHTML = `Tu es au <b>jour ${myDay}</b> de ton cycle, en <b>${esc(SEA[mySea].n.toLowerCase())}</b>, pendant que la lune est en ${esc(SEA[moonSea(a0)].n.toLowerCase())}. Prochaines règles vers le <b>${esc(fmt(nextP,{weekday:'long',day:'numeric',month:'long'}))}</b>, ${esc(inDays(daysTo(nextP)))}, ${esc(lune)}.`
    + (since >= myLen ? ` <span style="color:var(--mut)">(Calculé à partir d'une date de plus d'un cycle : mets-la à jour à tes prochaines règles.)</span>` : '');
  }
- drawSeason(); drawWheel(); drawRits(); if (typeof drawYoga === 'function' && yogaReady) drawYoga();
+ drawSeason(); drawWheel(); drawRits(); if (yogaReady) { drawYoga(); if (!PL) plIdle(); } if (cuisineReady) drawCuisine();
 };
 
 /* ---------- sabbats ---------- */
@@ -851,13 +927,13 @@ const POT = [
  {n:'Brume de forêt',k:'plaisir',c:'#3f8f6a',int:'Sans alcool, frais et herbacé comme un sous-bois.',ing:['1 brin de romarin','4 feuilles de menthe','2 cl de sirop de sureau','1 demi-citron vert','Eau pétillante, glaçons'],st:['Écrase doucement les herbes avec le citron et le sirop.','Ajoute les glaçons.','Complète d\'eau pétillante.']}
 ];
 const PK = [['tout','Tous les maux'],['gorge','Gorge et toux'],['rhume','Rhume'],['ventre','Ventre'],['tete','Tête'],['regles','Règles'],['calme','Stress et sommeil'],['fatigue','Fatigue'],['bobo','Petits bobos'],['plaisir','Pour le plaisir']];
-const PL = Object.fromEntries(PK);
+const POTL = Object.fromEntries(PK);
 let pk = 'tout';
 const bottle = c => `<svg viewBox="0 0 46 56" aria-hidden="true"><rect x="17" y="2" width="12" height="8" rx="2" fill="#a07a52"/><path d="M18 10h10v8c9 4 14 11 14 20a19 19 0 0 1-38 0c0-9 5-16 14-20z" fill="#f4ecdf" opacity=".18"/><path d="M6 36a17 17 0 0 0 34 0z" fill="${c}"/><path d="M12 24c-3 3-4 7-4 10" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`;
 const drawPots = () => {
  $('pot-f').innerHTML = PK.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===pk}">${l}</button>`).join('');
  const list = POT.filter(p => pk === 'tout' ? p.k !== 'plaisir' : p.k === pk);
- $('pots').innerHTML = list.map(p => `<article class="pot"><header>${bottle(p.c)}<div><h3>${p.n}</h3><div class="tags"><span>${PL[p.k]}</span>${p.al?'<span class="al">Avec alcool</span>':''}</div></div></header>
+ $('pots').innerHTML = list.map(p => `<article class="pot"><header>${bottle(p.c)}<div><h3>${p.n}</h3><div class="tags"><span>${POTL[p.k]}</span>${p.al?'<span class="al">Avec alcool</span>':''}</div></div></header>
   <p class="int">${p.int}</p><h4>Ingrédients</h4><ul>${p.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Préparation</h4><ol>${p.st.map(x=>`<li>${x}</li>`).join('')}</ol>
   ${p.prec || p.cons ? `<div class="prec">${p.prec ? `<p><b>Attention :</b> ${p.prec}</p>` : ''}${p.cons ? `<p><b class="c">Consulte si</b> ${p.cons}</p>` : ''}</div>` : ''}
   ${p.yoga ? `<button class="btn lk" type="button" data-yoga="${p.yoga}">Le yoga qui va avec</button>` : ''}</article>`).join('');
@@ -889,26 +965,41 @@ const PO = {
  mur:{n:'Les jambes au mur',sk:'Viparita karani',wall:1,H:[46,86],S:[58,86],P:[90,86],E1:[66,88],W1:[74,89],E2:[64,89],W2:[72,90],K1:[93,62],F1:[93,36],K2:[95,62],F2:[95,36],st:['Assieds-toi de côté contre un mur, puis bascule sur le dos en montant les jambes contre le mur.','Les fesses près du mur, un coussin sous le bassin si tu veux.','Reste 3 à 5 minutes, bras relâchés, yeux fermés.'],tip:'Soulage les jambes lourdes et apaise le mental.'},
  savasana:{n:'La relaxation',sk:'Savasana',H:[22,86],S:[34,86],P:[62,86],E1:[46,88],W1:[58,89],E2:[47,89],W2:[59,90],K1:[82,87],F1:[104,88],K2:[82,88],F2:[104,89],st:['Allongée sur le dos, jambes et bras relâchés, paumes vers le ciel.','Ferme les yeux, laisse le corps devenir lourd.','Reste 3 à 5 minutes, puis bouge doucement les doigts avant de te relever.'],tip:'La posture la plus importante : on intègre.'}
 };
-const fig = (p, col) => {
- const L = (a, b) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
- const sp = p.B ? `M${p.S[0]} ${p.S[1]}Q${p.B[0]} ${p.B[1]} ${p.P[0]} ${p.P[1]}` : L(p.S, p.P);
- const back = [L(p.S,p.E2), L(p.E2,p.W2), L(p.P,p.K2), L(p.K2,p.F2)].join('');
- const front = [sp, L(p.S,p.E1), L(p.E1,p.W1), L(p.P,p.K1), L(p.K1,p.F1), L(p.S,p.H)].join('');
- return `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 92H114" stroke="#523460" stroke-width="2"/>${p.wall ? '<path d="M100 20V92" stroke="#523460" stroke-width="4"/>' : ''}
-  <path d="${back}" stroke="${col}" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${front}" stroke="${col}" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="${p.H[0]}" cy="${p.H[1]}" r="6.5" fill="${col}"/></svg>`;
+const KEYS = ['H','S','B','P','E1','W1','E2','W2','K1','F1','K2','F2'];
+const norm = p => { const o = {...p}; if (!o.B) o.B = [(p.S[0]+p.P[0])/2, (p.S[1]+p.P[1])/2]; return o; };
+const figInner = (p0, col) => {
+ const p = norm(p0), L = (a, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+ const SK = '#e2a882', SK2 = '#c48a68', HAIR = '#3b1d2e', LEG = '#5b3a70', LEG2 = '#463059';
+ const st = (d, c, w, o = 1) => `<path d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const dx = p.H[0] - p.S[0], dy = p.H[1] - p.S[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+ const spine = `M${p.S[0]} ${p.S[1]}Q${p.B[0]} ${p.B[1]} ${p.P[0]} ${p.P[1]}`;
+ return st(L(p.P,p.K2) + L(p.K2,p.F2), LEG2, 7.5)
+  + `<circle cx="${p.F2[0]}" cy="${p.F2[1]}" r="2.8" fill="${SK2}"/>`
+  + st(L(p.S,p.E2) + L(p.E2,p.W2), SK2, 4.6)
+  + `<circle cx="${p.W2[0]}" cy="${p.W2[1]}" r="2.6" fill="${SK2}"/>`
+  + st(L(p.S,p.H), SK, 4.2)
+  + `<circle cx="${p.H[0] + ux*8.5}" cy="${p.H[1] + uy*8.5}" r="4.4" fill="${HAIR}"/>`
+  + `<circle cx="${p.H[0] + ux*1.6}" cy="${p.H[1] + uy*1.6}" r="7.2" fill="${HAIR}"/>`
+  + `<circle cx="${p.H[0] - ux*.8}" cy="${p.H[1] - uy*.8}" r="5.9" fill="${SK}"/>`
+  + st(spine, col, 11)
+  + `<circle cx="${p.P[0]}" cy="${p.P[1]}" r="7" fill="${LEG}"/>`
+  + st(L(p.P,p.K1) + L(p.K1,p.F1), LEG, 8)
+  + `<circle cx="${p.F1[0]}" cy="${p.F1[1]}" r="3" fill="${SK}"/>`
+  + st(L(p.S,p.E1) + L(p.E1,p.W1), SK, 5)
+  + `<circle cx="${p.W1[0]}" cy="${p.W1[1]}" r="2.8" fill="${SK}"/>`;
 };
+const figGround = w => `<path d="M6 93H114" stroke="#523460" stroke-width="2"/><rect x="14" y="92" width="92" height="3" rx="1.5" fill="#523460" opacity=".7"/>${w ? '<path d="M101 18V92" stroke="#6a4a7a" stroke-width="4"/>' : ''}`;
+const fig = (p, col) => `<svg viewBox="0 0 120 100" aria-hidden="true">${figGround(p.wall)}${figInner(p, col)}</svg>`;
 const YG = [
- {k:'lune', n:'Salutation à la lune', c:'#f7f0d6', t:'12 min', d:'Un enchaînement debout et lent, à faire le soir, surtout autour de la pleine lune. Fais-le une fois vers la gauche, une fois vers la droite.', p:[['montagne','3 respirations'],['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations'],['fente','5 respirations'],['malasana','5 respirations'],['savasana','3 minutes']]},
- {k:'hiver', n:'Douceur des règles', c:'#8f7fd0', sea:0, t:'15 min', d:'Pour l\'hiver intérieur : uniquement des postures au sol, douces, qui détendent le ventre et le bas du dos. Écoute ton corps, saute ce qui ne te fait pas du bien.', p:[['enfant','8 respirations'],['papillon','2 minutes'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté'],['mur','3 minutes'],['savasana','3 minutes']]},
- {k:'printemps', n:'L\'élan du printemps', c:'#9fd18a', sea:1, t:'12 min', d:'Pour la phase folliculaire, quand l\'énergie revient : on réveille le corps, on gagne en force et en équilibre.', p:[['montagne','3 respirations'],['chatvache','8 fois'],['chien','5 respirations'],['fente','5 respirations de chaque côté'],['guerrier','5 respirations de chaque côté'],['arbre','5 respirations de chaque côté']]},
- {k:'ete', n:'Rayonner', c:'#f2cf5b', sea:2, t:'12 min', d:'Pour l\'ovulation et la pleine lune : des postures qui ouvrent la poitrine et le bassin, pour prendre de la place.', p:[['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations de chaque côté'],['pont','5 respirations'],['savasana','3 minutes']]},
- {k:'automne', n:'Ancrage d\'automne', c:'#ff8a5c', sea:3, t:'12 min', d:'Pour la phase lutéale, quand on est plus sensible et irritable : des postures qui ancrent, calment et tournent vers soi.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['malasana','5 respirations'],['pince','8 respirations'],['torsion','8 respirations de chaque côté'],['savasana','5 minutes']]},
- {k:'dos', n:'Dos raide', c:'#7fb7d0', t:'10 min', d:'Après une journée assise ou devant un écran.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['sphinx','8 respirations'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté']]},
- {k:'ventre', n:'Ventre ballonné', c:'#a7c76a', t:'8 min', d:'Pour aider la digestion, au moins deux heures après un repas.', p:[['genoux','10 respirations en te berçant'],['torsion','8 respirations de chaque côté'],['chatvache','8 fois'],['enfant','8 respirations']]},
- {k:'stress', n:'Tête pleine', c:'#cfc6f0', t:'10 min', d:'Pour le stress, les pensées qui tournent ou le front lourd. Termine par la respiration de la lune.', p:[['enfant','10 respirations'],['pince','8 respirations'],['mur','5 minutes'],['savasana','3 minutes']]},
- {k:'dodo', n:'Avant de dormir', c:'#6b5fae', t:'10 min', d:'À faire dans la chambre, lumière tamisée, juste avant d\'éteindre.', p:[['papillon','2 minutes'],['genoux','8 respirations'],['mur','3 minutes'],['savasana','jusqu\'au sommeil']]}
+ {k:'lune', yt:'salutation à la lune', n:'Salutation à la lune', c:'#f7f0d6', t:'12 min', d:'Un enchaînement debout et lent, à faire le soir, surtout autour de la pleine lune. Fais-le une fois vers la gauche, une fois vers la droite.', p:[['montagne','3 respirations'],['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations'],['fente','5 respirations'],['malasana','5 respirations'],['savasana','3 minutes']]},
+ {k:'hiver', yt:'yoga doux règles', n:'Douceur des règles', c:'#8f7fd0', sea:0, t:'15 min', d:'Pour l\'hiver intérieur : uniquement des postures au sol, douces, qui détendent le ventre et le bas du dos. Écoute ton corps, saute ce qui ne te fait pas du bien.', p:[['enfant','8 respirations'],['papillon','2 minutes'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté'],['mur','3 minutes'],['savasana','3 minutes']]},
+ {k:'printemps', yt:'yoga dynamique matin', n:'L\'élan du printemps', c:'#9fd18a', sea:1, t:'12 min', d:'Pour la phase folliculaire, quand l\'énergie revient : on réveille le corps, on gagne en force et en équilibre.', p:[['montagne','3 respirations'],['chatvache','8 fois'],['chien','5 respirations'],['fente','5 respirations de chaque côté'],['guerrier','5 respirations de chaque côté'],['arbre','5 respirations de chaque côté']]},
+ {k:'ete', yt:'yoga ouverture du cœur', n:'Rayonner', c:'#f2cf5b', sea:2, t:'12 min', d:'Pour l\'ovulation et la pleine lune : des postures qui ouvrent la poitrine et le bassin, pour prendre de la place.', p:[['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations de chaque côté'],['pont','5 respirations'],['savasana','3 minutes']]},
+ {k:'automne', yt:'yoga ancrage', n:'Ancrage d\'automne', c:'#ff8a5c', sea:3, t:'12 min', d:'Pour la phase lutéale, quand on est plus sensible et irritable : des postures qui ancrent, calment et tournent vers soi.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['malasana','5 respirations'],['pince','8 respirations'],['torsion','8 respirations de chaque côté'],['savasana','5 minutes']]},
+ {k:'dos', yt:'yoga mal de dos', n:'Dos raide', c:'#7fb7d0', t:'10 min', d:'Après une journée assise ou devant un écran.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['sphinx','8 respirations'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté']]},
+ {k:'ventre', yt:'yoga digestion', n:'Ventre ballonné', c:'#a7c76a', t:'8 min', d:'Pour aider la digestion, au moins deux heures après un repas.', p:[['genoux','10 respirations en te berçant'],['torsion','8 respirations de chaque côté'],['chatvache','8 fois'],['enfant','8 respirations']]},
+ {k:'stress', yt:'yoga anti-stress', n:'Tête pleine', c:'#cfc6f0', t:'10 min', d:'Pour le stress, les pensées qui tournent ou le front lourd. Termine par la respiration de la lune.', p:[['enfant','10 respirations'],['pince','8 respirations'],['mur','5 minutes'],['savasana','3 minutes']]},
+ {k:'dodo', yt:'yoga du soir sommeil', n:'Avant de dormir', c:'#6b5fae', t:'10 min', d:'À faire dans la chambre, lumière tamisée, juste avant d\'éteindre.', p:[['papillon','2 minutes'],['genoux','8 respirations'],['mur','3 minutes'],['savasana','jusqu\'au sommeil']]}
 ];
 let yk = YG.find(y => y.sea === curSea()).k;
 const drawYoga = () => {
@@ -920,7 +1011,7 @@ const drawYoga = () => {
  const pl = $('poses'); pl.style.setProperty('--sc', y.c);
  pl.innerHTML = y.p.map(([id, dur]) => { const p = PO[id]; return `<li>${fig(p, y.c)}<h4>${p.n}</h4><p class="sk">${p.sk}</p><p class="tm">${dur}</p><ol>${p.st.map(s => `<li>${s}</li>`).join('')}</ol><p class="tip">${p.tip}</p></li>`; }).join('');
 };
-const pickYoga = k => { yk = k; drawYoga(); };
+const pickYoga = k => { if (PL) plEnd(false); yk = k; drawYoga(); plIdle(); };
 $('yg-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickYoga(b.dataset.k); $('yg-f').querySelector(`[data-k="${yk}"]`).focus(); } });
 drawYoga(); yogaReady = true;
 // respiration
@@ -935,6 +1026,137 @@ const brStep = inhale => {
 };
 $('br-go').addEventListener('click', () => { if (brT) return brStop(); brEnd = Date.now() + 5 * 60000; $('br-go').textContent = 'Arrêter'; brStep(true); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-yoga]'); if (b) { pickYoga(b.dataset.yoga); show('yoga'); } });
+/* séance guidée */
+const durSec = d => { const m = /(\d+)\s*(respiration|fois|minute)/.exec(d); let s = !m ? 240 : m[2] === 'minute' ? +m[1] * 60 : +m[1] * (m[2] === 'fois' ? 7.5 : 7); if (/chaque côté/.test(d)) s *= 2; return Math.round(s); };
+let tts = null, PL = null, audio = null;
+(async () => { try { tts = await window.claude?.use?.('tts'); } catch { tts = null; } if (tts) $('pl-voice-l').hidden = false; })();
+const say = t => { if (tts && $('pl-voice').checked && PL) tts.speak(t, {voice:'airy', rate:.9, language:'fr'}).catch(() => {}); };
+const stageDraw = (p, col) => { $('stage').innerHTML = figGround(p.wall) + figInner(p, col); };
+const lerpPose = (a, b, t) => { const A = norm(a), B = norm(b), o = {wall: t < .5 ? a.wall : b.wall}; KEYS.forEach(k => o[k] = [A[k][0] + (B[k][0]-A[k][0])*t, A[k][1] + (B[k][1]-A[k][1])*t]); return o; };
+let morphId = 0;
+const morph = (from, to, col) => {
+ const id = ++morphId; if (reduce || !from) return stageDraw(to, col);
+ const t0 = performance.now(), D = 1600;
+ const step = now => { if (id !== morphId) return; const t = Math.min(1, (now - t0) / D), e = t < .5 ? 2*t*t : 1 - (-2*t+2)**2/2; stageDraw(lerpPose(from, to, e), col); if (t < 1) requestAnimationFrame(step); };
+ requestAnimationFrame(step);
+};
+const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+/* sons apaisants, générés dans le navigateur */
+const Amb = () => {
+ const C = new (window.AudioContext || window.webkitAudioContext)(), M = C.createGain(); M.gain.value = 0; M.connect(C.destination);
+ let nodes = [], timers = [];
+ const noise = brown => { const b = C.createBuffer(1, C.sampleRate * 4, C.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random()*2-1; if (brown) { l = (l + .02*w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } const s = C.createBufferSource(); s.buffer = b; s.loop = true; return s; };
+ const bowl = (f = 196, g = .35, at = C.currentTime) => {
+  [[1,1],[2.71,.45],[5.1,.18]].forEach(([r,a]) => [0,1.8].forEach(det => { const o = C.createOscillator(), v = C.createGain(); o.frequency.value = f*r + det; v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(g*a/2, at + .02); v.gain.exponentialRampToValueAtTime(.0001, at + 9/r + 2); o.connect(v).connect(M); o.start(at); o.stop(at + 12); }));
+ };
+ const stopAll = () => { nodes.forEach(n => { try { n.stop(); } catch {} try { n.disconnect(); } catch {} }); nodes = []; timers.forEach(clearInterval); timers = []; };
+ const set = k => {
+  stopAll();
+  if (k === 'bol') { bowl(196); timers.push(setInterval(() => bowl([196,220,174.6][Math.floor(Math.random()*3)], .3), 16000)); }
+  if (k === 'pluie') { const n = noise(false), hp = C.createBiquadFilter(), lp = C.createBiquadFilter(), g = C.createGain(); hp.type = 'highpass'; hp.frequency.value = 500; lp.type = 'lowpass'; lp.frequency.value = 4200; g.gain.value = .16; n.connect(hp).connect(lp).connect(g).connect(M); n.start(); nodes.push(n);
+   const n2 = noise(true), g2 = C.createGain(); g2.gain.value = .25; n2.connect(g2).connect(M); n2.start(); nodes.push(n2); }
+  if (k === 'ocean') { const n = noise(true), lp = C.createBiquadFilter(), g = C.createGain(), lfo = C.createOscillator(), lg = C.createGain(); lp.type = 'lowpass'; lp.frequency.value = 700; g.gain.value = .35; lfo.frequency.value = .085; lg.gain.value = .3; lfo.connect(lg).connect(g.gain); n.connect(lp).connect(g).connect(M); n.start(); lfo.start(); nodes.push(n, lfo); }
+  if (k === 'nappe') { [110, 164.8, 220.5, 277.2].forEach((f, i) => { const o = C.createOscillator(), g = C.createGain(), l = C.createOscillator(), lg = C.createGain(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = .05; l.frequency.value = .05 + i*.03; lg.gain.value = .04; l.connect(lg).connect(g.gain); o.connect(g).connect(M); o.start(); l.start(); nodes.push(o, l); }); }
+ };
+ return {
+  start(k, vol){ C.resume(); set(k); this.vol(vol); },
+  vol(v){ M.gain.setTargetAtTime(v / 100 * .9, C.currentTime, .3); },
+  change(k){ set(k); },
+  chime(){ const o = C.createOscillator(), g = C.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.0001, C.currentTime); g.gain.exponentialRampToValueAtTime(.12, C.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, C.currentTime + 2.5); o.connect(g).connect(M); o.start(); o.stop(C.currentTime + 3); },
+  stop(){ M.gain.setTargetAtTime(0, C.currentTime, .4); setTimeout(stopAll, 1500); }
+ };
+};
+const plUi = on => { $('pl-go').textContent = !on ? 'Lancer la séance' : PL.paused ? 'Reprendre' : 'Pause'; ['pl-prev','pl-next','pl-stop'].forEach(i => $(i).disabled = !on); };
+const plIdle = () => {
+ const y = YG.find(v => v.k === yk);
+ $('player').style.setProperty('--sc', y.c);
+ const total = y.p.reduce((a, [, d]) => a + durSec(d), 0);
+ stageDraw(PO[y.p[0][0]], y.c);
+ $('pl-step').textContent = `Séance guidée · ${y.p.length} postures · ${Math.round(total/60)} min environ`;
+ $('pl-name').textContent = y.n;
+ $('pl-txt').textContent = 'Lance la séance : la posture s\'anime, un minuteur te guide et une ambiance sonore t\'accompagne. Pose ton téléphone à côté du tapis.';
+ $('pl-clock').innerHTML = '&nbsp;'; $('pl-bar').style.width = '0';
+ const q = encodeURIComponent(`${y.yt} en français`);
+ $('pl-yt').innerHTML = `Envie d'une vraie vidéo ? <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Chercher « ${esc(y.n)} » sur YouTube</a>`;
+};
+const plPose = (i, prev) => {
+ const y = PL.y, [id, dur] = y.p[i], p = PO[id];
+ PL.i = i; PL.left = durSec(dur); PL.len = PL.left; PL.half = /chaque côté/.test(dur) ? Math.floor(PL.left / 2) : -1;
+ morph(prev, p, y.c);
+ $('pl-step').textContent = `Posture ${i+1} sur ${y.p.length} · ${dur}`;
+ $('pl-name').textContent = p.n;
+ $('pl-txt').textContent = p.st.join(' ');
+ audio?.chime();
+ say(`${p.n}. ${p.st.join(' ')}`);
+};
+const plTick = () => {
+ if (!PL || PL.paused) return;
+ PL.left--;
+ if (PL.left === PL.half) { $('pl-txt').textContent = 'Change de côté, et refais la posture de l\'autre côté.'; audio?.chime(); say('Change de côté.'); }
+ $('pl-clock').textContent = mmss(Math.max(0, PL.left));
+ $('pl-bar').style.width = `${(PL.len - PL.left) / PL.len * 100}%`;
+ if (PL.left <= 0) { if (PL.i + 1 < PL.y.p.length) plPose(PL.i + 1, PO[PL.y.p[PL.i][0]]); else plEnd(true); }
+};
+const plEnd = done => {
+ clearInterval(PL?.timer); audio?.stop();
+ if (done) { $('pl-name').textContent = 'Séance terminée'; $('pl-txt').textContent = 'Reste encore un moment allongée si tu en as envie. Merci à ton corps.'; $('pl-clock').innerHTML = '&nbsp;'; say('La séance est terminée. Reste encore un moment si tu en as envie. Merci à ton corps.'); }
+ PL = null; plUi(false); if (!done) { tts?.stop?.(); plIdle(); }
+};
+$('pl-go').addEventListener('click', () => {
+ if (PL) { PL.paused = !PL.paused; if (PL.paused) { audio?.vol(0); tts?.pause?.(); } else { audio?.vol(+$('pl-vol').value); tts?.resume?.(); } plUi(true); return; }
+ try { audio = audio || Amb(); audio.start($('pl-amb').value, $('pl-amb').value === 'rien' ? 0 : +$('pl-vol').value); } catch { audio = null; }
+ PL = {y: YG.find(v => v.k === yk), i: 0, paused: false};
+ PL.timer = setInterval(plTick, 1000);
+ plPose(0, null); $('pl-clock').textContent = mmss(PL.left); plUi(true);
+});
+$('pl-next').addEventListener('click', () => { if (PL && PL.i + 1 < PL.y.p.length) plPose(PL.i + 1, PO[PL.y.p[PL.i][0]]); });
+$('pl-prev').addEventListener('click', () => { if (PL && PL.i > 0) plPose(PL.i - 1, PO[PL.y.p[PL.i][0]]); });
+$('pl-stop').addEventListener('click', () => PL && plEnd(false));
+$('pl-amb').addEventListener('change', () => { if (audio && PL) { audio.change($('pl-amb').value); audio.vol($('pl-amb').value === 'rien' ? 0 : +$('pl-vol').value); } });
+$('pl-vol').addEventListener('input', () => { if (audio && PL && !PL.paused) audio.vol($('pl-amb').value === 'rien' ? 0 : +$('pl-vol').value); });
+plIdle();
+
+/* ---------- cuisine ---------- */
+const CUH = [
+ {txt:'Pendant les règles, le corps perd du fer avec le sang et réclame souvent de la chaleur et du réconfort. On mise sur des plats chauds, mijotés, riches en fer et en magnésium.', oui:['Lentilles, pois chiches, haricots rouges','Épinards, persil, graines de courge','Chocolat noir à 70 % et plus','Soupes, bouillons, épices chaudes (gingembre, cannelle)','Un agrume avec les légumineuses : la vitamine C aide à absorber le fer'], non:['Le thé et le café pendant les repas, qui freinent l\'absorption du fer','Les plats très salés, qui gonflent','L\'alcool, qui peut accentuer les crampes']},
+ {txt:'L\'énergie remonte, l\'appétit est plus léger, on a envie de frais. Bon moment pour les légumes verts, les céréales complètes, les protéines légères et les aliments fermentés.', oui:['Légumes verts et pousses de saison','Quinoa, sarrasin, riz complet','Œufs, poisson, tofu','Yaourt, kéfir, choucroute','Graines de lin et de courge'], non:['Les plats trop lourds qui freinent l\'élan','Sauter des repas parce qu\'on est occupée']},
+ {txt:'Autour de l\'ovulation, l\'énergie est à son sommet et la chaleur intérieure monte. On privilégie les crudités, les fibres et les couleurs vives, pour rester légère.', oui:['Crudités et salades composées','Fruits rouges, tomates, poivrons','Avocat, graines de tournesol','Poisson grillé, légumineuses','Beaucoup d\'eau'], non:['Les repas trop gras qui pèsent','Les excès de sucre rapide']},
+ {txt:'Avant les règles, la faim augmente souvent et les envies de sucré arrivent. Plutôt que lutter, on prévoit des glucides complets qui calent longtemps, du magnésium et de la vitamine B6.', oui:['Patate douce, flocons d\'avoine, riz complet','Banane, noix, amandes, chocolat noir','Légumes racines et courges','Pois chiches, lentilles','Des collations prévues à l\'avance'], non:['Le sel en excès, qui accentue la rétention d\'eau','Les sucres rapides qui font monter puis chuter l\'énergie','Trop de café, qui peut augmenter l\'irritabilité']}
+];
+const REC = [
+ {n:'Dahl de lentilles corail au lait de coco', s:0, t:'30 min', p:'4 parts', c:'#e0904a', why:'Riche en <b>fer</b> et en protéines végétales, chaud et doux pour le ventre.', ing:['250 g de lentilles corail','40 cl de lait de coco','60 cl d\'eau','1 oignon, 2 gousses d\'ail','3 cm de gingembre râpé','1 c. à café de curcuma, 1 de cumin','1 citron vert, coriandre fraîche','Riz complet pour servir'], st:['Fais revenir l\'oignon, l\'ail et le gingembre avec un filet d\'huile.','Ajoute les épices 1 minute, puis les lentilles rincées, le lait de coco et l\'eau.','Laisse mijoter 20 minutes en remuant, jusqu\'à ce que ce soit fondant.','Sale, ajoute le jus du citron vert et la coriandre. Sers avec du riz.'], ill:'bol'},
+ {n:'Velouté de potimarron et graines de courge', s:0, t:'35 min', p:'4 parts', c:'#e07a3a', why:'Les graines de courge apportent <b>fer, zinc et magnésium</b>. Le gingembre réchauffe.', ing:['1 potimarron (environ 1 kg)','1 oignon','2 cm de gingembre','1 l de bouillon de légumes','10 cl de crème ou de lait de coco','1 poignée de graines de courge','Muscade, sel, poivre'], st:['Lave le potimarron (pas besoin de l\'éplucher), coupe-le en cubes.','Fais revenir l\'oignon et le gingembre, ajoute le potimarron et le bouillon.','Cuis 25 minutes, puis mixe avec la crème.','Fais griller les graines à sec dans une poêle et parsème-les sur le velouté.'], ill:'soupe'},
+ {n:'Bouchées chocolat noir, dattes et amandes', s:0, t:'15 min + 1 h au frais', p:'12 bouchées', c:'#7a4a3a', why:'Le chocolat noir et les amandes sont riches en <b>magnésium</b>, pour le petit plaisir des règles.', ing:['150 g de dattes dénoyautées','100 g d\'amandes','2 c. à soupe de cacao en poudre','1 pincée de sel','60 g de chocolat noir à 70 %'], st:['Mixe les dattes, les amandes, le cacao et le sel jusqu\'à obtenir une pâte.','Forme 12 petites boules avec les mains.','Fais fondre le chocolat et trempe le dessus de chaque bouchée.','Laisse prendre 1 heure au frais. Se garde une semaine.'], ill:'choco'},
+ {n:'Taboulé de quinoa aux herbes et pois chiches', s:1, t:'25 min', p:'3 parts', c:'#8fc46a', why:'Des <b>protéines complètes</b> avec le quinoa, des fibres et beaucoup de vert.', ing:['150 g de quinoa','1 boîte de pois chiches','1 concombre, 2 tomates','1 gros bouquet de persil, ½ bouquet de menthe','1 citron, huile d\'olive','Sel, poivre'], st:['Cuis le quinoa 12 minutes dans deux fois son volume d\'eau salée, laisse refroidir.','Coupe le concombre et les tomates en petits dés, hache les herbes.','Mélange tout avec les pois chiches égouttés.','Assaisonne avec le jus du citron, l\'huile, du sel et du poivre.'], ill:'salade'},
+ {n:'Saumon ou tofu vapeur, petits pois et citron', s:1, t:'20 min', p:'2 parts', c:'#f09a7a', why:'Protéines légères et <b>oméga-3</b> avec le saumon, légumes verts de printemps.', ing:['2 pavés de saumon ou 200 g de tofu ferme','300 g de petits pois (frais ou surgelés)','1 botte d\'asperges ou une courgette','1 citron, aneth ou ciboulette','Huile d\'olive, sel'], st:['Cuis le saumon ou le tofu à la vapeur 10 à 12 minutes.','En même temps, fais cuire les légumes à la vapeur 6 à 8 minutes.','Arrose de jus de citron et d\'un filet d\'huile.','Parsème d\'herbes fraîches.'], ill:'assiette'},
+ {n:'Bol yaourt, graines de lin et fruits rouges', s:1, t:'5 min', p:'1 bol', c:'#d0365e', why:'Les <b>ferments</b> du yaourt et les fibres des graines de lin pour un petit-déjeuner léger.', ing:['1 yaourt nature ou skyr','1 c. à soupe de graines de lin moulues','1 poignée de fruits rouges','1 c. à soupe de flocons d\'avoine','1 filet de miel'], st:['Verse le yaourt dans un bol.','Ajoute les graines de lin, les flocons et les fruits.','Termine par un filet de miel.'], ill:'bolf'},
+ {n:'Salade arc-en-ciel à l\'avocat', s:2, t:'15 min', p:'2 parts', c:'#5fb86a', why:'Beaucoup de <b>fibres</b> et d\'antioxydants, de toutes les couleurs.', ing:['1 avocat','1 carotte râpée','¼ de chou rouge émincé','1 poivron jaune','1 poignée de jeunes pousses','2 c. à soupe de graines de tournesol','Vinaigrette : huile d\'olive, citron, moutarde'], st:['Émince le chou et le poivron, râpe la carotte.','Coupe l\'avocat en lamelles.','Dispose tout par couleur sur les pousses.','Parsème de graines et arrose de vinaigrette.'], ill:'salade'},
+ {n:'Gaspacho tomate et poivron', s:2, t:'15 min + 1 h au frais', p:'4 verres', c:'#e0443a', why:'Frais et hydratant, plein de <b>vitamine C</b> pour la saison chaude du cycle.', ing:['1 kg de tomates bien mûres','1 poivron rouge','½ concombre','1 petite gousse d\'ail','3 c. à soupe d\'huile d\'olive','1 c. à soupe de vinaigre de xérès','Sel, basilic'], st:['Coupe tous les légumes en morceaux.','Mixe-les longuement avec l\'huile, le vinaigre et le sel.','Mets au frais au moins 1 heure.','Sers bien froid avec du basilic.'], ill:'soupe'},
+ {n:'Brochettes grillées, sauce verte aux herbes', s:2, t:'25 min', p:'2 parts', c:'#6fae5a', why:'Protéines et légumes grillés, la sauce verte apporte <b>vitamine K et fer</b> des herbes.', ing:['300 g de poulet, poisson ou tofu en cubes','1 courgette, 1 oignon rouge','Sauce : 1 bouquet de persil, ½ de basilic, 1 citron, 1 gousse d\'ail, 5 c. à soupe d\'huile d\'olive'], st:['Enfile les cubes et les légumes sur des piques.','Grille-les 10 à 12 minutes en les retournant.','Mixe tous les ingrédients de la sauce.','Sers les brochettes nappées de sauce verte.'], ill:'assiette'},
+ {n:'Patates douces rôties, pois chiches et tahini', s:3, t:'40 min', p:'2 parts', c:'#e08a3a', why:'Des <b>glucides complets</b> qui calent et rassurent, le tahini apporte du <b>magnésium</b>.', ing:['2 patates douces','1 boîte de pois chiches','1 c. à café de paprika fumé','2 c. à soupe de tahini (purée de sésame)','1 citron, 1 petite gousse d\'ail','Persil, huile d\'olive'], st:['Préchauffe le four à 200 °C. Coupe les patates douces en quartiers.','Mélange-les avec les pois chiches égouttés, l\'huile et le paprika, enfourne 30 minutes.','Mélange le tahini, le jus de citron, l\'ail râpé et un peu d\'eau pour une sauce lisse.','Nappe de sauce et parsème de persil.'], ill:'assiette'},
+ {n:'Porridge banane, cannelle et noix', s:3, t:'10 min', p:'1 bol', c:'#c9a04a', why:'La banane apporte de la <b>vitamine B6</b>, l\'avoine cale jusqu\'au déjeuner.', ing:['40 g de flocons d\'avoine','25 cl de lait ou de boisson végétale','1 banane','½ c. à café de cannelle','1 poignée de noix'], st:['Fais chauffer les flocons et le lait à feu doux 5 minutes en remuant.','Écrase la moitié de la banane dedans avec la cannelle.','Verse dans un bol, ajoute le reste de banane en rondelles et les noix.'], ill:'bol'},
+ {n:'Curry doux de pois chiches et épinards', s:3, t:'30 min', p:'3 parts', c:'#d9a03a', why:'Réconfortant et riche en <b>fibres, fer et magnésium</b>, pour l\'automne intérieur.', ing:['2 boîtes de pois chiches','200 g d\'épinards frais','40 cl de coulis de tomate','20 cl de lait de coco','1 oignon, 2 gousses d\'ail','1 c. à soupe de curry doux','Riz complet pour servir'], st:['Fais revenir l\'oignon et l\'ail, ajoute le curry 1 minute.','Verse le coulis de tomate, le lait de coco et les pois chiches.','Laisse mijoter 15 minutes.','Ajoute les épinards à la fin, juste le temps qu\'ils fondent. Sers avec du riz.'], ill:'bol'}
+];
+const dish = (k, c) => {
+ const bg = '<rect width="300" height="140" fill="#24122b"/><ellipse cx="150" cy="122" rx="110" ry="10" fill="#0e0612" opacity=".5"/>';
+ const cold = k === 'bolf'; if (cold) k = 'bol';
+ if (k === 'bol') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<path d="M70 62h160a80 56 0 0 1-160 0z" fill="#f4ecdf"/><path d="M150 62h80a80 56 0 0 1-80 56z" fill="#d8ccbd"/><ellipse cx="150" cy="62" rx="80" ry="14" fill="${c}"/><circle cx="128" cy="58" r="6" fill="#f7f0d6" opacity=".7"/><circle cx="168" cy="64" r="4" fill="#9fd18a"/><circle cx="148" cy="56" r="3" fill="#9fd18a"/>${cold ? '' : '<path d="M60 40c10-14 4-22 12-32M240 44c-8-12-2-20-10-30" stroke="#cdb9c9" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>'}</svg>`;
+ if (k === 'soupe') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="96" rx="104" ry="22" fill="#d8ccbd"/><path d="M78 70h144l-12 34a60 16 0 0 1-120 0z" fill="#f4ecdf"/><ellipse cx="150" cy="70" rx="72" ry="13" fill="${c}"/><path d="M128 68q22-8 44 0" stroke="#f7f0d6" stroke-width="3" fill="none" opacity=".6"/><circle cx="160" cy="72" r="3" fill="#9fd18a"/><circle cx="140" cy="74" r="2.5" fill="#9fd18a"/><path d="M130 44c-8-10 6-18-2-28M168 46c-8-10 6-18-2-28" stroke="#cdb9c9" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/></svg>`;
+ if (k === 'choco') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="96" rx="110" ry="20" fill="#d8ccbd"/>${[[100,84],[150,78],[200,84],[124,98],[176,98]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><path d="M${x-14} ${y-6}a17 12 0 0 1 28 0z" fill="#3a1f18"/><circle cx="${x-5}" cy="${y-8}" r="2.5" fill="#f4ecdf" opacity=".5"/>`).join('')}</svg>`;
+ if (k === 'salade') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="92" rx="112" ry="26" fill="#f4ecdf"/><ellipse cx="150" cy="88" rx="92" ry="18" fill="#5f9e4e"/>${[[112,82,'#e0443a'],[150,78,'#f2cf5b'],[186,84,'#9a4fb0'],[132,92,'#ff8a5c'],[170,94,c]].map(([x,y,f]) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="${f}"/>`).join('')}<circle cx="120" cy="96" r="2.5" fill="#f7f0d6"/><circle cx="160" cy="86" r="2.5" fill="#f7f0d6"/><circle cx="196" cy="94" r="2.5" fill="#f7f0d6"/></svg>`;
+ return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="92" rx="112" ry="26" fill="#f4ecdf"/><ellipse cx="150" cy="90" rx="88" ry="18" fill="#e9dfcf"/><path d="M110 84q20-16 46-6t36 2" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="190" cy="94" rx="18" ry="7" fill="#6fae5a"/><ellipse cx="116" cy="98" rx="14" ry="6" fill="#9fd18a"/><circle cx="150" cy="98" r="5" fill="#f2cf5b"/></svg>`;
+};
+let cuk = curSea();
+const drawCuisine = () => {
+ const cs = curSea();
+ $('cu-f').innerHTML = SEA.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${i===cuk}">${s.n}${i===cs?' · ta saison':''}</button>`).join('');
+ const S = SEA[cuk], H = CUH[cuk];
+ const hd = $('cuhead'); hd.style.setProperty('--sc', S.c);
+ hd.innerHTML = `<div><span class="k">${S.cyc} · ${S.lune}</span><h3>${S.n}</h3><p>${H.txt}</p></div><div><h4>On en profite</h4><ul>${H.oui.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>On y va doucement</h4><ul>${H.non.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ $('recs').innerHTML = REC.filter(r => r.s === cuk).map(r => { const k = REC.indexOf(r); return `<article class="rec" style="--sc:${S.c}">${dish(r.ill, r.c)}<div class="bd"><h3>${r.n}</h3><div class="meta"><span>${r.t}</span><span>${r.p}</span></div><p class="why">${r.why}</p><h4>Ingrédients</h4><ul>${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Préparation</h4><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" type="button" data-rec="${k}">Noter dans mon carnet</button></div></article>`; }).join('');
+};
+$('cu-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cuk = +b.dataset.i; drawCuisine(); $('cu-f').querySelector(`[data-i="${cuk}"]`).focus(); } });
+drawCuisine(); cuisineReady = true;
 
 /* ---------- carnet ---------- */
 const TYPES = {sort:'Rituel', reve:'Rêve', tirage:'Oracle', note:'Note'};
@@ -1003,6 +1225,7 @@ document.addEventListener('click', e => {
  if (t.id === 'b-three' || t.id === 'b-three2') drawThree();
  if (t.id === 'b-keep') prefill(`Oracle : ${dc[0]}`, 'tirage', '', `${fmt(now,{weekday:'long',day:'numeric',month:'long'})}, ${stamp()}.\n${dc[0]} : ${dc[1]}\n\n${dc[2]}\n`);
  if (t.id === 'b-keep3' && lastThree) prefill('Tirage du Ça, du Surmoi et du Moi', 'tirage', '', 'Ma question : \n\n' + lastThree.map((i,k) => `${POS[k]} : ${O[i][0]}. ${O[i][1]}`).join('\n') + '\n\nCe que j\'en retiens : ');
+ if (t.dataset.rec != null) { const r = REC[+t.dataset.rec]; prefill(r.n, 'note', 'Cuisine · ' + SEA[r.s].n, `Ingrédients : ${r.ing.join(', ')}.\n\nCe que j'en ai pensé : `); }
  if (t.id === 'b-sab') { const x = sabs.find(v => v.n === selSab); prefill(x.n, 'sort', x.k, `${x.sub}.\n\nCe que j'ai fait pour ${x.n} : `); }
  if (t.dataset.r != null) { const r = RIT[+t.dataset.r]; prefill(r.n, 'sort', INST[r.i].n, `${r.why}\n\nCe qui est venu : `); }
 });
