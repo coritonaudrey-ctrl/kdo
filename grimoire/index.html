@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Chaque jour, un tableau de bord propose un rituel du jour à cocher, un suivi d'humeur et d'énergie avec des conseils, une intention, les sept prochains jours, un mois en un coup d'œil et une collection de cartes, plus la préparation pas à pas de chaque sabbat, des intentions de nouvelle lune à relire à la pleine lune et un bilan de chaque lunaison. Installable comme application de bureau avec rappels. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif au design minimaliste nuit et or : fond étoilé aux lueurs d'aurore, cartes en verre dépoli, typographie serif élégante, dessins au trait fin. En accueil, la lune du jour dessinée selon sa vraie phase, en orbite parmi ses huit phases. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Chaque jour, un tableau de bord propose un rituel du jour à cocher, un suivi d'humeur et d'énergie avec des conseils, une intention, les sept prochains jours, un mois en un coup d'œil et une collection de cartes, plus la préparation pas à pas de chaque sabbat, des intentions de nouvelle lune à relire à la pleine lune et un bilan de chaque lunaison. Installable comme application de bureau avec rappels. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#24122b;--deep:#170b1c;--ink:#f4ecdf;--mut:#cdb9c9;--card:#321a3b;--line:#523460;--moss:#3f5c3b;--leaf:#9fd18a;--ember:#ff8a5c;--moon:#f7f0d6;--hiv:#8f7fd0;--pri:#9fd18a;--ete:#f2cf5b;--aut:#ff8a5c}
+:root{color-scheme:dark;--bg:#0b0912;--deep:rgba(8,6,13,.55);--ink:#eee8f4;--mut:#a69eb7;--card:rgba(255,255,255,.04);--line:rgba(231,212,170,.16);--moss:#3f5c3b;--leaf:#e7cf98;--ember:#e7cf98;--gold:#e7cf98;--gold2:#c49d5c;--moon:#f4ecd8;--hiv:#b4a6ff;--pri:#97e2c2;--ete:#f2d88e;--aut:#f2a68a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 .band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -23,21 +23,21 @@ h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
 .lead{color:var(--mut);margin:0 0 24px;max-width:46em}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border:2px solid var(--ember);background:transparent;color:var(--ember);border-radius:999px}
-.btn:hover{background:var(--ember);color:#2a0f18}
-.btn.solid{background:var(--ember);color:#2a0f18}
+.btn:hover{background:var(--ember);color:#1a130a}
+.btn.solid{background:var(--ember);color:#1a130a}
 .btn.solid:hover{background:var(--moon)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chips button{font-weight:700;font-size:15px;min-height:44px;padding:6px 16px;border:2px solid var(--line);background:transparent;border-radius:999px}
-.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#14240f}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#1a130a}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .note{color:var(--mut);font-size:14px;margin:16px 0 0}
 
 /* onglets */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#0f0713;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#0b0912;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;font-weight:700;font-size:15.5px;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:var(--mut)}
 .tabs button:hover{color:var(--ink);background:var(--card)}
-.tabs button[aria-selected=true]{background:var(--ember);color:#2a0f18}
+.tabs button[aria-selected=true]{background:var(--ember);color:#1a130a}
 .panel[hidden]{display:none}
 .panel{min-height:calc(100vh - 61px)}
 .panel.in-l{animation:inl .28s ease-out}.panel.in-r{animation:inr .28s ease-out}
@@ -54,7 +54,7 @@ header{background:var(--deep)}
 .date{font-size:19px;color:var(--mut);margin:14px 0 22px}
 .facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .facts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-.facts b{font:400 clamp(24px,3vw,32px)/1.1 "Uncial Antiqua",serif;color:var(--ember);grid-row:span 2}
+.facts b{font:400 clamp(24px,3vw,32px)/1.1 "Cormorant Garamond",serif;color:var(--ember);grid-row:span 2}
 .facts span{font-weight:800}
 .facts small{color:var(--mut);font-size:15px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -104,16 +104,16 @@ header{background:var(--deep)}
 /* oracle */
 #oracle{background:var(--deep)}
 .draw{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.ocard{background:#1d0f24;border:2px solid var(--sc);border-radius:16px;padding:16px 14px 18px;aspect-ratio:.62;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:8px;box-shadow:0 14px 30px #0008;color:var(--moon)}
+.ocard{background:#110e19;border:2px solid var(--sc);border-radius:16px;padding:16px 14px 18px;aspect-ratio:.62;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:8px;box-shadow:0 14px 30px #0008;color:var(--moon)}
 .ocard .d{font-weight:800;font-size:14px;color:var(--sc)}
 .ocard svg{width:72%;height:auto;align-self:center}
-.ocard .nm{font:400 clamp(18px,2.2vw,24px)/1.1 "Uncial Antiqua",serif;text-align:center}
+.ocard .nm{font:400 clamp(18px,2.2vw,24px)/1.1 "Cormorant Garamond",serif;text-align:center}
 .ocard .s{font-size:13px;color:var(--mut)}
 .meaning h3{font-size:clamp(30px,4vw,44px);color:var(--moon)}
 .meaning .kw{font-size:clamp(20px,2.4vw,25px);font-weight:700;color:var(--moon);margin:12px 0}
 .meaning .q{border-left:4px solid var(--ember);padding:6px 0 6px 14px;font-style:italic;font-size:18px;margin:0 0 10px}
 .meaning p{max-width:40em}
-.tag{display:inline-block;font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--sc);color:#1d0f24;margin-top:10px}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--sc);color:#110e19;margin-top:10px}
 .three{max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,24px);margin-top:clamp(28px,4vw,44px)}
 .three[hidden]{display:none}
 .slot{display:grid;gap:10px;align-content:start}
@@ -128,13 +128,13 @@ header{background:var(--deep)}
 .yrw{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
 .yrw .nd{cursor:pointer}
 .yrw .nd:focus-visible{outline:none}
-.yrw .nd:focus-visible circle.o,.yrw .nd:hover circle.o{stroke:#f7f0d6;stroke-width:3}
+.yrw .nd:focus-visible circle.o,.yrw .nd:hover circle.o{stroke:#f4ecd8;stroke-width:3}
 .sabd{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,30px);border-top:6px solid var(--sc)}
 .sabd .k{font-weight:800;color:var(--sc);font-size:15px}
 .sabd h3{font-size:clamp(34px,4.6vw,50px);color:var(--moon);margin:4px 0 4px}
 .sabd .dt{font-size:18px;font-weight:700;margin:0 0 14px}
 .sabd .dt em{font-style:normal;color:var(--sc)}
-.sabd h4{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin:16px 0 4px}
+.sabd h4{font:800 15px Manrope,sans-serif;color:var(--sc);margin:16px 0 4px}
 .sabd p{margin:0 0 8px}
 .sabd ul{margin:0;padding-left:1.2em}
 .sabd ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
@@ -149,7 +149,7 @@ header{background:var(--deep)}
 .whys p{margin:0;color:var(--mut);font-size:15.5px}
 .heirs{display:grid;gap:8px}
 .heir{display:grid;grid-template-columns:8em 2em minmax(0,1fr);gap:10px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 14px}
-.heir b{font:400 18px "Uncial Antiqua",serif}
+.heir b{font:400 18px "Cormorant Garamond",serif}
 .heir i{color:var(--ember);font-style:normal;font-weight:800;text-align:center}
 .heir span{color:var(--mut);font-size:15.5px}
 .heir span strong{color:var(--ink)}
@@ -169,8 +169,8 @@ header{background:var(--deep)}
 .pot h3{font-size:22px;color:var(--moon)}
 .pot .tags{display:flex;flex-wrap:wrap;gap:6px}
 .pot .tags span{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line)}
-.pot .tags span.al{background:var(--ember);color:#2a0f18}
-.pot h4{font:800 14px "Alegreya Sans",sans-serif;color:var(--leaf);margin-top:6px}
+.pot .tags span.al{background:var(--ember);color:#1a130a}
+.pot h4{font:800 14px Manrope,sans-serif;color:var(--leaf);margin-top:6px}
 .pot ul,.pot ol{margin:0;padding-left:1.2em;font-size:15.5px}
 .pot .int{color:var(--mut);font-size:15px;font-style:italic;margin:0}
 
@@ -187,12 +187,12 @@ header{background:var(--deep)}
 .yhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;background:var(--card);border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:16px;border-left:6px solid var(--sc)}
 .yhead h3{font-size:clamp(26px,3.4vw,36px);color:var(--moon)}
 .yhead p{margin:6px 0 0;color:var(--mut);max-width:44em}
-.yhead b{font:400 clamp(22px,3vw,30px) "Uncial Antiqua",serif;color:var(--sc);white-space:nowrap}
+.yhead b{font:400 clamp(22px,3vw,30px) "Cormorant Garamond",serif;color:var(--sc);white-space:nowrap}
 .poses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p}
 .poses>li{background:var(--deep);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;counter-increment:p}
-.poses svg{width:100%;height:auto;background:#24122b;border-radius:12px}
+.poses svg{width:100%;height:auto;background:#0e0b16;border-radius:12px}
 .poses h4{font-size:21px;color:var(--moon);display:flex;gap:10px;align-items:baseline}
-.poses>li>h4::before{content:counter(p);font:800 15px "Alegreya Sans",sans-serif;color:#1d0f24;background:var(--sc);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center}
+.poses>li>h4::before{content:counter(p);font:800 15px Manrope,sans-serif;color:#110e19;background:var(--sc);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center}
 .poses .sk{color:var(--mut);font-size:14px;margin:-4px 0 0}
 .poses .tm{color:var(--sc);font-weight:800;font-size:15px;margin:0}
 .poses ol{margin:0;padding-left:1.2em;font-size:15.5px;display:grid;gap:4px}
@@ -201,7 +201,7 @@ header{background:var(--deep)}
 .breath h3{font-size:clamp(24px,3vw,32px);color:var(--moon);margin-bottom:8px}
 .breath p{margin:0}
 .brw{display:grid;place-items:center;min-height:220px}
-.orb{width:120px;height:120px;border-radius:50%;background:var(--moon);color:#24122b;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 40px #f7f0d655;transition:transform 4s ease-in-out}
+.orb{width:120px;height:120px;border-radius:50%;background:var(--moon);color:#0e0b16;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 40px #f4ecd855;transition:transform 4s ease-in-out}
 .orb.in{transform:scale(1.6)}
 .orb.out{transform:scale(1);transition-duration:6s}
 @media(prefers-reduced-motion:reduce){.orb{transition:none!important}.orb.in{transform:none}}
@@ -210,13 +210,13 @@ header{background:var(--deep)}
 
 .player{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);background:var(--deep);border-radius:20px;padding:clamp(16px,3vw,28px);margin-bottom:18px;align-items:center}
 .stage{position:relative}
-.stage svg{width:100%;height:auto;display:block;border-radius:14px;background:radial-gradient(circle at 70% 25%,#3a2550 0,#24122b 60%)}
+.stage svg{width:100%;height:auto;display:block;border-radius:14px;background:radial-gradient(circle at 70% 25%,#3a2550 0,#0e0b16 60%)}
 .ring{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
 .ring i{display:block;height:100%;width:0;background:var(--sc,var(--leaf));border-radius:99px}
 .pk{margin:0;color:var(--sc,var(--leaf));font-weight:800;font-size:15px}
 .pinfo h3{font-size:clamp(28px,3.6vw,40px);color:var(--moon);margin:4px 0 8px}
 .ptxt{margin:0;min-height:3em}
-.clock{font:400 clamp(30px,4vw,44px) "Uncial Antiqua",serif;color:var(--sc,var(--leaf));margin:10px 0}
+.clock{font:400 clamp(30px,4vw,44px) "Cormorant Garamond",serif;color:var(--sc,var(--leaf));margin:10px 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px}
 .ctrl .btn:disabled{opacity:.4;cursor:default;background:transparent;color:var(--ember)}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px;align-items:end}
@@ -231,7 +231,7 @@ header{background:var(--deep)}
 .cuhead h3{font-size:clamp(28px,3.6vw,40px);color:var(--moon)}
 .cuhead .k{color:var(--sc);font-weight:800;font-size:15px}
 .cuhead p{margin:6px 0 0}
-.cuhead h4{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin-bottom:6px}
+.cuhead h4{font:800 15px Manrope,sans-serif;color:var(--sc);margin-bottom:6px}
 .cuhead ul{margin:0;padding-left:1.1em;color:var(--mut);font-size:15.5px}
 .recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .rec{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -242,7 +242,7 @@ header{background:var(--deep)}
 .rec .meta span{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line)}
 .rec .why{margin:0;font-size:15px;color:var(--mut)}
 .rec .why b{color:var(--sc)}
-.rec h4{font:800 14px "Alegreya Sans",sans-serif;color:var(--sc);margin-top:4px}
+.rec h4{font:800 14px Manrope,sans-serif;color:var(--sc);margin-top:4px}
 .rec ul,.rec ol{margin:0;padding-left:1.2em;font-size:15.5px}
 .rec button{margin-top:auto;align-self:flex-start;font-size:14.5px;min-height:40px;padding:6px 14px}
 @media(max-width:960px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.cuhead{grid-template-columns:1fr 1fr}.cuhead>div:first-child{grid-column:1/-1}}
@@ -255,7 +255,7 @@ header{background:var(--deep)}
 .tcardx{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:12px;align-content:start}
 .tcardx.wide{margin-bottom:16px}
 .tcardx h2{font-size:clamp(24px,3vw,32px);color:var(--moon);margin:0}
-.tcardx h3{font:800 15px "Alegreya Sans",sans-serif;color:var(--mut);margin:4px 0 -4px}
+.tcardx h3{font:800 15px Manrope,sans-serif;color:var(--mut);margin:4px 0 -4px}
 .tcardx .chips{margin:0}
 .hint{margin:0;color:var(--mut);font-size:14.5px}
 .dhead{display:flex;gap:16px;align-items:center}
@@ -276,15 +276,15 @@ li.ok .tick svg{opacity:1}
 .go:hover{border-color:var(--ember)}
 .lvl{margin:0;font-size:15px;color:var(--mut)}
 .lvl b{color:var(--moon)}
-.mood button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#1d0f24}
+.mood button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#110e19}
 .nrg button{min-width:48px}
-.nrg button[aria-pressed=true],.sym button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#2a0f18}
+.nrg button[aria-pressed=true],.sym button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1a130a}
 .advice{display:grid;gap:8px}
 .advice:empty{display:none}
 .advice p{margin:0;font-weight:700;color:var(--moon)}
 .advice .sugg{display:flex;flex-wrap:wrap;gap:8px}
 .advice .sugg button{font-weight:700;font-size:14.5px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--leaf);background:transparent;color:var(--leaf)}
-.advice .sugg button:hover{background:var(--leaf);color:#14240f}
+.advice .sugg button:hover{background:var(--leaf);color:#1a130a}
 #intent input{margin-top:0}
 .week{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .week li{display:grid;grid-template-columns:3.6em 30px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--deep)}
@@ -303,7 +303,7 @@ li.ok .tick svg{opacity:1}
 .dbar .dn{font-size:11px;color:var(--mut)}
 .dbar.td .dn{color:var(--ember);font-weight:800}
 .coll{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
-.cs{aspect-ratio:.66;border-radius:8px;background:#1d0f24;border:1.5px solid var(--line);display:grid;place-items:center;align-content:center;gap:2px;padding:2px;text-align:center}
+.cs{aspect-ratio:.66;border-radius:8px;background:#110e19;border:1.5px solid var(--line);display:grid;place-items:center;align-content:center;gap:2px;padding:2px;text-align:center}
 .cs svg{width:70%;height:auto}
 .cs span{font-size:10.5px;line-height:1.1;color:var(--moon);display:block}
 .cs.on{border-color:var(--sc)}
@@ -311,11 +311,11 @@ li.ok .tick svg{opacity:1}
 .prepbox{margin-bottom:16px}
 .prepbox[hidden]{display:none}
 .prep{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);border-top:6px solid var(--sc)}
-.prep h2,.prep h4.t{font-size:clamp(24px,3vw,32px);color:var(--moon);margin:0 0 4px;font-family:"Uncial Antiqua",serif;font-weight:400}
+.prep h2,.prep h4.t{font-size:clamp(24px,3vw,32px);color:var(--moon);margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-weight:400}
 .prep .pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 14px}
 .prep .pbar i{display:block;height:100%;background:var(--sc);border-radius:99px;transition:width .5s}
 .pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pcols h5{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin:0 0 6px}
+.pcols h5{font:800 15px Manrope,sans-serif;color:var(--sc);margin:0 0 6px}
 .pcols h5 small{color:var(--mut);font-weight:700}
 .pcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .pcols label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-weight:400;font-size:15.5px;cursor:pointer}
@@ -334,14 +334,14 @@ li.ok .tick svg{opacity:1}
 .ilist li.let b{color:var(--mut);text-decoration:line-through}
 .ilist .st{display:flex;flex-wrap:wrap;gap:6px}
 .ilist .st button{font-size:13.5px;font-weight:700;min-height:36px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:transparent}
-.ilist .st button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#14240f}
+.ilist .st button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#1a130a}
 .ilist .st button.x{margin-left:auto;color:var(--mut)}
 .liform{display:flex;gap:8px;background:none;padding:0}
 .liform input{flex:1}
 .bsw button{min-height:38px;font-size:14px;padding:4px 12px}
 .bfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .bfig div{background:var(--deep);border-radius:12px;padding:10px;text-align:center}
-.bfig b{display:block;font:400 clamp(24px,3vw,32px)/1.1 "Uncial Antiqua",serif;color:var(--ember)}
+.bfig b{display:block;font:400 clamp(24px,3vw,32px)/1.1 "Cormorant Garamond",serif;color:var(--ember)}
 .bfig span{font-size:13.5px;color:var(--mut)}
 .insight{margin:0;font-size:17px;font-weight:700;color:var(--moon)}
 .bseas{display:grid;gap:6px}
@@ -361,13 +361,13 @@ li.ok .tick svg{opacity:1}
 .psy svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
 .psy svg .lay{cursor:pointer}
 .psy svg .lay:focus-visible{outline:none}
-.psy svg .lay:focus-visible path,.psy svg .lay.on path{stroke:#f7f0d6;stroke-width:4}
+.psy svg .lay:focus-visible path,.psy svg .lay.on path{fill-opacity:.32;stroke-width:2}
 .inst{background:var(--deep);border-radius:18px;padding:clamp(18px,3vw,30px)}
 .inst h3{font-size:clamp(30px,4vw,44px);color:var(--moon)}
 .inst .sub{font-weight:800;color:var(--ic);margin:6px 0 10px}
 .inst p{margin:0 0 10px}
 #rituels .chips button{border-color:#ffffff55}
-#rituels .chips button[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#24122b}
+#rituels .chips button[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#0e0b16}
 .rits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .rit{background:var(--deep);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--ic)}
 .rit h4{font-size:23px;color:var(--moon)}
@@ -375,7 +375,7 @@ li.ok .tick svg{opacity:1}
 .rit .why{color:var(--mut);font-size:15px;margin:0}
 .rit ol{margin:4px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:15.5px}
 .rit ol li::marker{color:var(--ember);font-weight:800}
-.rit .now{align-self:flex-start;font-size:13px;font-weight:800;background:var(--ember);color:#2a0f18;padding:2px 9px;border-radius:999px}
+.rit .now{align-self:flex-start;font-size:13px;font-weight:800;background:var(--ember);color:#1a130a;padding:2px 9px;border-radius:999px}
 .rit button{margin-top:auto;align-self:flex-start}
 .safe{color:#dfe9d6;font-size:14.5px;margin:18px 0 0;max-width:52em}
 
@@ -385,7 +385,7 @@ li.ok .tick svg{opacity:1}
 form{display:grid;gap:12px;background:var(--card);border-radius:16px;padding:clamp(16px,3vw,24px)}
 form h3{font-size:24px;color:var(--moon)}
 label{display:grid;gap:5px;font-weight:700;font-size:15px}
-input,select,textarea{font:16px "Alegreya Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--deep);color:var(--ink);width:100%}
+input,select,textarea{font:16px Manrope,sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--deep);color:var(--ink);width:100%}
 textarea{min-height:130px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .msg{min-height:1.5em;margin:0;color:var(--leaf);font-weight:700;font-size:15px}
@@ -403,11 +403,97 @@ textarea{min-height:130px;resize:vertical}
 .entry .act button.del{background:#c2334b;border-color:#c2334b;color:#fff}
 .empty{color:var(--mut);font-style:italic;margin:0;padding:24px;border:2px dashed var(--line);border-radius:14px;text-align:center}
 footer{background:var(--deep);text-align:center;color:var(--mut);font-size:15px}
-footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);margin-bottom:4px}
+footer b{display:block;font:400 26px "Cormorant Garamond",serif;color:var(--moon);margin-bottom:4px}
 
 @media(max-width:960px){.rits{grid-template-columns:repeat(2,minmax(0,1fr))}.seasons4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero,.draw,.cyc,.psy,.cwrap{grid-template-columns:1fr}.scene{max-width:620px;margin:0 auto}.draw .ocard{max-width:250px}}
 @media(max-width:600px){.rits{grid-template-columns:1fr}.three{gap:8px}.slot .ocard .nm{font-size:13px}.slot .ocard .s{display:none}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three-in{grid-template-columns:1fr}}
+/* ====== habillage : nuit, or et verre ====== */
+body{font-size:16px;line-height:1.6;background:#0b0912;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;background:
+ radial-gradient(40% 35% at 12% 8%,rgba(141,110,255,.28),transparent 70%),
+ radial-gradient(38% 30% at 92% 18%,rgba(242,166,138,.14),transparent 70%),
+ radial-gradient(50% 40% at 80% 95%,rgba(90,200,170,.13),transparent 70%),
+ radial-gradient(45% 40% at 10% 90%,rgba(180,120,255,.12),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23f4ecd8'%3E%3Ccircle cx='20' cy='30' r='.7'/%3E%3Ccircle cx='140' cy='18' r='.5'/%3E%3Ccircle cx='200' cy='90' r='.8'/%3E%3Ccircle cx='70' cy='120' r='.4'/%3E%3Ccircle cx='170' cy='170' r='.6'/%3E%3Ccircle cx='30' cy='200' r='.5'/%3E%3Ccircle cx='110' cy='220' r='.7'/%3E%3Ccircle cx='225' cy='225' r='.4'/%3E%3Ccircle cx='96' cy='60' r='.35'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,52px);font-weight:400;line-height:1}
+h2::after{content:"";display:block;width:56px;height:1px;margin-top:14px;background:linear-gradient(90deg,var(--gold),transparent)}
+.mhead h2::after,.tcardx h2::after,.prep h2::after{display:none}
+h3{font-size:clamp(22px,2.4vw,27px);font-weight:500}
+em{font-style:italic}
+.lead{font-size:16.5px;color:var(--mut)}
+::selection{background:rgba(231,207,152,.3)}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+header,#oracle,#potions,#cuisine,footer{background:transparent}
+.hero h1{font-size:clamp(58px,9vw,118px);font-weight:400;line-height:.92;color:var(--moon)}
+.hero h1 em{display:block;font-weight:400;background:linear-gradient(100deg,#f8e9c4 10%,#c9a061 45%,#f8e9c4 60%,#b4a6ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+#greet{text-transform:uppercase;letter-spacing:.28em;font-size:12.5px;font-weight:600;color:var(--gold)}
+.date{font-size:15px;letter-spacing:.04em;margin:18px 0 26px}
+.facts li{border-top:1px solid var(--line)}
+.facts b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,3.4vw,38px);color:var(--gold)}
+.facts span{font-weight:600}
+.scene{filter:drop-shadow(0 0 40px rgba(180,166,255,.08))}
+/* onglets */
+.tabs{background:rgba(11,9,18,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line);padding-block:10px;gap:2px}
+.tabs button{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 15px;min-height:40px}
+.tabs button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.tabs button[aria-selected=true]{background:rgba(231,207,152,.12);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(231,207,152,.45),0 0 22px -6px rgba(231,207,152,.55)}
+/* boutons */
+.btn,.jump a{font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(231,207,152,.55);color:var(--gold);background:rgba(231,207,152,.04);min-height:44px;transition:background .2s,box-shadow .25s,color .2s,border-color .2s}
+.btn:hover,.jump a:hover{background:rgba(231,207,152,.14);color:var(--moon);border-color:var(--gold);box-shadow:0 0 26px -6px rgba(231,207,152,.6)}
+.btn.solid{background:linear-gradient(135deg,#f7e6bd,#cfa865 55%,#e9cf94);color:#1a130a;border-color:transparent;box-shadow:0 8px 30px -12px rgba(231,207,152,.8)}
+.btn.solid:hover{background:linear-gradient(135deg,#fff3d4,#dbb575 55%,#f3dca6);color:#1a130a;box-shadow:0 0 34px -4px rgba(231,207,152,.75)}
+.chips button,.advice .sugg button,.ilist .st button{border:1px solid var(--line);font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.02);transition:all .2s}
+.chips button:hover{border-color:rgba(231,207,152,.5)}
+.chips button[aria-pressed=true],.ilist .st button[aria-pressed=true]{background:rgba(231,207,152,.14);border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px -6px rgba(231,207,152,.6)}
+.advice .sugg button{color:var(--gold);border-color:rgba(231,207,152,.45)}
+/* surfaces en verre */
+.tcardx,.season,.s4,.sabd,.pot,.yhead,.cuhead,.rec,.prep,form,.entry,.inst,.rit,.player,.breath,.mine,.whys div,.ocard,.empty{background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 60%);border:1px solid rgba(231,212,170,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -40px rgba(0,0,0,.9);border-radius:24px}
+.tasks li,.week li,.ilist li,.bfig div,.ph,.liphase,.poses>li,.heir,.pot .prec,.sabd .prep,.dbar,.cs{background:rgba(255,255,255,.028);border:1px solid rgba(231,212,170,.08)}
+.season,.s4,.sabd,.cuhead,.prep{border-top:1px solid color-mix(in srgb,var(--sc) 70%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--sc) 10%,transparent),rgba(255,255,255,.012) 55%)}
+.rit{border-top:1px solid color-mix(in srgb,var(--ic) 70%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--ic) 9%,transparent),rgba(255,255,255,.012) 55%)}
+.yhead{border-left:1px solid rgba(231,212,170,.12);border-top:1px solid color-mix(in srgb,var(--sc) 70%,transparent)}
+.entry{border-left:1px solid rgba(231,212,170,.12);border-top:1px solid rgba(231,207,152,.4)}
+.liphase{border-left:1px solid var(--gold)}
+.tcardx h2,.mhead h2{font-size:clamp(26px,3vw,34px)}
+input,select,textarea{border:1px solid var(--line);background:rgba(0,0,0,.28);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,207,152,.12)}
+input::placeholder,textarea::placeholder{color:#7d7590}
+.tick{border:1px solid rgba(231,207,152,.45)}
+.tag,.rec .meta span,.pot .tags span{background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:600;letter-spacing:.03em;color:var(--ink)}
+.tag{color:var(--sc);border-color:color-mix(in srgb,var(--sc) 50%,transparent);background:color-mix(in srgb,var(--sc) 10%,transparent)}
+.pot .tags span.al{background:rgba(231,207,152,.14);color:var(--gold);border-color:rgba(231,207,152,.5)}
+/* oracle */
+.ocard{position:relative;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 60%),linear-gradient(180deg,#14101f,#0b0912);border:1px solid color-mix(in srgb,var(--sc) 55%,transparent);border-radius:18px;box-shadow:0 0 0 5px rgba(11,9,18,.9),0 0 0 6px color-mix(in srgb,var(--sc) 25%,transparent),0 30px 60px -30px rgba(0,0,0,.9),0 0 50px -20px var(--sc)}
+.ocard .d{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;letter-spacing:.2em;color:var(--sc)}
+.ocard svg{width:78%}
+.ocard .nm{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:clamp(20px,2.4vw,27px);color:var(--moon)}
+.ocard .s{text-transform:uppercase;letter-spacing:.24em;font-size:10.5px;color:var(--sc)}
+.cs{border-radius:6px}
+/* images */
+.poses svg,#stage{background:radial-gradient(70% 70% at 50% 40%,rgba(180,166,255,.08),transparent 70%)}
+.rec svg{background:radial-gradient(60% 90% at 50% 50%,color-mix(in srgb,var(--sc) 12%,transparent),transparent 70%);border-bottom:1px solid var(--line)}
+.pot header svg{filter:drop-shadow(0 0 10px rgba(231,207,152,.25))}
+.orb{background:radial-gradient(circle at 35% 30%,#fff8e4,#e7cf98 55%,#a47f43);box-shadow:0 0 60px rgba(231,207,152,.4),0 0 120px rgba(180,166,255,.25)}
+.poses>li>h4::before{background:transparent;color:var(--sc);border:1px solid var(--sc);font-family:"Cormorant Garamond",serif;font-weight:600}
+.clock,.bfig b{font-family:"Cormorant Garamond",serif;font-weight:500}
+.bfig b{color:var(--gold)}
+footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:30px}
+.swtoast{background:rgba(11,9,18,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(231,207,152,.35);color:var(--gold);letter-spacing:.06em;font-weight:600}
+/* animations */
+@media(prefers-reduced-motion:no-preference){
+ .hero h1 em{animation:shimmer 9s ease-in-out infinite}
+ @keyframes shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+ .spin{transform-box:view-box;transform-origin:280px 214px;animation:spin 120s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ #liq{animation:breathe 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @keyframes breathe{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.3;transform:scale(1.08)}}
+ .ocard{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+ .ocard:hover{transform:translateY(-4px) rotate(-.6deg)}
+ .tcardx,.pot,.rec,.rit{transition:border-color .3s,box-shadow .3s}
+ .tcardx:hover,.pot:hover,.rec:hover,.rit:hover{border-color:rgba(231,207,152,.28)}
+}
 </style>
 </head>
 <body>
@@ -419,7 +505,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  <div class="in hero">
   <div>
    <p class="greet" id="greet">&nbsp;</p>
-   <h1>Mon grimoire</h1>
+   <h1>Mon <em>grimoire</em></h1>
    <p class="date" id="today">&nbsp;</p>
    <ul class="facts">
     <li><b id="f-moon">…</b><span id="f-moon-t">Lune du jour</span><small id="f-moon-s">&nbsp;</small></li>
@@ -430,47 +516,32 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
    <div class="appbar" id="appbar" hidden></div>
   </div>
   <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
-   <title id="scene-t">Un chaudron fumant entre deux bougies, sous la lune du jour</title>
-   <rect width="560" height="460" fill="#170b1c"/>
-   <g fill="#f7f0d6">
-    <circle class="twinkle" cx="60" cy="60" r="2.2"/><circle cx="130" cy="34" r="1.6"/><circle class="twinkle" cx="210" cy="90" r="1.8" style="animation-delay:-1s"/>
-    <circle cx="470" cy="40" r="1.8"/><circle class="twinkle" cx="520" cy="120" r="2.2" style="animation-delay:-2s"/><circle cx="90" cy="150" r="1.4"/><circle cx="500" cy="200" r="1.4"/>
-    <path class="twinkle" d="M180 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" style="animation-delay:-.6s"/>
-    <path d="M440 150l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/>
-   <path class="shoot" d="M520 30l-46 20" stroke="#f7f0d6" stroke-width="2" stroke-linecap="round"/>
+   <title id="scene-t">La lune du jour, en orbite parmi les étoiles</title>
+   <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
+    <radialGradient id="mglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4ecd8" stop-opacity=".22"/><stop offset="1" stop-color="#f4ecd8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4b8"/><stop offset="1" stop-color="#b8904f"/></linearGradient>
+   </defs>
+   <circle id="liq" cx="280" cy="214" r="150" fill="#b4a6ff" opacity=".22" filter="url(#blur)"/>
+   <g fill="none" stroke="url(#gold)" stroke-width=".8">
+    <circle cx="280" cy="214" r="190" opacity=".35" class="spin" stroke-dasharray="2 7"/>
+    <circle cx="280" cy="214" r="150" opacity=".28"/>
+    <circle cx="280" cy="214" r="118" opacity=".18"/>
+    <path d="M60 214H500M280 -6V434" opacity=".08"/>
    </g>
-   <circle cx="345" cy="112" r="92" fill="#f7f0d6" opacity=".06"/>
-   <circle cx="345" cy="112" r="70" fill="#3a2443"/>
-   <path id="moon-lit" d="" fill="#f7f0d6"/>
-   <path d="M0 330 Q120 270 250 310 T560 290 V460 H0z" fill="#2a1532"/>
-   <path d="M0 370 Q160 330 300 360 T560 350 V460 H0z" fill="#321a3b"/>
-   <g stroke="#6f9a5f" stroke-width="3" fill="none" stroke-linecap="round">
-    <path d="M40 420 Q46 380 36 350"/><path d="M52 420 Q60 385 72 362"/><path d="M500 420 Q494 384 506 352"/><path d="M516 420 Q526 390 540 376"/>
+   <g id="orbit"></g>
+   <g stroke="#e7cf98" stroke-width=".7" opacity=".45" fill="none"><path d="M46 70L98 46L150 82L132 128"/><path d="M430 352L478 330L520 372L496 410"/></g>
+   <g fill="#f4ecd8">
+    <circle cx="46" cy="70" r="2"/><circle cx="98" cy="46" r="1.6"/><circle cx="150" cy="82" r="2.2" class="twinkle"/><circle cx="132" cy="128" r="1.4"/>
+    <circle cx="430" cy="352" r="1.6"/><circle cx="478" cy="330" r="2.2" class="twinkle" style="animation-delay:-1.4s"/><circle cx="520" cy="372" r="1.6"/><circle cx="496" cy="410" r="2"/>
+    <circle cx="500" cy="60" r="1.2"/><circle cx="40" cy="380" r="1.2"/><circle cx="210" cy="420" r="1"/><circle cx="380" cy="20" r="1"/><circle cx="540" cy="200" r="1.1"/><circle cx="24" cy="240" r="1"/>
    </g>
-   <g fill="#9fd18a"><ellipse cx="36" cy="352" rx="5" ry="10" transform="rotate(-15 36 352)"/><ellipse cx="72" cy="362" rx="5" ry="10" transform="rotate(30 72 362)"/><ellipse cx="506" cy="354" rx="5" ry="10" transform="rotate(10 506 354)"/><ellipse cx="540" cy="377" rx="5" ry="10" transform="rotate(45 540 377)"/></g>
-   <g fill="#9fd18a" opacity=".55">
-    <path class="steam" d="M250 240 q-18 -26 0 -50 q18 -24 0 -48 q12 26 -2 50 q-12 22 8 48z"/>
-    <path class="steam" d="M290 236 q-16 -24 2 -46 q16 -22 0 -46 q14 24 0 48 q-12 22 6 44z"/>
-    <path class="steam" d="M322 242 q-14 -22 2 -42 q14 -20 0 -40 q12 22 0 42 q-10 20 4 40z"/>
-   </g>
-   <ellipse cx="285" cy="410" rx="150" ry="16" fill="#0e0612" opacity=".7"/>
-   <path d="M190 360 l-18 46 h16 l14 -30z M380 360 l18 46 h-16 l-14 -30z" fill="#140a17"/>
-   <path d="M168 262 Q160 390 285 400 Q410 390 402 262z" fill="#1f1424"/>
-   <path d="M290 262 H402 Q410 390 285 400 Q360 370 350 262z" fill="#0f0912"/>
-   <path d="M186 290 Q196 360 250 382" stroke="#4a3752" stroke-width="5" fill="none" stroke-linecap="round"/>
-   <ellipse cx="285" cy="262" rx="124" ry="22" fill="#2d2033"/>
-   <ellipse id="liq" cx="285" cy="262" rx="108" ry="15" fill="#7fbf63"/>
-   <ellipse cx="270" cy="259" rx="64" ry="7" fill="#b7e79f"/>
-   <circle cx="240" cy="258" r="6" fill="#d7f6c4"/><circle cx="318" cy="263" r="4" fill="#d7f6c4"/><circle cx="296" cy="256" r="3" fill="#d7f6c4"/>
-   <path d="M161 262 a124 22 0 0 0 248 0" stroke="#4a3752" stroke-width="5" fill="none"/>
-   <g>
-    <rect x="96" y="330" width="26" height="76" rx="3" fill="#f4ecdf"/><rect x="110" y="330" width="12" height="76" fill="#d8ccbd"/>
-    <path d="M96 336 q6 10 2 22" stroke="#f4ecdf" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path class="flame" d="M109 300 q-10 16 0 26 q10 -10 0 -26z" fill="#ff8a5c"/><path class="flame" d="M109 310 q-5 8 0 14 q5 -6 0 -14z" fill="#ffe2a8"/>
-    <rect x="448" y="350" width="22" height="56" rx="3" fill="#f4ecdf"/><rect x="460" y="350" width="10" height="56" fill="#d8ccbd"/>
-    <path class="flame" d="M459 322 q-9 14 0 24 q9 -10 0 -24z" fill="#ff8a5c" style="animation-delay:-.7s"/><path class="flame" d="M459 331 q-4 7 0 12 q4 -5 0 -12z" fill="#ffe2a8" style="animation-delay:-.7s"/>
-   </g>
-   <text x="345" y="218" text-anchor="middle" fill="#cdb9c9" font-family="Alegreya Sans, sans-serif" font-size="15" id="moon-cap">&nbsp;</text>
+   <g fill="url(#gold)"><path class="twinkle" d="M470 97C471.56 108.44 471.56 108.44 483 110C471.56 111.56 471.56 111.56 470 123C468.44 111.56 468.44 111.56 457 110C468.44 108.44 468.44 108.44 470 97Z"/><path class="twinkle" d="M92 320C93.2 328.8 93.2 328.8 102 330C93.2 331.2 93.2 331.2 92 340C90.8 331.2 90.8 331.2 82 330C90.8 328.8 90.8 328.8 92 320Z" style="animation-delay:-2s"/><path class="" d="M392 396C392.72 401.28 392.72 401.28 398 402C392.72 402.72 392.72 402.72 392 408C391.28 402.72 391.28 402.72 386 402C391.28 401.28 391.28 401.28 392 396Z"/><path class="twinkle" d="M196 24C196.72 29.28 196.72 29.28 202 30C196.72 30.72 196.72 30.72 196 36C195.28 30.72 195.28 30.72 190 30C195.28 29.28 195.28 29.28 196 24Z" style="animation-delay:-.8s"/></g>
+   <path class="shoot" d="M520 40l-60 26" stroke="#f4ecd8" stroke-width="1.2" stroke-linecap="round"/>
+   <circle cx="280" cy="214" r="112" fill="url(#mglow)"/>
+   <circle cx="280" cy="214" r="84" fill="#100d18" stroke="#e7cf98" stroke-opacity=".45" stroke-width=".8"/>
+   <path id="moon-lit" d="" fill="#f4ecd8"/>
+   <text x="280" y="444" text-anchor="middle" fill="#a69eb7" font-family="Manrope, sans-serif" font-size="12.5" letter-spacing="2.4" id="moon-cap">&nbsp;</text>
   </svg>
  </div>
 </header>
@@ -479,7 +550,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
   <div class="tgrid">
    <article class="tcardx" id="daily">
     <div class="dhead">
-     <svg class="pring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#523460" stroke-width="8"/><circle id="ring-arc" cx="40" cy="40" r="33" fill="none" stroke="var(--sc,#9fd18a)" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)"/><text id="ring-t" x="40" y="47" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="20" fill="#f7f0d6">0/6</text></svg>
+     <svg class="pring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#2e2840" stroke-width="8"/><circle id="ring-arc" cx="40" cy="40" r="33" fill="none" stroke="var(--sc,#97e2c2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)"/><text id="ring-t" x="40" y="47" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" fill="#f4ecd8">0/6</text></svg>
      <div><h2>Ton rituel du jour</h2><p id="streak" class="streak">&nbsp;</p></div>
     </div>
     <ul class="tasks" id="tasks"></ul>
@@ -601,19 +672,19 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
    <svg id="psy-svg" viewBox="0 0 420 380" role="group" aria-label="Les trois instances de la psyché">
     <rect width="420" height="380" fill="none"/>
     <g class="lay" data-k="surmoi" tabindex="0" role="button" aria-label="Le Surmoi">
-     <path d="M210 20 L290 110 H130 Z" fill="#8f7fd0" stroke="#170b1c" stroke-width="2"/>
-     <text x="210" y="92" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="21" fill="#170b1c">Surmoi</text>
+     <path d="M210 20 L290 110 H130 Z" fill="#b4a6ff" fill-opacity=".14" stroke="#b4a6ff" stroke-width="1.2"/>
+     <text x="210" y="92" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="21" fill="#eee8f4">Surmoi</text>
     </g>
     <g class="lay" data-k="moi" tabindex="0" role="button" aria-label="Le Moi">
-     <path d="M126 116 H294 L346 196 H74 Z" fill="#f2cf5b" stroke="#170b1c" stroke-width="2"/>
-     <text x="210" y="166" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="24" fill="#170b1c">Moi</text>
+     <path d="M126 116 H294 L346 196 H74 Z" fill="#f2d88e" fill-opacity=".12" stroke="#f2d88e" stroke-width="1.2"/>
+     <text x="210" y="166" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="24" fill="#eee8f4">Moi</text>
     </g>
-    <path d="M10 204 H410" stroke="#dfe9d6" stroke-width="2" stroke-dasharray="6 6"/>
-    <text x="12" y="196" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#dfe9d6">conscient</text>
+    <path d="M10 204 H410" stroke="#e7cf98" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 5"/>
+    <text x="12" y="196" font-family="Manrope, sans-serif" font-size="12" letter-spacing="2" fill="#e7cf98">CONSCIENT</text>
     <g class="lay" data-k="ca" tabindex="0" role="button" aria-label="Le Ça">
-     <path d="M70 202 H350 C392 262 360 350 210 362 C60 350 28 262 70 202 Z" fill="#ff8a5c" stroke="#170b1c" stroke-width="2"/>
-     <text x="210" y="292" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="30" fill="#170b1c">Ça</text>
-     <text x="210" y="322" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="15" font-weight="700" fill="#170b1c">inconscient</text>
+     <path d="M70 202 H350 C392 262 360 350 210 362 C60 350 28 262 70 202 Z" fill="#f2a68a" fill-opacity=".12" stroke="#f2a68a" stroke-width="1.2"/>
+     <text x="210" y="292" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="30" fill="#eee8f4">Ça</text>
+     <text x="210" y="322" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#eee8f4">inconscient</text>
     </g>
    </svg>
    <div class="inst" id="inst"></div>
@@ -822,11 +893,13 @@ const moonPath = (a, cx, cy, r) => {
  if (k < .5) return `M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${rx} ${r} 0 0 ${k < .25 ? 0 : 1} ${cx} ${cy-r}Z`;
  return `M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}A${rx} ${r} 0 0 ${k < .75 ? 0 : 1} ${cx} ${cy-r}Z`;
 };
-const moonSvg = (a, sz = 54) => `<svg viewBox="0 0 54 54" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#4a2f55"/><path d="${moonPath(a,27,27,24)}" fill="#f7f0d6"/></svg>`;
+const moonSvg = (a, sz = 54) => `<svg viewBox="0 0 54 54" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#100d18" stroke="#e7cf98" stroke-opacity=".5" stroke-width=".8"/><path d="${moonPath(a,27,27,24)}" fill="#f4ecd8"/></svg>`;
 const a0 = age(now), pi = phaseIdx(a0);
 const illum = Math.round((1 - Math.cos(2 * Math.PI * a0 / SYN)) / 2 * 100);
-$('moon-lit').setAttribute('d', moonPath(a0, 345, 112, 70));
-$('moon-cap').textContent = `${PHN[pi]} · éclairée à ${illum} %`;
+$('moon-lit').setAttribute('d', moonPath(a0, 280, 214, 84));
+$('moon-cap').textContent = `${PHN[pi]} · ${illum} %`.toUpperCase();
+$('orbit').innerHTML = [0,1,2,3,4,5,6,7].map(i => { const t = i / 8 * 2 * Math.PI - Math.PI / 2, x = 280 + 150 * Math.cos(t), y = 214 + 150 * Math.sin(t), on = i === pi;
+ return `<g transform="translate(${(x-9).toFixed(1)} ${(y-9).toFixed(1)})">${on ? '<circle cx="9" cy="9" r="15" fill="none" stroke="#e7cf98" stroke-width=".8"/>' : ''}<circle cx="9" cy="9" r="8" fill="#0b0912" stroke="#f4ecd8" stroke-opacity=".5" stroke-width=".6"/><path d="${moonPath(i / 8 * SYN + .01, 9, 9, 8)}" fill="#f4ecd8" opacity="${on ? 1 : .55}"/></g>`; }).join('');
 const nextAt = target => { let d = (target - a0 + SYN) % SYN; if (d < .3) d += SYN; return new Date(now.getTime() + d * DAY); };
 const nexts = [[0,'Nouvelle lune'],[SYN/4,'Premier quartier'],[SYN/2,'Pleine lune'],[3*SYN/4,'Dernier quartier']]
  .map(([t,n]) => ({n, d: nextAt(t), a: t + .01})).sort((x,y) => x.d - y.d);
@@ -869,27 +942,27 @@ const arc = (f0, f1, ro, ri) => { const [a,b] = pt(ro,f0), [c,d] = pt(ro,f1), [e
  return `M${a} ${b}A${ro} ${ro} 0 ${L} 1 ${c} ${d}L${e} ${g}A${ri} ${ri} 0 ${L} 0 ${h} ${i}Z`; };
 let myDay = null, myLen = 28, myDur = 5;
 const drawWheel = () => {
- const cols = ['#8f7fd0','#9fd18a','#f2cf5b','#ff8a5c'];
+ const cols = ['#b4a6ff','#97e2c2','#f2d88e','#f2a68a'];
  const bounds = [[-3.7,3.7],[3.7,11],[11,18.5],[18.5,25.8]];
- let s = `<title id="wheel-t">Roue des quatre saisons du cycle, avec la lune du jour</title><circle cx="${W}" cy="${W}" r="196" fill="#170b1c"/>`;
- s += bounds.map(([x,y],i) => `<path d="${arc(x/SYN, y/SYN, R1, R0)}" fill="${cols[i]}" opacity="${i===moonSea(a0)?1:.55}"/>`).join('');
+ let s = `<title id="wheel-t">Roue des quatre saisons du cycle, avec la lune du jour</title><circle cx="${W}" cy="${W}" r="196" fill="none" stroke="#e7cf98" stroke-opacity=".25" stroke-width=".8"/><circle cx="${W}" cy="${W}" r="${R0-34}" fill="none" stroke="#e7cf98" stroke-opacity=".18" stroke-width=".6" stroke-dasharray="2 5"/>`;
+ s += bounds.map(([x,y],i) => `<path d="${arc(x/SYN, y/SYN, R1, R0)}" fill="${cols[i]}" opacity="${i===moonSea(a0)?.95:.28}"/>`).join('');
  // phases autour
  [0, SYN/4, SYN/2, 3*SYN/4].forEach(a => { const [x,y] = pt(R1+24, a/SYN); s += `<g transform="translate(${x-15} ${y-15})">${moonSvg(a+.01,30).replace('<svg','<svg x="0" y="0"')}</g>`; });
  // anneau personnel
  if (myDay != null) {
   const ov = myLen - 14, segs = [[0,myDur],[myDur,ov-2.5],[ov-2.5,ov+2.5],[ov+2.5,myLen]];
-  s += segs.map(([x,y],i) => `<path d="${arc(x/myLen, y/myLen, R0-8, R0-26)}" fill="${cols[i]}" opacity="${i===mySea?1:.45}"/>`).join('');
+  s += segs.map(([x,y],i) => `<path d="${arc(x/myLen, y/myLen, R0-8, R0-26)}" fill="${cols[i]}" opacity="${i===mySea?.95:.25}"/>`).join('');
   const [mx,my] = pt(R0-17, (myDay-.5)/myLen);
-  s += `<circle cx="${mx}" cy="${my}" r="9" fill="#f7f0d6" stroke="#170b1c" stroke-width="3"/>`;
+  s += `<circle cx="${mx}" cy="${my}" r="9" fill="#f4ecd8" stroke="#09070e" stroke-width="3"/>`;
  }
  const [lx,ly] = pt((R1+R0)/2, a0/SYN);
- s += `<circle cx="${lx}" cy="${ly}" r="11" fill="#f7f0d6" stroke="#170b1c" stroke-width="3"/>`;
+ s += `<circle cx="${lx}" cy="${ly}" r="11" fill="#f4ecd8" stroke="#09070e" stroke-width="3"/>`;
  const S = SEA[curSea()];
- s += `<text x="${W}" y="${W-22}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">${mySea!=null?'Mon cycle : jour '+myDay:'Lune âgée de '+Math.floor(a0)+' j'}</text>
-  <text x="${W}" y="${W+8}" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="24" fill="#f7f0d6">${S.n.replace(' intérieur','')}</text>
-  <text x="${W}" y="${W+32}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">${S.arch}</text>`;
+ s += `<text x="${W}" y="${W-22}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#a69eb7">${mySea!=null?'Mon cycle : jour '+myDay:'Lune âgée de '+Math.floor(a0)+' j'}</text>
+  <text x="${W}" y="${W+8}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="24" fill="#f4ecd8">${S.n.replace(' intérieur','')}</text>
+  <text x="${W}" y="${W+32}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#a69eb7">${S.arch}</text>`;
  // légendes saisons sur l'anneau
- [['Règles',0],['Folliculaire',7.4/SYN],['Ovulation',.5],['Lutéale',22.1/SYN]].forEach(([t,f]) => { const [x,y] = pt((R1+R0)/2, f); const rot = f > .25 && f < .75 ? f*360-180 : f*360; if (Math.abs(f - a0/SYN) > .05) s += `<text transform="rotate(${rot} ${x} ${y})" x="${x}" y="${y+5}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-weight="800" font-size="13" fill="#170b1c">${t}</text>`; });
+ [['Règles',0],['Folliculaire',7.4/SYN],['Ovulation',.5],['Lutéale',22.1/SYN]].forEach(([t,f]) => { const [x,y] = pt((R1+R0)/2, f); const rot = f > .25 && f < .75 ? f*360-180 : f*360; if (Math.abs(f - a0/SYN) > .05) s += `<text transform="rotate(${rot} ${x} ${y})" x="${x}" y="${y+5}" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="#09070e">${t}</text>`; });
  $('wheel').innerHTML = s;
 };
 $('phases').innerHTML = nexts.map((x,i) => `<div class="ph${i===0?' nx':''}">${moonSvg(x.a,44)}<b>${x.n}</b><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('');
@@ -917,7 +990,7 @@ const calcCycle = () => {
 
 /* ---------- sabbats ---------- */
 const SAB = [
- {n:'Yule', m:11, d:21, k:'Solstice d\'hiver', c:'#8f7fd0', sea:0,
+ {n:'Yule', m:11, d:21, k:'Solstice d\'hiver', c:'#b4a6ff', sea:0,
   sub:'La nuit la plus longue, le soleil renaît',
   why:'C\'est la nuit la plus longue de l\'année. Pour des peuples qui vivaient au rythme du jour, c\'était le point le plus inquiétant de l\'hiver : à partir de là, la lumière revient. On fêtait donc la renaissance du soleil. C\'était aussi le moment des festins, car les bêtes abattues avant les grands froids donnaient de la viande fraîche, et la bière ou le vin de l\'automne étaient prêts.',
   hist:'Le mot vient de Jól, une fête germanique et scandinave du milieu de l\'hiver qui durait plusieurs jours. Bien avant, le tombeau de Newgrange en Irlande (vers 3200 av. J.-C.) laisse entrer le soleil levant jusqu\'au fond de sa chambre, seulement autour du solstice d\'hiver. À Rome, décembre était le mois des Saturnales, où l\'on festoyait et s\'offrait des cadeaux.',
@@ -933,7 +1006,7 @@ const SAB = [
   heir:'La Chandeleur', heirTxt:'le 2 février, avec ses cierges bénis et ses crêpes rondes et dorées comme le soleil',
   col:'Blanc, jaune pâle, vert tendre', pl:'Perce-neige, romarin, jonc, saule', food:'Crêpes, lait, beurre, miel',
   rit:['Fais un vrai ménage d\'une pièce, fenêtre ouverte.','Allume une bougie blanche sur le rebord de la fenêtre.','Note une idée, un projet ou un talent que tu veux réveiller.','Fais des crêpes, et garde la première pour quelqu\'un que tu aimes.']},
- {n:'Ostara', m:2, d:20, k:'Équinoxe de printemps', c:'#9fd18a', sea:1,
+ {n:'Ostara', m:2, d:20, k:'Équinoxe de printemps', c:'#97e2c2', sea:1,
   sub:'Le jour égale la nuit, la vie repart',
   why:'Le jour et la nuit ont la même durée, puis la lumière l\'emporte. C\'est le temps des semailles, des naissances au troupeau, des premières fleurs. On célèbre la fertilité de la terre et l\'équilibre retrouvé.',
   hist:'Au VIIIe siècle, le moine anglais Bède le Vénérable écrit que le mois d\'avril tient son nom d\'une déesse, Eostre, qui aurait aussi donné le mot anglais Easter. On ne sait presque rien d\'autre d\'elle. Le nom « Ostara » vient du linguiste Jacob Grimm, au XIXe siècle, et la fête en tant que sabbat date des années 1970.',
@@ -949,7 +1022,7 @@ const SAB = [
   heir:'Le 1er mai', heirTxt:'avec le muguet qu\'on s\'offre pour porter bonheur',
   col:'Rouge, rose, vert vif, blanc', pl:'Aubépine, muguet, lilas, rose, bouleau', food:'Fraises, fleurs comestibles, lait, miel',
   rit:['Au réveil, passe tes mains dans l\'herbe mouillée et touche ton visage avec la rosée.','Tresse une petite couronne ou un bouquet de fleurs.','Écris un désir, sans le juger, sur un papier rouge.','Garde-le sous ton oreiller jusqu\'à la prochaine pleine lune.']},
- {n:'Litha', m:5, d:21, k:'Solstice d\'été', c:'#f2cf5b', sea:2,
+ {n:'Litha', m:5, d:21, k:'Solstice d\'été', c:'#f2d88e', sea:2,
   sub:'Le jour le plus long, le soleil à son sommet',
   why:'Le soleil est au plus haut, la nature est à son plus fort. Mais dès le lendemain, les jours raccourcissent : on célèbre la puissance de la lumière tout en sachant qu\'elle va décliner. On allumait de grands feux pour la soutenir.',
   hist:'Stonehenge, en Angleterre, est aligné sur le lever du soleil au solstice d\'été et sur son coucher au solstice d\'hiver. Le nom Litha vient de Bède, qui désigne ainsi les mois de juin et juillet chez les Anglo-Saxons. En France, les feux de la Saint-Jean, le 24 juin, ont gardé cette tradition jusqu\'à aujourd\'hui.',
@@ -965,7 +1038,7 @@ const SAB = [
   heir:'Lammas', heirTxt:'en Angleterre, la « messe du pain », où l\'on bénissait le pain du premier blé',
   col:'Or, orange, brun, jaune blé', pl:'Blé, maïs, tournesol, coquelicot', food:'Pain, mûres, maïs, bière',
   rit:['Fais un pain, une brioche ou un gâteau avec tes mains.','Pendant que tu pétris, pense à ce que tu as semé cette année et qui commence à donner.','Partage-le avec quelqu\'un.','Garde un petit morceau et pose-le dehors, pour remercier la terre.']},
- {n:'Mabon', m:8, d:22, k:'Équinoxe d\'automne', c:'#ff8a5c', sea:3,
+ {n:'Mabon', m:8, d:22, k:'Équinoxe d\'automne', c:'#f2a68a', sea:3,
   sub:'La seconde récolte, l\'équilibre avant l\'ombre',
   why:'Le jour et la nuit sont à nouveau égaux, puis la nuit l\'emporte. C\'est la récolte des fruits, du raisin et des pommes. On fait le bilan de ce que l\'année a donné, on remplit les réserves et l\'on se prépare à rentrer à l\'intérieur.',
   hist:'Il n\'existe pas de fête ancienne appelée Mabon : le nom a été choisi dans les années 1970, d\'après Mabon ap Modron, un personnage des légendes galloises. Mais les fêtes des vendanges et les repas de fin de moisson, eux, sont très anciens dans toute l\'Europe.',
@@ -992,21 +1065,21 @@ const todayF = (() => { const y = now.getFullYear(); let a = new Date(y, 11, 21)
 let selSab = nextSab.n;
 const drawYear = () => {
  const C = 220, R = 126, P = (r, f) => { const t = (f - .25) * 2 * Math.PI; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
- let s = `<circle cx="${C}" cy="${C}" r="212" fill="#170b1c"/>`;
+ let s = `<circle cx="${C}" cy="${C}" r="212" fill="none" stroke="#e7cf98" stroke-opacity=".2" stroke-width=".8"/>`;
  // ciel : moitié sombre (hiver) / claire (été)
- s += `<path d="M${C-R} ${C}A${R} ${R} 0 0 1 ${C+R} ${C}Z" fill="#2a1a3a"/><path d="M${C-R} ${C}A${R} ${R} 0 0 0 ${C+R} ${C}Z" fill="#3b2a2a"/>`;
- s += `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#523460" stroke-width="18"/>`;
- sabs.forEach(x => { const [a,b] = P(R, yFrac(x.m, x.d)); s += `<path d="M${C} ${C}L${a} ${b}" stroke="#523460" stroke-width="2"/>`; });
- s += `<text x="${C}" y="${C-56}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">la moitié sombre</text><text x="${C}" y="${C+66}" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#cdb9c9">la moitié claire</text>`;
+ s += `<path d="M${C-R} ${C}A${R} ${R} 0 0 1 ${C+R} ${C}Z" fill="#141022"/><path d="M${C-R} ${C}A${R} ${R} 0 0 0 ${C+R} ${C}Z" fill="#1d1820"/>`;
+ s += `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#e7cf98" stroke-opacity=".45" stroke-width="1"/><circle cx="${C}" cy="${C}" r="${R-14}" fill="none" stroke="#e7cf98" stroke-opacity=".15" stroke-width=".6" stroke-dasharray="2 5"/>`;
+ sabs.forEach(x => { const [a,b] = P(R, yFrac(x.m, x.d)); s += `<path d="M${C} ${C}L${a} ${b}" stroke="#e7cf98" stroke-opacity=".18" stroke-width=".7"/>`; });
+ s += `<text x="${C}" y="${C-56}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#a69eb7">la moitié sombre</text><text x="${C}" y="${C+66}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#a69eb7">la moitié claire</text>`;
  const [sx, sy] = P(R, todayF);
- s += `<g aria-hidden="true"><circle cx="${sx}" cy="${sy}" r="9" fill="#f2cf5b"/>${[0,1,2,3,4,5,6,7].map(i => { const t = i * Math.PI / 4; return `<path d="M${sx + 12*Math.cos(t)} ${sy + 12*Math.sin(t)}L${sx + 17*Math.cos(t)} ${sy + 17*Math.sin(t)}" stroke="#f2cf5b" stroke-width="2.5" stroke-linecap="round"/>`; }).join('')}</g>`;
+ s += `<g aria-hidden="true"><circle cx="${sx}" cy="${sy}" r="9" fill="#f2d88e"/>${[0,1,2,3,4,5,6,7].map(i => { const t = i * Math.PI / 4; return `<path d="M${sx + 12*Math.cos(t)} ${sy + 12*Math.sin(t)}L${sx + 17*Math.cos(t)} ${sy + 17*Math.sin(t)}" stroke="#f2d88e" stroke-width="2.5" stroke-linecap="round"/>`; }).join('')}</g>`;
  sabs.forEach(x => {
   const f = yFrac(x.m, x.d), [a,b] = P(R, f), [lx,ly] = P(R + 26, f), cx = Math.cos((f - .25) * 2 * Math.PI), an = cx > .3 ? 'start' : cx < -.3 ? 'end' : 'middle', on = x.n === selSab, big = /Solstice|Équinoxe/.test(x.k);
-  s += `<g class="nd" tabindex="0" role="button" data-n="${x.n}" aria-pressed="${on}" aria-label="${x.n}, ${x.k}"><circle cx="${lx}" cy="${ly}" r="34" fill="transparent"/><circle class="o" cx="${a}" cy="${b}" r="${on ? 17 : big ? 13 : 10}" fill="${x.c}" stroke="#170b1c" stroke-width="3"/>
-   <text x="${an === 'start' ? lx - 8 : an === 'end' ? lx + 8 : lx}" y="${ly+5}" text-anchor="${an}" font-family="Uncial Antiqua, serif" font-size="${on ? 17 : 15}" fill="${on ? x.c : '#f4ecdf'}">${x.n}</text></g>`;
+  s += `<g class="nd" tabindex="0" role="button" data-n="${x.n}" aria-pressed="${on}" aria-label="${x.n}, ${x.k}"><circle cx="${lx}" cy="${ly}" r="34" fill="transparent"/><circle class="o" cx="${a}" cy="${b}" r="${on ? 17 : big ? 13 : 10}" fill="#0b0912" stroke="${x.c}" stroke-width="${on ? 2.4 : 1.4}"/><circle cx="${a}" cy="${b}" r="${on ? 6 : 3.5}" fill="${x.c}"/>
+   <text x="${an === 'start' ? lx - 8 : an === 'end' ? lx + 8 : lx}" y="${ly+5}" text-anchor="${an}" font-family="Cormorant Garamond, serif" font-size="${on ? 17 : 15}" fill="${on ? x.c : '#eee8f4'}">${x.n}</text></g>`;
  });
  const S = sabs.find(x => x.n === selSab);
- s += `<text x="${C}" y="${C+6}" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="20" fill="#f7f0d6">${daysTo(S.dt) === 0 ? "Aujourd'hui" : 'J-' + daysTo(S.dt)}</text>`;
+ s += `<text x="${C}" y="${C+6}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" fill="#f4ecd8">${daysTo(S.dt) === 0 ? "Aujourd'hui" : 'J-' + daysTo(S.dt)}</text>`;
  $('yrw').innerHTML = s;
 };
 const drawSab = () => {
@@ -1103,10 +1176,13 @@ const O = [
  ['Le Tri','Garde ce qui te nourrit, laisse le reste partir.','Que peux-tu alléger dans ta vie, dès demain ?'],
  ['La Mue','Tu n\'es plus tout à fait celle d\'avant.','Qu\'est-ce qui a changé en toi ce mois-ci ?']
 ];
-const SCOL = ['#8f7fd0','#9fd18a','#f2cf5b','#ff8a5c'];
+const SCOL = ['#b4a6ff','#97e2c2','#f2d88e','#f2a68a'];
 const oSea = i => Math.floor(i / 7);
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-const oCard = i => `<div class="ocard" style="--sc:${SCOL[oSea(i)]}" role="img" aria-label="Carte ${esc(O[i][0])}, jour ${i+1}"><span class="d">Jour ${i+1}</span>${moonSvg((i + .5) / 28 * SYN, 120).replace(/ width="120" height="120"/,'')}<span class="nm">${esc(O[i][0])}</span><span class="s">${SEA[oSea(i)].n}</span></div>`;
+const ROM = n => [['X',10],['IX',9],['V',5],['IV',4],['I',1]].reduce((a, [r, v]) => { while (n >= v) { a += r; n -= v; } return a; }, '');
+const cardArt = i => { const a = (i + .5) / 28 * SYN, st = [[14,22],[106,30],[20,96],[100,104],[60,8]];
+ return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--sc)" stroke-opacity=".45" stroke-width=".7"/><circle cx="60" cy="60" r="44" fill="none" stroke="var(--sc)" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="1.5 4"/><circle cx="60" cy="60" r="32" fill="#0b0912" stroke="#f4ecd8" stroke-opacity=".45" stroke-width=".7"/><path d="${moonPath(a, 60, 60, 32)}" fill="#f4ecd8"/>${st.map(([x,y], k) => `<circle cx="${x}" cy="${y}" r="${k % 2 ? 1.1 : 1.6}" fill="var(--sc)"/>`).join('')}<path d="M60 0v6M60 114v6M0 60h6M114 60h6" stroke="var(--sc)" stroke-width=".7" opacity=".6"/></svg>`; };
+const oCard = i => `<div class="ocard" style="--sc:${SCOL[oSea(i)]}" role="img" aria-label="Carte ${esc(O[i][0])}, jour ${i+1}"><span class="d">${ROM(i+1)}</span>${cardArt(i)}<span class="nm">${esc(O[i][0])}</span><span class="s">${SEA[oSea(i)].n.replace(' intérieur','')}</span></div>`;
 const dIdx = hash('oracle' + dayKey(now)) % 28, dc = O[dIdx];
 $('day-card').innerHTML = oCard(dIdx);
 $('day-meaning').innerHTML = `<h3>${esc(dc[0])}</h3><span class="tag" style="--sc:${SCOL[oSea(dIdx)]}">${SEA[oSea(dIdx)].n} · jour ${dIdx+1}</span>
@@ -1127,9 +1203,9 @@ const drawThree = () => {
 
 /* ---------- rituels psy ---------- */
 const INST = {
- ca:{n:'Le Ça', c:'#ff8a5c', sub:'Le désir, les pulsions, le principe de plaisir', txt:'Le Ça est la part la plus ancienne et entièrement inconsciente de la psyché. Il ne connaît ni le temps, ni la logique, ni la morale : il veut, tout de suite. On ne l\'entend jamais directement, seulement par ses détours : les rêves, les lapsus, les oublis, les envies soudaines.'},
- moi:{n:'Le Moi', c:'#f2cf5b', sub:'Le médiateur, le principe de réalité', txt:'Le Moi est la part qui fait face au monde. Il cherche des compromis entre ce que veut le Ça, ce qu\'exige le Surmoi et ce que permet la réalité. Pour se protéger de l\'angoisse, il utilise des mécanismes de défense : déni, projection, rationalisation, déplacement… Le renforcer, c\'est mieux choisir.'},
- surmoi:{n:'Le Surmoi', c:'#8f7fd0', sub:'La loi intérieure, la culpabilité, l\'idéal', txt:'Le Surmoi se forme en intériorisant les interdits et les attentes des parents puis de la société. Il porte l\'idéal du moi, ce qu\'on voudrait être, et il juge : c\'est lui qui fait naître la culpabilité. Trop sévère, il étouffe. Le but n\'est pas de le faire taire mais de l\'adoucir.'}
+ ca:{n:'Le Ça', c:'#f2a68a', sub:'Le désir, les pulsions, le principe de plaisir', txt:'Le Ça est la part la plus ancienne et entièrement inconsciente de la psyché. Il ne connaît ni le temps, ni la logique, ni la morale : il veut, tout de suite. On ne l\'entend jamais directement, seulement par ses détours : les rêves, les lapsus, les oublis, les envies soudaines.'},
+ moi:{n:'Le Moi', c:'#f2d88e', sub:'Le médiateur, le principe de réalité', txt:'Le Moi est la part qui fait face au monde. Il cherche des compromis entre ce que veut le Ça, ce qu\'exige le Surmoi et ce que permet la réalité. Pour se protéger de l\'angoisse, il utilise des mécanismes de défense : déni, projection, rationalisation, déplacement… Le renforcer, c\'est mieux choisir.'},
+ surmoi:{n:'Le Surmoi', c:'#b4a6ff', sub:'La loi intérieure, la culpabilité, l\'idéal', txt:'Le Surmoi se forme en intériorisant les interdits et les attentes des parents puis de la société. Il porte l\'idéal du moi, ce qu\'on voudrait être, et il juge : c\'est lui qui fait naître la culpabilité. Trop sévère, il étouffe. Le but n\'est pas de le faire taire mais de l\'adoucir.'}
 };
 const RIT = [
  {i:'ca', n:'L\'écriture automatique', s:0, w:'Nouvelle lune, pendant tes règles', why:'Inspiré de l\'association libre, la règle fondamentale de la cure : tout dire sans trier.', st:['Mets un minuteur sur 10 minutes et allume une bougie.','Écris sans t\'arrêter, sans corriger, sans relire. Si rien ne vient, écris « rien ne vient » jusqu\'à ce que quelque chose vienne.','Relis seulement le lendemain et souligne les mots qui te surprennent.','Note dans ton carnet ce qu\'ils te rappellent.']},
@@ -1171,10 +1247,10 @@ const POT = [
  {n:'Eau de gingembre',k:'ventre',c:'#e6c36a',int:'Contre la nausée et le mal des transports.',ing:['3 à 4 lamelles de gingembre frais','25 cl d\'eau','1 c. à café de miel (facultatif)'],st:['Fais frémir le gingembre dans l\'eau 10 minutes.','Laisse tiédir, ajoute le miel.','Bois par petites gorgées, lentement.'],prec:'Avec des anticoagulants, ou enceinte, demande d\'abord l\'avis d\'un médecin ou pharmacien.',cons:'vomissements qui durent plus de 24 heures, impossibilité de boire, douleur forte au ventre.'},
  {n:'Le remède du front lourd',k:'tete',c:'#7fb7d0',int:'Souvent, un mal de tête léger vient de la soif, de la fatigue ou des épaules tendues.',ing:['1 grand verre d\'eau','1 gant de toilette mouillé à l\'eau froide','1 tasse de menthe poivrée (facultatif)'],st:['Bois d\'abord un grand verre d\'eau, lentement.','Allonge-toi au calme, lumière baissée, le gant froid sur le front ou la nuque, 10 minutes.','Masse tes tempes du bout des doigts, en petits cercles, en respirant lentement.'],prec:'Si tu prends souvent des antidouleurs pour la tête, parles-en à un médecin.',cons:'mal de tête brutal et violent, inhabituel, avec fièvre, nuque raide, troubles de la vue ou de la parole : appelle le 15.',yoga:'stress'},
  {n:'Infusion gingembre et camomille',k:'regles',c:'#c23a4e',int:'Pour le ventre qui tire pendant les règles, avec une bouillotte.',ing:['4 lamelles de gingembre frais','1 c. à soupe de camomille','1 petit morceau de cannelle','25 cl d\'eau','1 bouillotte'],st:['Fais frémir le gingembre et la cannelle dans l\'eau 5 minutes.','Hors du feu, ajoute la camomille et couvre 8 minutes.','Bois chaud, allongée, la bouillotte sur le bas du ventre.'],prec:'Le gingembre en grande quantité est déconseillé avec les anticoagulants.',cons:'douleurs qui t\'empêchent de vivre normalement, qui s\'aggravent avec les années, règles très abondantes : ça peut être une endométriose, parles-en à un gynécologue.',yoga:'hiver'},
- {n:'Mélisse et passiflore',k:'calme',c:'#8f7fd0',int:'Pour dénouer le stress et les pensées qui tournent en rond.',ing:['1 c. à café de mélisse','1 c. à café de passiflore','25 cl d\'eau'],st:['Verse l\'eau frémissante sur les plantes.','Couvre 10 minutes, filtre.','Bois en fin de journée, au calme. 1 à 2 tasses par jour.'],prec:'Peut donner envie de dormir : pas avant de conduire. Pas avec des somnifères ou des anxiolytiques sans avis médical, ni pendant la grossesse.',cons:'si l\'anxiété t\'empêche de vivre, de dormir ou dure depuis des semaines : un médecin ou un psy peut t\'aider.',yoga:'stress'},
+ {n:'Mélisse et passiflore',k:'calme',c:'#b4a6ff',int:'Pour dénouer le stress et les pensées qui tournent en rond.',ing:['1 c. à café de mélisse','1 c. à café de passiflore','25 cl d\'eau'],st:['Verse l\'eau frémissante sur les plantes.','Couvre 10 minutes, filtre.','Bois en fin de journée, au calme. 1 à 2 tasses par jour.'],prec:'Peut donner envie de dormir : pas avant de conduire. Pas avec des somnifères ou des anxiolytiques sans avis médical, ni pendant la grossesse.',cons:'si l\'anxiété t\'empêche de vivre, de dormir ou dure depuis des semaines : un médecin ou un psy peut t\'aider.',yoga:'stress'},
  {n:'Infusion du sommeil profond',k:'calme',c:'#6b5fae',int:'Camomille et tilleul pour que la nuit vienne vite.',ing:['1 c. à soupe de camomille','1 c. à soupe de tilleul','1 petite pincée de lavande séchée','25 cl d\'eau'],st:['Chauffe l\'eau sans la faire bouillir.','Verse sur les fleurs et couvre 8 minutes.','Filtre et bois une heure avant de te coucher.'],prec:'La camomille peut gêner les personnes allergiques aux marguerites et à l\'ambroisie.',cons:'si l\'insomnie dure plus de trois semaines.',yoga:'dodo'},
  {n:'Élixir de clarté',k:'fatigue',c:'#5f9e4e',int:'Romarin, citron et gingembre pour le coup de mou de l\'après-midi.',ing:['1 brin de romarin frais','1 zeste de citron bio','3 lamelles de gingembre','25 cl d\'eau chaude','1 c. à café de miel'],st:['Mets le romarin, le zeste et le gingembre dans la tasse.','Verse l\'eau chaude et couvre 5 minutes.','Retire le brin, ajoute le miel, bois avant 16 h.'],prec:'Le romarin en grande quantité est déconseillé pendant la grossesse.',cons:'fatigue qui dure plus de quelques semaines malgré le repos : une prise de sang peut chercher une anémie ou un souci de thyroïde.',yoga:'printemps'},
- {n:'Premiers soins d\'une petite brûlure',k:'bobo',c:'#ff8a5c',int:'Pour la casserole ou le four qui a mordu. À faire tout de suite.',ing:['De l\'eau froide du robinet','Du gel d\'aloe vera pur','Une compresse propre'],st:['Passe la brûlure sous l\'eau froide, pas glacée, pendant 20 minutes.','Retire bagues et bracelets autour avant que ça gonfle.','Applique une fine couche de gel d\'aloe vera et protège avec une compresse.'],prec:'Pas de glace, pas de beurre, pas de dentifrice. Ne perce pas les cloques.',cons:'brûlure plus grande que la paume, cloques nombreuses, peau blanche ou noire, brûlure au visage, aux mains ou aux parties intimes, ou chez un enfant : appelle le 15.'},
+ {n:'Premiers soins d\'une petite brûlure',k:'bobo',c:'#f2a68a',int:'Pour la casserole ou le four qui a mordu. À faire tout de suite.',ing:['De l\'eau froide du robinet','Du gel d\'aloe vera pur','Une compresse propre'],st:['Passe la brûlure sous l\'eau froide, pas glacée, pendant 20 minutes.','Retire bagues et bracelets autour avant que ça gonfle.','Applique une fine couche de gel d\'aloe vera et protège avec une compresse.'],prec:'Pas de glace, pas de beurre, pas de dentifrice. Ne perce pas les cloques.',cons:'brûlure plus grande que la paume, cloques nombreuses, peau blanche ou noire, brûlure au visage, aux mains ou aux parties intimes, ou chez un enfant : appelle le 15.'},
  {n:'Philtre de Yule',k:'plaisir',al:1,c:'#b0304a',int:'Vin chaud aux épices, pour partager la nuit la plus longue.',ing:['75 cl de vin rouge','1 orange en rondelles','2 bâtons de cannelle','4 clous de girofle','2 étoiles de badiane','60 g de miel ou de sucre roux'],st:['Mets tout dans une casserole.','Chauffe à feu doux 20 minutes, sans faire bouillir.','Filtre et sers avec une rondelle d\'orange.']},
  {n:'Philtre des petits sorciers',k:'plaisir',c:'#7a2f5a',int:'La version sans alcool, pour toute la tablée.',ing:['1 l de jus de raisin rouge','25 cl de jus d\'orange','1 bâton de cannelle','3 clous de girofle','1 étoile de badiane','1 morceau de gingembre frais'],st:['Verse les jus dans une casserole avec les épices.','Frémis 15 minutes à feu doux.','Filtre, sers fumant.']},
  {n:'Lait de lune',k:'plaisir',c:'#e0b13a',int:'Lait doré au curcuma, doux et réconfortant.',ing:['25 cl de lait (ou lait d\'avoine)','1 c. à café de curcuma','½ c. à café de cannelle','1 pincée de gingembre en poudre','1 pincée de poivre noir','1 c. à café de miel'],st:['Fouette les épices dans le lait froid.','Chauffe doucement en remuant jusqu\'à frémissement.','Hors du feu, ajoute le miel.']},
@@ -1183,7 +1259,7 @@ const POT = [
 const PK = [['tout','Tous les maux'],['gorge','Gorge et toux'],['rhume','Rhume'],['ventre','Ventre'],['tete','Tête'],['regles','Règles'],['calme','Stress et sommeil'],['fatigue','Fatigue'],['bobo','Petits bobos'],['plaisir','Pour le plaisir']];
 const POTL = Object.fromEntries(PK);
 let pk = 'tout';
-const bottle = c => `<svg viewBox="0 0 46 56" aria-hidden="true"><rect x="17" y="2" width="12" height="8" rx="2" fill="#a07a52"/><path d="M18 10h10v8c9 4 14 11 14 20a19 19 0 0 1-38 0c0-9 5-16 14-20z" fill="#f4ecdf" opacity=".18"/><path d="M6 36a17 17 0 0 0 34 0z" fill="${c}"/><path d="M12 24c-3 3-4 7-4 10" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`;
+const bottle = c => `<svg viewBox="0 0 46 56" aria-hidden="true" style="--c:${c}"><path d="M18 4h10M19.5 4v12.5C11 20 6 26.5 6 34.5a17 17 0 0 0 34 0c0-8-5-14.5-13.5-18V4" fill="none" stroke="#e7cf98" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M8.6 38a14.6 14.6 0 0 0 28.8 0z" fill="${c}" opacity=".85"/><circle cx="18" cy="30" r="1.3" fill="${c}"/><circle cx="25" cy="25" r=".9" fill="${c}"/><path d="M38 8l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#e7cf98"/></svg>`;
 const drawPots = () => {
  $('pot-f').innerHTML = PK.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===pk}">${l}</button>`).join('');
  const list = POT.filter(p => pk === 'tout' ? p.k !== 'plaisir' : p.k === pk);
@@ -1223,33 +1299,26 @@ const KEYS = ['H','S','B','P','E1','W1','E2','W2','K1','F1','K2','F2'];
 const norm = p => { const o = {...p}; if (!o.B) o.B = [(p.S[0]+p.P[0])/2, (p.S[1]+p.P[1])/2]; return o; };
 const figInner = (p0, col) => {
  const p = norm(p0), L = (a, b) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
- const SK = '#e2a882', SK2 = '#c48a68', HAIR = '#3b1d2e', LEG = '#5b3a70', LEG2 = '#463059';
  const st = (d, c, w, o = 1) => `<path d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
  const dx = p.H[0] - p.S[0], dy = p.H[1] - p.S[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
- const spine = `M${p.S[0]} ${p.S[1]}Q${p.B[0]} ${p.B[1]} ${p.P[0]} ${p.P[1]}`;
- return st(L(p.P,p.K2) + L(p.K2,p.F2), LEG2, 7.5)
-  + `<circle cx="${p.F2[0]}" cy="${p.F2[1]}" r="2.8" fill="${SK2}"/>`
-  + st(L(p.S,p.E2) + L(p.E2,p.W2), SK2, 4.6)
-  + `<circle cx="${p.W2[0]}" cy="${p.W2[1]}" r="2.6" fill="${SK2}"/>`
-  + st(L(p.S,p.H), SK, 4.2)
-  + `<circle cx="${p.H[0] + ux*8.5}" cy="${p.H[1] + uy*8.5}" r="4.4" fill="${HAIR}"/>`
-  + `<circle cx="${p.H[0] + ux*1.6}" cy="${p.H[1] + uy*1.6}" r="7.2" fill="${HAIR}"/>`
-  + `<circle cx="${p.H[0] - ux*.8}" cy="${p.H[1] - uy*.8}" r="5.9" fill="${SK}"/>`
-  + st(spine, col, 11)
-  + `<circle cx="${p.P[0]}" cy="${p.P[1]}" r="7" fill="${LEG}"/>`
-  + st(L(p.P,p.K1) + L(p.K1,p.F1), LEG, 8)
-  + `<circle cx="${p.F1[0]}" cy="${p.F1[1]}" r="3" fill="${SK}"/>`
-  + st(L(p.S,p.E1) + L(p.E1,p.W1), SK, 5)
-  + `<circle cx="${p.W1[0]}" cy="${p.W1[1]}" r="2.8" fill="${SK}"/>`;
+ const spine = `M${p.S[0]} ${p.S[1]}Q${p.B[0]} ${p.B[1]} ${p.P[0]} ${p.P[1]}`, IN = '#f4ecd8';
+ return st(L(p.P,p.K2) + L(p.K2,p.F2) + L(p.S,p.E2) + L(p.E2,p.W2), col, 1.5, .4)
+  + st(spine, IN, 2.2)
+  + st(L(p.S,p.H), IN, 1.6)
+  + `<circle cx="${p.H[0] + ux*7.4}" cy="${p.H[1] + uy*7.4}" r="2.4" fill="${col}"/>`
+  + `<circle cx="${p.H[0] + ux*.6}" cy="${p.H[1] + uy*.6}" r="5" fill="${IN}"/>`
+  + st(L(p.P,p.K1) + L(p.K1,p.F1) + L(p.S,p.E1) + L(p.E1,p.W1), IN, 1.7)
+  + `<circle cx="${p.P[0]}" cy="${p.P[1]}" r="1.6" fill="${col}"/>`
+  + [p.W1, p.F1].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="1.3" fill="${col}"/>`).join('');
 };
-const figGround = w => `<path d="M6 93H114" stroke="#523460" stroke-width="2"/><rect x="14" y="92" width="92" height="3" rx="1.5" fill="#523460" opacity=".7"/>${w ? '<path d="M101 18V92" stroke="#6a4a7a" stroke-width="4"/>' : ''}`;
+const figGround = w => `<path d="M10 93H110" stroke="#e7cf98" stroke-opacity=".35" stroke-width=".8"/><circle cx="60" cy="93" r="1.4" fill="#e7cf98"/>${w ? '<path d="M101 18V92" stroke="#e7cf98" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>' : ''}`;
 const fig = (p, col) => `<svg viewBox="0 0 120 100" aria-hidden="true">${figGround(p.wall)}${figInner(p, col)}</svg>`;
 const YG = [
- {k:'lune', yt:'salutation à la lune', n:'Salutation à la lune', c:'#f7f0d6', t:'12 min', d:'Un enchaînement debout et lent, à faire le soir, surtout autour de la pleine lune. Fais-le une fois vers la gauche, une fois vers la droite.', p:[['montagne','3 respirations'],['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations'],['fente','5 respirations'],['malasana','5 respirations'],['savasana','3 minutes']]},
- {k:'hiver', yt:'yoga doux règles', n:'Douceur des règles', c:'#8f7fd0', sea:0, t:'15 min', d:'Pour l\'hiver intérieur : uniquement des postures au sol, douces, qui détendent le ventre et le bas du dos. Écoute ton corps, saute ce qui ne te fait pas du bien.', p:[['enfant','8 respirations'],['papillon','2 minutes'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté'],['mur','3 minutes'],['savasana','3 minutes']]},
- {k:'printemps', yt:'yoga dynamique matin', n:'L\'élan du printemps', c:'#9fd18a', sea:1, t:'12 min', d:'Pour la phase folliculaire, quand l\'énergie revient : on réveille le corps, on gagne en force et en équilibre.', p:[['montagne','3 respirations'],['chatvache','8 fois'],['chien','5 respirations'],['fente','5 respirations de chaque côté'],['guerrier','5 respirations de chaque côté'],['arbre','5 respirations de chaque côté']]},
- {k:'ete', yt:'yoga ouverture du cœur', n:'Rayonner', c:'#f2cf5b', sea:2, t:'12 min', d:'Pour l\'ovulation et la pleine lune : des postures qui ouvrent la poitrine et le bassin, pour prendre de la place.', p:[['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations de chaque côté'],['pont','5 respirations'],['savasana','3 minutes']]},
- {k:'automne', yt:'yoga ancrage', n:'Ancrage d\'automne', c:'#ff8a5c', sea:3, t:'12 min', d:'Pour la phase lutéale, quand on est plus sensible et irritable : des postures qui ancrent, calment et tournent vers soi.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['malasana','5 respirations'],['pince','8 respirations'],['torsion','8 respirations de chaque côté'],['savasana','5 minutes']]},
+ {k:'lune', yt:'salutation à la lune', n:'Salutation à la lune', c:'#f4ecd8', t:'12 min', d:'Un enchaînement debout et lent, à faire le soir, surtout autour de la pleine lune. Fais-le une fois vers la gauche, une fois vers la droite.', p:[['montagne','3 respirations'],['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations'],['fente','5 respirations'],['malasana','5 respirations'],['savasana','3 minutes']]},
+ {k:'hiver', yt:'yoga doux règles', n:'Douceur des règles', c:'#b4a6ff', sea:0, t:'15 min', d:'Pour l\'hiver intérieur : uniquement des postures au sol, douces, qui détendent le ventre et le bas du dos. Écoute ton corps, saute ce qui ne te fait pas du bien.', p:[['enfant','8 respirations'],['papillon','2 minutes'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté'],['mur','3 minutes'],['savasana','3 minutes']]},
+ {k:'printemps', yt:'yoga dynamique matin', n:'L\'élan du printemps', c:'#97e2c2', sea:1, t:'12 min', d:'Pour la phase folliculaire, quand l\'énergie revient : on réveille le corps, on gagne en force et en équilibre.', p:[['montagne','3 respirations'],['chatvache','8 fois'],['chien','5 respirations'],['fente','5 respirations de chaque côté'],['guerrier','5 respirations de chaque côté'],['arbre','5 respirations de chaque côté']]},
+ {k:'ete', yt:'yoga ouverture du cœur', n:'Rayonner', c:'#f2d88e', sea:2, t:'12 min', d:'Pour l\'ovulation et la pleine lune : des postures qui ouvrent la poitrine et le bassin, pour prendre de la place.', p:[['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations de chaque côté'],['pont','5 respirations'],['savasana','3 minutes']]},
+ {k:'automne', yt:'yoga ancrage', n:'Ancrage d\'automne', c:'#f2a68a', sea:3, t:'12 min', d:'Pour la phase lutéale, quand on est plus sensible et irritable : des postures qui ancrent, calment et tournent vers soi.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['malasana','5 respirations'],['pince','8 respirations'],['torsion','8 respirations de chaque côté'],['savasana','5 minutes']]},
  {k:'dos', yt:'yoga mal de dos', n:'Dos raide', c:'#7fb7d0', t:'10 min', d:'Après une journée assise ou devant un écran.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['sphinx','8 respirations'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté']]},
  {k:'ventre', yt:'yoga digestion', n:'Ventre ballonné', c:'#a7c76a', t:'8 min', d:'Pour aider la digestion, au moins deux heures après un repas.', p:[['genoux','10 respirations en te berçant'],['torsion','8 respirations de chaque côté'],['chatvache','8 fois'],['enfant','8 respirations']]},
  {k:'stress', yt:'yoga anti-stress', n:'Tête pleine', c:'#cfc6f0', t:'10 min', d:'Pour le stress, les pensées qui tournent ou le front lourd. Termine par la respiration de la lune.', p:[['enfant','10 respirations'],['pince','8 respirations'],['mur','5 minutes'],['savasana','3 minutes']]},
@@ -1392,13 +1461,17 @@ const REC = [
  {n:'Curry doux de pois chiches et épinards', s:3, t:'30 min', p:'3 parts', c:'#d9a03a', why:'Réconfortant et riche en <b>fibres, fer et magnésium</b>, pour l\'automne intérieur.', ing:['2 boîtes de pois chiches','200 g d\'épinards frais','40 cl de coulis de tomate','20 cl de lait de coco','1 oignon, 2 gousses d\'ail','1 c. à soupe de curry doux','Riz complet pour servir'], st:['Fais revenir l\'oignon et l\'ail, ajoute le curry 1 minute.','Verse le coulis de tomate, le lait de coco et les pois chiches.','Laisse mijoter 15 minutes.','Ajoute les épinards à la fin, juste le temps qu\'ils fondent. Sers avec du riz.'], ill:'bol'}
 ];
 const dish = (k, c) => {
- const bg = '<rect width="300" height="140" fill="#24122b"/><ellipse cx="150" cy="122" rx="110" ry="10" fill="#0e0612" opacity=".5"/>';
+ const g = '#e7cf98', o = (d, w = 1.1, col = g, op = 1) => `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const steam = o('M132 34c-6-8 6-12 0-20M150 30c-6-8 6-12 0-20M168 34c-6-8 6-12 0-20', .9, g, .55);
+ const sp = `<path d="M232 26l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="${g}"/><circle cx="70" cy="34" r="1.3" fill="${g}" opacity=".6"/>`;
  const cold = k === 'bolf'; if (cold) k = 'bol';
- if (k === 'bol') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<path d="M70 62h160a80 56 0 0 1-160 0z" fill="#f4ecdf"/><path d="M150 62h80a80 56 0 0 1-80 56z" fill="#d8ccbd"/><ellipse cx="150" cy="62" rx="80" ry="14" fill="${c}"/><circle cx="128" cy="58" r="6" fill="#f7f0d6" opacity=".7"/><circle cx="168" cy="64" r="4" fill="#9fd18a"/><circle cx="148" cy="56" r="3" fill="#9fd18a"/>${cold ? '' : '<path d="M60 40c10-14 4-22 12-32M240 44c-8-12-2-20-10-30" stroke="#cdb9c9" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>'}</svg>`;
- if (k === 'soupe') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="96" rx="104" ry="22" fill="#d8ccbd"/><path d="M78 70h144l-12 34a60 16 0 0 1-120 0z" fill="#f4ecdf"/><ellipse cx="150" cy="70" rx="72" ry="13" fill="${c}"/><path d="M128 68q22-8 44 0" stroke="#f7f0d6" stroke-width="3" fill="none" opacity=".6"/><circle cx="160" cy="72" r="3" fill="#9fd18a"/><circle cx="140" cy="74" r="2.5" fill="#9fd18a"/><path d="M130 44c-8-10 6-18-2-28M168 46c-8-10 6-18-2-28" stroke="#cdb9c9" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/></svg>`;
- if (k === 'choco') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="96" rx="110" ry="20" fill="#d8ccbd"/>${[[100,84],[150,78],[200,84],[124,98],[176,98]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><path d="M${x-14} ${y-6}a17 12 0 0 1 28 0z" fill="#3a1f18"/><circle cx="${x-5}" cy="${y-8}" r="2.5" fill="#f4ecdf" opacity=".5"/>`).join('')}</svg>`;
- if (k === 'salade') return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="92" rx="112" ry="26" fill="#f4ecdf"/><ellipse cx="150" cy="88" rx="92" ry="18" fill="#5f9e4e"/>${[[112,82,'#e0443a'],[150,78,'#f2cf5b'],[186,84,'#9a4fb0'],[132,92,'#ff8a5c'],[170,94,c]].map(([x,y,f]) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="${f}"/>`).join('')}<circle cx="120" cy="96" r="2.5" fill="#f7f0d6"/><circle cx="160" cy="86" r="2.5" fill="#f7f0d6"/><circle cx="196" cy="94" r="2.5" fill="#f7f0d6"/></svg>`;
- return `<svg viewBox="0 0 300 140" aria-hidden="true">${bg}<ellipse cx="150" cy="92" rx="112" ry="26" fill="#f4ecdf"/><ellipse cx="150" cy="90" rx="88" ry="18" fill="#e9dfcf"/><path d="M110 84q20-16 46-6t36 2" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="190" cy="94" rx="18" ry="7" fill="#6fae5a"/><ellipse cx="116" cy="98" rx="14" ry="6" fill="#9fd18a"/><circle cx="150" cy="98" r="5" fill="#f2cf5b"/></svg>`;
+ let art;
+ if (k === 'bol') art = (cold ? '' : steam) + o('M96 52h108a54 40 0 0 1-108 0z') + o('M130 92h40', 1.1) + `<ellipse cx="150" cy="52" rx="54" ry="5" fill="${c}" opacity=".7"/>`;
+ else if (k === 'soupe') art = steam + o('M92 54h116l-8 26a50 16 0 0 1-100 0z') + o('M84 98h132', .8, g, .5) + o('M196 40l34-22', 1.1) + `<ellipse cx="150" cy="54" rx="58" ry="5" fill="${c}" opacity=".7"/>`;
+ else if (k === 'choco') art = o('M80 92h140', .8, g, .5) + [[118,74],[150,70],[182,74]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${g}" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="5" fill="${c}" opacity=".75"/>`).join('');
+ else if (k === 'salade') art = `<ellipse cx="150" cy="72" rx="66" ry="22" fill="none" stroke="${g}" stroke-width="1.1"/>` + [[124,68,-20],[150,62,0],[176,68,20],[138,80,-8],[164,80,8]].map(([x,y,r]) => `<path transform="rotate(${r} ${x} ${y})" d="M${x} ${y-9}q8 9 0 18q-8-9 0-18z" fill="${c}" fill-opacity=".55" stroke="${g}" stroke-width=".8"/>`).join('');
+ else art = `<ellipse cx="150" cy="72" rx="58" ry="20" fill="none" stroke="${g}" stroke-width="1.1"/><ellipse cx="150" cy="72" rx="34" ry="10" fill="${c}" opacity=".6"/>` + o('M70 50v44M64 50v12a6 6 0 0 0 12 0V50M230 50c8 6 8 22 0 26v18', 1.1);
+ return `<svg viewBox="0 0 300 120" aria-hidden="true">${sp}${art}</svg>`;
 };
 let cuk = curSea();
 const drawCuisine = () => {
@@ -1423,7 +1496,7 @@ const saveDay = k => {
  try { localStorage.setItem('grimoire-jours', JSON.stringify(JOURS)); } catch {}
  clearTimeout(saveT[k]); saveT[k] = setTimeout(() => dbReady.then(db => db && db.doc('jours/' + k).set(JOURS[k]).catch(() => {})), 700);
 };
-const MOODS = [['rayonnante','Rayonnante','#f2cf5b'],['sereine','Sereine','#9fd18a'],['tendre','Tendre','#f0a8c0'],['fatiguee','Fatiguée','#8f7fd0'],['sensible','À fleur de peau','#ff8a5c'],['irritable','Irritable','#e0505e'],['triste','Triste','#6f8fd0']];
+const MOODS = [['rayonnante','Rayonnante','#f2d88e'],['sereine','Sereine','#97e2c2'],['tendre','Tendre','#f0a8c0'],['fatiguee','Fatiguée','#b4a6ff'],['sensible','À fleur de peau','#f2a68a'],['irritable','Irritable','#e0505e'],['triste','Triste','#6f8fd0']];
 const SYMS = [['crampes','Crampes'],['ventre','Ventre gonflé'],['seins','Seins sensibles'],['tete','Mal de tête'],['fatigue','Fatigue'],['sucre','Envie de sucré'],['peau','Peau qui bouge'],['insomnie','Mal dormi'],['libido','Désir fort']];
 // conseils : [texte du bouton, action]
 const ADV = {
@@ -1474,7 +1547,7 @@ const drawDaily = () => {
  $('ring-t').textContent = `${n}/${tasksNow.length}`;
  const st = streakN();
  $('streak').textContent = n >= tasksNow.length ? 'Tout est fait. Ta magie est complète aujourd\'hui.' : st ? `${st} jour${st > 1 ? 's' : ''} d'affilée, ta flamme brûle. Encore ${Math.max(0, 3 - n)} pour la garder.`.replace(' Encore 0 pour la garder.', ' Flamme gardée pour aujourd\'hui.') : 'Fais 3 gestes aujourd\'hui pour allumer ta flamme.';
- $('tasks').innerHTML = tasksNow.map((t, i) => { const ok = d.ticks.includes(t.id); return `<li class="${ok ? 'ok' : ''}"><button class="tick" type="button" data-tick="${t.id}" aria-pressed="${ok}" aria-label="${ok ? 'Décocher' : 'Cocher'} : ${esc(t.t)}"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#14240f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div><button class="go" type="button" data-go="${i}">Y aller</button></li>`; }).join('');
+ $('tasks').innerHTML = tasksNow.map((t, i) => { const ok = d.ticks.includes(t.id); return `<li class="${ok ? 'ok' : ''}"><button class="tick" type="button" data-tick="${t.id}" aria-pressed="${ok}" aria-label="${ok ? 'Décocher' : 'Cocher'} : ${esc(t.t)}"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#1a130a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div><button class="go" type="button" data-go="${i}">Y aller</button></li>`; }).join('');
  const tot = Object.keys(JOURS).filter(okDay).length; let lv = LV[0], nx = null;
  LV.forEach((l, i) => { if (tot >= l[0]) { lv = l; nx = LV[i+1] || null; } });
  $('lvl').innerHTML = `Ton rang : <b>${lv[1]}</b> · ${tot} jour${tot > 1 ? 's' : ''} de magie${nx ? ` · encore ${nx[0] - tot} pour devenir ${nx[1].toLowerCase()}` : ''}`;
@@ -1617,11 +1690,11 @@ dbReady.then(db => db && db.collection('lunes').onSnapshot(snap => {
 /* ---------- application de bureau : icône, rappels, barre des menus ---------- */
 const drawIcon = () => {
  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
- g.fillStyle = '#24122b'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, 256, 256, 56) : g.rect(0, 0, 256, 256); g.fill();
- g.fillStyle = '#f7f0d6'; g.beginPath(); g.arc(128, 112, 70, 0, Math.PI * 2); g.fill();
- g.fillStyle = '#24122b'; g.beginPath(); g.arc(158, 96, 62, 0, Math.PI * 2); g.fill();
- g.fillStyle = '#9fd18a'; g.beginPath(); g.ellipse(128, 206, 72, 14, 0, 0, Math.PI * 2); g.fill();
- g.fillStyle = '#ff8a5c'; [[190,60,5],[206,150,4],[60,58,4]].forEach(([x,y,r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
+ g.fillStyle = '#0e0b16'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, 256, 256, 56) : g.rect(0, 0, 256, 256); g.fill();
+ g.fillStyle = '#f4ecd8'; g.beginPath(); g.arc(128, 112, 70, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#0e0b16'; g.beginPath(); g.arc(158, 96, 62, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#97e2c2'; g.beginPath(); g.ellipse(128, 206, 72, 14, 0, 0, Math.PI * 2); g.fill();
+ g.fillStyle = '#f2a68a'; [[190,60,5],[206,150,4],[60,58,4]].forEach(([x,y,r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); });
  return c.toDataURL('image/png');
 };
 const trayIcon = () => {
