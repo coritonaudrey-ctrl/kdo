@@ -86,7 +86,8 @@ button:hover{filter:brightness(1.1)}
 .orbtxt{font-family:Fraunces,serif;font-size:25px;min-height:1.3em}
 @media(prefers-reduced-motion:reduce){.orb{transition:none}}
 .lt{margin-left:12px;min-height:38px;padding:6px 14px;font-size:14px}
-@media(max-width:520px){.lt{margin-left:auto}}
+@media(max-width:520px){.lt{margin-left:auto}header.top b{font-size:18px}.lt+.lt{margin-left:6px}.lt{padding:6px 10px}}
+.lt{white-space:nowrap}.lt.on{background:var(--gold);color:#2b2108;border-color:var(--gold)}
 .ov{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#1b3326,#08110c 70%);display:flex;overflow-y:auto;padding:24px 16px}
 .ov[hidden]{display:none}
 .introIn{margin:auto;max-width:560px;width:100%;text-align:center;display:grid;justify-items:center;gap:10px}
@@ -100,6 +101,32 @@ button:hover{filter:brightness(1.1)}
 .letter{font-family:Caveat,cursive;font-size:clamp(23px,3.4vw,29px);line-height:1.3;white-space:pre-line;text-align:left;max-width:34ch;margin:10px auto 18px}
 #sos{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:10;background:var(--sage);color:#13241b;box-shadow:0 6px 20px rgba(0,0,0,.4);padding:12px 20px}
 .bil{border-top:6px solid var(--c);margin-bottom:20px}
+#sos{background:var(--red);color:#2a0d08;font-size:18px;letter-spacing:.04em;min-width:64px;min-height:64px;border-radius:50%;padding:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 25%,transparent),0 6px 20px rgba(0,0,0,.4)}
+.ideas[hidden],#sosTools[hidden],#sosSub[hidden]{display:none}
+.sosIn{max-width:620px}.sosIn .ideas{justify-content:center}
+#sosKind button{font-size:17px;padding:14px 20px}
+#sosTabs{margin-bottom:10px}#sosTabs button[aria-pressed=true],#ambBtns button[aria-pressed=true]{background:var(--gold);color:#2b2108;border-color:var(--gold)}
+.pane{display:grid;justify-items:center;gap:10px;min-height:280px;align-content:center}.pane[hidden]{display:none}
+.wave{width:100%;max-width:420px;height:auto;overflow:hidden}.wave path{transform:translateX(0)}
+.wave.on .w1{animation:wv 6s linear infinite}.wave.on .w2{animation:wv 9s linear infinite}
+@keyframes wv{to{transform:translateX(-150px)}}
+@media(prefers-reduced-motion:reduce){.wave.on path{animation:none}}
+.sosHelp{background:var(--bg2);width:100%;margin-top:14px}
+#sosAfter{width:100%;display:grid;gap:8px;text-align:left}#sosAfter[hidden]{display:none}
+.muIn{max-width:680px}.amb{width:100%}.amb .ideas{justify-content:center}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.songs{width:100%;display:grid;gap:6px;text-align:left}
+.song{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg3);border-radius:12px;padding:10px 14px}
+.song .lk{display:flex;gap:12px;font-size:14px;font-weight:800}
+.hero{position:relative}
+.snow{position:absolute;inset:-40px -5vw 0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(30px,110vh)}}
+.hero>*:not(.snow){position:relative;z-index:1}
+.sky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:24px}
+@media(max-width:700px){.sky{grid-template-columns:minmax(0,1fr)}}
+.moon{display:flex;gap:16px;align-items:center}.moon svg{width:84px;flex:none}.moon b{display:block;font-family:Fraunces,serif;font-size:21px}.moon span{display:block}
+.oracle{border:2px solid var(--gold);background:linear-gradient(160deg,var(--bg3),#1a2f24)}
 .nav{display:flex;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}
 .nav b{font-family:Fraunces,serif;font-size:22px;min-width:200px;text-align:center}
 .week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
@@ -116,10 +143,10 @@ button:hover{filter:brightness(1.1)}
 .day form .opts{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
 .day form select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 .day .meal{font-size:13px;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px}
-.menu{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.menu{display:grid;grid-template-columns:100px repeat(3,minmax(0,1fr));gap:8px;align-items:center}
 .menu .h{font-weight:800;color:var(--soft);font-size:14px}
 .menu .dn{font-family:Fraunces,serif;font-size:18px}.menu .dn.td{color:var(--gold)}
-@media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.menu .dn{grid-column:1/-1;margin-top:8px}.menu .h0{display:none}}
+@media(max-width:560px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}.menu .dn{grid-column:1/-1;margin-top:8px}.menu .h0{display:none}.menu .slot{grid-template-columns:minmax(0,1fr)}.menu .slot .th{display:none}}
 .rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:8px}
 .rc{background:var(--bg3);color:var(--ink);border-radius:14px;text-align:left;padding:0 0 12px;display:flex;flex-direction:column;gap:2px;font-weight:400;overflow:hidden}
 .rc>b,.rc>span,.rcb{padding:0 14px}
@@ -175,7 +202,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><b>Le grimoire de la roue</b><span class="hand">pour ma colloc d'amour</span><button class="ghost lt" id="openLetter">Ma lettre</button></header>
+<header class="top"><b>Le grimoire de la roue</b><span class="hand">pour ma colloc d'amour</span><button class="ghost lt" id="openMusic">Musique</button><button class="ghost lt" id="openLetter">Ma lettre</button></header>
 <div id="intro" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
  <div class="introIn">
   <svg viewBox="0 0 200 260" class="candle" aria-hidden="true">
@@ -197,21 +224,82 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
  </div>
 </div>
 <div id="breathe" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="sosT">
- <div class="introIn breath">
-  <h2 id="sosT">Une envie ? Respire avec moi</h2>
-  <div id="orb2" class="orb"></div>
-  <div id="orbtxt2" class="orbtxt">Deux minutes, et ça passe</div>
-  <button id="bBtn2">Commencer</button>
-  <p class="small" id="sosWins"></p>
-  <button class="ghost" id="sosClose">Fermer</button>
+ <div class="introIn sosIn">
+  <h2 id="sosT">Je suis là</h2>
+  <p class="muted" id="sosSub">Ça va passer. Qu'est-ce qui se passe, là, maintenant ?</p>
+  <p class="small" id="sosBest"></p>
+  <div class="ideas" id="sosKind">
+   <button type="button" data-kind="fumer">Envie de fumer</button>
+   <button type="button" data-kind="vague">Une vague qui monte</button>
+   <button type="button" data-kind="tempete">Tempête dans la tête</button>
+   <button type="button" data-kind="douceur">Besoin de douceur</button>
+  </div>
+  <div id="sosTools" hidden>
+   <div class="ideas" id="sosTabs">
+    <button type="button" data-tool="respirer">Respirer</button>
+    <button type="button" data-tool="vague">Surfer la vague</button>
+    <button type="button" data-tool="ancrage">5-4-3-2-1</button>
+    <button type="button" data-tool="idees">Idées douces</button>
+   </div>
+   <div class="pane" id="t-respirer"><div id="orb2" class="orb"></div><div id="orbtxt2" class="orbtxt">Deux minutes, et ça passe</div><button id="bBtn2">Commencer</button></div>
+   <div class="pane" id="t-vague" hidden>
+    <svg viewBox="0 0 300 90" class="wave" aria-hidden="true"><path class="w1" d="M0 50 Q37 20 75 50 T150 50 T225 50 T300 50 T375 50 T450 50 V90 H0Z" fill="#9cc5a1" opacity=".5"/><path class="w2" d="M0 60 Q37 35 75 60 T150 60 T225 60 T300 60 T375 60 T450 60 V90 H0Z" fill="#9cc5a1"/></svg>
+    <div class="big" id="wvT">15:00</div>
+    <p id="wvMsg">Une envie monte, culmine, puis redescend toujours. Tu n'as rien à faire : juste la regarder passer, comme une vague.</p>
+    <button id="wvBtn">Je surfe la vague</button>
+   </div>
+   <div class="pane" id="t-ancrage" hidden>
+    <div class="big" id="anN">5</div><p id="anTxt"></p><button id="anBtn">Commencer</button>
+   </div>
+   <div class="pane" id="t-idees" hidden>
+    <p class="hand" id="idTxt"></p>
+    <div class="row" style="justify-content:center"><button id="idBtn">Une autre idée</button><button class="ghost" id="idDone">Je l'ai fait</button></div>
+    <p class="msg" id="motDoux" style="margin:16px auto 0"></p>
+   </div>
+  </div>
+  <div id="sosAfter" hidden>
+   <p class="hand" style="font-size:30px">Bravo. Tu l'as traversée.</p>
+   <label for="sosNote">Un mot pour toi, si tu veux (ce qui a aidé, ce qui s'est passé avant)</label>
+   <textarea id="sosNote" placeholder="Sans te juger…"></textarea>
+   <p class="small">Si la vague a été plus forte que toi, ce n'est pas un échec. Pas besoin de rattraper quoi que ce soit : reprends simplement le fil, au prochain repas, au prochain moment.</p>
+   <button id="sosSave">C'est noté</button>
+  </div>
+  <details class="sosHelp">
+   <summary>Parler à quelqu'un</summary>
+   <div class="row" style="margin-top:8px">
+    <div><label for="scN">Ma personne ressource</label><input id="scN" placeholder="Prénom"></div>
+    <div><label for="scT">Son numéro</label><input id="scT" inputmode="tel" placeholder="06 00 00 00 00"></div>
+   </div>
+   <ul class="small" style="text-align:left;margin:10px 0 0;padding-left:18px">
+    <li>SOS Amitié, écoute 24 h/24 : 09 72 39 40 50</li>
+    <li>Tabac Info Service : 39 89</li>
+    <li>Détresse, idées noires : 3114, 24 h/24, gratuit</li>
+    <li>Urgence : 15 ou 112</li>
+   </ul>
+  </details>
+  <button class="ghost" id="sosClose" style="margin-top:12px">Fermer</button>
  </div>
 </div>
-<button id="sos" aria-label="Une envie de fumer ? Respirer">Respirer</button>
+<div id="music" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="muT">
+ <div class="introIn muIn">
+  <h2 id="muT">Ma playlist engagée</h2>
+  <div class="card amb">
+   <h3>Une ambiance pendant que tu remplis ton grimoire</h3>
+   <div class="ideas" id="ambBtns"><button type="button" data-amb="feu">Feu de cheminée</button><button type="button" data-amb="pluie">Pluie</button><button type="button" data-amb="foret">Vent dans la forêt</button><button type="button" class="ghost" data-amb="">Silence</button></div>
+   <div class="row" style="margin-top:10px;justify-content:center"><div style="max-width:260px"><label for="ambVol">Volume</label><input type="range" id="ambVol" min="0" max="1" step="0.05" value="0.5"></div></div>
+  </div>
+  <p class="small">Les chansons s'ouvrent dans ton appli de musique : la page ne peut pas les jouer elle-même. Lance-en une, puis reviens ici, elle continuera en fond.</p>
+  <div id="songs" class="songs"></div>
+  <button class="ghost" id="muClose">Fermer</button>
+ </div>
+</div>
+<button id="sos" aria-label="SOS, besoin d'aide maintenant">SOS</button>
 <div id="tabs" role="tablist" aria-label="Sections du grimoire"></div>
 <main>
 
 <section role="tabpanel" id="p-accueil">
  <div class="hero">
+  <div id="snow" class="snow" aria-hidden="true"></div>
   <div>
    <p class="hand" id="hello">Bonjour toi</p>
    <div class="next"><span class="big" id="nDays">…</span><span id="nTxt" class="muted"></span></div>
@@ -219,6 +307,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
   </div>
   <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="La roue de l'année avec les huit sabbats et la date du jour"></svg>
  </div>
+ <div class="sky"><div class="card moon" id="moon"></div><div class="card oracle" id="oracle"></div></div>
  <div class="today" id="todayCards"></div>
 </section>
 
@@ -605,7 +694,7 @@ function week(focusDay){
   const items=[...S.rout.filter(r=>r.day===i).map(r=>({...r,rep:1,done:!!S.rdone[k+'|'+r.id]})),...T.filter(t=>t.day===i)];
   return`<div class="day${isT?' td':''}"><h3>${dn}<span>${d.getDate()} ${MO[d.getMonth()]}</span></h3>
   ${items.map(t=>`<label class="it${t.done?' done':''}"><input type="checkbox" ${t.done?'checked':''} data-chk="${esc(t.id)}" data-rep="${t.rep?1:''}"><span>${esc(t.t)}</span><i style="--c:${tagC(t.who)}">${esc(t.who)}</i>${t.rep?'<span class="rep" title="Chaque semaine">↻</span>':''}<button type="button" class="x" data-del="${esc(t.id)}" data-rep="${t.rep?1:''}" aria-label="Retirer">×</button></label>`).join('')}
-  ${M[i+'m']||M[i+'s']?`<div class="meal">${['m','s'].filter(x=>M[i+x]).map(x=>`<div class="mealp">${thumb(M[i+x])?`<span class="th">${thumb(M[i+x])}</span>`:''}<span>${x==='m'?'Midi':'Soir'} : ${esc(M[i+x])}</span></div>`).join('')}</div>`:''}
+  ${M[i+'m']||M[i+'g']||M[i+'s']?`<div class="meal">${['m','g','s'].filter(x=>M[i+x]).map(x=>`<div class="mealp">${thumb(M[i+x])?`<span class="th">${thumb(M[i+x])}</span>`:''}<span>${({m:'Midi',g:'Goûter',s:'Soir'})[x]} : ${esc(M[i+x])}</span></div>`).join('')}</div>`:''}
   <form data-day="${i}"><input id="wt${i}" placeholder="Ajouter…" aria-label="Ajouter pour ${dn}"><button aria-label="Ajouter">+</button>
   <div class="opts"><select id="wg${i}" aria-label="Pour qui">${TAGS.map(t=>`<option>${t[0]}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="wr${i}">chaque semaine</label></div></form></div>`}).join('');
  if(focusDay!=null)$('wt'+focusDay)?.focus();
@@ -670,7 +759,7 @@ const RAY=[FL,CR,BO,BL,EP,SU,CU];
 const qtyTxt=(q,u)=>u==='pc'?String(Math.ceil(q-1e-9)):u==='L'?(Math.ceil(q*4-1e-9)/4).toLocaleString('fr-FR')+' L':q>=1000?(Math.ceil(q/100-1e-9)/10).toLocaleString('fr-FR')+' kg':Math.max(50,Math.ceil(q/50-1e-9)*50)+' g';
 function shopping(w){
  const k=iso(w),M=S.menus[k]||{},P=S.ppl||{a:1,e:2},port=(+P.a||0)+(+P.e||0)*.6,agg={},unk=[],used=[];
- for(let i=0;i<7;i++)for(const x of['m','s']){const t=M[i+x];if(!t)continue;const r=recipeOf(t);if(!r){unk.push(t);continue}used.push(r[0]);
+ for(let i=0;i<7;i++)for(const x of['m','g','s']){const t=M[i+x];if(!t)continue;const r=recipeOf(t);if(!r){unk.push(t);continue}used.push(r[0]);
   for(const[key,q]of r[2])agg[key]=(agg[key]||0)+q*port}
  let cost=0;const rows=Object.entries(agg).map(([key,q])=>{const[l,u,ray,p]=ING[key];const c=u==='pc'?Math.ceil(q-1e-9)*p:u==='g'?q/1000*p:q*p;cost+=c;return{l,u,ray,q,txt:qtyTxt(q,u)}});
  return{rows,cost,unk,used,port}}
@@ -693,7 +782,7 @@ $('genAdd').addEventListener('click',()=>{const k=iso(wk),{rows}=shopping(wk);S.
  save();$('rcMsg').textContent='';$('genMsg').textContent=`${rows.filter(r=>r.ray!==CU).length} articles mis dans ta liste de courses (onglet Menus).`});
 let mw=monday(today);
 function menus(){const k=iso(mw),M=S.menus[k]||{};$('mLbl').textContent=wlbl(mw);
- $('menu').innerHTML='<div class="h0"></div><div class="h">Midi</div><div class="h">Soir</div>'+DAYS.map((dn,i)=>{const d=addD(mw,i);return`<div class="dn${iso(d)===TODAY?' td':''}">${dn} <span class="small">${d.getDate()}</span></div>`+['m','s'].map(x=>`<div class="slot"><span class="th" id="th${i}${x}">${thumb(M[i+x])}</span><input id="mn${i}${x}" data-slot="${i}${x}" value="${esc(M[i+x]||'')}" aria-label="${dn} ${x==='m'?'midi':'soir'}" placeholder="${x==='m'?'Midi':'Soir'}"></div>`).join('')}).join('');
+ $('menu').innerHTML='<div class="h0"></div><div class="h">Midi</div><div class="h">Goûter</div><div class="h">Soir</div>'+DAYS.map((dn,i)=>{const d=addD(mw,i);return`<div class="dn${iso(d)===TODAY?' td':''}">${dn} <span class="small">${d.getDate()}</span></div>`+['m','g','s'].map(x=>`<div class="slot"><span class="th" id="th${i}${x}">${thumb(M[i+x])}</span><input id="mn${i}${x}" data-slot="${i}${x}" value="${esc(M[i+x]||'')}" aria-label="${dn} ${({m:'midi',g:'goûter',s:'soir'})[x]}" placeholder="${({m:'Midi',g:'Goûter',s:'Soir'})[x]}"></div>`).join('')}).join('');
  $('ideas').innerHTML=seasonRC(mw).map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
  courses()}
 $('menu').addEventListener('input',e=>{const s=e.target.dataset.slot;if(!s)return;(S.menus[iso(mw)]??={})[s]=e.target.value;$('th'+s).innerHTML=thumb(e.target.value);save()});
@@ -896,21 +985,92 @@ $('openLetter').addEventListener('click',()=>openIntro(true));
 if(!S.introSeen||(isYule&&S.introYule!==Y))openIntro(false);
 
 /* ---------- respiration (onglet et bouton flottant) ---------- */
-function breather(orb,txt,btn){let T=null;
+function breather(orb,txt,btn,onDone){let T=null;
  btn.addEventListener('click',()=>{
   if(T){clearTimeout(T);T=null;$(orb).style.transform='scale(.55)';$(txt).textContent='Deux minutes, et ça passe';btn.textContent='Commencer';return}
   const end=Date.now()+120000;btn.textContent='Arrêter';
   const ph=[['Inspire…',4000,'scale(1)','4s'],['Garde…',2000,'scale(1)','0s'],['Souffle…',6000,'scale(.55)','6s']];let i=0;
-  const go=()=>{if(Date.now()>end){T=null;$(txt).textContent='Bravo. Une envie de moins.';btn.textContent='Encore une fois';S.wins++;quit();save();return}
+  const go=()=>{if(Date.now()>end){T=null;$(orb).style.transform='scale(.55)';$(txt).textContent='Bravo. Une envie de moins.';btn.textContent='Encore une fois';if(onDone)onDone();else{S.wins++;quit();save()}return}
    const[p,ms,tf,du]=ph[i%3];$(txt).textContent=p;$(orb).style.transitionDuration=du;$(orb).style.transform=tf;i++;T=setTimeout(go,ms)};
   go()});
  return()=>{if(T)btn.click()}}
 breather('orb','orbtxt',$('bBtn'));
-const stopSos=breather('orb2','orbtxt2',$('bBtn2'));
-const closeSos=()=>{stopSos();$('breathe').hidden=true;$('sos').focus()};
-$('sos').addEventListener('click',()=>{$('breathe').hidden=false;$('sosWins').textContent=S.wins?`Tu as déjà surmonté ${S.wins} envie${S.wins>1?'s':''}.`:'';$('bBtn2').focus()});
+/* ---------- SOS ---------- */
+const TOOLN={respirer:'Respirer',vague:'Surfer la vague',ancrage:'5-4-3-2-1',idees:'Idées douces'};
+const KIND_TOOL={fumer:'respirer',vague:'vague',tempete:'ancrage',douceur:'idees'};
+let sosKind='',sosTool='respirer';
+function sosReset(){sosKind='';$('sosKind').hidden=false;$('sosTools').hidden=true;$('sosAfter').hidden=true;$('sosSub').hidden=false;
+ const c={};(S.sos||[]).forEach(x=>c[x.h]=(c[x.h]||0)+1);const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+ const n=S.waves||0;$('sosBest').textContent=(n?`Tu as déjà traversé ${n} vague${n>1?'s':''}. `:'')+(best?`Ce qui t'aide le plus souvent : ${TOOLN[best[0]]||best[0]}.`:'')}
+function sosShow(t){sosTool=t;for(const k in TOOLN){$('t-'+k).hidden=k!==t;document.querySelector(`#sosTabs [data-tool="${k}"]`).setAttribute('aria-pressed',k===t)}if(t==='idees')newIdea()}
+function sosDone(){stopAll();$('sosTools').hidden=true;$('sosAfter').hidden=false;$('sosNote').value='';$('sosNote').focus()}
+$('sosKind').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;sosKind=b.dataset.kind;$('sosKind').hidden=true;$('sosSub').hidden=true;$('sosTools').hidden=false;sosShow(KIND_TOOL[sosKind])});
+$('sosTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b){stopAll();sosShow(b.dataset.tool)}});
+$('sosSave').addEventListener('click',()=>{(S.sos??=[]).push({d:new Date().toISOString(),k:sosKind,h:sosTool,n:$('sosNote').value.trim()});S.waves=(S.waves||0)+1;if(sosKind==='fumer')S.wins++;quit();save();closeSos()});
+/* respirer */
+const stopBreath=breather('orb2','orbtxt2',$('bBtn2'),sosDone);
+/* surfer la vague, 15 minutes */
+let wvT=null;const WV=[[0,"Une envie monte, culmine, puis redescend toujours. Tu n'as rien à faire : juste la regarder passer, comme une vague."],[180,"Elle est peut-être à son sommet. Pose tes deux pieds bien à plat. Respire par le ventre."],[420,"Remarque où tu la sens dans ton corps. Elle a le droit d'être là. Elle ne décide pas pour toi."],[720,"Elle commence à redescendre. Bois quelques gorgées d'eau."],[840,"Encore un tout petit peu. Tu y es presque."]];
+const stopWave=()=>{if(wvT){clearInterval(wvT);wvT=null;$('wvBtn').textContent='Je surfe la vague';$('wvT').textContent='15:00';document.querySelector('.wave').classList.remove('on')}};
+$('wvBtn').addEventListener('click',()=>{if(wvT){stopWave();return}const t0=Date.now();$('wvBtn').textContent='Arrêter';document.querySelector('.wave').classList.add('on');
+ wvT=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),r=900-s;if(r<=0){stopWave();sosDone();return}$('wvT').textContent=`${Math.floor(r/60)}:${pad(r%60)}`;$('wvMsg').textContent=WV.filter(w=>s>=w[0]).pop()[1]},1000)});
+/* ancrage */
+const AN=[[5,'Nomme 5 choses que tu vois autour de toi.'],[4,'Touche 4 choses, et sens leur matière : laine, bois, tissu…'],[3,'Écoute 3 sons, proches ou lointains.'],[2,'Trouve 2 odeurs : ton thé, une plante, ton pull.'],[1,'Une chose que tu goûtes, ou une chose gentille sur toi.']];let anI=-1;
+const stopAn=()=>{anI=-1;$('anN').textContent='5';$('anTxt').textContent='On revient ici, doucement, avec tes cinq sens.';$('anBtn').textContent='Commencer'};
+$('anBtn').addEventListener('click',()=>{anI++;if(anI>=AN.length){sosDone();return}$('anN').textContent=AN[anI][0];$('anTxt').textContent=AN[anI][1];$('anBtn').textContent=anI===AN.length-1?"C'est fait":'Suivant'});
+/* idées douces */
+const IDEES=["Prendre ton crochet et faire 10 rangs, en comptant les mailles","Peindre une seule tache d'aquarelle et la regarder sécher","Sortir 10 minutes, même juste sur le pas de la porte","Boire un grand verre d'eau fraîche ou te faire un thé bien chaud","Prendre une douche chaude, longtemps","Envoyer un message à ta personne ressource, même juste « tu es là ? »","Mettre une chanson de ta playlist et chanter fort","Tenir un glaçon dans ta main jusqu'à ce qu'il fonde","Écrire ce que tu ressens, sans te relire","Faire un câlin à Lou et Nino, ou serrer un coussin très fort","Ranger un seul tiroir, rien de plus","Ouvrir grand la fenêtre et respirer l'air du dehors","Masser tes mains avec ton baume au plantain","Allumer une bougie et regarder la flamme une minute","Changer de pièce, tout simplement"];
+const MOTS=["Tu n'as rien à prouver ce soir.","Une vague, même grosse, finit toujours par redescendre.","Tu fais de ton mieux, et c'est assez.","Ce moment ne dit rien de ta valeur.","Tu as déjà traversé des tempêtes. Tu sais faire.","Sois aussi douce avec toi qu'avec Lou et Nino.","Demain est une nouvelle page du grimoire.","Tu mérites d'être bien traitée, surtout par toi.","Tu n'es pas seule. Ta colloc t'aime."];
+let idI=Math.floor(Math.random()*IDEES.length);
+function newIdea(){idI=(idI+1+Math.floor(Math.random()*(IDEES.length-1)))%IDEES.length;$('idTxt').textContent=IDEES[idI];$('motDoux').textContent=MOTS[Math.floor(Math.random()*MOTS.length)]}
+$('idBtn').addEventListener('click',newIdea);$('idDone').addEventListener('click',sosDone);
+function stopAll(){stopBreath();stopWave();stopAn()}
+const closeSos=()=>{stopAll();$('breathe').hidden=true;$('sos').focus()};
+$('sos').addEventListener('click',()=>{sosReset();stopAn();$('breathe').hidden=false;$('scN').value=S.sosC?.n||'';$('scT').value=S.sosC?.t||'';document.querySelector('#sosKind button').focus()});
 $('sosClose').addEventListener('click',closeSos);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('breathe').hidden)closeSos()});
+for(const[i,k]of[['scN','n'],['scT','t']])$(i).addEventListener('input',e=>{(S.sosC??={})[k]=e.target.value;save()});
+
+/* ---------- musique et ambiances ---------- */
+const SONGS=[
+ ['Une sorcière comme les autres','Anne Sylvestre','1975'],['L\'hymne des femmes','Chant du MLF','1971'],['Balance ton quoi','Angèle','2019'],['Ta reine','Angèle','2018'],['La grenade','Clara Luciani','2018'],['SLT','Suzane','2020'],['Il est où le SAV','Suzane','2019'],['Corps','Yseult','2019'],['Le Malamour','Barbara Pravi','2020'],['Confessions nocturnes','Diam\'s et Vitaa','2006'],
+ ['Respect','Aretha Franklin','1967'],['You Don\'t Own Me','Lesley Gore','1963'],['Run the World (Girls)','Beyoncé','2011'],['Independent Women','Destiny\'s Child','2000'],['Girl on Fire','Alicia Keys','2012'],['Beautiful','Christina Aguilera','2002'],['Good as Hell','Lizzo','2016'],['Not My Responsibility','Billie Eilish','2020'],['Canción sin miedo','Vivir Quintana','2020']
+];
+$('songs').innerHTML=SONGS.map(([t,a,y])=>{const q=encodeURIComponent(t+' '+a);return`<div class="song"><div><b>${esc(t)}</b><span class="small"> · ${esc(a)}, ${y}</span></div><div class="lk"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a><a href="https://www.deezer.com/search/${q}" target="_blank" rel="noopener">Deezer</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a></div></div>`}).join('');
+let AC=null,amb=null;
+function noise(kind){const n=AC.sampleRate*3,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0,p=[0,0,0];for(let i=0;i<n;i++){const w=Math.random()*2-1;if(kind==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else if(kind==='pink'){p[0]=.99*p[0]+w*.06;p[1]=.96*p[1]+w*.2;p[2]=.57*p[2]+w*1.05;d[i]=(p[0]+p[1]+p[2]+w*.18)*.2}else d[i]=w}const s=AC.createBufferSource();s.buffer=b;s.loop=true;return s}
+function chain(src,...ns){let a=src;for(const n of ns){a.connect(n);a=n}return a}
+function filt(type,f,q=.7){const x=AC.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x}
+function gain(v){const g=AC.createGain();g.gain.value=v;return g}
+function burst(out,dur,f,v,type='bandpass'){const s=noise('white'),g=gain(0),t=AC.currentTime;chain(s,filt(type,f,1.5),g,out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.start(t);s.stop(t+dur+.05)}
+function chirp(out){const t=AC.currentTime,o=AC.createOscillator(),g=gain(0),f=2200+Math.random()*1800;o.type='sine';chain(o,g,out);for(let k=0;k<3;k++){const s=t+k*.14;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.4,s+.08);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.linearRampToValueAtTime(0,s+.1)}o.start(t);o.stop(t+.5)}
+function stopAmb(){if(!amb)return;amb.srcs.forEach(s=>{try{s.stop()}catch(e){}});clearTimeout(amb.tm);amb.out.disconnect();amb=null}
+function playAmb(k){stopAmb();S.amb=k;save();document.querySelectorAll('#ambBtns [data-amb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.amb===k));$('openMusic').classList.toggle('on',!!k);$('openMusic').setAttribute('aria-label',k?'Musique, ambiance en cours':'Musique');if(!k)return;
+ try{AC??=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return}
+ const out=gain(+$('ambVol').value);out.connect(AC.destination);const srcs=[];amb={out,srcs,tm:null};
+ const add=(s,...ns)=>{chain(s,...ns,out);s.start();srcs.push(s)};
+ if(k==='feu'){add(noise('brown'),filt('lowpass',380),gain(.9));const tick=()=>{if(!amb)return;burst(out,.02+Math.random()*.05,1800+Math.random()*2500,.25+Math.random()*.4,'highpass');amb.tm=setTimeout(tick,40+Math.random()*320)};tick()}
+ if(k==='pluie'){add(noise('white'),filt('highpass',500),filt('lowpass',5500),gain(.18));add(noise('brown'),filt('lowpass',300),gain(.35));const tick=()=>{if(!amb)return;burst(out,.03,3000+Math.random()*3000,.08);amb.tm=setTimeout(tick,20+Math.random()*90)};tick()}
+ if(k==='foret'){const g=gain(.35),l=AC.createOscillator(),lg=gain(.25);l.frequency.value=.08;l.connect(lg);lg.connect(g.gain);l.start();srcs.push(l);add(noise('pink'),filt('bandpass',700,.4),g);const tick=()=>{if(!amb)return;if(Math.random()<.7)chirp(out);amb.tm=setTimeout(tick,1800+Math.random()*4500)};tick()}
+}
+$('ambBtns').addEventListener('click',e=>{const b=e.target.closest('[data-amb]');if(b)playAmb(b.dataset.amb)});
+$('ambVol').addEventListener('input',e=>{if(amb)amb.out.gain.value=+e.target.value});
+$('openMusic').addEventListener('click',()=>{$('music').hidden=false;$('muClose').focus()});
+$('muClose').addEventListener('click',()=>{$('music').hidden=true;$('openMusic').focus()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('breathe').hidden)closeSos();if(!$('music').hidden){$('music').hidden=true}});
+
+/* ---------- lune et carte du jour ---------- */
+{
+ const p=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1+1)%1,ill=Math.round((1-Math.cos(2*Math.PI*p))/2*100);
+ const nm=p<.03||p>.97?'Nouvelle lune':p<.22?'Premier croissant':p<.28?'Premier quartier':p<.47?'Lune gibbeuse croissante':p<.53?'Pleine lune':p<.72?'Lune gibbeuse décroissante':p<.78?'Dernier quartier':'Dernier croissant';
+ const r=40,k=Math.cos(2*Math.PI*p),rx=Math.abs(k*r),wax=p<.5;
+ const d=`M50 ${50-r}A${r} ${r} 0 0 ${wax?1:0} 50 ${50+r}A${rx} ${r} 0 0 ${wax?(k>0?0:1):(k>0?1:0)} 50 ${50-r}Z`;
+ const adv=p<.47?'Lune croissante : le moment de semer, commencer, appeler à toi.':p<.53?'Pleine lune : célébrer ce qui a grandi, remercier.':'Lune décroissante : le moment de trier, lâcher, se reposer.';
+ $('moon').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="#2a3d33"/>${ill>1?`<path d="${d}" fill="#f4ecdc"/>`:''}<circle cx="50" cy="50" r="${r}" fill="none" stroke="#f4ecdc" stroke-opacity=".3"/></svg><div><b>${nm}</b><span class="small">${ill} % éclairée</span><span class="small">${adv}</span></div>`;
+ const OR=[['Le chêne','Ce qui grandit lentement grandit solidement.','Ramasser un gland avec Nino.'],['La fougère','Tu as le droit de te déplier à ton rythme.','Dessiner une fougère, même maladroite.'],['Le hérisson','Se protéger n\'empêche pas d\'être doux.','Un vrai moment de repos, 15 minutes, sans rien faire.'],['La source','Ce dont tu as besoin coule déjà en toi.','Boire un grand verre d\'eau en le savourant.'],['Le renard','Ta malice est une force.','Inventer une histoire au coucher pour Lou.'],['Le sureau','Tout ce qui est noir n\'est pas mauvais : les baies mûrissent dans l\'ombre.','Écrire une chose difficile qui t\'a appris quelque chose.'],['Le champignon','Sous la terre, tout est relié.','Envoyer un message à une amie.'],['La graine','Le plus grand commence minuscule.','Faire la toute première étape d\'un projet.'],['Le corbeau','Écoute ce que tu sais déjà.','Cinq minutes de silence, une tasse chaude entre les mains.'],['Le bouleau','Chaque saison est un nouveau départ.','Ranger un seul tiroir.'],['La chouette','La nuit aussi est pleine de sagesse.','Se coucher tôt ce soir.'],['L\'ail des ours','Ta force a du goût.','Cuisiner quelque chose de simple que tu aimes.'],['Le cerf','Tu peux avancer la tête haute.','Une balade de 20 minutes, même sous la pluie.'],['La ronce','Tu peux dire non, et protéger ce qui t\'est cher.','Dire non à une chose qui te pèse.'],['La lune','Tu n\'as pas besoin d\'être pleine tout le temps pour briller.','Regarder le ciel ce soir.'],['Le feu','Ce qui te réchauffe mérite ta place.','Allumer une bougie au dîner.'],['La toile d\'araignée','Maille après maille, on tisse sa vie.','Dix rangs de crochet.'],['Le rouge-gorge','Même en hiver, on peut chanter.','Mettre une chanson de ta playlist et danser avec les enfants.']];
+ const o=OR[(Y*400+doy(cm,today.getDate()))%OR.length];
+ $('oracle').innerHTML=`<span class="date">Carte du jour</span><h3>${o[0]}</h3><p class="msg" style="font-size:24px;margin:0 0 8px">${o[1]}</p><p class="small"><b style="color:var(--sage)">Petit défi</b> · ${o[2]}</p>`;
+ if([12,1,2].includes(cm)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){$('snow').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-(i*1.7)%12}s;animation-duration:${9+(i*7)%9}s;width:${3+(i%4)}px;height:${3+(i%4)}px;opacity:${.3+(i%5)/10}"></i>`).join('')}
+}
 
 /* ---------- bilan de sabbat ---------- */
 const sabDate=(s,y)=>new Date(y,s.m-1,s.d);
