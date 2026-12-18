@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grimoire de la roue</title>
-<meta name="claude:search" content="Un grimoire personnel en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens avec rituels, ateliers et activités pour enfants, un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec respiration guidée. Il sert aussi d'organiseur familial : budget mensuel par enveloppes, planning de la semaine avec routines, menus et liste de courses, et frise de projets de vie. Agenda, bullet journal et carnet de sorcière verte en un.">
+<meta name="claude:search" content="Un grimoire personnel en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens avec rituels, ateliers et activités pour enfants, un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec respiration guidée. Il sert aussi d'organiseur familial : budget mensuel par enveloppes, planning de la semaine avec routines, menus avec recettes de saison et liste de courses calculée, et projets personnels avec plans d'action à cocher. Agenda, bullet journal et carnet de sorcière verte en un.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +118,15 @@ h4{margin:14px 0 0;color:var(--sage);font-size:15px}
 .list li.done span{text-decoration:line-through;color:var(--soft)}
 .list li span{flex:1}
 .edit{display:grid;grid-template-columns:minmax(0,1fr) 110px 36px;gap:6px;margin-bottom:6px}
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:24px;align-items:start}
+.pj{border-top:6px solid var(--c)}
+.pjh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#13241b;background:var(--c);border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.nextstep{background:var(--bg);border-radius:12px;padding:10px 14px;margin:10px 0 0;border-left:4px solid var(--c)}
+.pj .list small{color:var(--soft);font-size:13px}.pj .list small.late{color:var(--red)}
+.stepf{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:6px}.stepf button{padding:0}
+@media(max-width:420px){.stepf{grid-template-columns:minmax(0,1fr) 44px}.stepf input[type=date]{grid-column:1/-1;grid-row:2}}
+.prop{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px}.prop ol{margin:8px 0 12px;padding-left:20px}.prop li{margin-bottom:4px}
 .life{display:grid;gap:10px}
 .lrow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;background:var(--bg3);border-radius:16px;padding:16px}
 @media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr)}}
@@ -305,17 +314,39 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
  </div>
 </section>
 
-<section role="tabpanel" id="p-vie" hidden>
- <h2>Ma vie devant moi</h2>
- <p>Ta vie année après année, avec l'âge que vous aurez, toi et tes enfants. Écris ce que tu veux vivre à chaque étape.</p>
- <div class="row" style="margin-bottom:18px">
-  <div><label for="vB">Mon année de naissance</label><input type="number" id="vB" placeholder="1992" min="1940" max="2010"></div>
-  <div><label for="vK1">Prénom de mon aîné·e (5 ans)</label><input id="vK1" placeholder="Aîné·e"></div>
-  <div><label for="vK2">Prénom de mon ou ma petit·e (3 ans)</label><input id="vK2" placeholder="Petit·e"></div>
+<section role="tabpanel" id="p-projets" hidden>
+ <h2>Mes projets</h2>
+ <p>Les projets que tu veux mener, chacun avec son plan d'action en petites étapes. Coche-les une à une et envoie-les dans ta semaine.</p>
+ <div class="two w">
+  <form id="pjF" class="card">
+   <h3>Nouveau projet</h3>
+   <div class="row">
+    <div style="flex-basis:100%"><label for="pjT">Mon projet</label><input id="pjT" required placeholder="Vendre mes créations au marché de Noël"></div>
+    <div><label for="pjC">Thème</label><select id="pjC"></select></div>
+    <div><label for="pjD">Pour quand ?</label><input type="date" id="pjD"></div>
+    <div style="flex-basis:100%"><label for="pjW">Pourquoi ça compte pour moi</label><input id="pjW" placeholder="Pour vivre un peu de ce que je fabrique"></div>
+    <div style="flex:0 0 auto"><button>Créer le projet</button></div>
+   </div>
+  </form>
+  <div>
+   <h3>Des idées pour commencer</h3>
+   <p class="small">Touche une idée : le projet est créé avec un plan d'action proposé, que tu peux modifier.</p>
+   <div class="ideas" id="pjIdeas"></div>
+  </div>
  </div>
- <div class="life" id="life"></div>
- <h3 style="margin-top:26px">Lettre à moi dans 10 ans</h3>
- <textarea id="letter" placeholder="Chère moi de dans dix ans…"></textarea>
+ <div class="pjs" id="pjs"></div>
+ <p class="small" id="pjEmpty">Ton premier projet s'affichera ici.</p>
+ <details>
+  <summary>Mes repères : âges et lettre à moi-même</summary>
+  <div class="row" style="margin:12px 0">
+   <div><label for="vB">Mon année de naissance</label><input type="number" id="vB" placeholder="1992" min="1940" max="2010"></div>
+   <div><label for="vK1">Prénom de mon aîné·e (5 ans)</label><input id="vK1" placeholder="Aîné·e"></div>
+   <div><label for="vK2">Prénom de mon ou ma petit·e (3 ans)</label><input id="vK2" placeholder="Petit·e"></div>
+  </div>
+  <p class="small">Chaque projet affiche l'âge que vous aurez à son échéance.</p>
+  <h3 style="margin-top:16px">Lettre à moi dans 10 ans</h3>
+  <textarea id="letter" placeholder="Chère moi de dans dix ans…"></textarea>
+ </details>
 </section>
 
 <p id="sync">Tes notes sont gardées sur cet appareil.</p>
@@ -373,17 +404,19 @@ const TR=[[6,'Une pelote de belle laine'],[9,'Un tube d’aquarelle extra-fine']
 const KEY='grimoire-roue-v1';
 let S={quit:{d:'',n:10,p:12.5,c:20},wins:0,logs:[],life:{b:'',k1:'',k2:'',w:{}},letter:'',ints:{},at:0,
  bud:{ex:true,inc:[{id:'i1',l:'Salaire',a:1600},{id:'i2',l:'Aides (CAF)',a:300}],fix:[{id:'f1',l:'Loyer',a:650},{id:'f2',l:'Énergie',a:90},{id:'f3',l:'Téléphone et box',a:40},{id:'f4',l:'Assurances',a:45}],env:[{id:'e1',l:'Courses',a:420},{id:'e2',l:'Enfants',a:120},{id:'e3',l:'Loisirs créatifs',a:40},{id:'e4',l:'Sorties et nature',a:60},{id:'e5',l:'Imprévus',a:80}]},
- sp:{},tasks:{},rout:[],rdone:{},menus:{},co:[]};
+ projects:null,sp:{},tasks:{},rout:[],rdone:{},menus:{},co:[]};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S=Object.assign(S,r)}catch(e){}
+const migrate=()=>{if(Array.isArray(S.projects))return;S.projects=[];for(const[y,arr]of Object.entries(S.life?.w||{}))for(const x of arr||[])S.projects.push({id:uid(),t:x.t,c:x.c==='Rêve fou'?'Moi':x.c,d:y+'-12-31',w:'',steps:[],at:TODAY})};
+migrate();
 let dbDoc=null,saveT=null;
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).then(()=>$('sync').textContent="Tes notes sont gardées dans ton grimoire, sur tous tes appareils.").catch(()=>{})},700)};
 
 /* ---------- tabs ---------- */
-const TABS=[['accueil',"Aujourd'hui"],['roue','La roue'],['cueillette','Cueillette'],['souffle','Souffle libre'],['budget','Budget'],['semaine','Semaine'],['menus','Menus'],['vie','Ma vie']];
+const TABS=[['accueil',"Aujourd'hui"],['roue','La roue'],['cueillette','Cueillette'],['souffle','Souffle libre'],['budget','Budget'],['semaine','Semaine'],['menus','Menus'],['projets','Mes projets']];
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="p-${k}" data-k="${k}">${n}</button>`).join('');
 const R={};
-function show(k){if(!TABS.some(t=>t[0]===k))k='accueil';
+function show(k){if(k==='vie')k='projets';if(!TABS.some(t=>t[0]===k))k='accueil';
  for(const[t]of TABS){$('p-'+t).hidden=t!==k;$('t-'+t).setAttribute('aria-selected',t===k)}
  $('t-'+k).scrollIntoView({block:'nearest',inline:'nearest'});document.querySelector('main').scrollTop=0;R[k]?.()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){if(location.hash!=='#'+b.dataset.k)location.hash=b.dataset.k;else show(b.dataset.k)}});
@@ -605,23 +638,71 @@ $('co').addEventListener('click',e=>{const b=e.target.closest('[data-cod]');if(b
 $('coClr').onclick=()=>{S.co=S.co.filter(c=>!c.done);courses();save()};
 R.menus=menus;
 
-/* ---------- vie ---------- */
-const HZ=[0,1,2,3,5,7,10,13,15,20,25,30,40];
-const CATS=[['Maison','#9cc5a1'],['Créations','#f3c969'],['Nature','#b9e0a5'],['Famille','#ff8fa3'],['Argent','#8fc7ff'],['Voyages','#7fd6c8'],['Souffle','#ff6b57'],['Rêve fou','#c9a7f0']];
-const kidNote=a=>a===6?'entre au CP':a===11?'entre au collège':a===15?'entre au lycée':a===18?'devient majeur·e':'';
-function life(){const L=S.life,k1=L.k1||'Aîné·e',k2=L.k2||'Petit·e',b=+L.b;
- $('life').innerHTML=HZ.map(o=>{const y=Y+o,a1=5+o,a2=3+o,w=L.w[y]||[];
-  const notes=[[k1,a1],[k2,a2]].map(([n,a])=>kidNote(a)?`${esc(n)} ${kidNote(a)}`:'').filter(Boolean).join(' · ');
-  return`<div class="lrow"><div><div class="yr">${y}</div><div class="small">${o===0?'cette année':o===1?'dans 1 an':'dans '+o+' ans'}</div></div><div>
-  <div class="ages">${b>1900?`<span>Toi : ${y-b} ans</span>`:''}<span>${esc(k1)} : ${a1} ans</span><span>${esc(k2)} : ${a2} ans</span></div>
-  ${notes?`<p class="small">${notes}</p>`:''}
-  <div class="chips">${w.map((x,i)=>`<span class="chip" style="--c:${(CATS.find(c=>c[0]===x.c)||CATS[0])[1]}"><em>${esc(x.c)}</em>${esc(x.t)}<button class="x" data-y="${y}" data-i="${i}" aria-label="Retirer">×</button></span>`).join('')}</div>
-  <form class="add" data-y="${y}"><input id="w${y}" placeholder="${o===0?'Arrêter de fumer pour de bon':o===1?'Mettre 50 € de côté chaque mois':o===3?'Un atelier de crochet à la maison':o===10?'Partir cueillir en Écosse avec les enfants':'Ce que je veux vivre…'}" aria-label="Souhait pour ${y}"><select id="c${y}" aria-label="Thème">${CATS.map(c=>`<option>${c[0]}</option>`).join('')}</select><button>Ajouter</button></form></div></div>`}).join('')}
-$('life').addEventListener('submit',e=>{e.preventDefault();const y=e.target.dataset.y,t=$('w'+y).value.trim();if(!t)return;(S.life.w[y]??=[]).push({t,c:$('c'+y).value});life();save();$('w'+y)?.focus()});
-$('life').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){S.life.w[b.dataset.y].splice(+b.dataset.i,1);life();save()}});
-for(const[i,k]of[['vB','b'],['vK1','k1'],['vK2','k2']])$(i).addEventListener('input',e=>{S.life[k]=e.target.value;life();save()});
+/* ---------- projets ---------- */
+const CATS=[['Souffle','#ff6b57'],['Argent','#8fc7ff'],['Créations','#f3c969'],['Nature','#b9e0a5'],['Famille','#ff8fa3'],['Maison','#9cc5a1'],['Voyages','#7fd6c8'],['Moi','#c9a7f0']];
+const catC=c=>(CATS.find(x=>x[0]===c)||CATS[7])[1];
+$('pjC').innerHTML='<option value="">Je laisse deviner</option>'+CATS.map(c=>`<option>${c[0]}</option>`).join('');
+/* plans proposés : [mots-clés, étapes [texte, semaines après aujourd'hui]] */
+const PLANS=[
+ [/fum|tabac|cigarette|clope/i,[["Choisir ma date d'arrêt et l'écrire dans Souffle libre",0],["Appeler le 39 89 (Tabac Info Service) ou prendre rendez-vous avec un médecin ou une sage-femme pour des substituts",0],["Repérer mes 3 moments où j'ai le plus envie, et prévoir quoi faire à la place (crochet, respiration, marche)",1],["Retirer briquets, cendriers et paquets de la maison",1],["Préparer une boîte anti-envie : crochet, réglisse, carnet d'aquarelle",1],["Dire à mes proches la date pour qu'ils m'encouragent",1],["Célébrer la première semaine avec une pelote de laine du trésor",2],["Faire le point au bout d'un mois : ce qui aide, ce qui coince",5]]],
+ [/argent|économ|epargn|épargn|budget|dette|sous/i,[["Noter toutes mes dépenses pendant un mois dans Budget",0],["Repérer les 3 enveloppes où je dépense le plus",4],["Ouvrir un livret d'épargne séparé",4],["Programmer un virement automatique le jour de paie, même 20 €",5],["Faire le menu de la semaine et les courses chez le moins cher",1],["Vérifier mes droits (CAF, aides locales) sur mesdroitssociaux.gouv.fr",2],["Faire le point sur l'épargne tous les trois mois",13]]],
+ [/vend|boutique|marché|marche|créa|crea|etsy|crochet|aquarelle|atelier/i,[["Choisir 3 créations phares que j'aime fabriquer",0],["Calculer le prix : matériel + temps + marge",1],["Fabriquer un petit stock de 10 pièces",4],["Prendre de belles photos à la lumière du jour",4],["Ouvrir une page Instagram ou une boutique en ligne",5],["Me renseigner sur le statut de micro-entrepreneur",3],["Réserver un stand dans un marché de créateurs",6],["Faire le bilan du premier marché : ce qui s'est vendu",10]]],
+ [/champi|myco|cueill|plante|botan|herbor/i,[["Acheter un bon guide de terrain (environ 25 € dans le trésor)",1],["Rejoindre une association de mycologie ou de botanique près de chez moi",2],["Participer à une sortie guidée",4],["Apprendre 5 espèces faciles et leurs sosies toxiques",6],["Tenir le carnet de cueillette à chaque sortie",0],["Peindre à l'aquarelle chaque espèce apprise",3]]],
+ [/voyage|partir|vacance|week|séjour|sejour/i,[["Choisir la destination et la période avec les enfants",0],["Fixer le budget et créer une enveloppe « Voyage »",1],["Mettre de côté chaque mois jusqu'au départ",4],["Réserver le transport et le logement",6],["Préparer une liste de bagages avec les enfants",10],["Imaginer un carnet de voyage à l'aquarelle",10]]],
+ [/maison|aménag|amenag|déménag|demenag|rangement|coin|chambre|jardin|potager/i,[["Dessiner le plan de ce que je veux",0],["Faire le tri : garder, donner, vendre",1],["Lister ce qu'il faut acheter et chiner",2],["Fixer un budget et une enveloppe",2],["Bloquer deux demi-journées dans la semaine pour avancer",3],["Inaugurer l'espace avec une petite fête",6]]],
+ [/fête|fete|yule|samhain|beltane|sabbat|anniv/i,[["Choisir la date et les invités",0],["Imaginer le rituel et une activité pour les enfants (onglet La roue)",0],["Fabriquer la déco en papier mâché",1],["Prévoir le menu et la liste de courses (onglet Semaine)",1],["Envoyer les invitations",1],["Écrire les intentions de chacun le jour J",2]]],
+ [/permis|formation|apprendre|diplôme|diplome|métier|metier|reconversion|cours/i,[["Écrire ce que je veux apprendre et pourquoi",0],["Me renseigner sur les financements (CPF sur moncompteformation.gouv.fr, Pôle emploi, région)",1],["Comparer 3 organismes ou méthodes",2],["M'inscrire et caler les horaires avec la garde des enfants",4],["Bloquer des créneaux fixes dans la semaine",4],["Faire le point au bout d'un mois",8]]]
+];
+const GEN=[["Écrire en une phrase à quoi ressemble « réussi »",0],["Lister tout ce qu'il faudra faire, sans trier",0],["Choisir la toute première petite action, faisable en 15 minutes",0],["Bloquer un créneau régulier dans ma semaine",1],["En parler à une personne de confiance qui m'encourage",1],["Faire le point dans un mois et ajuster le plan",4]];
+const IDEAS_P=[['Arrêter de fumer pour de bon','Souffle',8],['Mettre de l\'argent de côté chaque mois','Argent',26],['Vendre mes créations','Créations',16],['Devenir incollable en champignons','Nature',52],['Partir en voyage avec les enfants','Voyages',40],['Aménager mon coin atelier','Maison',8],['Organiser une vraie fête de Beltane','Famille',19]];
+const PCAT=['Souffle','Argent','Créations','Nature','Voyages','Maison','Famille','Moi'];
+const guessCat=t=>{const i=PLANS.findIndex(p=>p[0].test(t));return i<0?'Moi':PCAT[i]};
+const planFor=t=>(PLANS.find(p=>p[0].test(t))||[0,GEN])[1];
+const mkSteps=pl=>pl.map(([t,w])=>({id:uid(),t,d:iso(addD(today,w*7)),done:false}));
+let sampleFn=null;const props={};
+(async()=>{try{const s=await window.claude?.use?.('sample');if(s){sampleFn=s;if(!$('p-projets').hidden)projets()}}catch(e){}})();
+function addProject(t,c,d,w,steps){S.projects.unshift({id:uid(),t,c,d,w,steps:steps||[],at:TODAY});save();projets()}
+const ageAt=d=>{const y=parse(d).getFullYear(),L=S.life,o=y-Y,b=+L.b;return[b>1900?`toi ${y-b} ans`:'',`${esc(L.k1||'Aîné·e')} ${5+o} ans`,`${esc(L.k2||'Petit·e')} ${3+o} ans`].filter(Boolean).join(' · ')};
+function projets(){
+ $('pjIdeas').innerHTML=IDEAS_P.filter(i=>!S.projects.some(p=>p.t===i[0])).map(i=>`<button type="button" data-idea="${esc(i[0])}">${esc(i[0])}</button>`).join('');
+ const P=S.projects;$('pjEmpty').style.display=P.length?'none':'';
+ $('pjs').innerHTML=P.map(p=>{const n=p.steps.length,dn=p.steps.filter(s=>s.done).length,nx=p.steps.find(s=>!s.done),late=p.d&&p.d<TODAY&&dn<n;
+  const pr=props[p.id];
+  return`<article class="card pj" style="--c:${catC(p.c)}" data-p="${esc(p.id)}">
+  <div class="pjh"><div><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3>${p.w?`<p class="hand" style="font-size:22px;margin:0">${esc(p.w)}</p>`:''}</div><button class="x" data-act="delp" aria-label="Supprimer le projet">×</button></div>
+  <div class="small">${p.d?`Pour le ${esc(parse(p.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))}${late?' · <b style="color:var(--red)">échéance passée</b>':''} · ${ageAt(p.d)}`:'Sans échéance'}</div>
+  <div class="lr" style="margin-top:10px"><span class="small">${n?`${dn} étape${dn>1?'s':''} sur ${n}`:'Pas encore de plan'}</span><b style="color:var(--gold)">${n?Math.round(dn/n*100)+' %':''}</b></div>
+  <div class="bar"><i style="width:${n?dn/n*100:0}%;background:var(--c)"></i></div>
+  ${nx?`<p class="nextstep"><span class="small">Prochaine étape</span><br>${esc(nx.t)}</p>`:n?'<p class="hand">Projet accompli. Bravo !</p>':''}
+  <ul class="list">${p.steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" ${s.done?'checked':''} data-act="chk" data-s="${esc(s.id)}" aria-label="Fait"><span>${esc(s.t)}${s.d?`<br><small class="${!s.done&&s.d<TODAY?'late':''}">${esc(parse(s.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</small>`:''}</span><button class="x" data-act="wk" data-s="${esc(s.id)}" title="Mettre aujourd'hui dans ma semaine" aria-label="Mettre dans ma semaine">↦</button><button class="x" data-act="dels" data-s="${esc(s.id)}" aria-label="Retirer l'étape">×</button></li>`).join('')}</ul>
+  <form class="stepf" data-p="${esc(p.id)}"><input id="st_${esc(p.id)}" placeholder="Ajouter une étape…" aria-label="Nouvelle étape"><input type="date" id="sd_${esc(p.id)}" aria-label="Date de l'étape"><button aria-label="Ajouter l'étape">+</button></form>
+  ${pr?`<div class="prop"><b>Plan proposé${pr.ai?' par Claude':''}</b>${pr.loading?'<p class="small">Claude réfléchit à ton plan…</p>':pr.err?`<p class="small">${esc(pr.err)}</p>`:`<ol>${pr.steps.map(s=>`<li>${esc(s[0])} <span class="small">· ${s[1]?'dans '+s[1]+' sem.':'cette semaine'}</span></li>`).join('')}</ol><div class="row"><button type="button" data-act="keep">Ajouter ces étapes</button><button type="button" class="ghost" data-act="cancel">Non merci</button></div>`}</div>`:
+  `<div class="row" style="margin-top:10px"><button type="button" class="ghost" data-act="plan">${n?'Proposer d\'autres étapes':'Proposer un plan d\'action'}</button>${sampleFn?`<button type="button" class="ghost" data-act="ai">Demander un plan à Claude</button>`:''}</div>`}
+  </article>`}).join('');
+}
+$('pjF').addEventListener('submit',e=>{e.preventDefault();const t=$('pjT').value.trim();if(!t)return;addProject(t,$('pjC').value||guessCat(t),$('pjD').value,$('pjW').value.trim());
+ const id=S.projects[0].id;props[id]={steps:planFor(t)};$('pjT').value='';$('pjW').value='';$('pjD').value='';projets()});
+$('pjIdeas').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const i=IDEAS_P.find(x=>x[0]===b.dataset.idea);addProject(i[0],i[1],iso(addD(today,i[2]*7)),'',mkSteps(planFor(i[0])))});
+async function askClaude(p){
+ props[p.id]={loading:1,ai:1};projets();
+ const prompt=`Tu aides une maman de deux enfants (3 et 5 ans) à mener un projet personnel. Elle aime la cueillette sauvage, l'aquarelle, le crochet, le papier mâché et les fêtes de la roue de l'année ; son budget est serré. Projet : « ${p.t} ». Thème : ${p.c}. ${p.w?'Pourquoi : '+p.w+'. ':''}${p.d?'Échéance : '+p.d+' (nous sommes le '+TODAY+'). ':''}${p.steps.length?'Étapes déjà prévues : '+p.steps.map(s=>s.t).join(' ; ')+'. Propose des étapes complémentaires. ':''}Propose un plan d'action de 5 à 8 étapes concrètes, courtes (moins de 120 caractères), faisables avec des enfants à la maison, en français, en tutoyant. Pour chaque étape, indique dans combien de semaines la faire (0 = cette semaine), en restant avant l'échéance. Réponds uniquement en JSON : {"steps":[{"t":"texte","w":0}]}`;
+ try{const r=await sampleFn.json(prompt,{modelTier:'default'});const st=(r?.steps||[]).filter(s=>s&&typeof s.t==='string').slice(0,10).map(s=>[s.t.slice(0,200),Math.max(0,Math.min(520,Math.round(+s.w||0)))]);
+  props[p.id]=st.length?{steps:st,ai:1}:{err:"Claude n'a pas pu proposer de plan. Essaie le plan proposé."}}
+ catch(e){props[p.id]={err:e?.code==='rate_limited'?'Claude est très sollicité, réessaie dans un moment.':"Claude n'est pas disponible ici. Utilise le plan proposé."};if(e?.code==='not_granted')sampleFn=null}
+ projets()}
+$('pjs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.dataset.act==='chk')return;const card=b.closest('[data-p]'),p=S.projects.find(x=>x.id===card.dataset.p);if(!p)return;const a=b.dataset.act,s=p.steps.find(x=>x.id===b.dataset.s);
+ if(a==='delp'){if(card.dataset.confirm){S.projects=S.projects.filter(x=>x!==p);save();projets()}else{card.dataset.confirm=1;b.textContent='Supprimer ?';b.style.width='auto';setTimeout(()=>{if(card.isConnected){delete card.dataset.confirm;b.textContent='×';b.style.width=''}},3000)}return}
+ if(a==='plan'){props[p.id]={steps:planFor(p.t).filter(([t])=>!p.steps.some(s=>s.t===t))};if(!props[p.id].steps.length)props[p.id]={steps:GEN.filter(([t])=>!p.steps.some(s=>s.t===t))};projets()}
+ if(a==='ai')askClaude(p);
+ if(a==='keep'){p.steps.push(...mkSteps(props[p.id].steps));delete props[p.id];save();projets()}
+ if(a==='cancel'){delete props[p.id];projets()}
+ if(a==='dels'){p.steps=p.steps.filter(x=>x!==s);save();projets()}
+ if(a==='wk'&&s){const k=iso(monday(today));(S.tasks[k]??=[]).push({id:uid(),day:(today.getDay()+6)%7,t:s.t,who:'Moi',done:false});save();b.textContent='✓';b.title='Ajouté à aujourd\'hui dans Semaine'}});
+$('pjs').addEventListener('change',e=>{if(e.target.dataset.act!=='chk')return;const p=S.projects.find(x=>x.id===e.target.closest('[data-p]').dataset.p),s=p?.steps.find(x=>x.id===e.target.dataset.s);if(s){s.done=e.target.checked;save();projets()}});
+$('pjs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.p,p=S.projects.find(x=>x.id===id),t=$('st_'+id).value.trim();if(!p||!t)return;p.steps.push({id:uid(),t,d:$('sd_'+id).value,done:false});save();projets();$('st_'+id)?.focus()});
+for(const[i,k]of[['vB','b'],['vK1','k1'],['vK2','k2']])$(i).addEventListener('input',e=>{S.life[k]=e.target.value;save()});
 $('letter').addEventListener('input',e=>{S.letter=e.target.value;save()});
-R.vie=life;
+R.projets=projets;
 
 /* ---------- accueil ---------- */
 function home(){
@@ -635,6 +716,7 @@ function home(){
   ['menus','Ce soir on mange',`<b class="k" style="font-size:24px">${esc(M[di+'s']||'À décider')}</b>${M[di+'m']?`<span class="small">Ce midi : ${esc(M[di+'m'])}</span>`:'<span class="small">Prépare tes menus de la semaine.</span>'}`],
   ['souffle','Souffle libre',q.ok?`<b class="k">${Math.floor(q.hrs/24)} jours</b><span class="small">${eur(q.money)} gardés pour toi</span>`:`<b class="k">Jour 1</b><span class="small">Note ta dernière cigarette pour commencer le compte.</span>`],
   ['budget',`Budget de ${MOL[cm-1]}`,`<b class="k" style="${rest<0?'color:var(--red)':''}">${eur(rest)}</b><span class="small">pour finir le mois</span>`],
+  ['projets','Prochaine étape',(()=>{const p=(S.projects||[]).map(p=>({p,s:p.steps.filter(s=>!s.done).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'))[0]})).filter(x=>x.s).sort((a,b)=>(a.s.d||'9').localeCompare(b.s.d||'9'))[0];return p?`<b class="k" style="font-size:20px">${esc(p.s.t)}</b><span class="small">${esc(p.p.t)}</span>`:`<b class="k" style="font-size:22px">Un rêve à lancer ?</b><span class="small">Crée ton premier projet et son plan d'action.</span>`})()],
   ['cueillette','À cueillir ce mois-ci',`<b class="k" style="font-size:20px">${esc(pl.slice(0,3).join(', ')||'La forêt se repose')}</b>`]
  ].map(([t,h,c])=>`<button class="card" data-go="${t}"><span class="date">${h}</span>${c}</button>`).join('');
 }
@@ -652,7 +734,7 @@ bindAll();show(location.hash.slice(1));
  const id=await user.id();if(!id)return;
  dbDoc=db.doc('data/users/'+id+'/grimoire');
  const snap=await dbDoc.get();
- if(snap.exists){const r=snap.data();if((r.at||0)>(S.at||0)){S=Object.assign(S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))bindAll()}else if((S.at||0)>(r.at||0))save()}
+ if(snap.exists){const r=snap.data();if((r.at||0)>(S.at||0)){S=Object.assign(S,JSON.parse(JSON.stringify(r)));migrate();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))bindAll()}else if((S.at||0)>(r.at||0))save()}
  else if(S.at&&!snap.metadata?.fromCache)save();
  $('sync').textContent="Tes notes sont gardées dans ton grimoire, sur tous tes appareils.";
 }catch(e){}})();
