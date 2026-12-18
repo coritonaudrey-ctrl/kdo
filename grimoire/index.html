@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on suit les sabbats, on choisit des potions et des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on suit les sabbats, on choisit des potions et des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#24122b;--deep:#170b1c;--ink:#f4ecdf;--mut:#cdb9c9;--card:#321a3b;--line:#523460;--moss:#3f5c3b;--leaf:#9fd18a;--ember:#ff8a5c;--moon:#f7f0d6;--hiv:#8f7fd0;--pri:#9fd18a;--ete:#f2cf5b;--aut:#ff8a5c}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
 a{color:inherit}
@@ -31,6 +31,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .note{color:var(--mut);font-size:14px;margin:16px 0 0}
 
+/* onglets */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#0f0713;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font-weight:700;font-size:15.5px;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:var(--mut)}
+.tabs button:hover{color:var(--ink);background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--ember);color:#2a0f18}
+.panel[hidden]{display:none}
+.panel{min-height:calc(100vh - 61px)}
 /* hero */
 header{background:var(--deep)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -107,7 +115,7 @@ header{background:var(--deep)}
 .slot p strong{color:var(--ink);display:block;font-size:16.5px}
 
 /* sabbats */
-#sabbats-s{background:var(--bg)}
+#sabbats{background:var(--bg)}
 .sab{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sab li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card)}
 .sab li b{font:400 18px "Uncial Antiqua",serif}
@@ -188,7 +196,9 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 </head>
 <body>
 
-<header class="band">
+<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
+
+<header class="band panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
  <div class="in hero">
   <div>
    <h1>Mon grimoire</h1>
@@ -198,7 +208,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
     <li><b id="f-sea">…</b><span id="f-sea-t">Saison intérieure</span><small id="f-sea-s">&nbsp;</small></li>
     <li><b id="f-sab">…</b><span id="f-sab-t">Prochain sabbat</span><small id="f-sab-s">&nbsp;</small></li>
    </ul>
-   <nav class="jump" aria-label="Sections"><a href="#cycle">Lune et cycle</a><a href="#oracle">Oracle du jour</a><a href="#rituels">Rituels</a><a href="#potions">Potions</a><a href="#carnet">Carnet de sorts</a></nav>
+   <nav class="jump" aria-label="Aller à"><a href="#cycle">Ma saison</a><a href="#oracle">Carte du jour</a><a href="#rituels">Un rituel pour ce soir</a></nav>
   </div>
   <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
    <title id="scene-t">Un chaudron fumant entre deux bougies, sous la lune du jour</title>
@@ -245,7 +255,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  </div>
 </header>
 
-<section class="band" id="cycle">
+<section class="band panel" id="cycle" role="tabpanel" aria-labelledby="t-cycle">
  <div class="in">
   <h2>La lune et mon cycle</h2>
   <p class="lead">Le mois lunaire dure 29 jours et demi, un cycle menstruel autour de 28. Depuis toujours, on les lit ensemble : la nouvelle lune comme les règles, la pleine lune comme l'ovulation. Chaque phase devient une saison intérieure.</p>
@@ -274,7 +284,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  </div>
 </section>
 
-<section class="band" id="oracle">
+<section class="band panel" id="oracle" role="tabpanel" aria-labelledby="t-oracle">
  <div class="in">
   <h2>L'oracle des 28 lunes</h2>
   <p class="lead">Un oracle de 28 cartes, une pour chaque jour du cycle, réparties dans les quatre saisons. Chaque jour, une carte te choisit et reste la même jusqu'à minuit. Pas de carte à l'envers ni de mauvais présage : chaque carte porte un message et une question.</p>
@@ -286,7 +296,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  </div>
 </section>
 
-<section class="band" id="rituels">
+<section class="band panel" id="rituels" role="tabpanel" aria-labelledby="t-rituels">
  <div class="in">
   <h2>Rituels de l'âme</h2>
   <p class="lead">Freud décrit la psyché en trois instances qui se disputent la place : le Ça qui désire, le Surmoi qui juge, et le Moi qui négocie entre les deux et la réalité. Ces rituels donnent la parole à chacune. Touche une couche du dessin pour choisir.</p>
@@ -302,11 +312,11 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
      <text x="210" y="166" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="24" fill="#170b1c">Moi</text>
     </g>
     <path d="M10 204 H410" stroke="#dfe9d6" stroke-width="2" stroke-dasharray="6 6"/>
-    <text x="406" y="198" text-anchor="end" font-family="Alegreya Sans, sans-serif" font-size="13" fill="#dfe9d6">conscient</text>
-    <text x="406" y="222" text-anchor="end" font-family="Alegreya Sans, sans-serif" font-size="13" fill="#dfe9d6">inconscient</text>
+    <text x="12" y="196" font-family="Alegreya Sans, sans-serif" font-size="14" fill="#dfe9d6">conscient</text>
     <g class="lay" data-k="ca" tabindex="0" role="button" aria-label="Le Ça">
      <path d="M70 202 H350 C392 262 360 350 210 362 C60 350 28 262 70 202 Z" fill="#ff8a5c" stroke="#170b1c" stroke-width="2"/>
      <text x="210" y="292" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="30" fill="#170b1c">Ça</text>
+     <text x="210" y="322" text-anchor="middle" font-family="Alegreya Sans, sans-serif" font-size="15" font-weight="700" fill="#170b1c">inconscient</text>
     </g>
    </svg>
    <div class="inst" id="inst"></div>
@@ -317,16 +327,16 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  </div>
 </section>
 
-<section class="band" id="sabbats-s">
+<section class="band panel" id="sabbats" role="tabpanel" aria-labelledby="t-sabbats">
  <div class="in">
   <h2>La roue de l'année</h2>
   <p class="lead">Les huit sabbats, du solstice d'hiver à Samhain.</p>
-  <ul class="sab" id="sabbats"></ul>
+  <ul class="sab" id="sab-list"></ul>
   <p class="note">Ostara, Litha, Mabon et Yule suivent les équinoxes et solstices : la date peut bouger d'un jour selon l'année.</p>
  </div>
 </section>
 
-<section class="band" id="potions">
+<section class="band panel" id="potions" role="tabpanel" aria-labelledby="t-potions">
  <div class="in">
   <h2>Potions et breuvages</h2>
   <p class="lead">Des recettes de cuisine pour de vrai, à boire bien chaud ou à partager.</p>
@@ -335,7 +345,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
  </div>
 </section>
 
-<section class="band" id="carnet">
+<section class="band panel" id="carnet" role="tabpanel" aria-labelledby="t-carnet">
  <div class="in">
   <h2>Mon carnet de sorts</h2>
   <p class="lead">Tes rituels, tes rêves, tes cartes et tes notes, rangés avec la lune et la saison du jour où tu les as écrits.</p>
@@ -379,6 +389,24 @@ const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TABK = ['accueil','cycle','oracle','rituels','sabbats','potions','carnet'];
+const show = (k, focus) => {
+ if (!TABK.includes(k)) k = 'accueil';
+ TABK.forEach(x => { const on = x === k; $(x).hidden = !on; const t = $('t-' + x); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+ const t = $('t-' + k); t.scrollIntoView({block:'nearest', inline:'nearest'});
+ if (focus) t.focus();
+ if (location.hash.slice(1) !== k) history.replaceState(null, '', k === 'accueil' ? location.pathname + location.search : '#' + k);
+ scrollTo(0, 0);
+};
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show(b.id.slice(2)); });
+document.querySelector('.tabs').addEventListener('keydown', e => {
+ const i = TABK.indexOf(document.activeElement.id?.slice(2)); if (i < 0) return;
+ const j = e.key === 'ArrowRight' ? (i + 1) % TABK.length : e.key === 'ArrowLeft' ? (i - 1 + TABK.length) % TABK.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABK.length - 1 : -1;
+ if (j >= 0) { e.preventDefault(); show(TABK[j], true); }
+});
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && TABK.includes(a.hash.slice(1))) { e.preventDefault(); show(a.hash.slice(1)); } });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
 /* ---------- lune ---------- */
 const age = t => (((t - REF) / DAY) % SYN + SYN) % SYN;
@@ -500,7 +528,7 @@ const sabs = SAB.map(([n,m,d,t]) => { let dt = new Date(now.getFullYear(), m, d)
 const nextSab = sabs.reduce((a, b) => a.dt <= b.dt ? a : b);
 $('f-sab').textContent = nextSab.n;
 $('f-sab-s').textContent = `${fmt(nextSab.dt,{day:'numeric',month:'long'})}, ${inDays(daysTo(nextSab.dt))}`;
-$('sabbats').innerHTML = sabs.map(s => `<li class="${s === nextSab ? 'nx' : ''}"><b>${s.n}</b><span>${fmt(new Date(2001,s.m,s.d),{day:'numeric',month:'long'})} · ${s.t}</span><em>${daysTo(s.dt) === 0 ? "aujourd'hui" : 'J-' + daysTo(s.dt)}</em></li>`).join('');
+$('sab-list').innerHTML = sabs.map(s => `<li class="${s === nextSab ? 'nx' : ''}"><b>${s.n}</b><span>${fmt(new Date(2001,s.m,s.d),{day:'numeric',month:'long'})} · ${s.t}</span><em>${daysTo(s.dt) === 0 ? "aujourd'hui" : 'J-' + daysTo(s.dt)}</em></li>`).join('');
 
 $('today').textContent = fmt(now, {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(/^./, c => c.toUpperCase());
 $('f-moon').textContent = `${illum} %`;
@@ -651,7 +679,7 @@ const remove = async id => {
 const resetForm = () => { editing = null; $('f').reset(); $('f-h').textContent = 'Nouvelle page'; $('c-save').textContent = 'Inscrire dans le carnet'; $('c-cancel').hidden = true; };
 const prefill = (title, type, int, text) => {
  resetForm(); $('c-title').value = title; $('c-type').value = type; $('c-int').value = int; $('c-text').value = text;
- $('carnet').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+ show('carnet');
  $('c-text').focus({preventScroll:true}); msg('Complète si tu veux, puis inscris.');
 };
 $('f').addEventListener('submit', async ev => {
