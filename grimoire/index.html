@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon grimoire</title>
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. On y tire une carte d'arcane majeur chaque jour ou un tirage en trois cartes, on suit les phases de la lune et la roue de l'année (Yule, Imbolc, Samhain…), on choisit des recettes de potions et de tisanes, des petits rituels par intention, et on tient un carnet de sorts personnel. Façon livre des ombres, tarot et calendrier lunaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#24122b;--deep:#170b1c;--ink:#f4ecdf;--mut:#cdb9c9;--card:#321a3b;--line:#523460;--moss:#3f5c3b;--leaf:#9fd18a;--ember:#ff8a5c;--moon:#f7f0d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 24px;max-width:44em}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border:2px solid var(--ember);background:transparent;color:var(--ember);border-radius:999px}
+.btn:hover,.btn.on{background:var(--ember);color:#2a0f18}
+.btn.solid{background:var(--ember);color:#2a0f18}
+.btn.solid:hover{background:var(--moon)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{font-weight:700;font-size:15px;min-height:44px;padding:6px 16px;border:2px solid var(--line);background:transparent;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#14240f}
+
+/* hero */
+header{background:var(--deep)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px);color:var(--moon)}
+.date{font-size:19px;color:var(--mut);margin:14px 0 22px;text-transform:none}
+.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.facts b{font:400 clamp(24px,3vw,32px)/1.1 "Uncial Antiqua",serif;color:var(--ember);grid-row:span 2}
+.facts span{font-weight:800}
+.facts small{color:var(--mut);font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.jump a{min-height:44px;display:flex;align-items:center;padding:6px 14px;border:2px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.jump a:hover{border-color:var(--ember);color:var(--ember)}
+.scene{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:no-preference){
+ .steam{animation:rise 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+ .steam:nth-of-type(2){animation-delay:-1.7s}.steam:nth-of-type(3){animation-delay:-3.3s}
+ @keyframes rise{0%{opacity:0;transform:translateY(14px) scaleY(.8)}35%{opacity:.75}100%{opacity:0;transform:translateY(-34px) scaleY(1.15)}}
+ .flame{animation:flick 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+ @keyframes flick{0%,100%{transform:scale(1,1)}40%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.94)}}
+ .twinkle{animation:tw 3.4s ease-in-out infinite}
+ @keyframes tw{50%{opacity:.25}}
+}
+
+/* tarot */
+#tarot{background:var(--bg)}
+.draw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.tcard{background:var(--moon);color:#2b1530;border-radius:14px;padding:10px;box-shadow:0 14px 30px #0007}
+.tcard .face{border:2px solid #2b1530;border-radius:8px;padding:12px 10px 14px;display:grid;justify-items:center;gap:6px;aspect-ratio:.6;align-content:space-between}
+.tcard .num{font:400 22px "Uncial Antiqua",serif}
+.tcard svg{width:78%;height:auto;color:#5b2a63}
+.tcard .nm{font:400 clamp(17px,2vw,21px)/1.1 "Uncial Antiqua",serif;text-align:center}
+.tcard.rev svg{transform:rotate(180deg)}
+.meaning h3{font-size:clamp(30px,4vw,44px);color:var(--moon)}
+.pos{display:inline-block;font-weight:800;font-size:14px;background:var(--leaf);color:#14240f;padding:2px 10px;border-radius:999px;margin:10px 0 12px}
+.pos.r{background:var(--ember);color:#2a0f18}
+.meaning p{margin:0 0 12px;max-width:40em}
+.meaning .kw{font-size:clamp(20px,2.4vw,24px);font-weight:700;color:var(--moon)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.three{max-width:780px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:clamp(28px,4vw,44px)}
+.three[hidden]{display:none}
+.three .slot{display:grid;gap:10px;align-content:start}
+.three .slot>b{font-weight:800;color:var(--ember);font-size:16px}
+.three .tcard{padding:7px}.three .tcard .face{padding:8px 6px 10px}
+.three .slot p{margin:0;font-size:15.5px;color:var(--mut)}
+.three .slot p strong{color:var(--ink);display:block;font-size:16.5px}
+.note{color:var(--mut);font-size:14px;margin:16px 0 0}
+
+/* lune */
+#lune{background:var(--deep)}
+.moonwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.ph{background:var(--card);border-radius:12px;padding:14px 10px;text-align:center;display:grid;gap:6px;justify-items:center}
+.ph svg{width:54px;height:54px}
+.ph b{font-size:15px}
+.ph span{color:var(--mut);font-size:14px}
+.ph.nx{outline:2px solid var(--ember)}
+.advice{background:var(--card);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.advice h3{font-size:26px;color:var(--moon);margin-bottom:8px}
+.advice p{margin:0 0 10px}
+.advice ul{margin:0;padding-left:1.1em;color:var(--mut)}
+.wheel h3{font-size:26px;color:var(--moon);margin-bottom:14px}
+.sab{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sab li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card)}
+.sab li b{font:400 18px "Uncial Antiqua",serif}
+.sab li span{color:var(--mut);font-size:15px}
+.sab li em{font-style:normal;font-weight:800;font-size:14px;color:var(--mut);white-space:nowrap}
+.sab li.nx{background:var(--moss);outline:2px solid var(--leaf)}
+.sab li.nx em{color:var(--leaf)}
+
+/* potions */
+#potions{background:var(--bg)}
+.pots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pot{background:var(--card);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.pot header{background:none;display:flex;gap:14px;align-items:center}
+.pot header svg{width:46px;height:56px;flex:none}
+.pot h3{font-size:22px;color:var(--moon)}
+.pot .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pot .tags span{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line)}
+.pot .tags span.al{background:var(--ember);color:#2a0f18}
+.pot h4{font:800 14px "Alegreya Sans",sans-serif;color:var(--leaf);margin-top:6px}
+.pot ul,.pot ol{margin:0;padding-left:1.2em;font-size:15.5px}
+.pot li{margin-bottom:2px}
+.pot .int{color:var(--mut);font-size:15px;font-style:italic;margin:0}
+
+/* rituels */
+#rituels{background:var(--moss)}
+#rituels .lead{color:#dfe9d6}
+#rituels .chips button{border-color:#ffffff55}
+#rituels .chips button[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#24122b}
+.rit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,4vw,48px);background:var(--deep);border-radius:18px;padding:clamp(20px,4vw,40px)}
+.rit h3{font-size:clamp(28px,3.6vw,40px);color:var(--moon)}
+.rit .when{color:var(--leaf);font-weight:800;margin:10px 0}
+.rit .need{color:var(--mut);margin:0}
+.rit ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.rit ol li::marker{color:var(--ember);font-weight:800}
+.safe{color:#dfe9d6;font-size:14px;margin:16px 0 0}
+
+/* carnet */
+#carnet{background:var(--bg)}
+.cwrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+form{display:grid;gap:12px;background:var(--card);border-radius:16px;padding:clamp(16px,3vw,24px)}
+form h3{font-size:24px;color:var(--moon)}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Alegreya Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--deep);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.msg{min-height:1.5em;margin:0;color:var(--leaf);font-weight:700;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 200px;width:auto}
+.tools .chips{margin:0}
+.list{display:grid;gap:12px}
+.entry{background:var(--card);border-radius:14px;padding:16px 18px;border-left:5px solid var(--leaf)}
+.entry.reve{border-left-color:var(--moon)}.entry.tirage{border-left-color:var(--ember)}.entry.note{border-left-color:var(--mut)}
+.entry h4{font-size:21px;color:var(--moon)}
+.entry .meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.entry p{margin:0;white-space:pre-wrap;font-size:16px}
+.entry .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.entry .act button{font-size:14px;font-weight:700;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:transparent}
+.entry .act button.del{background:#c2334b;border-color:#c2334b;color:#fff}
+.empty{color:var(--mut);font-style:italic;margin:0;padding:24px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+footer{background:var(--deep);text-align:center;color:var(--mut);font-size:15px}
+footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);margin-bottom:4px}
+
+@media(max-width:860px){.hero,.draw,.moonwrap,.rit,.cwrap{grid-template-columns:1fr}.scene{max-width:620px;margin:0 auto}.draw .tcard{max-width:260px}}
+@media(max-width:560px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three .tcard .nm{font-size:13px}.three .tcard .num{font-size:15px}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.sab li{grid-template-columns:minmax(0,1fr) auto}.sab li span{grid-column:1/-1;grid-row:2}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <h1>Mon grimoire</h1>
+   <p class="date" id="today">&nbsp;</p>
+   <ul class="facts">
+    <li><b id="f-moon">…</b><span id="f-moon-t">Lune du jour</span><small id="f-moon-s">&nbsp;</small></li>
+    <li><b id="f-full">…</b><span id="f-full-t">Prochaine pleine lune</span><small id="f-full-s">&nbsp;</small></li>
+    <li><b id="f-sab">…</b><span id="f-sab-t">Prochain sabbat</span><small id="f-sab-s">&nbsp;</small></li>
+   </ul>
+   <nav class="jump" aria-label="Sections"><a href="#tarot">Carte du jour</a><a href="#lune">Lune et sabbats</a><a href="#potions">Potions</a><a href="#rituels">Rituels</a><a href="#carnet">Carnet de sorts</a></nav>
+  </div>
+  <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
+   <title id="scene-t">Un chaudron fumant entre deux bougies, sous la lune du jour</title>
+   <rect width="560" height="460" fill="#170b1c"/>
+   <g fill="#f7f0d6">
+    <circle class="twinkle" cx="60" cy="60" r="2.2"/><circle cx="130" cy="34" r="1.6"/><circle class="twinkle" cx="210" cy="90" r="1.8" style="animation-delay:-1s"/>
+    <circle cx="470" cy="40" r="1.8"/><circle class="twinkle" cx="520" cy="120" r="2.2" style="animation-delay:-2s"/><circle cx="90" cy="150" r="1.4"/><circle cx="500" cy="200" r="1.4"/>
+    <path class="twinkle" d="M180 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" style="animation-delay:-.6s"/>
+    <path d="M440 150l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/>
+   </g>
+   <!-- lune -->
+   <circle cx="345" cy="112" r="92" fill="#f7f0d6" opacity=".06"/>
+   <circle cx="345" cy="112" r="70" fill="#3a2443"/>
+   <path id="moon-lit" d="" fill="#f7f0d6"/>
+   <!-- collines -->
+   <path d="M0 330 Q120 270 250 310 T560 290 V460 H0z" fill="#2a1532"/>
+   <path d="M0 370 Q160 330 300 360 T560 350 V460 H0z" fill="#321a3b"/>
+   <!-- herbes -->
+   <g stroke="#6f9a5f" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M40 420 Q46 380 36 350"/><path d="M52 420 Q60 385 72 362"/><path d="M500 420 Q494 384 506 352"/><path d="M516 420 Q526 390 540 376"/>
+   </g>
+   <g fill="#9fd18a"><ellipse cx="36" cy="352" rx="5" ry="10" transform="rotate(-15 36 352)"/><ellipse cx="72" cy="362" rx="5" ry="10" transform="rotate(30 72 362)"/><ellipse cx="506" cy="354" rx="5" ry="10" transform="rotate(10 506 354)"/><ellipse cx="540" cy="377" rx="5" ry="10" transform="rotate(45 540 377)"/></g>
+   <!-- vapeur -->
+   <g fill="#9fd18a" opacity=".55">
+    <path class="steam" d="M250 240 q-18 -26 0 -50 q18 -24 0 -48 q12 26 -2 50 q-12 22 8 48z"/>
+    <path class="steam" d="M290 236 q-16 -24 2 -46 q16 -22 0 -46 q14 24 0 48 q-12 22 6 44z"/>
+    <path class="steam" d="M322 242 q-14 -22 2 -42 q14 -20 0 -40 q12 22 0 42 q-10 20 4 40z"/>
+   </g>
+   <!-- chaudron -->
+   <ellipse cx="285" cy="410" rx="150" ry="16" fill="#0e0612" opacity=".7"/>
+   <path d="M190 360 l-18 46 h16 l14 -30z M380 360 l18 46 h-16 l-14 -30z" fill="#140a17"/>
+   <path d="M168 262 Q160 390 285 400 Q410 390 402 262z" fill="#1f1424"/>
+   <path d="M290 262 H402 Q410 390 285 400 Q360 370 350 262z" fill="#0f0912"/>
+   <path d="M186 290 Q196 360 250 382" stroke="#4a3752" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <ellipse cx="285" cy="262" rx="124" ry="22" fill="#2d2033"/>
+   <ellipse cx="285" cy="262" rx="108" ry="15" fill="#7fbf63"/>
+   <ellipse cx="270" cy="259" rx="64" ry="7" fill="#b7e79f"/>
+   <circle cx="240" cy="258" r="6" fill="#d7f6c4"/><circle cx="318" cy="263" r="4" fill="#d7f6c4"/><circle cx="296" cy="256" r="3" fill="#d7f6c4"/>
+   <path d="M161 262 a124 22 0 0 0 248 0" stroke="#4a3752" stroke-width="5" fill="none"/>
+   <!-- bougies -->
+   <g>
+    <rect x="96" y="330" width="26" height="76" rx="3" fill="#f4ecdf"/><rect x="110" y="330" width="12" height="76" fill="#d8ccbd"/>
+    <path d="M96 336 q6 10 2 22" stroke="#f4ecdf" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path class="flame" d="M109 300 q-10 16 0 26 q10 -10 0 -26z" fill="#ff8a5c"/><path class="flame" d="M109 310 q-5 8 0 14 q5 -6 0 -14z" fill="#ffe2a8"/>
+    <rect x="448" y="350" width="22" height="56" rx="3" fill="#f4ecdf"/><rect x="460" y="350" width="10" height="56" fill="#d8ccbd"/>
+    <path class="flame" d="M459 322 q-9 14 0 24 q9 -10 0 -24z" fill="#ff8a5c" style="animation-delay:-.7s"/><path class="flame" d="M459 331 q-4 7 0 12 q4 -5 0 -12z" fill="#ffe2a8" style="animation-delay:-.7s"/>
+   </g>
+   <text x="345" y="218" text-anchor="middle" fill="#cdb9c9" font-family="Alegreya Sans, sans-serif" font-size="15" id="moon-cap">&nbsp;</text>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="tarot">
+ <div class="in">
+  <h2>La carte du jour</h2>
+  <p class="lead">Chaque jour, une arcane majeure te choisit. Elle reste la même jusqu'à minuit. Pour une question précise, tire trois cartes.</p>
+  <div class="draw">
+   <div id="day-card"></div>
+   <div class="meaning" id="day-meaning"></div>
+  </div>
+  <div class="three" id="three" hidden aria-live="polite"></div>
+  <p class="note">Les 22 arcanes majeures, d'après les noms du tarot de Marseille. Pour jouer et réfléchir, pas pour décider à ta place.</p>
+ </div>
+</section>
+
+<section class="band" id="lune">
+ <div class="in">
+  <h2>La lune et la roue de l'année</h2>
+  <p class="lead" id="lune-lead">&nbsp;</p>
+  <div class="moonwrap">
+   <div>
+    <div class="phases" id="phases"></div>
+    <div class="advice" id="advice"></div>
+    <p class="note">Phases calculées sur le cycle lunaire moyen : dates justes à quelques heures près, heure de ton appareil.</p>
+   </div>
+   <div class="wheel">
+    <h3>Les huit sabbats</h3>
+    <ul class="sab" id="sabbats"></ul>
+    <p class="note">Ostara, Litha, Mabon et Yule suivent les équinoxes et solstices : la date peut bouger d'un jour selon l'année.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="potions">
+ <div class="in">
+  <h2>Potions et breuvages</h2>
+  <p class="lead">Des recettes de cuisine pour de vrai, à boire bien chaud ou à partager. Choisis ton envie.</p>
+  <div class="chips" id="pot-f" role="group" aria-label="Type de potion"></div>
+  <div class="pots" id="pots"></div>
+ </div>
+</section>
+
+<section class="band" id="rituels">
+ <div class="in">
+  <h2>Petits rituels</h2>
+  <p class="lead">Des rituels simples, avec ce qu'on a déjà à la maison. Choisis une intention.</p>
+  <div class="chips" id="rit-f" role="group" aria-label="Intention"></div>
+  <div class="rit" id="rit" aria-live="polite"></div>
+  <p class="safe">Ne laisse jamais une bougie allumée sans surveillance, et brûle le papier dans un récipient qui résiste au feu, loin de tout ce qui s'enflamme.</p>
+ </div>
+</section>
+
+<section class="band" id="carnet">
+ <div class="in">
+  <h2>Mon carnet de sorts</h2>
+  <p class="lead">Tes sorts, tes rêves, tes tirages et tes notes, rangés avec la lune du jour où tu les as écrits.</p>
+  <div class="cwrap">
+   <form id="f" novalidate>
+    <h3 id="f-h">Nouvelle page</h3>
+    <label>Titre<input id="c-title" maxlength="120" required placeholder="Sort pour bien dormir"></label>
+    <div class="two">
+     <label>Type<select id="c-type"><option value="sort">Sort</option><option value="reve">Rêve</option><option value="tirage">Tirage</option><option value="note">Note</option></select></label>
+     <label>Intention<input id="c-int" maxlength="60" placeholder="Sommeil"></label>
+    </div>
+    <label>Ce que j'ai fait, vu ou ressenti<textarea id="c-text" maxlength="4000" placeholder="Ingrédients, étapes, ce qui s'est passé…"></textarea></label>
+    <div class="row" style="margin-top:4px">
+     <button class="btn solid" type="submit" id="c-save">Inscrire dans le carnet</button>
+     <button class="btn" type="button" id="c-cancel" hidden>Annuler</button>
+    </div>
+    <p class="msg" id="c-msg" role="status"></p>
+   </form>
+   <div>
+    <div class="tools">
+     <input id="c-q" type="search" placeholder="Chercher dans le carnet" aria-label="Chercher dans le carnet">
+     <div class="chips" id="c-f" role="group" aria-label="Filtrer par type"></div>
+    </div>
+    <div class="list" id="list"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><b>Que la lune t'éclaire</b>Ton grimoire, à rouvrir chaque soir.</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5, SYN = 29.530588853, REF = Date.UTC(2000,0,6,18,14);
+const now = new Date();
+const fmt = (d, o) => d.toLocaleDateString('fr-FR', o);
+const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
+const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : `dans ${n} jours`;
+
+/* ---------- lune ---------- */
+const age = t => (((t - REF) / DAY) % SYN + SYN) % SYN;
+const PH = [
+ ['Nouvelle lune','Le temps des intentions','Semer une intention, écrire ce que tu veux faire naître, te reposer. Une page blanche.',['Écris trois vœux pour le cycle qui commence','Range ou nettoie un petit coin de ta maison','Couche-toi tôt, c\'est la nuit la plus noire']],
+ ['Premier croissant','Le temps de l\'élan','L\'intention prend forme. C\'est le moment de faire un premier pas concret, même petit.',['Fais une première action pour ton vœu','Plante une graine ou rempote une plante','Allume une bougie verte ou blanche pour l\'élan']],
+ ['Premier quartier','Le temps du courage','Les premiers obstacles arrivent : on tient bon, on ajuste.',['Note ce qui te freine et une façon de le contourner','Fais un sort de confiance','Bouge : marche, danse, cours']],
+ ['Lune gibbeuse croissante','Le temps de peaufiner','Presque pleine : on affine, on prépare, on patiente.',['Relis tes vœux et précise-les','Prépare une potion à partager','Fais le point dans ton carnet']],
+ ['Pleine lune','Le temps de la gratitude','Tout est éclairé. On célèbre, on remercie, on charge ses objets à la lumière.',['Pose tes pierres ou ton eau au clair de lune','Écris dix choses pour lesquelles tu dis merci','Tire trois cartes, l\'intuition est forte']],
+ ['Lune gibbeuse décroissante','Le temps du partage','On récolte et on transmet ce qu\'on a appris.',['Partage une recette ou un conseil','Remercie quelqu\'un pour de vrai','Note ce que la pleine lune t\'a montré']],
+ ['Dernier quartier','Le temps du tri','On décide de ce qu\'on garde et de ce qu\'on laisse.',['Fais un tri : placard, téléphone, agenda','Rituel de lâcher-prise','Pardonne-toi une petite chose']],
+ ['Dernier croissant','Le temps du repos','Fin du cycle : on se repose, on rêve, on se prépare à recommencer.',['Tisane du sommeil et lit tôt','Tiens un journal de rêves cette semaine','Bain de pieds au sel']]
+];
+const phaseIdx = a => {
+ const b = [1.85, 5.54, 9.23, 12.92, 16.61, 20.3, 23.99, 27.68];
+ for (let i = 0; i < 8; i++) if (a < b[i]) return i;
+ return 0;
+};
+const moonPath = (a, cx, cy, r) => {
+ const k = a / SYN, rx = Math.abs(Math.cos(2 * Math.PI * k)) * r;
+ if (k < .02 || k > .98) return '';
+ if (k < .5) return `M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${rx} ${r} 0 0 ${k < .25 ? 0 : 1} ${cx} ${cy-r}Z`;
+ return `M${cx} ${cy-r}A${r} ${r} 0 0 0 ${cx} ${cy+r}A${rx} ${r} 0 0 ${k < .75 ? 0 : 1} ${cx} ${cy-r}Z`;
+};
+const moonSvg = a => `<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#4a2f55"/><path d="${moonPath(a,27,27,24)}" fill="#f7f0d6"/>${a/SYN>.48&&a/SYN<.52?'<circle cx="27" cy="27" r="24" fill="#f7f0d6"/>':''}</svg>`;
+const a0 = age(now), pi = phaseIdx(a0);
+const illum = Math.round((1 - Math.cos(2 * Math.PI * a0 / SYN)) / 2 * 100);
+const lit = a0 / SYN > .48 && a0 / SYN < .52 ? 'M345 42A70 70 0 1 1 344.9 42Z' : moonPath(a0, 345, 112, 70);
+$('moon-lit').setAttribute('d', lit);
+$('moon-cap').textContent = `${PH[pi][0]} · éclairée à ${illum} %`;
+
+const nextAt = target => { // prochaine date où l'âge vaut target
+ let d = (target - a0 + SYN) % SYN; if (d < .3) d += SYN;
+ return new Date(now.getTime() + d * DAY);
+};
+const nexts = [[0,'Nouvelle lune'],[SYN/4,'Premier quartier'],[SYN/2,'Pleine lune'],[3*SYN/4,'Dernier quartier']]
+ .map(([t,n]) => ({n, d: nextAt(t), a: t + .01})).sort((x,y) => x.d - y.d);
+const full = nexts.find(x => x.n === 'Pleine lune');
+
+$('today').textContent = fmt(now, {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(/^./, c => c.toUpperCase());
+$('f-moon').textContent = `${illum} %`;
+$('f-moon-t').textContent = PH[pi][0];
+$('f-moon-s').textContent = PH[pi][1];
+$('f-full').textContent = fmt(full.d, {day:'numeric', month:'short'}).replace('.', '');
+$('f-full-s').textContent = `${inDays(daysTo(full.d))}, vers ${full.d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;
+
+$('lune-lead').textContent = `Ce soir : ${PH[pi][0].toLowerCase()}, lune âgée de ${Math.floor(a0)} jour${Math.floor(a0) > 1 ? 's' : ''} sur 29 et demi.`;
+$('phases').innerHTML = nexts.map((x, i) => `<div class="ph${i===0?' nx':''}">${moonSvg(x.a)}<b>${x.n}</b><span>${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('');
+$('advice').innerHTML = `<h3>${PH[pi][1]}</h3><p>${PH[pi][2]}</p><ul>${PH[pi][3].map(t => `<li>${t}</li>`).join('')}</ul>`;
+
+/* ---------- sabbats ---------- */
+const SAB = [
+ ['Imbolc',1,1,'Retour de la lumière : bougies, lait, nettoyage de printemps'],
+ ['Ostara',2,20,'Équinoxe de printemps : graines, œufs, équilibre'],
+ ['Beltane',4,1,'Fête du feu et des fleurs : désir, joie, couronnes'],
+ ['Litha',5,21,'Solstice d\'été : le jour le plus long, herbes de la Saint-Jean'],
+ ['Lughnasadh',7,1,'Premières moissons : pain, partage, gratitude'],
+ ['Mabon',8,22,'Équinoxe d\'automne : récolte, pommes, bilan'],
+ ['Samhain',9,31,'Le voile est fin : ancêtres, citrouilles, nouvel an des sorcières'],
+ ['Yule',11,21,'Solstice d\'hiver : la nuit la plus longue, le soleil renaît']
+];
+const today0 = midnight(now);
+const sabs = SAB.map(([n,m,d,t]) => {
+ let dt = new Date(now.getFullYear(), m, d); if (dt < today0) dt = new Date(now.getFullYear()+1, m, d);
+ return {n, t, dt};
+});
+const nextSab = sabs.reduce((a, b) => a.dt <= b.dt ? a : b);
+$('f-sab').textContent = nextSab.n;
+$('f-sab-s').textContent = `${fmt(nextSab.dt,{day:'numeric',month:'long'})}, ${inDays(daysTo(nextSab.dt))}`;
+$('sabbats').innerHTML = SAB.map(([n,m,d,t]) => {
+ const s = sabs.find(x => x.n === n), dd = daysTo(s.dt);
+ return `<li class="${s === nextSab ? 'nx' : ''}"><b>${n}</b><span>${fmt(new Date(2001,m,d),{day:'numeric',month:'long'})} · ${t}</span><em>${dd === 0 ? "aujourd'hui" : 'J-' + dd}</em></li>`;
+}).join('');
+
+/* ---------- tarot ---------- */
+const S = 'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const M = {
+ mat:`<circle cx="50" cy="50" r="30" ${S}/><path d="M38 42l24 16M62 42 38 58" ${S}/>`,
+ inf:`<path d="M50 50c-10-14-30-14-30 0s20 14 30 0 30-14 30 0-20 14-30 0z" ${S}/>`,
+ cres:`<path d="M60 18a32 32 0 1 0 0 64a26 26 0 1 1 0-64z" ${S}/>`,
+ crown:`<path d="M20 70V36l15 16 15-24 15 24 15-16v34z" ${S}/><path d="M20 80h60" ${S}/>`,
+ sq:`<rect x="24" y="24" width="52" height="52" ${S}/><path d="M24 50h52M50 24v52" ${S}/>`,
+ cross:`<path d="M50 14v72M34 30h32M28 46h44M22 62h56" ${S}/>`,
+ heart:`<path d="M50 80S18 60 18 38a16 16 0 0 1 32-4a16 16 0 0 1 32 4c0 22-32 42-32 42z" ${S}/>`,
+ chariot:`<path d="M20 60h60L70 36H30z" ${S}/><circle cx="32" cy="72" r="9" ${S}/><circle cx="68" cy="72" r="9" ${S}/>`,
+ scale:`<path d="M50 16v64M30 80h40M22 30h56M22 30l-10 26h20zM78 30l-10 26h20z" ${S}/>`,
+ lantern:`<path d="M40 30h20l6 10v30l-6 10H40l-6-10V40z M44 20h12v10H44z" ${S}/><path d="M50 46v16" ${S}/>`,
+ wheel:`<circle cx="50" cy="50" r="32" ${S}/><circle cx="50" cy="50" r="7" ${S}/><path d="M50 18v64M18 50h64M27 27l46 46M73 27 27 73" ${S}/>`,
+ spiral:`<path d="M50 50a4 4 0 0 1 8 0a10 10 0 0 1-20 0a16 16 0 0 1 32 0a22 22 0 0 1-44 0a28 28 0 0 1 56 0" ${S}/>`,
+ tri:`<path d="M20 26h60L50 80z" ${S}/><path d="M50 14v12" ${S}/>`,
+ scythe:`<path d="M30 86 62 18" ${S}/><path d="M62 18c-20 0-40 10-46 28 14-10 30-14 44-12" ${S}/>`,
+ cups:`<path d="M18 36h22l-3 16a8 8 0 0 1-16 0z M60 36h22l-3 16a8 8 0 0 1-16 0z" ${S}/><path d="M38 46c8-10 16-10 24 0" ${S} stroke-dasharray="3 6"/><path d="M29 60v18M71 60v18" ${S}/>`,
+ star5:`<path d="M50 80 59 52 84 36H55L50 14 45 36H16l25 16z" ${S}/>`,
+ tower:`<path d="M36 86V36h28v50M32 36h36l-4-10H36z" ${S}/><path d="M70 10 58 30h10L56 50" ${S}/><path d="M46 52h8v10h-8z" ${S}/>`,
+ star8:`<path d="M50 14v72M14 50h72M24 24l52 52M76 24 24 76" ${S}/><circle cx="50" cy="50" r="10" ${S}/>`,
+ moon:`<circle cx="50" cy="44" r="26" ${S}/><path d="M60 22a24 24 0 0 0 0 44a26 26 0 1 1 0-44z" fill="currentColor" opacity=".35"/><path d="M28 84c8-6 14-6 22 0s14 6 22 0" ${S}/>`,
+ sun:`<circle cx="50" cy="50" r="16" ${S}/><path d="M50 14v12M50 74v12M14 50h12M74 50h12M24 24l9 9M67 67l9 9M76 24l-9 9M33 67l-9 9" ${S}/>`,
+ horn:`<path d="M22 64 64 34l12 34z" ${S}/><path d="M18 30c8 6 8 14 0 20M30 22c10 8 10 20 0 28" ${S}/>`,
+ wreath:`<ellipse cx="50" cy="50" rx="24" ry="34" ${S}/><path d="M30 30l-6-6M70 30l6-6M30 70l-6 6M70 70l6 6" ${S}/>`
+};
+const T = [
+ ['0','Le Mat','mat','Élan, liberté, saut dans l\'inconnu','Imprudence, dispersion, fuite en avant','Ose un petit pas vers quelque chose de neuf, sans tout prévoir.'],
+ ['I','Le Bateleur','inf','Initiative, talent, nouveau départ','Hésitation, manque de confiance, poudre aux yeux','Tu as déjà les outils : commence avec ce que tu as sous la main.'],
+ ['II','La Papesse','cres','Intuition, secret, savoir intérieur','Non-dits, retenue, intuition ignorée','Écoute la petite voix avant de demander l\'avis des autres.'],
+ ['III','L\'Impératrice','crown','Créativité, abondance, rayonnement','Blocage créatif, besoin d\'être rassurée','Crée quelque chose de beau aujourd\'hui, même minuscule.'],
+ ['IV','L\'Empereur','sq','Structure, stabilité, autorité','Rigidité, contrôle, entêtement','Pose un cadre clair : un horaire, une limite, une liste.'],
+ ['V','Le Pape','cross','Conseil, transmission, sagesse','Dogme, conformisme, mauvais conseil','Demande conseil à quelqu\'un que tu respectes.'],
+ ['VI','L\'Amoureux','heart','Choix du cœur, union, valeurs','Indécision, tiraillement, désaccord','Choisis ce qui te ressemble, pas ce qu\'on attend de toi.'],
+ ['VII','Le Chariot','chariot','Volonté, victoire, mouvement','Perte de direction, forces qui tirent en sens contraire','Fixe un cap et avance, même lentement.'],
+ ['VIII','La Justice','scale','Équilibre, vérité, décision juste','Déséquilibre, injustice, jugement hâtif','Pèse le pour et le contre, puis tranche.'],
+ ['IX','L\'Hermite','lantern','Introspection, sagesse, solitude choisie','Isolement, repli, refus d\'aide','Accorde-toi un moment seule, lanterne à la main.'],
+ ['X','La Roue de Fortune','wheel','Cycles, changement, chance','Résistance au changement, malchance passagère','Ce qui tourne finit par revenir : accompagne le mouvement.'],
+ ['XI','La Force','spiral','Courage, douceur, maîtrise de soi','Doute de soi, impatience, colère','La douceur sera plus forte que la force aujourd\'hui.'],
+ ['XII','Le Pendu','tri','Pause, autre point de vue, lâcher-prise','Stagnation, sacrifice inutile','Regarde la situation à l\'envers : la réponse y est peut-être.'],
+ ['XIII','L\'Arcane sans nom','scythe','Fin, transformation, renouveau','Peur du changement, attachement au passé','Laisse finir ce qui doit finir pour faire de la place.'],
+ ['XIV','Tempérance','cups','Patience, harmonie, juste mesure','Excès, impatience, déséquilibre','Mélange doucement, sans précipiter : la juste dose.'],
+ ['XV','Le Diable','star5','Désir, passion, attachement','Libération, prise de conscience d\'une chaîne','Regarde ce qui te tient : envie ou habitude ?'],
+ ['XVI','La Maison Dieu','tower','Bouleversement, révélation, libération','Changement repoussé, peur du chaos','Ce qui s\'écroule laisse passer la lumière.'],
+ ['XVII','L\'Étoile','star8','Espoir, inspiration, guérison','Découragement, foi perdue','Fais un vœu ce soir en regardant le ciel.'],
+ ['XVIII','La Lune','moon','Rêves, intuition, mystère','Peurs dissipées, clarté retrouvée','Note tes rêves au réveil, ils ont un message.'],
+ ['XIX','Le Soleil','sun','Joie, réussite, vitalité','Joie voilée, optimisme excessif','Va chercher la lumière : dehors, un ami, un fou rire.'],
+ ['XX','Le Jugement','horn','Renaissance, appel, bilan','Doute, auto-critique, appel ignoré','Réponds à l\'appel que tu entends depuis un moment.'],
+ ['XXI','Le Monde','wreath','Accomplissement, plénitude, voyage','Inachèvement, dernier pas à faire','Célèbre ce que tu as accompli, puis regarde plus loin.']
+];
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const cardHtml = (i, rev) => { const c = T[i]; return `<div class="tcard${rev?' rev':''}" role="img" aria-label="${esc(c[1])}${rev?', renversée':''}"><div class="face"><span class="num">${c[0]}</span><svg viewBox="0 0 100 100" aria-hidden="true">${M[c[2]]}</svg><span class="nm">${esc(c[1])}</span></div></div>`; };
+const h0 = hash('grimoire' + dayKey(now));
+const dIdx = h0 % 22, dRev = (h0 >>> 8) % 4 === 0;
+const dc = T[dIdx];
+$('day-card').innerHTML = cardHtml(dIdx, dRev);
+$('day-meaning').innerHTML = `<h3>${esc(dc[1])}</h3><span class="pos${dRev?' r':''}">${dRev?'Renversée':'À l\'endroit'}</span>
+ <p class="kw">${esc(dRev?dc[4]:dc[3])}</p><p>${esc(dc[5])}</p>
+ <p style="color:var(--mut);font-size:15px">${dRev?'À l\'endroit':'Renversée'}, elle parlerait de : ${esc(dRev?dc[3]:dc[4]).toLowerCase()}.</p>
+ <div class="row"><button class="btn solid" type="button" id="b-three">Tirer trois cartes</button><button class="btn" type="button" id="b-keep">Garder dans mon carnet</button></div>`;
+let lastThree = null;
+const drawThree = () => {
+ const pool = [...T.keys()];
+ for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+ lastThree = pool.slice(0, 3).map(i => ({i, r: Math.random() < .25}));
+ const L = ['Ce qui vient du passé','Ce qui se joue maintenant','Ce qui se prépare'];
+ $('three').hidden = false;
+ $('three').innerHTML = lastThree.map((x, k) => `<div class="slot"><b>${L[k]}</b>${cardHtml(x.i, x.r)}<p><strong>${esc(T[x.i][1])}${x.r?' (renversée)':''}</strong>${esc(x.r?T[x.i][4]:T[x.i][3])}</p></div>`).join('')
+  + `<div class="row" style="grid-column:1/-1;margin-top:0"><button class="btn solid" type="button" id="b-three2">Tirer à nouveau</button><button class="btn" type="button" id="b-keep3">Garder ce tirage</button></div>`;
+ $('b-three').textContent = 'Tirer à nouveau';
+};
+
+/* ---------- potions ---------- */
+const POT = [
+ {n:'Philtre de Yule',k:'chaud',al:1,c:'#b0304a',int:'Pour réchauffer la nuit la plus longue et la partager.',ing:['75 cl de vin rouge','1 orange en rondelles','2 bâtons de cannelle','4 clous de girofle','2 étoiles de badiane','60 g de miel ou de sucre roux'],st:['Mets tout dans une casserole.','Chauffe à feu doux 20 minutes, sans jamais faire bouillir.','Filtre et sers dans des tasses, une rondelle d\'orange dans chacune.']},
+ {n:'Philtre des petits sorciers',k:'chaud',c:'#7a2f5a',int:'La version sans alcool, pour toute la tablée.',ing:['1 l de jus de raisin rouge','25 cl de jus d\'orange','1 bâton de cannelle','3 clous de girofle','1 étoile de badiane','1 morceau de gingembre frais'],st:['Verse les jus dans une casserole avec les épices.','Frémis 15 minutes à feu doux.','Filtre, sers fumant.']},
+ {n:'Lait de lune',k:'chaud',c:'#e0b13a',int:'Doré et doux, à boire avant de dormir.',ing:['25 cl de lait (ou lait d\'avoine)','1 c. à café de curcuma','½ c. à café de cannelle','1 pincée de gingembre en poudre','1 pincée de poivre noir','1 c. à café de miel'],st:['Fouette les épices dans le lait froid.','Chauffe doucement en remuant jusqu\'à frémissement.','Hors du feu, ajoute le miel et bois chaud.']},
+ {n:'Infusion du sommeil profond',k:'tisane',c:'#8a7fc4',int:'Camomille et tilleul pour que la nuit vienne vite.',ing:['1 c. à soupe de camomille','1 c. à soupe de tilleul','1 petite pincée de lavande séchée','25 cl d\'eau','Miel, si tu veux'],st:['Chauffe l\'eau sans la faire bouillir (environ 90 °C).','Verse sur les fleurs et couvre.','Laisse infuser 8 minutes, filtre.']},
+ {n:'Élixir de clarté',k:'tisane',c:'#5f9e4e',int:'Romarin et citron pour l\'esprit vif, le matin d\'un grand jour.',ing:['1 brin de romarin frais','1 zeste de citron bio','3 fines lamelles de gingembre','25 cl d\'eau chaude','1 c. à café de miel'],st:['Mets le romarin, le zeste et le gingembre dans la tasse.','Verse l\'eau chaude, couvre 5 minutes.','Retire le brin, ajoute le miel.']},
+ {n:'Potion d\'audace',k:'cocktail',al:1,c:'#d0365e',int:'Hibiscus rouge sang, pour les soirs où l\'on ose.',ing:['10 cl d\'infusion d\'hibiscus froide','4 cl de gin','1 cl de sirop de sucre','Tonic','Glaçons, un zeste d\'orange'],st:['Remplis un verre de glaçons.','Verse l\'hibiscus, le gin et le sirop, mélange.','Complète de tonic, finis avec le zeste.']},
+ {n:'Brume de forêt',k:'cocktail',c:'#3f8f6a',int:'Sans alcool, frais et herbacé comme un sous-bois.',ing:['1 brin de romarin','4 feuilles de menthe','2 cl de sirop de sureau','1 demi-citron vert','Eau pétillante, glaçons'],st:['Écrase doucement les herbes avec le citron et le sirop.','Ajoute les glaçons.','Complète d\'eau pétillante, pique un brin de romarin.']},
+ {n:'Breuvage de Samhain',k:'chaud',c:'#c96a2b',int:'Pomme et épices, le goût des feux d\'automne.',ing:['1 l de jus de pomme trouble (ou cidre doux)','1 pomme en dés','1 bâton de cannelle','1 pincée de muscade','2 clous de girofle'],st:['Mets tout dans une casserole.','Frémis 15 minutes.','Sers avec les dés de pomme au fond des tasses.']}
+];
+const PK = [['tout','Toutes'],['chaud','Boissons chaudes'],['tisane','Tisanes'],['cocktail','Cocktails']];
+let pk = 'tout';
+const bottle = c => `<svg viewBox="0 0 46 56" aria-hidden="true"><rect x="17" y="2" width="12" height="8" rx="2" fill="#a07a52"/><path d="M18 10h10v8c9 4 14 11 14 20a19 19 0 0 1-38 0c0-9 5-16 14-20z" fill="#f4ecdf" opacity=".18"/><path d="M6 36a17 17 0 0 0 34 0z" fill="${c}"/><path d="M12 24c-3 3-4 7-4 10" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`;
+const drawPots = () => {
+ $('pot-f').innerHTML = PK.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===pk}">${l}</button>`).join('');
+ $('pots').innerHTML = POT.filter(p => pk === 'tout' || p.k === pk).map(p => `<article class="pot"><header>${bottle(p.c)}<div><h3>${p.n}</h3><div class="tags"><span>${({chaud:'Boisson chaude',tisane:'Tisane',cocktail:'Cocktail'})[p.k]}</span>${p.al?'<span class="al">Avec alcool</span>':'<span>Sans alcool</span>'}</div></div></header>
+  <p class="int">${p.int}</p><h4>Ingrédients</h4><ul>${p.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Préparation</h4><ol>${p.st.map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('');
+};
+$('pot-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pk = b.dataset.k; drawPots(); $('pot-f').querySelector(`[data-k="${pk}"]`).focus(); } });
+drawPots();
+
+/* ---------- rituels ---------- */
+const RIT = [
+ {k:'Protection',w:'Idéal en lune décroissante ou au dernier quartier',need:'Un petit bocal, du gros sel, un brin de romarin, trois clous de girofle',st:['Remplis le bocal de sel, glisse le romarin et les clous.','Tiens-le entre tes mains et imagine une bulle de lumière qui entoure ta maison.','Ferme-le et pose-le près de ta porte d\'entrée.','Change le sel à chaque nouvelle lune.']},
+ {k:'Sommeil',w:'Chaque soir, surtout en dernier croissant',need:'Une tisane du sommeil, un peu de lavande, ton carnet',st:['Prépare l\'infusion du sommeil profond et éteins les écrans.','Pose quelques brins de lavande près de ton oreiller.','Écris dans ton carnet trois choses de la journée que tu laisses derrière toi.','Respire : inspire 4 temps, retiens 7, souffle 8. Recommence quatre fois.']},
+ {k:'Confiance',w:'Premier quartier ou pleine lune',need:'Une bougie orange ou jaune, un miroir, un papier',st:['Allume la bougie devant le miroir.','Écris trois choses que tu as réussies cette année.','Lis-les à voix haute en te regardant dans les yeux.','Plie le papier et garde-le dans ton portefeuille. Éteins la bougie en la soufflant doucement.']},
+ {k:'Abondance',w:'Nouvelle lune ou premier croissant',need:'Une feuille de laurier, un stylo, une pièce, un bâton de cannelle',st:['Écris ton vœu sur la feuille de laurier, en une phrase au présent.','Pose-la dans une petite boîte avec la pièce et la cannelle.','Garde la boîte dans un endroit où tu passes souvent.','À la pleine lune, remercie pour ce qui est déjà venu.']},
+ {k:'Lâcher-prise',w:'Dernier quartier, ou n\'importe quel soir lourd',need:'Un papier, un stylo, un bol d\'eau tiède et une poignée de gros sel',st:['Écris ce que tu veux laisser partir, sans te censurer.','Déchire le papier en tout petits morceaux et jette-les (ou brûle-les dans un récipient sûr).','Fais fondre le sel dans l\'eau et trempe tes pieds dix minutes.','Vide l\'eau en imaginant que tout s\'en va avec elle.']},
+ {k:'Amour de soi',w:'Pleine lune, un vendredi si tu peux',need:'Une rose ou des pétales, du miel, ta tasse préférée',st:['Prépare un lait de lune et ajoute une cuillère de miel en tournant dans le sens des aiguilles d\'une montre.','Pendant que tu tournes, dis-toi une phrase gentille que tu dirais à une amie.','Bois-le lentement, sans téléphone.','Garde un pétale séché dans ton carnet.']}
+];
+let rk = 0;
+const drawRit = () => {
+ $('rit-f').innerHTML = RIT.map((r,i) => `<button type="button" data-i="${i}" aria-pressed="${i===rk}">${r.k}</button>`).join('');
+ const r = RIT[rk];
+ $('rit').innerHTML = `<div><h3>${r.k}</h3><p class="when">${r.w}</p><p class="need"><b style="color:var(--ink)">Il te faut :</b> ${r.need}.</p><div class="row"><button class="btn" type="button" id="b-rit">Noter ce rituel dans mon carnet</button></div></div><ol>${r.st.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+};
+$('rit-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rk = +b.dataset.i; drawRit(); $('rit-f').querySelector(`[data-i="${rk}"]`).focus(); } });
+drawRit();
+
+/* ---------- carnet ---------- */
+const TYPES = {sort:'Sort', reve:'Rêve', tirage:'Tirage', note:'Note'};
+const LSK = 'grimoire-carnet';
+let entries = [], db = null, editing = null, cf = 'tout', pendingDel = null, ready = false;
+const local = {
+ load(){ try { return JSON.parse(localStorage.getItem(LSK) || '[]'); } catch { return []; } },
+ save(){ try { localStorage.setItem(LSK, JSON.stringify(entries)); } catch {} }
+};
+const msg = t => { $('c-msg').textContent = t; };
+const drawList = () => {
+ $('c-f').innerHTML = [['tout','Tout'], ...Object.entries(TYPES)].map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===cf}">${l}</button>`).join('');
+ const q = $('c-q').value.trim().toLowerCase();
+ const rows = entries.filter(e => (cf === 'tout' || e.type === cf) && (!q || `${e.title} ${e.int} ${e.text}`.toLowerCase().includes(q))).sort((a,b) => b.at - a.at);
+ if (!ready) { $('list').innerHTML = '<p class="empty">Ouverture du carnet…</p>'; return; }
+ if (!entries.length) { $('list').innerHTML = '<p class="empty">Ton carnet est encore vierge. Inscris ton premier sort, ou garde la carte du jour.</p>'; return; }
+ if (!rows.length) { $('list').innerHTML = '<p class="empty">Rien ne correspond à ta recherche.</p>'; return; }
+ $('list').innerHTML = rows.map(e => `<article class="entry ${esc(e.type)}" data-id="${esc(e.id)}"><h4>${esc(e.title)}</h4>
+  <div class="meta">${esc(TYPES[e.type] || 'Note')}${e.int ? ' · ' + esc(e.int) : ''} · ${esc(new Date(e.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))} · ${esc(e.moon || '')}</div>
+  ${e.text ? `<p>${esc(e.text)}</p>` : ''}
+  <div class="act">${pendingDel === e.id ? `<span style="font-size:14px;align-self:center">Effacer cette page ?</span><button type="button" class="del" data-a="yes">Oui, effacer</button><button type="button" data-a="no">Non</button>` : `<button type="button" data-a="edit">Modifier</button><button type="button" data-a="del">Effacer</button>`}</div></article>`).join('');
+};
+const persist = async e => {
+ if (db) {
+  try { await db.doc('carnet/' + e.id).set(e); return true; }
+  catch { msg('Pas pu enregistrer en ligne, gardé sur cet appareil.'); }
+ }
+ local.save(); return true;
+};
+const remove = async id => {
+ entries = entries.filter(e => e.id !== id);
+ if (db) { try { await db.doc('carnet/' + id).delete(); } catch { msg('Pas pu effacer en ligne.'); } }
+ local.save();
+};
+const resetForm = () => { editing = null; $('f').reset(); $('f-h').textContent = 'Nouvelle page'; $('c-save').textContent = 'Inscrire dans le carnet'; $('c-cancel').hidden = true; };
+const prefill = (title, type, int, text) => {
+ resetForm(); $('c-title').value = title; $('c-type').value = type; $('c-int').value = int; $('c-text').value = text;
+ $('carnet').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+ $('c-text').focus({preventScroll:true}); msg('Complète si tu veux, puis inscris.');
+};
+$('f').addEventListener('submit', async ev => {
+ ev.preventDefault();
+ const title = $('c-title').value.trim();
+ if (!title) { msg('Donne un titre à ta page.'); $('c-title').focus(); return; }
+ const base = editing ? entries.find(e => e.id === editing) : null;
+ const e = {id: base?.id || (Date.now().toString(36) + Math.random().toString(36).slice(2,7)), title, type: $('c-type').value, int: $('c-int').value.trim(), text: $('c-text').value.trim(), at: base?.at || Date.now(), moon: base?.moon || PH[pi][0]};
+ entries = entries.filter(x => x.id !== e.id).concat(e);
+ drawList();
+ await persist(e);
+ msg(base ? 'Page modifiée.' : 'Inscrit dans ton carnet.');
+ resetForm();
+});
+$('c-cancel').addEventListener('click', () => { resetForm(); msg(''); });
+$('c-q').addEventListener('input', drawList);
+$('c-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cf = b.dataset.k; drawList(); $('c-f').querySelector(`[data-k="${cf}"]`).focus(); } });
+$('list').addEventListener('click', async ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ const id = b.closest('.entry').dataset.id, a = b.dataset.a, e = entries.find(x => x.id === id);
+ if (a === 'edit' && e) {
+  editing = id; $('c-title').value = e.title; $('c-type').value = e.type; $('c-int').value = e.int || ''; $('c-text').value = e.text || '';
+  $('f-h').textContent = 'Modifier la page'; $('c-save').textContent = 'Enregistrer'; $('c-cancel').hidden = false; $('c-title').focus(); msg('');
+ } else if (a === 'del') { pendingDel = id; drawList(); }
+ else if (a === 'no') { pendingDel = null; drawList(); }
+ else if (a === 'yes') { pendingDel = null; await remove(id); drawList(); msg('Page effacée.'); if (editing === id) resetForm(); }
+});
+document.addEventListener('click', e => {
+ if (e.target.id === 'b-three' || e.target.id === 'b-three2') drawThree();
+ if (e.target.id === 'b-keep') prefill(`Carte du jour : ${dc[1]}`, 'tirage', '', `${fmt(now,{weekday:'long',day:'numeric',month:'long'})}, ${PH[pi][0].toLowerCase()}.\n${dc[1]} ${dRev?'renversée':'à l\'endroit'} : ${dRev?dc[4]:dc[3]}.\n\nCe que j\'en pense : `);
+ if (e.target.id === 'b-keep3' && lastThree) prefill('Tirage en trois cartes', 'tirage', '', lastThree.map((x,k) => `${['Passé','Présent','Futur'][k]} : ${T[x.i][1]}${x.r?' (renversée)':''}, ${(x.r?T[x.i][4]:T[x.i][3]).toLowerCase()}`).join('\n') + '\n\nMa question : ');
+ if (e.target.id === 'b-rit') { const r = RIT[rk]; prefill(`Rituel ${r.k.toLowerCase()}`, 'sort', r.k, `Il me fallait : ${r.need}.\n\nComment ça s'est passé : `); }
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', entries.map(x => ({Titre: x.title, Type: TYPES[x.type] || 'Note', Intention: x.int || '', Date: new Date(x.at).toLocaleDateString('fr-FR'), Lune: x.moon || '', Texte: x.text || ''}))));
+
+entries = local.load();
+drawList();
+const timer = setTimeout(() => { if (!ready) { ready = true; drawList(); } }, 10000);
+(async () => {
+ try { db = await window.claude?.use?.('db'); } catch { db = null; }
+ if (!db) { clearTimeout(timer); ready = true; drawList(); return; }
+ db.collection('carnet').onSnapshot(snap => {
+  if (snap.metadata?.fromCache && !snap.docs.length && !ready) return;
+  clearTimeout(timer);
+  const remote = snap.docs.map(d => d.data());
+  const ids = new Set(remote.map(r => r.id));
+  const onlyLocal = entries.filter(e => !ids.has(e.id));
+  entries = remote.map(r => ({...r})).concat(onlyLocal);
+  if (!snap.metadata?.fromCache) onlyLocal.forEach(e => db.doc('carnet/' + e.id).set(e).catch(() => {}));
+  ready = true; local.save(); drawList();
+ }, () => { clearTimeout(timer); db = null; ready = true; drawList(); });
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#c-title,#c-type,#c-int,#c-text').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
