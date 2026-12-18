@@ -515,12 +515,33 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
 .swhy{font-size:16.5px;color:var(--ink)}
 .sabd .more[hidden]{display:none}
 .hero .scene{max-width:440px;margin-inline:auto}
-@media(max-width:860px){.hero .scene{max-width:300px}}
+@media(max-width:860px){.hero .scene{max-width:300px}}@media(max-width:600px){.hero .scene{max-width:220px}}
+
+/* ====== entrée du jour ====== */
+.hero .facts{display:none}
+.home{padding-top:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 14px;gap:4px 14px;align-items:center;text-align:left;width:100%;padding:18px 18px 18px 16px;border-radius:22px;border:1px solid rgba(231,212,170,.12);background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 60%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -40px rgba(0,0,0,.9);color:var(--ink);transition:border-color .25s,transform .25s,box-shadow .25s}
+.tile:hover{border-color:color-mix(in srgb,var(--tc) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 34px -14px var(--tc)}
+.tile .ic{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);background:color-mix(in srgb,var(--tc) 9%,transparent)}
+.tile .ic svg{width:24px;height:24px}
+.tile .ey{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tc)}
+.tile .tt{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(21px,2vw,24px);line-height:1.15;color:var(--moon)}
+.tile .ds{font-size:14px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .ar{grid-row:1/span 3;grid-column:3;width:8px;height:8px;border-right:1.5px solid var(--mut);border-top:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .25s,border-color .25s}
+.tile:hover .ar{border-color:var(--tc);transform:translateX(3px) rotate(45deg)}
+.tile.big{grid-column:span 2}
+.tile .ic.ring{width:56px;height:56px;border:0;background:none}
+.tile .ic.ring svg{width:56px;height:56px}
+@media(prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-2px)}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr);gap:10px}.tile.big{grid-column:auto}.tile{padding:14px 14px 14px 12px}}
+#aujourdhui .in>h2{margin-bottom:8px}
 </style>
 </head>
 <body>
 
-<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-cuisine" aria-controls="cuisine" aria-selected="false" tabindex="-1">Cuisine</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
+<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Accueil</button><button type="button" role="tab" id="t-jour" aria-controls="jour" aria-selected="false" tabindex="-1">Mon jour</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-cuisine" aria-controls="cuisine" aria-selected="false" tabindex="-1">Cuisine</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
 
 <div class="panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
 <header class="band">
@@ -566,7 +587,12 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
   </svg>
  </div>
 </header>
-<section class="band today" id="aujourdhui" aria-label="Aujourd'hui">
+<section class="band home" id="home" aria-label="Ton entrée du jour"><div class="in"><div class="tiles" id="tiles"></div></div></section>
+</div>
+
+<div class="panel" id="jour" role="tabpanel" aria-labelledby="t-jour" hidden>
+<section class="band today" id="aujourdhui" aria-label="Mon jour">
+ <div class="in"><h2>Mon jour</h2><p class="lead">Ton rituel du jour, ton humeur, ta lune et ton suivi.</p></div>
  <div class="in">
   <div class="subnav" role="tablist" aria-label="Sections" data-p="accueil"><button type="button" role="tab" data-s="jour" aria-selected="true">Aujourd'hui</button><button type="button" role="tab" data-s="lune" aria-selected="false">Ma lune</button><button type="button" role="tab" data-s="suivi" aria-selected="false">Mon suivi</button></div>
   <div class="sub" data-sub="accueil:jour">
@@ -879,7 +905,7 @@ const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y
 let yogaReady = false, cuisineReady = false, todayReady = false, lunReady = false, tabHook = null;
 const dbReady = (async () => { try { return await window.claude?.use?.('db') || null; } catch { return null; } })();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TABK = ['accueil','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
+const TABK = ['accueil','jour','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
 const show = (k, focus) => {
  if (!TABK.includes(k)) k = 'accueil';
  TABK.forEach(x => { const on = x === k; $(x).hidden = !on; const t = $('t-' + x); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
@@ -887,6 +913,7 @@ const show = (k, focus) => {
  if (focus) t.focus();
  if (location.hash.slice(1) !== k) history.replaceState(null, '', k === 'accueil' ? location.pathname + location.search : '#' + k);
  scrollTo(0, 0);
+ if (k === 'accueil' && window.drawHome) drawHome();
  tabHook && tabHook(k);
 };
 
@@ -907,7 +934,7 @@ document.querySelectorAll('.subnav').forEach(n => n.addEventListener('keydown', 
  const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : -1;
  if (j >= 0) { e.preventDefault(); e.stopPropagation(); bs[j].focus(); bs[j].click(); }
 }));
-{ const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const d = this.closest?.('.sub[hidden]'); if (d) { const [p, k] = d.dataset.sub.split(':'); setSub(p, k); } return siv.apply(this, a); }; }
+{ const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const pn = this.closest?.('.panel'); if (pn && pn.hidden && TABK.includes(pn.id)) show(pn.id); const d = this.closest?.('.sub[hidden]'); if (d) { const [p, k] = d.dataset.sub.split(':'); setSub(p, k); } return siv.apply(this, a); }; }
 /* ---------- cartes repliées ---------- */
 const FOLD = [['pots','.pot',null,'header,p.int','Voir la potion'],['recs','.rec','.bd','h3,.meta,p.why','Voir la recette'],['rits','.rit',null,'.now,h4,p.when,p.why','Voir le rituel'],['poses','li',null,'svg,h4,p.sk,p.tm','Voir les étapes']];
 const foldify = ([id, card, body, keep, l]) => $(id).querySelectorAll(':scope > ' + card).forEach(c => {
@@ -1797,7 +1824,7 @@ try { REMH = +(localStorage.getItem('grimoire-remh') || 20); } catch {}
   {label: `${SEA[curSea()].n} · ${SEA[curSea()].arch}`, enabled: false},
   {type: 'separator'},
   {label: 'Ma carte du jour', click: () => { desk.window.show(); show('oracle'); }},
-  {label: `Mon rituel du jour (${tasksNow.length - left()}/${tasksNow.length})`, click: () => { desk.window.show(); show('accueil'); }},
+  {label: `Mon rituel du jour (${tasksNow.length - left()}/${tasksNow.length})`, click: () => { desk.window.show(); show('jour'); }},
   {label: 'Une séance de yoga', click: () => { desk.window.show(); show('yoga'); }},
   {label: 'Mon carnet', click: () => { desk.window.show(); show('carnet'); }}
  ]}).catch(() => {});
@@ -1952,7 +1979,56 @@ const timer = setTimeout(() => { if (!ready) { ready = true; drawList(); } }, 10
   ready = true; local.save(); drawList();
  }, () => { clearTimeout(timer); db = null; ready = true; drawList(); });
 })();
+
+/* ---------- entrée du jour ---------- */
+const IC = {
+ lune: '<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/>',
+ oracle: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8.5l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
+ rituel: '<path d="M12 3l8 14H4z"/><path d="M6.5 12.6h11"/>',
+ yoga: '<circle cx="12" cy="5" r="1.8"/><path d="M12 7.5v6M5 10.5c2.5 1 4.5 1.3 7 1.3s4.5-.3 7-1.3M12 13.5l-4 6.5M12 13.5l4 6.5"/>',
+ cuisine: '<path d="M3.5 11h17a8.5 7 0 0 1-17 0zM9 21h6M9.5 4c-1 1.5 1 2.5 0 4M14.5 4c-1 1.5 1 2.5 0 4"/>',
+ potion: '<path d="M10 3h4M10.5 3v5.5C7 10 5 12.6 5 15.5a7 7 0 0 0 14 0c0-2.9-2-5.5-5.5-7V3"/><path d="M6 15h12"/>',
+ sabbat: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12h6.5M14 12h6.5M6 6l4.6 4.6M13.4 13.4L18 18M18 6l-4.6 4.6M10.6 13.4L6 18"/>',
+ intent: '<path d="M12 3l2.3 5.8 6.2.5-4.8 4 1.5 6.1L12 16.1l-5.2 3.3 1.5-6.1-4.8-4 6.2-.5z"/>',
+ carnet: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="var(--tc)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const SYMPOT = {crampes:'regles', ventre:'ventre', tete:'tete', fatigue:'fatigue', insomnie:'calme'};
+const HOMEGO = [];
+window.drawHome = () => {
+ if (!todayReady) return;
+ const d = day(TODAY), cs = curSea(), S = SEA[cs], T = id => tasksNow.find(t => t.id === id);
+ const done = tasksNow.filter(t => d.ticks.includes(t.id)).length, tot = tasksNow.length, st = streakN();
+ const mood = MOODS.find(m => m[0] === d.mood);
+ const sym = (d.sym || []).find(x => SYMPOT[x]);
+ const pk2 = sym ? SYMPOT[sym] : d.mood === 'sensible' || d.mood === 'irritable' ? 'calme' : cs === 0 ? 'regles' : null;
+ const potL = POT.filter(p => p.k !== 'plaisir'), pot = pk2 ? POT.find(p => p.k === pk2) : potL[hash('p' + TODAY) % potL.length];
+ const yg = T('yoga'), rc = T('soin'), rt = T('ame');
+ const L = LUNES[lunKey], li = L?.int?.length || 0, la = L?.int?.filter(x => x.st === 'acc').length || 0;
+ const pd = (PREPD[prepKey(nextSab)] || []).length, sd = daysTo(nextSab.dt);
+ const last = [...entries].sort((x, y) => (y.at || 0) - (x.at || 0))[0];
+ const C = 2 * Math.PI * 24, ring = `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="rgba(231,212,170,.15)" stroke-width="3"/><circle cx="28" cy="28" r="24" fill="none" stroke="var(--tc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - done / (tot || 1))}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" fill="#f4ecd8">${done}/${tot}</text></svg>`;
+ const tiles = [
+  {k:'jour', big:true, c:'var(--gold)', ic:`<span class="ic ring">${ring}</span>`, ey:'Mon jour', tt: done >= tot ? 'Ton rituel est complet, bravo' : done >= 3 ? `Ta flamme est allumée · ${done} gestes sur ${tot}` : `Ton rituel du jour : ${done} geste${done > 1 ? 's' : ''} sur ${tot}`, ds: `${mood ? 'Humeur : ' + mood[1].toLowerCase() + ' · ' : 'Dis comment tu te sens · '}${st ? `${st} jour${st > 1 ? 's' : ''} de suite` : 'fais 3 gestes pour allumer ta flamme'}`, go: () => { setSub('accueil', 'jour'); show('jour'); }},
+  {k:'lune', c:S.c, ey:'Lune et cycle', tt:`${PHN[pi]} · ${illum} %`, ds:`${S.n}, ${S.arch}${mySea != null ? ` · jour ${myDay} de ton cycle` : ''}`, go: () => show('cycle')},
+  {k:'oracle', c:SCOL[oSea(dIdx)], ey:'Carte du jour', tt:O[dIdx][0], ds:O[dIdx][1], go: () => show('oracle')},
+  {k:'rituel', c:INST[RIT.find(r => r.n === rt.t.replace("Rituel de l'âme : ", ''))?.i || 'moi'].c, ey:"Rituel de l'âme", tt:rt.t.replace("Rituel de l'âme : ", ''), ds:rt.d, go: rt.go},
+  {k:'yoga', c:S.c, ey:'Yoga', tt:yg.t.replace('Bouger : ', ''), ds:yg.d, go: yg.go},
+  {k:'cuisine', c:S.c, ey:'À table', tt:rc.t.replace('Te nourrir : ', ''), ds:'La recette de ta saison du jour', go: rc.go},
+  {k:'potion', c:pot.c, ey: sym ? `Pour : ${SYMS.find(x => x[0] === sym)[1].toLowerCase()}` : 'Potion du jour', tt:pot.n, ds:pot.int, go: () => goPot(pot.k)},
+  {k:'sabbat', c:nextSab.c, ey:'Prochain sabbat', tt:`${nextSab.n} ${sd === 0 ? "aujourd'hui" : inDays(sd)}`, ds:`Préparation : ${pd} étape${pd > 1 ? 's' : ''} sur 9`, go: () => { pickSab(nextSab.n); setSub('sabbats', 'roue'); show('sabbats'); }},
+  {k:'intent', c:'var(--gold)', ey:'Intentions de lune', tt: li ? `${li} intention${li > 1 ? 's' : ''} · ${la} accomplie${la > 1 ? 's' : ''}` : 'Pose tes intentions', ds: $('li-phase')?.textContent || '', go: () => { show('jour'); setSub('accueil', 'lune'); }},
+  {k:'carnet', c:'#b4a6ff', ey:'Carnet', tt: entries.length ? `${entries.length} page${entries.length > 1 ? 's' : ''} écrite${entries.length > 1 ? 's' : ''}` : 'Ton carnet t\'attend', ds: last ? `Dernière page : ${last.title || 'sans titre'}` : 'Rêves, rituels, oracles et notes', go: () => show('carnet')}
+ ];
+ HOMEGO.length = 0;
+ $('tiles').innerHTML = tiles.map((t, i) => { HOMEGO.push(t.go); return `<button type="button" class="tile${t.big ? ' big' : ''}" style="--tc:${t.c}" data-h="${i}">${t.ic || `<span class="ic">${icon(t.k)}</span>`}<span class="ey">${esc(t.ey)}</span><span class="tt">${esc(t.tt)}</span><span class="ds">${esc(t.ds)}</span><i class="ar" aria-hidden="true"></i></button>`; }).join('');
+};
+$('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) HOMEGO[+b.dataset.h]?.(); });
+
+setTimeout(() => drawHome(), 0);
+
 }
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#c-title,#c-type,#c-int,#c-text').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
