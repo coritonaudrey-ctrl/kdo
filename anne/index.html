@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pour Anne</title>
-<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail avec une carte illustrée : un phare et un pont d'un côté, une cathédrale de l'autre, et un cœur pile au milieu de la route. On y règle le compte à rebours des prochaines retrouvailles, on lit un mot doux différent chaque jour, on utilise des bons à échanger, on pioche des idées de rendez-vous dans chaque ville et on garde ses souvenirs en photos dans un album façon polaroïd. Façon carte de Saint-Valentin, lettre d'amour ou carnet de couple à distance.">
+<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail avec une carte illustrée : un phare et un pont d'un côté, une cathédrale de l'autre, et un cœur pile au milieu de la route. On y règle le compte à rebours des prochaines retrouvailles, on lit un mot doux différent chaque jour, on utilise des bons à échanger, on pioche des idées de rendez-vous dans chaque ville et on garde ses souvenirs en photos dans un album façon polaroïd. Un programme de vacances jour par jour, avec des idées à choisir pour la fin du séjour. Façon lettre d'amour ou carnet de couple.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,29 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .bon.used{border-style:solid;border-color:var(--line);opacity:.62}
 .bon.used::after{content:"Utilisé";position:absolute;top:14px;right:-6px;background:var(--gold);color:#2a0f13;font-weight:800;font-size:14px;padding:4px 10px;transform:rotate(4deg)}
 .rdv{background:var(--blush)}
+#vacances{background:var(--bg)}
+.vtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:8px}
+.arr{font:400 clamp(20px,2.6vw,28px)/1.2 "Yeseva One",Georgia,serif;color:var(--acc);margin:0 0 22px}
+.wk{font:800 15px "DM Sans",sans-serif;color:var(--mut);margin:26px 0 12px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.day{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;background:var(--blush);border-top:5px solid var(--red)}
+.day .dt{display:flex;align-items:baseline;gap:8px}
+.day .dt b{font:400 34px/1 "Yeseva One",Georgia,serif;color:var(--acc)}
+.day .dt span{font-weight:800;font-size:14px}
+.day h3{font-size:21px;line-height:1.15}
+.day p{margin:0;color:var(--mut);font-size:15px}
+.day.fete{background:var(--deep);color:#fff;border-top-color:var(--gold)}
+.day.fete .dt b{color:var(--gold)}.day.fete p{color:#e8c9c9}
+.day.idea{background:var(--card);border:2px dashed var(--red);border-top-width:5px}
+.day.fete.idea{background:var(--deep);border-color:var(--gold)}
+.day.fete .opts button{border-color:var(--gold);color:var(--gold)}.day.fete .opts button[aria-pressed=true]{background:var(--gold);color:#2a0f13}
+.day.today{outline:3px solid var(--gold);outline-offset:2px}
+.day.past{opacity:.55}
+.tag{align-self:flex-start;font-weight:800;font-size:12.5px;padding:2px 8px;background:var(--gold);color:#2a0f13}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.opts button{font:600 13.5px "DM Sans",sans-serif;min-height:36px;padding:4px 10px;border:2px solid var(--red);background:transparent;color:var(--acc);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--red);color:#fff}
+.vnote{color:var(--mut);font-size:14px;margin:18px 0 0}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
 .col{background:var(--card);border-top:6px solid var(--red)}
 .col.mid{border-top-color:var(--gold);outline:2px solid var(--gold)}
@@ -124,7 +147,7 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
    <div class="half" aria-label="Saint-Nazaire, puis environ 170 kilomètres jusqu'à Mayenne, puis environ 170 kilomètres jusqu'à Rouen">
     <span>Saint-Nazaire</span><i></i><span>Mayenne<small>pile au milieu</small></span><i></i><span>Rouen</span>
    </div>
-   <nav class="jump"><a href="#retrouvailles">Retrouvailles</a><a href="#mot">Mot doux</a><a href="#bons">Bons</a><a href="#rendez-vous">Rendez-vous</a></nav>
+   <nav class="jump"><a href="#vacances">Nos vacances</a><a href="#retrouvailles">Retrouvailles</a><a href="#mot">Mot doux</a><a href="#bons">Bons</a><a href="#rendez-vous">Rendez-vous</a></nav>
   </div>
   <svg viewBox="0 0 520 360" role="img" aria-label="Une carte dessinée : à gauche l'estuaire de la Loire avec le pont et un phare, à droite la Seine et la cathédrale de Rouen, reliées par une route en pointillés avec un gros cœur au milieu">
    <rect x="0" y="0" width="520" height="360" fill="#ffe6e2"/>
@@ -176,6 +199,15 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
   </svg>
  </div>
 </header>
+
+<section class="band" id="vacances">
+ <div class="in">
+  <div class="vtop"><h2>Nos vacances de Noël</h2></div>
+  <p class="arr" id="arr">Du 19 décembre au 3 janvier, rien que nous deux (ou presque).</p>
+  <div id="vdays"></div>
+  <p class="vnote">Les cases en pointillés sont des idées : choisis celle qui te fait envie, je verrai ton choix de mon côté aussi.</p>
+ </div>
+</section>
 
 <section class="band" id="retrouvailles">
  <div class="in cd">
@@ -340,6 +372,42 @@ let used=st.get('bons',{});
 const drawBons=()=>{$('bonlist').innerHTML=B.map(([id,t,d])=>{const u=used[id];return`<button class="bon${u?' used':''}" id="${id}" aria-pressed="${!!u}"><b>${esc(t)}</b><small>${esc(d)}</small><em>${u?'Utilisé le '+esc(new Date(u).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' · toucher pour le remettre':'Bon pour 1 · toucher pour l\'utiliser'}</em></button>`}).join('')};
 $('bonlist').addEventListener('click',e=>{const b=e.target.closest('.bon');if(!b)return;if(used[b.id])delete used[b.id];else used[b.id]=Date.now();st.set('bons',used);drawBons();$(b.id).focus()});
 drawBons();
+
+/* vacances */
+const V=[
+ ['2026-12-19','Ton arrivée !','Enfin dans mes bras. Et le soir, on mange chez Amel.'],
+ ['2026-12-20','Balade et raclette','On prend l\'air l\'après-midi, et fromage fondu le soir.'],
+ ['2026-12-21','Repos pour toi','Grasse mat\' et canapé pour toi pendant que je travaille. Je reviens vite.'],
+ ['2026-12-22','Direction Évreux','En route pour Évreux.'],
+ ['2026-12-23','Marché de Noël et Rouen','Le marché de Noël, un vin chaud, et la visite de Rouen.'],
+ ['2026-12-24','Château-Gaillard et réveillon','Balade jusqu\'aux ruines du château au-dessus de la Seine, puis le réveillon.','fete'],
+ ['2026-12-25','Joyeux Noël !','Les cadeaux, puis une balade au bord de l\'Iton.','fete'],
+ ['2026-12-26','Randonnée et soirée','Une bonne rando dans la journée, et on sort le soir.'],
+ ['2026-12-27','Cocooning de malade','Plaids, pyjama, films et rien d\'autre de la journée.'],
+ ['2026-12-28','',[['Honfleur','Le vieux bassin, les maisons colorées et une crêpe face au port.'],['Grasse mat\' et ciné','On récupère, puis une séance de cinéma le soir.']]],
+ ['2026-12-29','',[['Les falaises d\'Étretat','Bien emmitouflés face à la mer, puis une soupe au chaud.'],['L\'abbaye de Jumièges','Les grandes ruines au bord de la Seine, dans la brume d\'hiver.']]],
+ ['2026-12-30','',[['Rouen côté musées','Le musée des Beaux-Arts, gratuit, puis un chocolat chaud.'],['Atelier cuisine à deux','On prépare ensemble le menu du Nouvel An.']]],
+ ['2026-12-31','',[['Réveillon à deux','Dîner aux chandelles et minuit rien que nous.'],['Réveillon entre amis','On fête la nouvelle année avec les copains.']],'fete'],
+ ['2027-01-01','',[['Brunch en pyjama','Pancakes, café, et nos vœux pour 2027.'],['Balade du Nouvel An','Prendre l\'air au bord de la Seine pour bien commencer l\'année.']],'fete'],
+ ['2027-01-02','',[['Coucher de soleil à Sainte-Catherine','Rouen d\'en haut, puis un petit resto.'],['Soirée jeux et pizza','Jeux de société et pizza maison au chaud.']]],
+ ['2027-01-03','',[['Dernier jour tout doux','Petit-déj au lit (pense à utiliser ton bon !) et on profite jusqu\'au bout.'],['Une dernière balade','Main dans la main, avant de se dire à très vite.']]]
+];
+let VC={};
+const vd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const drawV=()=>{const t=today().getTime();
+ const card=([d,t1,x,c])=>{const D=vd(d),idea=Array.isArray(x),k=idea?(VC[d]|0):0,[ti,de]=idea?x[k]||x[0]:[t1,x];
+  const cls=['day',c||'',idea?'idea':'',D.getTime()===t?'today':'',D.getTime()<t?'past':''].join(' ');
+  return`<article class="${cls}"><div class="dt"><b>${D.getDate()}</b><span>${esc(D.toLocaleDateString('fr-FR',{weekday:'long'}))}</span></div>${D.getTime()===t?'<span class="tag">Aujourd\'hui</span>':idea?'<span class="tag">Idée</span>':''}<h3>${esc(ti)}</h3><p>${esc(de)}</p>${idea?`<div class="opts" role="group" aria-label="Choisir l'idée du ${D.getDate()}">${x.map(([o],i)=>`<button id="v-${d}-${i}" data-d="${d}" data-k="${i}" aria-pressed="${i===k}">${esc(o)}</button>`).join('')}</div>`:''}</article>`};
+ $('vdays').innerHTML=`<p class="wk">Du 19 au 25 décembre</p><div class="days">${V.slice(0,7).map(card).join('')}</div><p class="wk">Du 26 décembre au 3 janvier</p><div class="days">${V.slice(7).map(card).join('')}</div>`;
+ const n=Math.round((vd('2026-12-19')-today())/864e5),end=vd('2027-01-03');
+ $('arr').textContent=n>1?`Plus que ${n} dodos avant ton arrivée.`:n===1?'Tu arrives demain !':n===0?'Tu arrives aujourd\'hui !':today()<=end?'Tu es là, et c\'est les plus belles vacances.':'Merci pour ces vacances magiques. On recommence vite.'};
+drawV();
+let vdb=null;
+$('vdays').addEventListener('click',async e=>{const b=e.target.closest('button[data-d]');if(!b)return;const d=b.dataset.d,k=+b.dataset.k;
+ VC={...VC,[d]:k};drawV();$(b.id)?.focus();
+ if(vdb){try{await vdb.doc('vacances/'+d).set({choix:k})}catch(err){}}else st.set('v-'+d,k)});
+V.forEach(([d])=>{const k=st.get('v-'+d,null);if(k!=null)VC[d]=k});drawV();
+Promise.resolve(self.claude?.use?.('db')).then(db=>{if(!db)return;vdb=db;db.collection('vacances').onSnapshot(sn=>{sn.docs.forEach(x=>{const c=x.data()?.choix;if(Number.isInteger(c)&&c>=0&&c<2)VC[x.id]=c});drawV()},()=>{})}).catch(()=>{});
 
 /* rendez-vous */
 const R=[
