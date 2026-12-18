@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on choisit des potions et des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des enchaînements de yoga illustrés, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -166,6 +166,40 @@ header{background:var(--deep)}
 .pot ul,.pot ol{margin:0;padding-left:1.2em;font-size:15.5px}
 .pot .int{color:var(--mut);font-size:15px;font-style:italic;margin:0}
 
+.pot .prec{background:#ffffff0d;border-radius:10px;padding:10px 12px;font-size:14.5px;display:grid;gap:4px;margin-top:4px}
+.pot .prec b{color:var(--ember)}
+.pot .prec b.c{color:var(--moon)}
+.pot .prec p{margin:0}
+.pot .lk{align-self:flex-start;margin-top:auto;font-size:14.5px;min-height:40px;padding:6px 14px}
+.warn{margin-top:22px;border-left:4px solid var(--ember);padding:4px 0 4px 16px;max-width:60em}
+.warn b{color:var(--ember)}
+.warn p{margin:6px 0 0;color:var(--mut)}
+/* yoga */
+#yoga{background:var(--bg)}
+.yhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;background:var(--card);border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:16px;border-left:6px solid var(--sc)}
+.yhead h3{font-size:clamp(26px,3.4vw,36px);color:var(--moon)}
+.yhead p{margin:6px 0 0;color:var(--mut);max-width:44em}
+.yhead b{font:400 clamp(22px,3vw,30px) "Uncial Antiqua",serif;color:var(--sc);white-space:nowrap}
+.poses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p}
+.poses>li{background:var(--deep);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;counter-increment:p}
+.poses svg{width:100%;height:auto;background:#24122b;border-radius:12px}
+.poses h4{font-size:21px;color:var(--moon);display:flex;gap:10px;align-items:baseline}
+.poses>li>h4::before{content:counter(p);font:800 15px "Alegreya Sans",sans-serif;color:#1d0f24;background:var(--sc);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center}
+.poses .sk{color:var(--mut);font-size:14px;margin:-4px 0 0}
+.poses .tm{color:var(--sc);font-weight:800;font-size:15px;margin:0}
+.poses ol{margin:0;padding-left:1.2em;font-size:15.5px;display:grid;gap:4px}
+.poses .tip{margin:0;font-size:14.5px;color:var(--mut);font-style:italic}
+.breath{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;background:var(--deep);border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:clamp(24px,4vw,40px)}
+.breath h3{font-size:clamp(24px,3vw,32px);color:var(--moon);margin-bottom:8px}
+.breath p{margin:0}
+.brw{display:grid;place-items:center;min-height:220px}
+.orb{width:120px;height:120px;border-radius:50%;background:var(--moon);color:#24122b;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 40px #f7f0d655;transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1.6)}
+.orb.out{transform:scale(1);transition-duration:6s}
+@media(prefers-reduced-motion:reduce){.orb{transition:none!important}.orb.in{transform:none}}
+@media(max-width:960px){.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.poses{grid-template-columns:1fr}.breath{grid-template-columns:1fr}}
+
 /* rituels */
 #rituels{background:var(--moss)}
 #rituels .lead{color:#dfe9d6}
@@ -224,7 +258,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 </head>
 <body>
 
-<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
+<nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
 
 <header class="band panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
  <div class="in hero">
@@ -390,10 +424,30 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 
 <section class="band panel" id="potions" role="tabpanel" aria-labelledby="t-potions">
  <div class="in">
-  <h2>Potions et breuvages</h2>
-  <p class="lead">Des recettes de cuisine pour de vrai, à boire bien chaud ou à partager.</p>
-  <div class="chips" id="pot-f" role="group" aria-label="Type de potion"></div>
+  <h2>Potions pour les petits maux</h2>
+  <p class="lead">Des remèdes de grand-mère, simples et connus, pour soulager les petits bobos du quotidien. Choisis ce qui te gêne.</p>
+  <div class="warn" style="margin:0 0 20px"><b>À lire avant de touiller</b><p>Ces potions soulagent, elles ne soignent pas. Si un mal dure plus de trois jours, s'il est violent ou inhabituel, ou si tu es enceinte, allaites ou prends un traitement, demande à un médecin ou à un pharmacien : même les plantes peuvent interagir avec des médicaments. En cas d'urgence, appelle le 15 ou le 112.</p></div>
+  <div class="chips" id="pot-f" role="group" aria-label="Petit mal"></div>
   <div class="pots" id="pots"></div>
+ </div>
+</section>
+
+<section class="band panel" id="yoga" role="tabpanel" aria-labelledby="t-yoga">
+ <div class="in">
+  <h2>Yoga de sorcière</h2>
+  <p class="lead">Des enchaînements courts, à faire sur un tapis ou un tapis de bain. Choisis-en un pour ta saison du cycle, ou pour ce qui te gêne aujourd'hui.</p>
+  <div class="chips" id="yg-f" role="group" aria-label="Enchaînement"></div>
+  <div class="yhead" id="yhead"></div>
+  <ol class="poses" id="poses"></ol>
+  <div class="breath">
+   <div>
+    <h3>Respirer avec la lune</h3>
+    <p>Une respiration lente calme le système nerveux en quelques minutes. Inspire par le nez pendant que la lune grandit, expire doucement par la bouche pendant qu'elle rétrécit : 4 secondes pour inspirer, 6 pour expirer.</p>
+    <div class="row"><button class="btn solid" type="button" id="br-go">Commencer 5 minutes</button><span id="br-left" class="note" style="margin:0"></span></div>
+   </div>
+   <div class="brw"><div class="orb" id="orb"><span id="br-t">Prête ?</span></div></div>
+  </div>
+  <p class="warn" style="color:var(--mut)"><b>Doucement :</b> jamais jusqu'à la douleur, et toujours en respirant. Si tu es enceinte, blessée, si tu as mal au dos, à la nuque ou de la tension, demande conseil à un professionnel de santé ou à un professeur de yoga avant de commencer.</p>
  </div>
 </section>
 
@@ -440,8 +494,9 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
+let yogaReady = false;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TABK = ['accueil','cycle','oracle','rituels','sabbats','potions','carnet'];
+const TABK = ['accueil','cycle','oracle','rituels','yoga','sabbats','potions','carnet'];
 const show = (k, focus) => {
  if (!TABK.includes(k)) k = 'accueil';
  TABK.forEach(x => { const on = x === k; $(x).hidden = !on; const t = $('t-' + x); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
@@ -561,7 +616,7 @@ const calcCycle = () => {
   $('cy-out').innerHTML = `Tu es au <b>jour ${myDay}</b> de ton cycle, en <b>${esc(SEA[mySea].n.toLowerCase())}</b>, pendant que la lune est en ${esc(SEA[moonSea(a0)].n.toLowerCase())}. Prochaines règles vers le <b>${esc(fmt(nextP,{weekday:'long',day:'numeric',month:'long'}))}</b>, ${esc(inDays(daysTo(nextP)))}, ${esc(lune)}.`
    + (since >= myLen ? ` <span style="color:var(--mut)">(Calculé à partir d'une date de plus d'un cycle : mets-la à jour à tes prochaines règles.)</span>` : '');
  }
- drawSeason(); drawWheel(); drawRits();
+ drawSeason(); drawWheel(); drawRits(); if (typeof drawYoga === 'function' && yogaReady) drawYoga();
 };
 
 /* ---------- sabbats ---------- */
@@ -776,26 +831,110 @@ $('psy-svg').addEventListener('keydown', e => { const g = e.target.closest('.lay
 
 /* ---------- potions ---------- */
 const POT = [
- {n:'Philtre de Yule',k:'chaud',al:1,c:'#b0304a',int:'Pour réchauffer la nuit la plus longue et la partager.',ing:['75 cl de vin rouge','1 orange en rondelles','2 bâtons de cannelle','4 clous de girofle','2 étoiles de badiane','60 g de miel ou de sucre roux'],st:['Mets tout dans une casserole.','Chauffe à feu doux 20 minutes, sans jamais faire bouillir.','Filtre et sers avec une rondelle d\'orange.']},
- {n:'Philtre des petits sorciers',k:'chaud',c:'#7a2f5a',int:'La version sans alcool, pour toute la tablée.',ing:['1 l de jus de raisin rouge','25 cl de jus d\'orange','1 bâton de cannelle','3 clous de girofle','1 étoile de badiane','1 morceau de gingembre frais'],st:['Verse les jus dans une casserole avec les épices.','Frémis 15 minutes à feu doux.','Filtre, sers fumant.']},
- {n:'Lait de lune',k:'chaud',c:'#e0b13a',int:'Doré et doux, pour l\'hiver intérieur.',ing:['25 cl de lait (ou lait d\'avoine)','1 c. à café de curcuma','½ c. à café de cannelle','1 pincée de gingembre en poudre','1 pincée de poivre noir','1 c. à café de miel'],st:['Fouette les épices dans le lait froid.','Chauffe doucement en remuant jusqu\'à frémissement.','Hors du feu, ajoute le miel.']},
- {n:'Infusion de la lune rouge',k:'tisane',c:'#c23a4e',int:'Framboisier, gingembre et cannelle, pour le ventre pendant les règles.',ing:['1 c. à soupe de feuilles de framboisier','3 lamelles de gingembre frais','1 petit morceau de cannelle','25 cl d\'eau','Miel, si tu veux'],st:['Porte l\'eau à frémissement avec le gingembre et la cannelle.','Hors du feu, ajoute le framboisier et couvre.','Laisse infuser 10 minutes, filtre, bois chaud.']},
- {n:'Infusion du sommeil profond',k:'tisane',c:'#8a7fc4',int:'Camomille et tilleul pour que la nuit vienne vite.',ing:['1 c. à soupe de camomille','1 c. à soupe de tilleul','1 petite pincée de lavande séchée','25 cl d\'eau','Miel, si tu veux'],st:['Chauffe l\'eau sans la faire bouillir (environ 90 °C).','Verse sur les fleurs et couvre.','Laisse infuser 8 minutes, filtre.']},
- {n:'Élixir de clarté',k:'tisane',c:'#5f9e4e',int:'Romarin et citron pour l\'esprit vif du printemps intérieur.',ing:['1 brin de romarin frais','1 zeste de citron bio','3 fines lamelles de gingembre','25 cl d\'eau chaude','1 c. à café de miel'],st:['Mets le romarin, le zeste et le gingembre dans la tasse.','Verse l\'eau chaude, couvre 5 minutes.','Retire le brin, ajoute le miel.']},
- {n:'Potion d\'audace',k:'cocktail',al:1,c:'#d0365e',int:'Hibiscus rouge sang, pour les soirs d\'été intérieur.',ing:['10 cl d\'infusion d\'hibiscus froide','4 cl de gin','1 cl de sirop de sucre','Tonic','Glaçons, un zeste d\'orange'],st:['Remplis un verre de glaçons.','Verse l\'hibiscus, le gin et le sirop, mélange.','Complète de tonic, finis avec le zeste.']},
- {n:'Brume de forêt',k:'cocktail',c:'#3f8f6a',int:'Sans alcool, frais et herbacé comme un sous-bois.',ing:['1 brin de romarin','4 feuilles de menthe','2 cl de sirop de sureau','1 demi-citron vert','Eau pétillante, glaçons'],st:['Écrase doucement les herbes avec le citron et le sirop.','Ajoute les glaçons.','Complète d\'eau pétillante.']}
+ {n:'Potion miel, citron et thym',k:'gorge',c:'#e0b13a',int:'Le grand classique pour la gorge qui gratte : le miel l\'enrobe, le thym la réchauffe.',ing:['1 c. à café de thym séché (ou 2 brins frais)','25 cl d\'eau','Le jus d\'un demi-citron','1 c. à soupe de miel'],st:['Verse l\'eau frémissante sur le thym, couvre et laisse infuser 10 minutes.','Filtre, laisse tiédir un peu.','Ajoute le citron et le miel, bois par petites gorgées. Jusqu\'à 3 tasses par jour.'],prec:'Pas de miel pour un bébé de moins d\'un an.',cons:'fièvre au-dessus de 38,5 °C plus de 3 jours, gêne pour avaler ou respirer, plaques blanches dans la gorge.'},
+ {n:'Gargarisme d\'eau salée',k:'gorge',c:'#9cc7d8',int:'Tout simple et efficace pour apaiser une gorge irritée.',ing:['25 cl d\'eau tiède','½ c. à café de sel'],st:['Fais fondre le sel dans l\'eau tiède.','Gargarise-toi 30 secondes, tête en arrière, puis recrache sans avaler.','Recommence 3 ou 4 fois par jour.'],prec:'À recracher : ne pas avaler.',cons:'si la douleur dure plus d\'une semaine ou s\'accompagne de fièvre forte.'},
+ {n:'Sirop d\'oignon au miel',k:'gorge',c:'#c9a04a',int:'Le sirop des grands-mères contre la toux, qui se prépare la veille.',ing:['1 oignon','3 à 4 c. à soupe de miel (ou de sucre roux)','1 petit bocal'],st:['Émince l\'oignon finement et mets-le dans le bocal.','Recouvre de miel, ferme et laisse reposer une nuit : un jus se forme.','Prends 1 cuillère à soupe de ce sirop 3 fois par jour. Garde-le au frais 2 jours maximum.'],prec:'Pas de miel avant un an.',cons:'toux qui dure plus de 3 semaines, essoufflement, sang en toussant, forte fièvre.'},
+ {n:'Inhalation au thym',k:'rhume',c:'#6f9a5f',int:'La vapeur chaude débouche le nez, le thym parfume et assainit.',ing:['1 grand bol d\'eau très chaude (pas bouillante)','2 c. à soupe de thym séché','1 serviette'],st:['Mets le thym dans le bol et verse l\'eau chaude.','Penche-toi au-dessus, à bonne distance, la serviette sur la tête.','Respire calmement par le nez, yeux fermés, 5 à 10 minutes. 2 fois par jour.'],prec:'Attention à ne pas te brûler. Déconseillé aux petits enfants et aux personnes asthmatiques.',cons:'si le nez coule épais et jaune-vert plus de 10 jours, avec douleur au visage ou fièvre.'},
+ {n:'Bouillon d\'ail et de gingembre',k:'rhume',c:'#d9b25a',int:'Un bol chaud qui réconforte quand on est enrhumée et qu\'on a froid.',ing:['50 cl de bouillon de légumes','2 gousses d\'ail écrasées','3 cm de gingembre frais râpé','Le jus d\'un demi-citron','Persil ou coriandre'],st:['Fais frémir le bouillon avec l\'ail et le gingembre 10 minutes.','Hors du feu, ajoute le citron et les herbes.','Bois-le bien chaud, en le sirotant.'],prec:'Le gingembre en grande quantité est déconseillé avec les anticoagulants.',cons:'si la fièvre monte ou dure plus de 3 jours.'},
+ {n:'Tisane de fenouil',k:'ventre',c:'#a7c76a',int:'Pour le ventre gonflé et les ballonnements après un repas.',ing:['1 c. à café de graines de fenouil','25 cl d\'eau'],st:['Écrase légèrement les graines avec le dos d\'une cuillère.','Verse l\'eau frémissante dessus et couvre 10 minutes.','Filtre et bois après le repas.'],prec:'À éviter en cas de grossesse sans avis médical.',cons:'douleur forte ou qui revient souvent, sang dans les selles, perte de poids.',yoga:'ventre'},
+ {n:'Infusion de menthe poivrée',k:'ventre',c:'#5fbf8f',int:'Pour la digestion lourde, et aussi un petit coup de frais sur la tête.',ing:['1 c. à soupe de feuilles de menthe poivrée (séchées ou fraîches)','25 cl d\'eau'],st:['Verse l\'eau frémissante sur la menthe.','Couvre 5 à 8 minutes, filtre.','Bois après le repas.'],prec:'Déconseillée si tu as des remontées acides (reflux), et pour les jeunes enfants.',cons:'si les douleurs de ventre durent ou s\'aggravent.',yoga:'ventre'},
+ {n:'Eau de gingembre',k:'ventre',c:'#e6c36a',int:'Contre la nausée et le mal des transports.',ing:['3 à 4 lamelles de gingembre frais','25 cl d\'eau','1 c. à café de miel (facultatif)'],st:['Fais frémir le gingembre dans l\'eau 10 minutes.','Laisse tiédir, ajoute le miel.','Bois par petites gorgées, lentement.'],prec:'Avec des anticoagulants, ou enceinte, demande d\'abord l\'avis d\'un médecin ou pharmacien.',cons:'vomissements qui durent plus de 24 heures, impossibilité de boire, douleur forte au ventre.'},
+ {n:'Le remède du front lourd',k:'tete',c:'#7fb7d0',int:'Souvent, un mal de tête léger vient de la soif, de la fatigue ou des épaules tendues.',ing:['1 grand verre d\'eau','1 gant de toilette mouillé à l\'eau froide','1 tasse de menthe poivrée (facultatif)'],st:['Bois d\'abord un grand verre d\'eau, lentement.','Allonge-toi au calme, lumière baissée, le gant froid sur le front ou la nuque, 10 minutes.','Masse tes tempes du bout des doigts, en petits cercles, en respirant lentement.'],prec:'Si tu prends souvent des antidouleurs pour la tête, parles-en à un médecin.',cons:'mal de tête brutal et violent, inhabituel, avec fièvre, nuque raide, troubles de la vue ou de la parole : appelle le 15.',yoga:'stress'},
+ {n:'Infusion gingembre et camomille',k:'regles',c:'#c23a4e',int:'Pour le ventre qui tire pendant les règles, avec une bouillotte.',ing:['4 lamelles de gingembre frais','1 c. à soupe de camomille','1 petit morceau de cannelle','25 cl d\'eau','1 bouillotte'],st:['Fais frémir le gingembre et la cannelle dans l\'eau 5 minutes.','Hors du feu, ajoute la camomille et couvre 8 minutes.','Bois chaud, allongée, la bouillotte sur le bas du ventre.'],prec:'Le gingembre en grande quantité est déconseillé avec les anticoagulants.',cons:'douleurs qui t\'empêchent de vivre normalement, qui s\'aggravent avec les années, règles très abondantes : ça peut être une endométriose, parles-en à un gynécologue.',yoga:'hiver'},
+ {n:'Mélisse et passiflore',k:'calme',c:'#8f7fd0',int:'Pour dénouer le stress et les pensées qui tournent en rond.',ing:['1 c. à café de mélisse','1 c. à café de passiflore','25 cl d\'eau'],st:['Verse l\'eau frémissante sur les plantes.','Couvre 10 minutes, filtre.','Bois en fin de journée, au calme. 1 à 2 tasses par jour.'],prec:'Peut donner envie de dormir : pas avant de conduire. Pas avec des somnifères ou des anxiolytiques sans avis médical, ni pendant la grossesse.',cons:'si l\'anxiété t\'empêche de vivre, de dormir ou dure depuis des semaines : un médecin ou un psy peut t\'aider.',yoga:'stress'},
+ {n:'Infusion du sommeil profond',k:'calme',c:'#6b5fae',int:'Camomille et tilleul pour que la nuit vienne vite.',ing:['1 c. à soupe de camomille','1 c. à soupe de tilleul','1 petite pincée de lavande séchée','25 cl d\'eau'],st:['Chauffe l\'eau sans la faire bouillir.','Verse sur les fleurs et couvre 8 minutes.','Filtre et bois une heure avant de te coucher.'],prec:'La camomille peut gêner les personnes allergiques aux marguerites et à l\'ambroisie.',cons:'si l\'insomnie dure plus de trois semaines.',yoga:'dodo'},
+ {n:'Élixir de clarté',k:'fatigue',c:'#5f9e4e',int:'Romarin, citron et gingembre pour le coup de mou de l\'après-midi.',ing:['1 brin de romarin frais','1 zeste de citron bio','3 lamelles de gingembre','25 cl d\'eau chaude','1 c. à café de miel'],st:['Mets le romarin, le zeste et le gingembre dans la tasse.','Verse l\'eau chaude et couvre 5 minutes.','Retire le brin, ajoute le miel, bois avant 16 h.'],prec:'Le romarin en grande quantité est déconseillé pendant la grossesse.',cons:'fatigue qui dure plus de quelques semaines malgré le repos : une prise de sang peut chercher une anémie ou un souci de thyroïde.',yoga:'printemps'},
+ {n:'Premiers soins d\'une petite brûlure',k:'bobo',c:'#ff8a5c',int:'Pour la casserole ou le four qui a mordu. À faire tout de suite.',ing:['De l\'eau froide du robinet','Du gel d\'aloe vera pur','Une compresse propre'],st:['Passe la brûlure sous l\'eau froide, pas glacée, pendant 20 minutes.','Retire bagues et bracelets autour avant que ça gonfle.','Applique une fine couche de gel d\'aloe vera et protège avec une compresse.'],prec:'Pas de glace, pas de beurre, pas de dentifrice. Ne perce pas les cloques.',cons:'brûlure plus grande que la paume, cloques nombreuses, peau blanche ou noire, brûlure au visage, aux mains ou aux parties intimes, ou chez un enfant : appelle le 15.'},
+ {n:'Philtre de Yule',k:'plaisir',al:1,c:'#b0304a',int:'Vin chaud aux épices, pour partager la nuit la plus longue.',ing:['75 cl de vin rouge','1 orange en rondelles','2 bâtons de cannelle','4 clous de girofle','2 étoiles de badiane','60 g de miel ou de sucre roux'],st:['Mets tout dans une casserole.','Chauffe à feu doux 20 minutes, sans faire bouillir.','Filtre et sers avec une rondelle d\'orange.']},
+ {n:'Philtre des petits sorciers',k:'plaisir',c:'#7a2f5a',int:'La version sans alcool, pour toute la tablée.',ing:['1 l de jus de raisin rouge','25 cl de jus d\'orange','1 bâton de cannelle','3 clous de girofle','1 étoile de badiane','1 morceau de gingembre frais'],st:['Verse les jus dans une casserole avec les épices.','Frémis 15 minutes à feu doux.','Filtre, sers fumant.']},
+ {n:'Lait de lune',k:'plaisir',c:'#e0b13a',int:'Lait doré au curcuma, doux et réconfortant.',ing:['25 cl de lait (ou lait d\'avoine)','1 c. à café de curcuma','½ c. à café de cannelle','1 pincée de gingembre en poudre','1 pincée de poivre noir','1 c. à café de miel'],st:['Fouette les épices dans le lait froid.','Chauffe doucement en remuant jusqu\'à frémissement.','Hors du feu, ajoute le miel.']},
+ {n:'Brume de forêt',k:'plaisir',c:'#3f8f6a',int:'Sans alcool, frais et herbacé comme un sous-bois.',ing:['1 brin de romarin','4 feuilles de menthe','2 cl de sirop de sureau','1 demi-citron vert','Eau pétillante, glaçons'],st:['Écrase doucement les herbes avec le citron et le sirop.','Ajoute les glaçons.','Complète d\'eau pétillante.']}
 ];
-const PK = [['tout','Toutes'],['chaud','Boissons chaudes'],['tisane','Tisanes'],['cocktail','Cocktails']];
-const PL = {chaud:'Boisson chaude', tisane:'Tisane', cocktail:'Cocktail'};
+const PK = [['tout','Tous les maux'],['gorge','Gorge et toux'],['rhume','Rhume'],['ventre','Ventre'],['tete','Tête'],['regles','Règles'],['calme','Stress et sommeil'],['fatigue','Fatigue'],['bobo','Petits bobos'],['plaisir','Pour le plaisir']];
+const PL = Object.fromEntries(PK);
 let pk = 'tout';
 const bottle = c => `<svg viewBox="0 0 46 56" aria-hidden="true"><rect x="17" y="2" width="12" height="8" rx="2" fill="#a07a52"/><path d="M18 10h10v8c9 4 14 11 14 20a19 19 0 0 1-38 0c0-9 5-16 14-20z" fill="#f4ecdf" opacity=".18"/><path d="M6 36a17 17 0 0 0 34 0z" fill="${c}"/><path d="M12 24c-3 3-4 7-4 10" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`;
 const drawPots = () => {
  $('pot-f').innerHTML = PK.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k===pk}">${l}</button>`).join('');
- $('pots').innerHTML = POT.filter(p => pk === 'tout' || p.k === pk).map(p => `<article class="pot"><header>${bottle(p.c)}<div><h3>${p.n}</h3><div class="tags"><span>${PL[p.k]}</span>${p.al?'<span class="al">Avec alcool</span>':'<span>Sans alcool</span>'}</div></div></header>
-  <p class="int">${p.int}</p><h4>Ingrédients</h4><ul>${p.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Préparation</h4><ol>${p.st.map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('');
+ const list = POT.filter(p => pk === 'tout' ? p.k !== 'plaisir' : p.k === pk);
+ $('pots').innerHTML = list.map(p => `<article class="pot"><header>${bottle(p.c)}<div><h3>${p.n}</h3><div class="tags"><span>${PL[p.k]}</span>${p.al?'<span class="al">Avec alcool</span>':''}</div></div></header>
+  <p class="int">${p.int}</p><h4>Ingrédients</h4><ul>${p.ing.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Préparation</h4><ol>${p.st.map(x=>`<li>${x}</li>`).join('')}</ol>
+  ${p.prec || p.cons ? `<div class="prec">${p.prec ? `<p><b>Attention :</b> ${p.prec}</p>` : ''}${p.cons ? `<p><b class="c">Consulte si</b> ${p.cons}</p>` : ''}</div>` : ''}
+  ${p.yoga ? `<button class="btn lk" type="button" data-yoga="${p.yoga}">Le yoga qui va avec</button>` : ''}</article>`).join('');
 };
 $('pot-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pk = b.dataset.k; drawPots(); $('pot-f').querySelector(`[data-k="${pk}"]`).focus(); } });
 drawPots();
+
+/* ---------- yoga ---------- */
+// Points : H tête, S épaules, P bassin, B courbe du dos (facultatif), E/W coude/poignet, K/F genou/pied
+const PO = {
+ montagne:{n:'La montagne',sk:'Tadasana',H:[60,15],S:[60,27],P:[60,53],E1:[55,40],W1:[54,53],E2:[65,40],W2:[66,53],K1:[58,71],F1:[57,90],K2:[62,71],F2:[63,90],st:['Debout, pieds parallèles, écartés de la largeur des hanches.','Pousse le sol avec les pieds, grandis-toi par le sommet du crâne.','Épaules basses, bras le long du corps, paumes vers l\'avant.'],tip:'La posture de départ : sentir ses racines.'},
+ croissant:{n:'Le croissant de lune',sk:'Ardha chandrasana debout',H:[50,20],S:[54,31],B:[58,42],P:[60,54],E1:[46,19],W1:[40,6],E2:[52,18],W2:[43,5],K1:[58,72],F1:[57,90],K2:[62,72],F2:[63,90],st:['Debout, lève les bras au-dessus de la tête, paumes jointes.','En expirant, penche-toi vers la gauche en dessinant un croissant.','Reste 3 respirations, reviens au centre, puis de l\'autre côté.'],tip:'Ouvre tout le flanc, là où on respire peu.'},
+ deesse:{n:'La déesse',sk:'Utkata konasana',H:[60,24],S:[60,36],P:[60,62],E1:[44,37],W1:[44,21],E2:[76,37],W2:[76,21],K1:[40,64],F1:[36,90],K2:[80,64],F2:[84,90],st:['Écarte largement les pieds, pointes tournées vers l\'extérieur.','Plie les genoux au-dessus des chevilles, descends le bassin.','Bras en chandelier, coudes pliés, paumes vers l\'avant.'],tip:'La posture de la puissance féminine : ancrée et ouverte.'},
+ etoile:{n:'L\'étoile',sk:'Utthita tadasana',H:[60,18],S:[60,30],P:[60,54],E1:[46,22],W1:[32,12],E2:[74,22],W2:[88,12],K1:[48,72],F1:[38,90],K2:[72,72],F2:[82,90],st:['Pieds très écartés, jambes tendues.','Ouvre les bras en diagonale vers le ciel, doigts écartés.','Rayonne dans les cinq directions pendant 3 respirations.'],tip:'Prendre toute sa place.'},
+ triangle:{n:'Le triangle',sk:'Trikonasana',H:[30,41],S:[40,45],P:[62,54],E1:[37,60],W1:[34,75],E2:[43,29],W2:[46,13],K1:[46,72],F1:[30,90],K2:[77,72],F2:[92,90],st:['Jambes écartées, pied gauche tourné vers l\'extérieur.','Allonge le buste au-dessus de la jambe gauche, main gauche sur le tibia.','Bras droit vers le ciel, regard vers la main si la nuque est bien.'],tip:'Reste 5 respirations de chaque côté.'},
+ fente:{n:'La fente basse',sk:'Anjaneyasana',H:[56,32],S:[58,44],P:[60,70],E1:[55,29],W1:[53,13],E2:[60,29],W2:[57,12],K1:[40,66],F1:[40,90],K2:[80,88],F2:[102,88],st:['Pied droit en avant entre les mains, genou gauche posé au sol (sur un coussin si besoin).','Avance doucement le bassin, sans dépasser la cheville avec le genou avant.','Lève les bras vers le ciel, puis change de côté.'],tip:'Étire l\'avant des hanches, crispées quand on reste assise.'},
+ malasana:{n:'La guirlande',sk:'Malasana',H:[56,40],S:[57,52],P:[60,80],E1:[48,66],W1:[56,60],E2:[68,66],W2:[60,60],K1:[44,64],F1:[50,90],K2:[76,64],F2:[70,90],st:['Pieds écartés, descends en accroupi profond, talons au sol (ou sur une couverture roulée).','Mains jointes devant la poitrine, coudes qui poussent doucement les genoux.','Allonge le dos, respire dans le bas du ventre.'],tip:'Ouvre le bassin et ancre vers la terre.'},
+ enfant:{n:'L\'enfant',sk:'Balasana',H:[31,84],S:[44,80],B:[60,72],P:[76,76],E1:[30,88],W1:[14,89],E2:[32,87],W2:[16,88],K1:[52,89],F1:[86,90],K2:[54,88],F2:[88,89],st:['À genoux, assieds-toi sur tes talons, genoux un peu écartés.','Penche-toi vers l\'avant, front posé au sol ou sur un coussin.','Bras allongés devant ou le long du corps, respire dans le dos.'],tip:'La posture refuge : on y revient dès qu\'on en a besoin.'},
+ chatvache:{n:'Le chat et la vache',sk:'Marjaryasana Bitilasana',H:[30,54],S:[40,56],B:[60,42],P:[80,56],E1:[40,73],W1:[40,90],E2:[42,73],W2:[42,90],K1:[80,90],F1:[100,90],K2:[82,90],F2:[102,90],st:['À quatre pattes, mains sous les épaules, genoux sous les hanches.','En inspirant, creuse le dos et lève le regard : la vache.','En expirant, arrondis le dos et rentre le menton : le chat. 8 fois, au rythme du souffle.'],tip:'Réveille toute la colonne, idéal le matin.'},
+ chien:{n:'Le chien tête en bas',sk:'Adho mukha svanasana',H:[42,72],S:[40,62],P:[66,34],E1:[32,76],W1:[24,90],E2:[34,76],W2:[26,90],K1:[80,62],F1:[92,90],K2:[82,62],F2:[94,90],st:['À quatre pattes, rentre les orteils et soulève le bassin vers le ciel.','Pousse le sol avec les mains, allonge le dos, genoux un peu pliés si besoin.','Pédale doucement avec les talons, 5 respirations.'],tip:'Pas besoin de poser les talons : c\'est le dos long qui compte.'},
+ guerrier:{n:'Le guerrier II',sk:'Virabhadrasana II',H:[60,20],S:[60,32],P:[60,56],E1:[44,32],W1:[28,32],E2:[76,32],W2:[92,32],K1:[40,68],F1:[36,90],K2:[80,72],F2:[96,90],st:['Jambes écartées, pied avant tourné vers l\'extérieur.','Plie le genou avant au-dessus de la cheville, jambe arrière tendue.','Bras à l\'horizontale, regard au-delà de la main avant. 5 respirations, puis l\'autre côté.'],tip:'Courage et détermination, sans crispation.'},
+ arbre:{n:'L\'arbre',sk:'Vrksasana',H:[60,18],S:[60,30],P:[60,54],E1:[52,16],W1:[58,4],E2:[68,16],W2:[62,4],K1:[60,72],F1:[60,90],K2:[78,62],F2:[62,66],st:['Debout, pose le pied droit sur l\'intérieur du mollet ou de la cuisse gauche (jamais sur le genou).','Fixe un point devant toi, mains jointes devant le cœur ou au-dessus de la tête.','5 respirations, puis change de jambe.'],tip:'Si tu vacilles, c\'est normal : l\'arbre bouge au vent.'},
+ sphinx:{n:'Le sphinx',sk:'Salamba bhujangasana',H:[32,60],S:[40,70],B:[56,82],P:[70,86],E1:[40,89],W1:[24,89],E2:[42,89],W2:[26,89],K1:[90,88],F1:[110,89],K2:[90,89],F2:[110,90],st:['Allongée sur le ventre, avant-bras au sol, coudes sous les épaules.','Pousse doucement le sol pour soulever la poitrine, bas du dos détendu.','Reste 5 à 8 respirations, puis repose-toi sur le côté.'],tip:'Une flexion arrière douce pour le dos.'},
+ pont:{n:'Le pont',sk:'Setu bandhasana',H:[22,88],S:[34,86],P:[64,62],E1:[46,88],W1:[58,89],E2:[47,89],W2:[59,90],K1:[86,60],F1:[90,90],K2:[88,61],F2:[92,90],st:['Allongée sur le dos, genoux pliés, pieds à plat écartés de la largeur des hanches.','En inspirant, soulève le bassin, vertèbre après vertèbre.','Reste 5 respirations, puis redescends en déroulant le dos.'],tip:'Ouvre le cœur et réveille les jambes.'},
+ pince:{n:'La pince assise',sk:'Paschimottanasana',H:[78,70],S:[68,70],B:[54,72],P:[48,86],E1:[80,78],W1:[94,84],E2:[82,79],W2:[96,85],K1:[72,86],F1:[98,88],K2:[72,87],F2:[98,89],st:['Assise, jambes allongées devant toi, genoux un peu pliés si besoin.','Grandis-toi en inspirant, puis penche-toi vers l\'avant en expirant, dos long.','Pose les mains là où elles arrivent, sans tirer. 8 respirations.'],tip:'Calme le mental : on se tourne vers soi.'},
+ genoux:{n:'Genoux sur la poitrine',sk:'Apanasana',H:[26,86],S:[38,86],P:[68,86],E1:[52,76],W1:[66,66],E2:[54,77],W2:[68,67],K1:[64,62],F1:[82,64],K2:[66,63],F2:[84,65],st:['Allongée sur le dos, ramène les genoux vers la poitrine.','Entoure-les de tes bras.','Berce-toi doucement de droite à gauche, 8 respirations.'],tip:'Masse le ventre et soulage le bas du dos.'},
+ torsion:{n:'La torsion allongée',sk:'Supta matsyendrasana',H:[26,86],S:[38,86],P:[68,86],E1:[36,74],W1:[30,62],E2:[44,88],W2:[56,89],K1:[84,76],F1:[98,86],K2:[82,78],F2:[96,88],st:['Allongée sur le dos, bras ouverts en croix.','Ramène les genoux pliés et laisse-les tomber vers la droite.','Tourne la tête à gauche si c\'est confortable, 8 respirations, puis l\'autre côté.'],tip:'Essore doucement le dos et le ventre.'},
+ papillon:{n:'Le papillon couché',sk:'Supta baddha konasana',H:[26,86],S:[38,86],P:[68,86],E1:[44,76],W1:[52,70],E2:[46,77],W2:[54,71],K1:[84,70],F1:[90,86],K2:[84,72],F2:[92,87],st:['Allongée sur le dos, plante des pieds l\'une contre l\'autre.','Laisse les genoux s\'ouvrir sur les côtés, avec des coussins dessous si besoin.','Mains sur le ventre, respire lentement pendant 2 à 3 minutes.'],tip:'Ouvre le bassin en douceur, parfait pendant les règles.'},
+ mur:{n:'Les jambes au mur',sk:'Viparita karani',wall:1,H:[46,86],S:[58,86],P:[90,86],E1:[66,88],W1:[74,89],E2:[64,89],W2:[72,90],K1:[93,62],F1:[93,36],K2:[95,62],F2:[95,36],st:['Assieds-toi de côté contre un mur, puis bascule sur le dos en montant les jambes contre le mur.','Les fesses près du mur, un coussin sous le bassin si tu veux.','Reste 3 à 5 minutes, bras relâchés, yeux fermés.'],tip:'Soulage les jambes lourdes et apaise le mental.'},
+ savasana:{n:'La relaxation',sk:'Savasana',H:[22,86],S:[34,86],P:[62,86],E1:[46,88],W1:[58,89],E2:[47,89],W2:[59,90],K1:[82,87],F1:[104,88],K2:[82,88],F2:[104,89],st:['Allongée sur le dos, jambes et bras relâchés, paumes vers le ciel.','Ferme les yeux, laisse le corps devenir lourd.','Reste 3 à 5 minutes, puis bouge doucement les doigts avant de te relever.'],tip:'La posture la plus importante : on intègre.'}
+};
+const fig = (p, col) => {
+ const L = (a, b) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+ const sp = p.B ? `M${p.S[0]} ${p.S[1]}Q${p.B[0]} ${p.B[1]} ${p.P[0]} ${p.P[1]}` : L(p.S, p.P);
+ const back = [L(p.S,p.E2), L(p.E2,p.W2), L(p.P,p.K2), L(p.K2,p.F2)].join('');
+ const front = [sp, L(p.S,p.E1), L(p.E1,p.W1), L(p.P,p.K1), L(p.K1,p.F1), L(p.S,p.H)].join('');
+ return `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 92H114" stroke="#523460" stroke-width="2"/>${p.wall ? '<path d="M100 20V92" stroke="#523460" stroke-width="4"/>' : ''}
+  <path d="${back}" stroke="${col}" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${front}" stroke="${col}" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${p.H[0]}" cy="${p.H[1]}" r="6.5" fill="${col}"/></svg>`;
+};
+const YG = [
+ {k:'lune', n:'Salutation à la lune', c:'#f7f0d6', t:'12 min', d:'Un enchaînement debout et lent, à faire le soir, surtout autour de la pleine lune. Fais-le une fois vers la gauche, une fois vers la droite.', p:[['montagne','3 respirations'],['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations'],['fente','5 respirations'],['malasana','5 respirations'],['savasana','3 minutes']]},
+ {k:'hiver', n:'Douceur des règles', c:'#8f7fd0', sea:0, t:'15 min', d:'Pour l\'hiver intérieur : uniquement des postures au sol, douces, qui détendent le ventre et le bas du dos. Écoute ton corps, saute ce qui ne te fait pas du bien.', p:[['enfant','8 respirations'],['papillon','2 minutes'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté'],['mur','3 minutes'],['savasana','3 minutes']]},
+ {k:'printemps', n:'L\'élan du printemps', c:'#9fd18a', sea:1, t:'12 min', d:'Pour la phase folliculaire, quand l\'énergie revient : on réveille le corps, on gagne en force et en équilibre.', p:[['montagne','3 respirations'],['chatvache','8 fois'],['chien','5 respirations'],['fente','5 respirations de chaque côté'],['guerrier','5 respirations de chaque côté'],['arbre','5 respirations de chaque côté']]},
+ {k:'ete', n:'Rayonner', c:'#f2cf5b', sea:2, t:'12 min', d:'Pour l\'ovulation et la pleine lune : des postures qui ouvrent la poitrine et le bassin, pour prendre de la place.', p:[['croissant','3 respirations de chaque côté'],['deesse','5 respirations'],['etoile','3 respirations'],['triangle','5 respirations de chaque côté'],['pont','5 respirations'],['savasana','3 minutes']]},
+ {k:'automne', n:'Ancrage d\'automne', c:'#ff8a5c', sea:3, t:'12 min', d:'Pour la phase lutéale, quand on est plus sensible et irritable : des postures qui ancrent, calment et tournent vers soi.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['malasana','5 respirations'],['pince','8 respirations'],['torsion','8 respirations de chaque côté'],['savasana','5 minutes']]},
+ {k:'dos', n:'Dos raide', c:'#7fb7d0', t:'10 min', d:'Après une journée assise ou devant un écran.', p:[['chatvache','8 fois'],['enfant','8 respirations'],['sphinx','8 respirations'],['genoux','8 respirations'],['torsion','8 respirations de chaque côté']]},
+ {k:'ventre', n:'Ventre ballonné', c:'#a7c76a', t:'8 min', d:'Pour aider la digestion, au moins deux heures après un repas.', p:[['genoux','10 respirations en te berçant'],['torsion','8 respirations de chaque côté'],['chatvache','8 fois'],['enfant','8 respirations']]},
+ {k:'stress', n:'Tête pleine', c:'#cfc6f0', t:'10 min', d:'Pour le stress, les pensées qui tournent ou le front lourd. Termine par la respiration de la lune.', p:[['enfant','10 respirations'],['pince','8 respirations'],['mur','5 minutes'],['savasana','3 minutes']]},
+ {k:'dodo', n:'Avant de dormir', c:'#6b5fae', t:'10 min', d:'À faire dans la chambre, lumière tamisée, juste avant d\'éteindre.', p:[['papillon','2 minutes'],['genoux','8 respirations'],['mur','3 minutes'],['savasana','jusqu\'au sommeil']]}
+];
+let yk = YG.find(y => y.sea === curSea()).k;
+const drawYoga = () => {
+ const cs = curSea();
+ $('yg-f').innerHTML = YG.map(y => `<button type="button" data-k="${y.k}" aria-pressed="${y.k===yk}">${y.n}${y.sea === cs ? ' · ta saison' : ''}</button>`).join('');
+ const y = YG.find(v => v.k === yk);
+ const h = $('yhead'); h.style.setProperty('--sc', y.c);
+ h.innerHTML = `<div><h3>${y.n}</h3><p>${y.d}</p></div><b>${y.t}</b>`;
+ const pl = $('poses'); pl.style.setProperty('--sc', y.c);
+ pl.innerHTML = y.p.map(([id, dur]) => { const p = PO[id]; return `<li>${fig(p, y.c)}<h4>${p.n}</h4><p class="sk">${p.sk}</p><p class="tm">${dur}</p><ol>${p.st.map(s => `<li>${s}</li>`).join('')}</ol><p class="tip">${p.tip}</p></li>`; }).join('');
+};
+const pickYoga = k => { yk = k; drawYoga(); };
+$('yg-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickYoga(b.dataset.k); $('yg-f').querySelector(`[data-k="${yk}"]`).focus(); } });
+drawYoga(); yogaReady = true;
+// respiration
+let brT = null, brEnd = 0;
+const brStop = () => { clearTimeout(brT); brT = null; $('orb').className = 'orb'; $('br-t').textContent = 'Prête ?'; $('br-go').textContent = 'Commencer 5 minutes'; $('br-left').textContent = ''; };
+const brStep = inhale => {
+ if (Date.now() >= brEnd) { brStop(); $('br-t').textContent = 'Bravo'; return; }
+ $('orb').className = 'orb ' + (inhale ? 'in' : 'out');
+ $('br-t').textContent = inhale ? 'Inspire' : 'Expire';
+ $('br-left').textContent = `Encore ${Math.ceil((brEnd - Date.now()) / 60000)} min`;
+ brT = setTimeout(() => brStep(!inhale), inhale ? 4000 : 6000);
+};
+$('br-go').addEventListener('click', () => { if (brT) return brStop(); brEnd = Date.now() + 5 * 60000; $('br-go').textContent = 'Arrêter'; brStep(true); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-yoga]'); if (b) { pickYoga(b.dataset.yoga); show('yoga'); } });
 
 /* ---------- carnet ---------- */
 const TYPES = {sort:'Rituel', reve:'Rêve', tirage:'Oracle', note:'Note'};
