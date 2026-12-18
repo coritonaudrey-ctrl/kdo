@@ -494,6 +494,28 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
  .tcardx,.pot,.rec,.rit{transition:border-color .3s,box-shadow .3s}
  .tcardx:hover,.pot:hover,.rec:hover,.rit:hover{border-color:rgba(231,207,152,.28)}
 }
+
+/* ====== sous-onglets et cartes repliées ====== */
+.subnav{display:flex;width:max-content;max-width:100%;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin:0 0 28px;overflow-x:auto;scrollbar-width:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14.5px;letter-spacing:.02em;padding:8px 18px;min-height:42px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.subnav button:hover{color:var(--ink)}
+.subnav button[aria-selected=true]{background:linear-gradient(135deg,#f7e6bd,#cfa865);color:#1a130a;box-shadow:0 6px 22px -10px rgba(231,207,152,.8)}
+.sub[hidden]{display:none}
+.today .subnav{margin-inline:auto}
+.tgrid.one{grid-template-columns:minmax(0,1fr)}
+#intent{max-width:760px;width:100%;justify-self:center}
+.ftog{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:44px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.ftog::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.ftog[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,0)}
+.ftog:hover{color:var(--moon)}
+.fold:not(.open)>:not(.keep):not(.ftog){display:none}
+.fold .ftog{margin-top:auto}
+.pot,.rit{gap:6px}
+.swhy{font-size:16.5px;color:var(--ink)}
+.sabd .more[hidden]{display:none}
+.hero .scene{max-width:440px;margin-inline:auto}
+@media(max-width:860px){.hero .scene{max-width:300px}}
 </style>
 </head>
 <body>
@@ -512,7 +534,6 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <li><b id="f-sea">…</b><span id="f-sea-t">Saison intérieure</span><small id="f-sea-s">&nbsp;</small></li>
     <li><b id="f-sab">…</b><span id="f-sab-t">Prochain sabbat</span><small id="f-sab-s">&nbsp;</small></li>
    </ul>
-   <nav class="jump" aria-label="Aller à"><a href="#oracle">Ma carte du jour</a><a href="#cycle">Ma saison</a><a href="#yoga">Ma séance</a></nav>
    <div class="appbar" id="appbar" hidden></div>
   </div>
   <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
@@ -547,7 +568,9 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
 </header>
 <section class="band today" id="aujourdhui" aria-label="Aujourd'hui">
  <div class="in">
-  <div class="tgrid">
+  <div class="subnav" role="tablist" aria-label="Sections" data-p="accueil"><button type="button" role="tab" data-s="jour" aria-selected="true">Aujourd'hui</button><button type="button" role="tab" data-s="lune" aria-selected="false">Ma lune</button><button type="button" role="tab" data-s="suivi" aria-selected="false">Mon suivi</button></div>
+  <div class="sub" data-sub="accueil:jour">
+   <div class="tgrid">
    <article class="tcardx" id="daily">
     <div class="dhead">
      <svg class="pring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#2e2840" stroke-width="8"/><circle id="ring-arc" cx="40" cy="40" r="33" fill="none" stroke="var(--sc,#97e2c2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)"/><text id="ring-t" x="40" y="47" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" fill="#f4ecd8">0/6</text></svg>
@@ -567,11 +590,22 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <div class="chips sym" id="ck-sym" role="group" aria-label="Ce que ressent ton corps"></div>
     <div class="advice" id="ck-adv" aria-live="polite"></div>
    </article>
+   </div>
+   <div class="tgrid one">
+   <article class="tcardx wide" id="intent">
+    <h2>Intention et gratitude</h2>
+    <label>Mon intention du jour<input id="in-int" maxlength="140" placeholder="Aujourd'hui, je choisis la douceur"></label>
+    <p class="hint" id="in-q">&nbsp;</p>
+    <label>Trois mercis<input id="in-g1" maxlength="100" placeholder="Merci pour…"></label>
+    <input id="in-g2" maxlength="100" placeholder="Merci pour…" aria-label="Deuxième merci">
+    <input id="in-g3" maxlength="100" placeholder="Merci pour…" aria-label="Troisième merci">
+    <p class="msg" id="in-msg" role="status"></p>
+   </article>
+   </div>
   </div>
-
-  <div class="prepbox" id="prep-home" hidden></div>
-
-  <div class="tgrid">
+  <div class="sub" data-sub="accueil:lune" hidden>
+   <div class="prepbox" id="prep-home" hidden></div>
+   <div class="tgrid">
    <article class="tcardx" id="lunint">
     <div class="mhead"><h2>Intentions de la lunaison</h2><p class="hint" id="li-span">&nbsp;</p></div>
     <p class="liphase" id="li-phase">&nbsp;</p>
@@ -582,7 +616,15 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
      <button class="btn solid" type="submit">Poser</button>
     </form>
    </article>
-   <article class="tcardx" id="bilan">
+   <article class="tcardx">
+    <h2>Les 7 prochains jours</h2>
+    <ol class="week" id="week"></ol>
+   </article>
+   </div>
+  </div>
+  <div class="sub" data-sub="accueil:suivi" hidden>
+   <div class="tgrid one">
+   <article class="tcardx wide" id="bilan">
     <div class="mhead"><h2>Bilan de lunaison</h2><div class="chips bsw" id="bi-sw" role="group" aria-label="Période du bilan"><button type="button" data-b="0" aria-pressed="true">En cours</button><button type="button" data-b="1" aria-pressed="false">Précédente</button></div></div>
     <p class="hint" id="bi-span">&nbsp;</p>
     <div class="bfig" id="bi-fig"></div>
@@ -590,35 +632,18 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <div class="bseas" id="bi-sea"></div>
     <p class="hint" id="bi-more">&nbsp;</p>
    </article>
-  </div>
-
-  <div class="tgrid">
-   <article class="tcardx" id="intent">
-    <h2>Intention et gratitude</h2>
-    <label>Mon intention du jour<input id="in-int" maxlength="140" placeholder="Aujourd'hui, je choisis la douceur"></label>
-    <p class="hint" id="in-q">&nbsp;</p>
-    <label>Trois mercis<input id="in-g1" maxlength="100" placeholder="Merci pour…"></label>
-    <input id="in-g2" maxlength="100" placeholder="Merci pour…" aria-label="Deuxième merci">
-    <input id="in-g3" maxlength="100" placeholder="Merci pour…" aria-label="Troisième merci">
-    <p class="msg" id="in-msg" role="status"></p>
-   </article>
-   <article class="tcardx">
-    <h2>Les 7 prochains jours</h2>
-    <ol class="week" id="week"></ol>
-   </article>
-  </div>
-
-  <article class="tcardx wide">
+   </div>
+   <article class="tcardx wide">
    <div class="mhead"><h2>Ton mois en un coup d'œil</h2><p class="hint" id="m-sum">&nbsp;</p></div>
    <div class="month" id="month"></div>
    <p class="hint">Chaque barre est une journée : sa hauteur montre ton énergie, sa couleur ton humeur. Les points rouges marquent tes règles estimées, les lunes les nouvelles et pleines lunes.</p>
   </article>
-
-  <article class="tcardx wide">
+   <article class="tcardx wide">
    <div class="mhead"><h2>Ton jeu d'oracle</h2><p class="hint" id="col-sum">&nbsp;</p></div>
    <div class="coll" id="coll"></div>
    <p class="hint">Chaque carte tirée rejoint ta collection. Reviens chaque jour pour compléter les 28 lunes.</p>
   </article>
+  </div>
  </div>
 </section>
 </div>
@@ -627,6 +652,8 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
  <div class="in">
   <h2>La lune et mon cycle</h2>
   <p class="lead">Le mois lunaire dure 29 jours et demi, un cycle menstruel autour de 28. Depuis toujours, on les lit ensemble : la nouvelle lune comme les règles, la pleine lune comme l'ovulation. Chaque phase devient une saison intérieure.</p>
+  <div class="subnav" role="tablist" aria-label="Sections" data-p="cycle"><button type="button" role="tab" data-s="saison" aria-selected="true">Ma saison</button><button type="button" role="tab" data-s="quatre" aria-selected="false">Les 4 saisons</button><button type="button" role="tab" data-s="phases" aria-selected="false">Les phases</button></div>
+  <div class="sub" data-sub="cycle:saison">
   <div class="cyc">
    <div>
     <svg class="wheel" id="wheel" viewBox="0 0 400 400" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Roue des quatre saisons du cycle, avec la lune du jour</title></svg>
@@ -646,9 +673,10 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     </div>
    </div>
   </div>
-  <div class="seasons4" id="seasons4"></div>
-  <div class="phases" id="phases"></div>
-  <p class="note">Phases calculées sur le cycle lunaire moyen, justes à quelques heures près. Le lien entre lune et cycle est symbolique : la science n'a pas montré que l'une règle l'autre.</p>
+  </div>
+  <div class="sub" data-sub="cycle:quatre" hidden><div class="seasons4" id="seasons4"></div></div>
+  <div class="sub" data-sub="cycle:phases" hidden><div class="phases" id="phases"></div>
+  <p class="note">Phases calculées sur le cycle lunaire moyen, justes à quelques heures près. Le lien entre lune et cycle est symbolique : la science n'a pas montré que l'une règle l'autre.</p></div>
  </div>
 </section>
 
@@ -699,6 +727,8 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
  <div class="in">
   <h2>La roue de l'année</h2>
   <p class="lead">Huit fêtes qui suivent le soleil : deux solstices, deux équinoxes, et quatre fêtes du feu entre les deux. Touche une fête sur la roue pour lire son histoire.</p>
+  <div class="subnav" role="tablist" aria-label="Sections" data-p="sabbats"><button type="button" role="tab" data-s="roue" aria-selected="true">La roue</button><button type="button" role="tab" data-s="pourquoi" aria-selected="false">Pourquoi les païens ?</button></div>
+  <div class="sub" data-sub="sabbats:roue">
   <div class="yr">
    <div>
     <svg class="yrw" id="yrw" viewBox="0 0 440 440" role="group" aria-label="Roue des huit sabbats"></svg>
@@ -706,9 +736,11 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
    </div>
    <article class="sabd" id="sabd" aria-live="polite"></article>
   </div>
+  </div>
+  <div class="sub" data-sub="sabbats:pourquoi" hidden>
 
   <div class="why">
-   <h3>Pourquoi les païens fêtaient-ils tout ça ?</h3>
+   <h3 class="sr">Pourquoi les païens fêtaient-ils tout ça ?</h3>
    <p class="lead" style="margin-bottom:18px">Avant l'électricité et les supermarchés, la vie entière dépendait du soleil et des saisons. Marquer ces moments de l'année, c'était à la fois un calendrier, une assurance et une fête.</p>
    <div class="whys">
     <div><b>Pour savoir quand faire quoi</b><p>Semer, mettre les bêtes au pré, moissonner, abattre avant l'hiver. Sans calendrier écrit, les fêtes servaient de repères que tout le monde partageait.</p></div>
@@ -723,6 +755,7 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <b>Ce qui est ancien, ce qui est moderne</b>
     <p>Les quatre fêtes du feu (Samhain, Imbolc, Beltane, Lughnasadh) sont attestées dans les textes irlandais du Moyen Âge, et les solstices étaient observés bien avant : le tombeau de Newgrange, en Irlande, est orienté vers le lever du soleil au solstice d'hiver depuis environ 3200 avant notre ère. Mais la roue à huit fêtes, telle qu'on la connaît, a été assemblée au milieu du XXe siècle en Angleterre, par les fondateurs de la Wicca et du druidisme moderne. Les noms Ostara, Litha et Mabon datent des années 1970. Aucun peuple ancien ne fêtait ces huit dates ensemble.</p>
    </div>
+  </div>
   </div>
   <p class="note">Ostara, Litha, Mabon et Yule suivent les équinoxes et solstices : la date peut bouger d'un jour selon l'année.</p>
  </div>
@@ -742,6 +775,8 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
  <div class="in">
   <h2>Yoga de sorcière</h2>
   <p class="lead">Des enchaînements courts, à faire sur un tapis ou un tapis de bain. Choisis-en un pour ta saison du cycle, ou pour ce qui te gêne aujourd'hui.</p>
+  <div class="subnav" role="tablist" aria-label="Sections" data-p="yoga"><button type="button" role="tab" data-s="seance" aria-selected="true">Ma séance</button><button type="button" role="tab" data-s="postures" aria-selected="false">Les postures</button><button type="button" role="tab" data-s="souffle" aria-selected="false">Respirer</button></div>
+  <div class="sub" data-sub="yoga:seance">
   <div class="chips" id="yg-f" role="group" aria-label="Enchaînement"></div>
   <div class="yhead" id="yhead"></div>
   <div class="player" id="player">
@@ -768,8 +803,12 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <p class="note" id="pl-yt"></p>
    </div>
   </div>
-  <h3 class="sub3">Les postures, une par une</h3>
+  </div>
+  <div class="sub" data-sub="yoga:postures" hidden>
+  <p class="hint" id="poses-for" style="margin:0 0 14px">&nbsp;</p>
   <ol class="poses" id="poses"></ol>
+  </div>
+  <div class="sub" data-sub="yoga:souffle" hidden>
   <div class="breath">
    <div>
     <h3>Respirer avec la lune</h3>
@@ -777,6 +816,7 @@ footer b{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:itali
     <div class="row"><button class="btn solid" type="button" id="br-go">Commencer 5 minutes</button><span id="br-left" class="note" style="margin:0"></span></div>
    </div>
    <div class="brw"><div class="orb" id="orb"><span id="br-t">Prête ?</span></div></div>
+  </div>
   </div>
   <p class="warn" style="color:var(--mut)"><b>Doucement :</b> jamais jusqu'à la douleur, et toujours en respirant. Si tu es enceinte, blessée, si tu as mal au dos, à la nuque ou de la tension, demande conseil à un professionnel de santé ou à un professeur de yoga avant de commencer.</p>
  </div>
@@ -849,6 +889,33 @@ const show = (k, focus) => {
  scrollTo(0, 0);
  tabHook && tabHook(k);
 };
+
+/* ---------- sous-onglets ---------- */
+const setSub = (p, k) => {
+ document.querySelectorAll(`.subnav[data-p="${p}"] button`).forEach(b => b.setAttribute('aria-selected', b.dataset.s === k));
+ document.querySelectorAll(`.sub[data-sub^="${p}:"]`).forEach(d => d.hidden = d.dataset.sub !== p + ':' + k);
+};
+document.addEventListener('click', e => {
+ const b = e.target.closest('.subnav button'); if (b) { setSub(b.parentElement.dataset.p, b.dataset.s); const t = b.parentElement.getBoundingClientRect().top; if (t < 0) b.parentElement.scrollIntoView({block:'start'}); return; }
+ const f = e.target.closest('.ftog'); if (!f) return;
+ if (f.hasAttribute('data-more')) { const m = f.nextElementSibling, o = m.hidden; m.hidden = !o; f.setAttribute('aria-expanded', o); f.textContent = o ? 'Refermer' : 'Lire son histoire et ses traditions'; return; }
+ const c = f.closest('.fold'), o = !c.classList.contains('open'); c.classList.toggle('open', o); f.setAttribute('aria-expanded', o); f.textContent = o ? 'Refermer' : f.dataset.l;
+ if (!o) { const r = c.getBoundingClientRect(); if (r.top < 70) c.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'}); }
+});
+document.querySelectorAll('.subnav').forEach(n => n.addEventListener('keydown', e => {
+ const bs = [...n.querySelectorAll('button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
+ const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : -1;
+ if (j >= 0) { e.preventDefault(); e.stopPropagation(); bs[j].focus(); bs[j].click(); }
+}));
+{ const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const d = this.closest?.('.sub[hidden]'); if (d) { const [p, k] = d.dataset.sub.split(':'); setSub(p, k); } return siv.apply(this, a); }; }
+/* ---------- cartes repliées ---------- */
+const FOLD = [['pots','.pot',null,'header,p.int','Voir la potion'],['recs','.rec','.bd','h3,.meta,p.why','Voir la recette'],['rits','.rit',null,'.now,h4,p.when,p.why','Voir le rituel'],['poses','li',null,'svg,h4,p.sk,p.tm','Voir les étapes']];
+const foldify = ([id, card, body, keep, l]) => $(id).querySelectorAll(':scope > ' + card).forEach(c => {
+ const b = body ? c.querySelector(body) : c; if (!b || b.classList.contains('fold')) return;
+ b.classList.add('fold'); [...b.children].forEach(ch => { if (ch.matches(keep)) ch.classList.add('keep'); });
+ const t = document.createElement('button'); t.type = 'button'; t.className = 'ftog'; t.dataset.l = l; t.textContent = l; t.setAttribute('aria-expanded', 'false'); b.append(t);
+});
+FOLD.forEach(f => { foldify(f); new MutationObserver(() => foldify(f)).observe($(f[0]), {childList: true}); });
 /* glisser pour changer d'onglet */
 {
  const toast = document.createElement('div'); toast.className = 'swtoast'; toast.setAttribute('aria-hidden', 'true'); document.body.append(toast);
@@ -1087,12 +1154,15 @@ const drawSab = () => {
  box.style.setProperty('--sc', x.c);
  box.innerHTML = `<span class="k">${x.k} · ${SEA[x.sea].n} du cycle</span><h3>${x.n}</h3>
   <p class="dt">${fmt(new Date(2001,x.m,x.d),{day:'numeric',month:'long'})} · <em>${dd === 0 ? "aujourd'hui" : inDays(dd)}</em> · ${x.sub}</p>
-  <h4>Pourquoi on le fêtait</h4><p>${x.why}</p>
+  <p class="swhy">${x.why}</p>
+  ${prepHtml(x, false)}
+  <button class="ftog" type="button" aria-expanded="false" data-more>Lire son histoire et ses traditions</button>
+  <div class="more" hidden>
   <h4>Ce que dit l'histoire</h4><p>${x.hist}</p>
   <h4>Les traditions</h4><ul>${x.trad.map(t => `<li>${t}</li>`).join('')}</ul>
   <h4>Un rituel pour toi</h4><ol>${x.rit.map(t => `<li>${t}</li>`).join('')}</ol>
   <dl><dt>Ce qu'il en reste</dt><dd>${x.heir}, ${x.heirTxt}</dd><dt>Couleurs</dt><dd>${x.col}</dd><dt>Plantes</dt><dd>${x.pl}</dd><dt>À table</dt><dd>${x.food}</dd></dl>
-  ${prepHtml(x, false)}
+  </div>
   <div class="row"><button class="btn" type="button" id="b-sab">Noter ce sabbat dans mon carnet</button></div>`;
 };
 const pickSab = (n, focus) => { selSab = n; drawYear(); drawSab(); if (focus) document.querySelector(`#yrw .nd[data-n="${n}"]`)?.focus(); };
@@ -1333,6 +1403,7 @@ const drawYoga = () => {
  h.innerHTML = `<div><h3>${y.n}</h3><p>${y.d}</p></div><b>${y.t}</b>`;
  const pl = $('poses'); pl.style.setProperty('--sc', y.c);
  pl.innerHTML = y.p.map(([id, dur]) => { const p = PO[id]; return `<li>${fig(p, y.c)}<h4>${p.n}</h4><p class="sk">${p.sk}</p><p class="tm">${dur}</p><ol>${p.st.map(s => `<li>${s}</li>`).join('')}</ol><p class="tip">${p.tip}</p></li>`; }).join('');
+ $('poses-for').textContent = `Les ${y.p.length} postures de « ${y.n} ». Touche une posture pour voir ses étapes.`;
 };
 const pickYoga = k => { if (PL) plEnd(false); yk = k; drawYoga(); plIdle(); };
 $('yg-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickYoga(b.dataset.k); $('yg-f').querySelector(`[data-k="${yk}"]`).focus(); } });
