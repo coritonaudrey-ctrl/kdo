@@ -174,14 +174,16 @@ button{transition:transform .12s,filter .15s}button:active{transform:scale(.96)}
 .nav b{font-family:Fraunces,serif;font-size:22px;min-width:200px;text-align:center}
 .week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .day{background:var(--bg3);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.day.td{outline:2px solid var(--gold)}
+.day.td{outline:2px solid var(--gold)}.day.adding form{display:grid}
+.day h3 span{display:flex;align-items:center;gap:8px}.addB{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:none;border:1px solid var(--line);color:var(--gold);font-size:18px;line-height:1}
+.day .it i{opacity:.75}.day .it .x,.day .it .rep{opacity:.35}.day .it:hover .x{opacity:1}
 .day h3{font-size:18px;margin:0;display:flex;justify-content:space-between;gap:6px}
 .day h3 span{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:700}
 .it{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.25}
 .it span{flex:1}.it.done span{text-decoration:line-through;color:var(--soft)}
 .it i{font-style:normal;font-size:11px;font-weight:800;color:#1b1328;background:var(--c);border-radius:6px;padding:1px 6px;flex:none}
 .it .rep{color:var(--soft);font-size:13px;flex:none}
-.day form{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-top:auto}
+.day form{display:none;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-top:auto}
 .day form button{padding:0}
 .day form .opts{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
 .day form select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
@@ -241,6 +243,17 @@ details{margin-top:22px;background:var(--bg2);border-radius:16px;padding:14px 18
 summary{cursor:pointer;font-weight:800;min-height:32px}
 #sync{font-size:13px;color:var(--soft);text-align:center;margin-top:30px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* épuré */
+.today .card{padding:16px 18px}.today b.k{font-size:24px}.today .date{opacity:.85}
+.sky .card{padding:16px 18px}
+@media(max-width:900px){
+ .sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;padding-inline:0;overflow:visible}.sky>.card{flex:none}
+ .giftBtn{flex-direction:column;gap:6px;text-align:center}.giftBtn .box{width:56px}.giftBtn b{font-size:16px}.giftBtn .date{font-size:12px}
+ .moon{flex-direction:column;gap:6px;text-align:center}.moon svg{width:52px}.moon b{font-size:16px}.moon .small{display:none}
+ #gift h3{font-size:17px}#gift .msg{font-size:18px!important}
+ .today{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+ .today .card{padding:14px}.today b.k{font-size:20px!important}.today ul{font-size:14px;padding-left:16px}.today .small{display:none}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -360,7 +373,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
   </div>
   <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="La roue de l'année avec les huit sabbats et la date du jour"></svg>
  </div>
- <div class="sky scroll"><div class="card gift" id="gift"></div><div class="card moon" id="moon"></div><div class="card oracle" id="oracle"></div><div class="card recap" id="recap"></div></div>
+ <div class="sky scroll"><div class="card gift" id="gift"></div><div class="card moon" id="moon"></div><div class="card oracle" id="oracle" hidden></div><div class="card recap" id="recap" hidden></div></div>
  <div class="today" id="todayCards"></div>
 </section>
 
@@ -479,7 +492,6 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
 <section role="tabpanel" id="p-semaine" hidden>
  <div class="nav"><button class="ghost" id="wPrev" aria-label="Semaine précédente">‹</button><b id="wLbl"></b><button class="ghost" id="wNext" aria-label="Semaine suivante">›</button><button class="ghost" id="wToday">Cette semaine</button></div>
  <div class="week" id="week"></div>
- <p class="small" style="margin-top:12px">Coche « chaque semaine » pour une routine qui revient (piscine du mercredi, marché du samedi…).</p>
  <div class="two" style="margin-top:28px">
   <div>
    <h2>Idées de menus de saison</h2>
@@ -664,7 +676,7 @@ const hr=today.getHours();$('hello').textContent=(hr<12?'Bonjour toi':hr<18?'Bel
 {
  const C=200,A=d=>(d-doy(12,21))/365*2*Math.PI-Math.PI/2,P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
  let g='<circle cx="200" cy="200" r="196" fill="#140e22"/><circle cx="200" cy="200" r="190" fill="none" stroke="#463566"/>';
- for(const[a0,a1,c]of[[doy(12,21),doy(3,20)+365,'#21405a'],[doy(3,20),doy(6,21),'#2f6b45'],[doy(6,21),doy(9,22),'#7a6a2a'],[doy(9,22),doy(12,21),'#7a3f26']]){
+ for(const[a0,a1,c]of[[doy(12,21),doy(3,20)+365,'#2b3157'],[doy(3,20),doy(6,21),'#2c4a48'],[doy(6,21),doy(9,22),'#54452f'],[doy(9,22),doy(12,21),'#55293f']]){
   const[x0,y0]=P(150,A(a0)),[x1,y1]=P(150,A(a1)),[x2,y2]=P(96,A(a1)),[x3,y3]=P(96,A(a0));
   g+=`<path d="M${x0} ${y0}A150 150 0 0 1 ${x1} ${y1}L${x2} ${y2}A96 96 0 0 0 ${x3} ${y3}Z" fill="${c}"/>`}
  for(let i=0;i<12;i++){const[x,y]=P(170,A(doy(i+1,15))),[a1,b1]=P(150,A(doy(i+1,1))),[a2,b2]=P(160,A(doy(i+1,1)));
@@ -757,7 +769,7 @@ function week(focusDay){
  $('wLbl').textContent=wlbl(wk);
  $('week').innerHTML=DAYS.map((dn,i)=>{const d=addD(wk,i),isT=iso(d)===TODAY;
   const items=[...S.rout.filter(r=>r.day===i).map(r=>({...r,rep:1,done:!!S.rdone[k+'|'+r.id]})),...T.filter(t=>t.day===i)];
-  return`<div class="day${isT?' td':''}"><h3>${dn}<span>${d.getDate()} ${MO[d.getMonth()]}</span></h3>
+  return`<div class="day${isT?' td':''}${focusDay===i?' adding':''}"><h3>${dn}<span>${d.getDate()} ${MO[d.getMonth()]}<button type="button" class="addB" data-add="${i}" aria-label="Ajouter pour ${dn}">+</button></span></h3>
   ${items.map(t=>`<label class="it${t.done?' done':''}"><input type="checkbox" ${t.done?'checked':''} data-chk="${esc(t.id)}" data-rep="${t.rep?1:''}"><span>${esc(t.t)}</span><i style="--c:${tagC(t.who)}">${esc(t.who)}</i>${t.rep?'<span class="rep" title="Chaque semaine">↻</span>':''}<button type="button" class="x" data-del="${esc(t.id)}" data-rep="${t.rep?1:''}" aria-label="Retirer">×</button></label>`).join('')}
   ${M[i+'m']||M[i+'g']||M[i+'s']?`<div class="meal">${['m','g','s'].filter(x=>M[i+x]).map(x=>`<div class="mealp">${thumb(M[i+x])?`<span class="th">${thumb(M[i+x])}</span>`:''}<span>${({m:'Midi',g:'Goûter',s:'Soir'})[x]} : ${esc(M[i+x])}</span></div>`).join('')}</div>`:''}
   <form data-day="${i}"><input id="wt${i}" placeholder="Ajouter…" aria-label="Ajouter pour ${dn}"><button aria-label="Ajouter">+</button>
@@ -771,7 +783,7 @@ $('week').addEventListener('submit',e=>{e.preventDefault();const i=+e.target.dat
 $('week').addEventListener('change',e=>{const c=e.target.dataset?.chk;if(!c)return;const k=iso(wk);
  if(e.target.dataset.rep){if(e.target.checked)S.rdone[k+'|'+c]=1;else delete S.rdone[k+'|'+c]}else{const t=(S.tasks[k]||[]).find(t=>t.id===c);if(t)t.done=e.target.checked}
  e.target.closest('.it').classList.toggle('done',e.target.checked);save()});
-$('week').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;e.preventDefault();const k=iso(wk);
+$('week').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const d=a.closest('.day');d.classList.toggle('adding');if(d.classList.contains('adding'))$('wt'+a.dataset.add).focus();return}const b=e.target.closest('button[data-del]');if(!b)return;e.preventDefault();const k=iso(wk);
  if(b.dataset.rep)S.rout=S.rout.filter(r=>r.id!==b.dataset.del);else S.tasks[k]=(S.tasks[k]||[]).filter(t=>t.id!==b.dataset.del);week();save()});
 $('wPrev').onclick=()=>{wk=addD(wk,-7);week()};$('wNext').onclick=()=>{wk=addD(wk,7);week()};$('wToday').onclick=()=>{wk=monday(today);week()};
 R.semaine=()=>week();
@@ -1256,13 +1268,11 @@ function home(){
  const pl=PL.filter(p=>p.ms.includes(cm)).map(p=>p.n);
  const BT=bilanTarget(),bd=BT&&S.bilans?.[BT.key]?.done;
  $('todayCards').innerHTML=[
-  ...(BT&&!bd?[['roue',`Bilan de ${BT.s.n}`,`<b class="k" style="font-size:22px">Le moment de faire le point</b><span class="small">Relis ton intention, vois le chemin parcouru, sème la suivante.</span>`]]:[]),
-  ['semaine',"À faire aujourd'hui",todo.length?`<b class="k">${todo.length}</b><ul>${todo.slice(0,4).map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:`<b class="k">Libre</b><span class="small">${items.length?'Tout est coché, bravo.':'Rien de prévu. Ajoute tes routines dans Semaine.'}</span>`],
-  ['menus','Ce soir on mange',`<b class="k" style="font-size:24px">${esc(M[di+'s']||'À décider')}</b>${M[di+'m']?`<span class="small">Ce midi : ${esc(M[di+'m'])}</span>`:'<span class="small">Prépare tes menus de la semaine.</span>'}`],
-  ['souffle','Souffle libre',q.ok?`<b class="k">${Math.floor(q.hrs/24)} jours</b><span class="small">${eur(q.money)} gardés pour toi</span>`:`<b class="k">Jour 1</b><span class="small">Note ta dernière cigarette pour commencer le compte.</span>`],
-  ['budget',`Budget de ${MOL[cm-1]}`,`<b class="k" style="${rest<0?'color:var(--red)':''}">${eur(rest)}</b><span class="small">pour finir le mois</span>`],
-  ['projets','Prochaine étape',(()=>{const p=(S.projects||[]).map(p=>({p,s:p.steps.filter(s=>!s.done).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'))[0]})).filter(x=>x.s).sort((a,b)=>(a.s.d||'9').localeCompare(b.s.d||'9'))[0];return p?`<b class="k" style="font-size:20px">${esc(p.s.t)}</b><span class="small">${esc(p.p.t)}</span>`:`<b class="k" style="font-size:22px">Un rêve à lancer ?</b><span class="small">Crée ton premier projet et son plan d'action.</span>`})()],
-  ['cueillette','À cueillir ce mois-ci',`<b class="k" style="font-size:20px">${esc(pl.slice(0,3).join(', ')||'La forêt se repose')}</b>`]
+  ...(BT&&!bd?[['roue',`Bilan de ${BT.s.n}`,`<b class="k" style="font-size:22px">Le moment de faire le point</b>`]]:[]),
+  ['semaine',"À faire aujourd'hui",todo.length?`<b class="k">${todo.length}</b><ul>${todo.slice(0,4).map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:`<b class="k">Libre</b><span class="small">${items.length?'Tout est coché, bravo.':''}</span>`],
+  ['menus','Ce soir on mange',`<b class="k" style="font-size:24px">${esc(M[di+'s']||'À décider')}</b>${M[di+'m']?`<span class="small">Ce midi : ${esc(M[di+'m'])}</span>`:''}`],
+  ['souffle','Souffle libre',q.ok?`<b class="k">${Math.floor(q.hrs/24)} jours</b><span class="small">${eur(q.money)} gardés pour toi</span>`:`<b class="k">Jour 1</b>`],
+  ['projets','Prochaine étape',(()=>{const p=(S.projects||[]).map(p=>({p,s:p.steps.filter(s=>!s.done).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'))[0]})).filter(x=>x.s).sort((a,b)=>(a.s.d||'9').localeCompare(b.s.d||'9'))[0];return p?`<b class="k" style="font-size:20px">${esc(p.s.t)}</b><span class="small">${esc(p.p.t)}</span>`:`<b class="k" style="font-size:22px">Un rêve à lancer ?</b>`})()],
  ].map(([t,h,c])=>`<button class="card" data-go="${t}"><span class="date">${h}</span>${c}</button>`).join('');
 }
 $('todayCards').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
