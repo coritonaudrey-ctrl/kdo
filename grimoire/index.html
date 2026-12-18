@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grimoire de la roue</title>
-<meta name="claude:search" content="Un grimoire personnel en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens avec rituels, ateliers et activités pour enfants, un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec respiration guidée. Il sert aussi d'organiseur familial : budget mensuel par enveloppes, planning de la semaine avec routines, menus avec recettes de saison et liste de courses calculée, projets personnels avec plans d'action à cocher, bilan à chaque sabbat et lettre d'ouverture à la bougie. Agenda, bullet journal et carnet de sorcière verte en un.">
+<meta name="claude:search" content="Un grimoire en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens, un calendrier de cueillette sauvage, des ateliers (bricolages nature pour enfants, crochet, DIY maison, patrons de couture gratuits) et un suivi pour arrêter de fumer. C'est aussi un organiseur familial : budget par enveloppes, semaine et routines, menus illustrés avec liste de courses, projets avec plans d'action et bilan à chaque sabbat. Agenda, bullet journal et carnet de sorcière verte en un.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -120,8 +120,18 @@ button:hover{filter:brightness(1.1)}
 .menu .h{font-weight:800;color:var(--soft);font-size:14px}
 .menu .dn{font-family:Fraunces,serif;font-size:18px}.menu .dn.td{color:var(--gold)}
 @media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.menu .dn{grid-column:1/-1;margin-top:8px}.menu .h0{display:none}}
-.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
-.rc{background:var(--bg3);color:var(--ink);border-radius:14px;text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-weight:400}
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:8px}
+.rc{background:var(--bg3);color:var(--ink);border-radius:14px;text-align:left;padding:0 0 12px;display:flex;flex-direction:column;gap:2px;font-weight:400;overflow:hidden}
+.rc>b,.rc>span,.rcb{padding:0 14px}.rc .pic{margin-bottom:8px}
+.pic svg,.pic img{display:block;width:100%;aspect-ratio:160/112;object-fit:cover}
+.rcb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.rcb button{padding:6px 14px;min-height:40px}
+.ghostb{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;margin:0;color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.ghostb:focus-within{outline:3px solid var(--gold)}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px;align-items:center}.slot:has(.th:empty){grid-template-columns:minmax(0,1fr)}.th:empty{display:none}
+.th{width:52px;height:38px;border-radius:8px;overflow:hidden;background:var(--bg3)}.th svg,.th img{width:100%;height:100%;display:block;object-fit:cover}
+.day .mealp{display:flex;gap:8px;align-items:center}.day .mealp .th{flex:none}
+#atTabs button[aria-pressed=true]{background:var(--gold);color:#2b2108;border-color:var(--gold)}
+.at details{margin-top:10px;background:var(--bg);padding:10px 14px}.at ol{margin:8px 0 0;padding-left:20px}
 .rc b{font-family:Fraunces,serif;font-size:17px;font-weight:600}.rc span{font-size:13px;color:var(--soft)}.rc em{color:var(--sage);font-style:normal;font-weight:800}
 h4{margin:14px 0 0;color:var(--sage);font-size:15px}
 .list li b{color:var(--gold);font-weight:800}
@@ -235,6 +245,15 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
  </form>
  <div class="scroll"><table class="stack" id="logT"><thead><tr><th>Date</th><th>Trouvaille</th><th>Coin secret</th><th></th></tr></thead><tbody></tbody></table></div>
  <p class="small" id="logEmpty">Ta première trouvaille s'inscrira ici.</p>
+</section>
+
+<section role="tabpanel" id="p-ateliers" hidden>
+ <h2>Ateliers</h2>
+ <p>Des idées pour les mains : bricolages avec les trésors des balades, projets au crochet, fabrications utiles pour la maison et patrons de couture gratuits.</p>
+ <div class="nav at-nav"><div class="ideas" id="atTabs"></div></div>
+ <div class="row" style="margin-bottom:14px"><div><label for="atQ">Chercher</label><input id="atQ" type="search" placeholder="pomme de pin, éponge, sac…"></div></div>
+ <p id="atLink"></p>
+ <div class="pjs" id="atList"></div>
 </section>
 
 <section role="tabpanel" id="p-souffle" hidden>
@@ -465,7 +484,7 @@ const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}
  clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).then(()=>$('sync').textContent="Tes notes sont gardées dans ton grimoire, sur tous tes appareils.").catch(()=>{})},700)};
 
 /* ---------- tabs ---------- */
-const TABS=[['accueil',"Aujourd'hui"],['roue','La roue'],['cueillette','Cueillette'],['souffle','Souffle libre'],['budget','Budget'],['semaine','Semaine'],['menus','Menus'],['projets','Mes projets']];
+const TABS=[['accueil',"Aujourd'hui"],['roue','La roue'],['cueillette','Cueillette'],['ateliers','Ateliers'],['souffle','Souffle libre'],['budget','Budget'],['semaine','Semaine'],['menus','Menus'],['projets','Mes projets']];
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="p-${k}" data-k="${k}">${n}</button>`).join('');
 const R={};
 function show(k){if(k==='vie')k='projets';if(!TABS.some(t=>t[0]===k))k='accueil';
@@ -583,7 +602,7 @@ function week(focusDay){
   const items=[...S.rout.filter(r=>r.day===i).map(r=>({...r,rep:1,done:!!S.rdone[k+'|'+r.id]})),...T.filter(t=>t.day===i)];
   return`<div class="day${isT?' td':''}"><h3>${dn}<span>${d.getDate()} ${MO[d.getMonth()]}</span></h3>
   ${items.map(t=>`<label class="it${t.done?' done':''}"><input type="checkbox" ${t.done?'checked':''} data-chk="${esc(t.id)}" data-rep="${t.rep?1:''}"><span>${esc(t.t)}</span><i style="--c:${tagC(t.who)}">${esc(t.who)}</i>${t.rep?'<span class="rep" title="Chaque semaine">↻</span>':''}<button type="button" class="x" data-del="${esc(t.id)}" data-rep="${t.rep?1:''}" aria-label="Retirer">×</button></label>`).join('')}
-  ${M[i+'m']||M[i+'s']?`<div class="meal">${M[i+'m']?'Midi : '+esc(M[i+'m'])+'<br>':''}${M[i+'s']?'Soir : '+esc(M[i+'s']):''}</div>`:''}
+  ${M[i+'m']||M[i+'s']?`<div class="meal">${['m','s'].filter(x=>M[i+x]).map(x=>`<div class="mealp">${thumb(M[i+x])?`<span class="th">${thumb(M[i+x])}</span>`:''}<span>${x==='m'?'Midi':'Soir'} : ${esc(M[i+x])}</span></div>`).join('')}</div>`:''}
   <form data-day="${i}"><input id="wt${i}" placeholder="Ajouter…" aria-label="Ajouter pour ${dn}"><button aria-label="Ajouter">+</button>
   <div class="opts"><select id="wg${i}" aria-label="Pour qui">${TAGS.map(t=>`<option>${t[0]}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="wr${i}">chaque semaine</label></div></form></div>`}).join('');
  if(focusDay!=null)$('wt'+focusDay)?.focus();
@@ -653,7 +672,7 @@ function shopping(w){
  return{rows,cost,unk,used,port}}
 function gen(){
  const P=S.ppl||{a:1,e:2};if(document.activeElement!==$('pA'))$('pA').value=P.a;if(document.activeElement!==$('pE'))$('pE').value=P.e;
- $('rcIdeas').innerHTML=seasonRC(wk).map(r=>`<button type="button" class="rc" data-rc="${esc(r[0])}"><b>${esc(r[0])}</b><span>${r[2].map(([k])=>ING[k][0]).slice(0,4).join(', ')}${r[2].some(([k])=>ING[k][2]===CU)?' · <em>cueillette</em>':''}</span></button>`).join('');
+ $('rcIdeas').innerHTML=seasonRC(wk).map(r=>`<div class="rc"><div class="pic">${pic(r[0])}</div><b>${esc(r[0])}</b><span>${r[2].map(([k])=>ING[k][0]).slice(0,4).join(', ')}${r[2].some(([k])=>ING[k][2]===CU)?' · <em>cueillette</em>':''}</span><div class="rcb"><button type="button" data-rc="${esc(r[0])}">Au menu</button>${assetsNS?`<label class="ghostb">Ma photo<input type="file" accept="image/*" data-ph="${esc(r[0])}" hidden></label>`:''}</div></div>`).join('');
  const{rows,cost,unk,used,port}=shopping(wk);
  $('genSum').textContent=used.length?`${used.length} repas de la semaine, pour ${port.toLocaleString('fr-FR')} portion${port>1?'s':''} adulte${port>1?'s':''} à chaque repas.`:"Ajoute des repas dans tes menus (ou choisis une idée de saison) pour générer la liste.";
  $('genList').innerHTML=RAY.map(ray=>{const L=rows.filter(r=>r.ray===ray).sort((a,b)=>a.l.localeCompare(b.l));return L.length?`<h4>${ray}${ray===CU?' (gratuit, avec prudence)':''}</h4><ul class="list">${L.map(r=>`<li><span>${esc(r.l)}</span><b>${esc(r.txt)}</b></li>`).join('')}</ul>`:''}).join('');
@@ -663,17 +682,18 @@ function gen(){
 }
 $('pA').addEventListener('input',e=>{(S.ppl??={a:1,e:2}).a=Math.max(0,+e.target.value||0);gen();save()});
 $('pE').addEventListener('input',e=>{(S.ppl??={a:1,e:2}).e=Math.max(0,+e.target.value||0);gen();save()});
+$('rcIdeas').addEventListener('change',e=>{const f=e.target.dataset?.ph;if(f)uploadPhoto(f,e.target.files[0],$('rcMsg'))});
 $('rcIdeas').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const s=placeMeal(wk,b.dataset.rc);$('rcMsg').textContent=s?`« ${b.dataset.rc} » ajouté ${slotName(s)}.`:'Tous les repas de la semaine sont déjà prévus.';week()});
 $('genAdd').addEventListener('click',()=>{const k=iso(wk),{rows}=shopping(wk);S.co=S.co.filter(c=>c.g!==k);
  for(const ray of RAY)for(const r of rows.filter(r=>r.ray===ray&&ray!==CU))S.co.push({id:uid(),t:`${r.l} · ${r.txt}`,done:false,g:k});
  save();$('rcMsg').textContent='';$('genMsg').textContent=`${rows.filter(r=>r.ray!==CU).length} articles mis dans ta liste de courses (onglet Menus).`});
 let mw=monday(today);
 function menus(){const k=iso(mw),M=S.menus[k]||{};$('mLbl').textContent=wlbl(mw);
- $('menu').innerHTML='<div class="h0"></div><div class="h">Midi</div><div class="h">Soir</div>'+DAYS.map((dn,i)=>{const d=addD(mw,i);return`<div class="dn${iso(d)===TODAY?' td':''}">${dn} <span class="small">${d.getDate()}</span></div>`+['m','s'].map(x=>`<input id="mn${i}${x}" data-slot="${i}${x}" value="${esc(M[i+x]||'')}" aria-label="${dn} ${x==='m'?'midi':'soir'}" placeholder="${x==='m'?'Midi':'Soir'}">`).join('')}).join('');
+ $('menu').innerHTML='<div class="h0"></div><div class="h">Midi</div><div class="h">Soir</div>'+DAYS.map((dn,i)=>{const d=addD(mw,i);return`<div class="dn${iso(d)===TODAY?' td':''}">${dn} <span class="small">${d.getDate()}</span></div>`+['m','s'].map(x=>`<div class="slot"><span class="th" id="th${i}${x}">${thumb(M[i+x])}</span><input id="mn${i}${x}" data-slot="${i}${x}" value="${esc(M[i+x]||'')}" aria-label="${dn} ${x==='m'?'midi':'soir'}" placeholder="${x==='m'?'Midi':'Soir'}"></div>`).join('')}).join('');
  $('ideas').innerHTML=seasonRC(mw).map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
  courses()}
-$('menu').addEventListener('input',e=>{const s=e.target.dataset.slot;if(!s)return;(S.menus[iso(mw)]??={})[s]=e.target.value;save()});
-$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const slot=placeMeal(mw,b.textContent);if(slot)$('mn'+slot).value=b.textContent});
+$('menu').addEventListener('input',e=>{const s=e.target.dataset.slot;if(!s)return;(S.menus[iso(mw)]??={})[s]=e.target.value;$('th'+s).innerHTML=thumb(e.target.value);save()});
+$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const slot=placeMeal(mw,b.textContent);if(slot){$('mn'+slot).value=b.textContent;$('th'+slot).innerHTML=thumb(b.textContent)}});
 $('mPrev').onclick=()=>{mw=addD(mw,-7);menus()};$('mNext').onclick=()=>{mw=addD(mw,7);menus()};
 $('mCopy').onclick=()=>{const p=S.menus[iso(addD(mw,-7))];if(!p)return;S.menus[iso(mw)]={...p};menus();save()};
 function courses(){$('co').innerHTML=S.co.map(c=>`<li class="${c.done?'done':''}"><input type="checkbox" ${c.done?'checked':''} data-co="${esc(c.id)}" aria-label="Acheté"><span>${esc(c.t)}</span><button class="x" data-cod="${esc(c.id)}" aria-label="Retirer">×</button></li>`).join('')}
@@ -748,6 +768,106 @@ $('pjs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.data
 for(const[i,k]of[['vB','b'],['vK1','k1'],['vK2','k2']])$(i).addEventListener('input',e=>{S.life[k]=e.target.value;save()});
 $('letter').addEventListener('input',e=>{S.letter=e.target.value;save()});
 R.projets=projets;
+
+/* ---------- illustrations des plats et photos ---------- */
+const DISH={'Soupe de potimarron':['bol','#e8862e'],'Gratin de chou-fleur':['plat','#e9c46a'],'Hachis parmentier':['plat','#d9a85b'],'Velouté de châtaignes':['bol','#a0703f'],'Raclette entre colocs':['assiette','#f2c94c','#c9a26b'],'Pot-au-feu':['bol','#b98552','#e07a3a'],'Velouté de poireaux':['bol','#cdd89a'],'Lentilles saucisses':['assiette','#6b5a3a','#b5523a'],'Galette des rois maison':['tarte','#e2a64b'],'Crêpes de la Chandeleur':['poele','#e8c37a'],"Pâtes au pesto d'ail des ours":['assiette','#f0d58a','#4f8a3a'],"Risotto à l'ail des ours":['assiette','#efe3b5','#5c9a45'],"Soupe d'ortie":['bol','#6c9a4a'],'Salade de pissenlit aux lardons':['assiette','#7fb04f','#c96a4a'],'Quiche aux épinards':['tarte','#d9c36a','#4f7d3a'],'Beignets de fleurs de sureau':['assiette','#e8b860','#f6f0d8'],'Taboulé':['assiette','#e8d79a','#d9473a'],'Ratatouille et riz':['assiette','#c9452f','#f3ead2'],'Tomates farcies':['assiette','#d9412f','#f3ead2'],'Courgettes farcies':['assiette','#5f8f3a','#c98a5a'],'Poêlée de girolles et pommes de terre':['poele','#e9a33a'],'Omelette aux cèpes':['poele','#f1cf5a'],'Tagliatelles aux champignons':['assiette','#efd9a0','#9a7a5a'],'Crumble aux mûres':['dessert','#5a2540'],'Gâteau aux pommes':['tarte','#d9a24b'],"Salade d'oranges à la cannelle":['dessert','#f08a24'],'Poulet rôti et pommes de terre':['assiette','#c9803a','#e8c15a'],'Pâtes bolognaise':['assiette','#f0d58a','#b0432e'],'Croque-monsieur et salade':['assiette','#e0b05a','#7fb04f'],'Poisson pané, riz et brocoli':['assiette','#d9a24b','#3f8a3a']};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+function dishSVG(name){
+ const[t,c1,c2='#7aa65a']=DISH[name]||['assiette','#c98a4a','#7aa65a'];let h=hash(name);const rnd=()=>((h=(h*1103515245+12345)>>>0)%1000)/1000;
+ const dots=(n,cx,cy,r,col,s)=>Array.from({length:n},()=>{const a=rnd()*6.283,d=Math.sqrt(rnd())*r;return`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="${(s*(.6+rnd()*.8)).toFixed(1)}" fill="${col}"/>`}).join('');
+ let f='';
+ if(t==='bol')f=`<circle cx="80" cy="57" r="40" fill="#e9e1cf"/><circle cx="80" cy="57" r="40" fill="none" stroke="#c9bfa8" stroke-width="2"/><circle cx="80" cy="57" r="31" fill="${c1}"/><path d="M62 52c8-8 22-8 26 0s14 8 18 2" stroke="#fff6e3" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>${dots(9,80,58,24,c2==='#7aa65a'?'#3f6b2e':c2,2.2)}`;
+ if(t==='assiette')f=`<circle cx="80" cy="57" r="42" fill="#f4efe4"/><circle cx="80" cy="57" r="32" fill="none" stroke="#ddd3bf" stroke-width="2"/><ellipse cx="70" cy="58" rx="20" ry="16" fill="${c1}"/>${dots(10,70,58,14,'rgba(255,255,255,.35)',2)}<ellipse cx="94" cy="54" rx="13" ry="11" fill="${c2}"/>${dots(6,94,54,9,'rgba(0,0,0,.18)',1.8)}<path d="M84 74l6-6 5 6" fill="#4f8a3a"/>`;
+ if(t==='tarte')f=`<circle cx="80" cy="57" r="42" fill="#f4efe4"/><circle cx="80" cy="57" r="35" fill="#c98a3a"/><circle cx="80" cy="57" r="29" fill="${c1}"/>${dots(10,80,57,22,c2==='#7aa65a'?'rgba(140,80,20,.35)':c2,2.4)}<path d="M80 57L115 50A35 35 0 0 1 112 72Z" fill="#f4efe4"/>`;
+ if(t==='poele')f=`<rect x="112" y="52" width="44" height="9" rx="4" fill="#2b2b2b"/><circle cx="72" cy="57" r="42" fill="#3a3a3a"/><circle cx="72" cy="57" r="35" fill="#2a2a2a"/><circle cx="72" cy="57" r="30" fill="${c1}"/>${dots(12,72,57,24,'#c4782c',3)}${dots(5,72,57,22,'#4f8a3a',1.5)}`;
+ if(t==='plat')f=`<rect x="26" y="20" width="108" height="74" rx="14" fill="#e9e1cf"/><rect x="34" y="28" width="92" height="58" rx="9" fill="${c1}"/>${dots(18,80,57,30,'#b0702a',3)}${dots(10,80,57,30,'#f6e6b0',2)}`;
+ if(t==='dessert')f=`<circle cx="80" cy="57" r="36" fill="#e9e1cf"/><circle cx="80" cy="57" r="28" fill="${c1}"/>${dots(16,80,57,22,c1==='#5a2540'?'#d9a65b':'#fff3d6',2.6)}<path d="M98 30l8-8" stroke="#4f8a3a" stroke-width="3" stroke-linecap="round"/>`;
+ return`<svg viewBox="0 0 160 112" role="img" aria-label="${esc(name)}"><rect width="160" height="112" fill="#7a5233"/><path d="M0 24h160M0 56h160M0 88h160" stroke="#6a4529" stroke-width="2"/><path d="M0 112V70l38 42z" fill="#d94b3a"/><path d="M0 84l28 28M0 98l14 14" stroke="#f4efe4" stroke-width="4"/><ellipse cx="82" cy="64" rx="44" ry="40" fill="rgba(0,0,0,.25)"/>${f}</svg>`;
+}
+let assetsNS=null;
+(async()=>{try{assetsNS=await window.claude?.use?.('assets');if(assetsNS){if(!$('p-semaine').hidden)week();if(!$('p-menus').hidden)menus()}}catch(e){}})();
+S.photos??={};
+const pic=name=>S.photos?.[name]?`<img src="/_blob/${encodeURIComponent(S.photos[name])}" alt="${esc(name)}, ma photo" loading="lazy">`:dishSVG(name);
+const thumb=txt=>{const r=recipeOf(txt);return r?pic(r[0]):''};
+async function shrink(file){try{const bmp=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82))}catch(e){return file}}
+async function uploadPhoto(name,file,msgEl){if(!assetsNS||!file)return;msgEl.textContent='Envoi de ta photo…';
+ try{const a=await assetsNS.upload(await shrink(file));S.photos[name]=a.id;save();msgEl.textContent=`Ta photo de « ${name} » est enregistrée.`;week();if(!$('p-menus').hidden)menus()}
+ catch(e){msgEl.textContent=e?.message||"La photo n'a pas pu être enregistrée."}}
+
+/* ---------- ateliers ---------- */
+/* [titre, méta, matériel, étapes[], saison/infos, lien?] */
+const AT={
+ enfants:{n:'Avec Lou et Nino',tag:'Enfants',cat:'Famille',items:[
+  ['Mandala de nature','Dès 3 ans · 20 min · toute l\'année','Ce qu\'on ramasse en balade : feuilles, glands, pommes de pin, pétales, cailloux',["Pendant la balade, ramasser seulement ce qui est déjà tombé","Poser un joli caillou au centre","Faire des cercles autour, une couleur ou une matière par cercle","Prendre une photo, puis laisser le mandala sur place pour les écureuils"]],
+  ['Peinture aux couleurs de la nature','Dès 3 ans · 30 min · été et automne','Mûres, baies de sureau, terre, pétales, feuilles d\'ortie, un mortier, du papier aquarelle',["Écraser chaque trésor dans un petit pot avec un peu d'eau","Tester les couleurs sur un coin de papier","Peindre avec les doigts, des pinceaux ou des plumes","Écrire au dos d'où vient chaque couleur"]],
+  ['Bracelet de balade','Dès 3 ans · 10 min · printemps et été','Un ruban de scotch large, collant vers l\'extérieur',["Enrouler le scotch autour du poignet, côté collant dehors","Coller tout ce qu'on trouve beau en marchant : pétales, petites feuilles, graines","Le soir, le poser à plat dans un carnet comme souvenir"]],
+  ['Empreintes en pâte à sel','Dès 3 ans · 45 min + séchage · toute l\'année','2 verres de farine, 1 verre de sel fin, 1 verre d\'eau, feuilles, pommes de pin, coquillages',["Mélanger farine, sel et eau jusqu'à une pâte souple","Étaler et découper des ronds","Presser les trésors pour laisser leur empreinte, faire un trou pour suspendre","Cuire 2 h à 100 °C, puis peindre à l'aquarelle"]],
+  ['Mangeoires en pommes de pin','Dès 3 ans · 20 min · hiver','Pommes de pin, graisse végétale ou beurre de cacahuète, graines pour oiseaux, ficelle',["Nouer une ficelle en haut de chaque pomme de pin","Tartiner de graisse entre les écailles","Rouler dans les graines","Suspendre à une branche visible de la fenêtre (pas de pain, mauvais pour les oiseaux)"]],
+  ['Chasse aux trésors de saison','Dès 3 ans · une balade · toute l\'année','Une liste dessinée et un petit panier',["Dessiner 8 trésors à trouver : une feuille rouge, un caillou rond, une plume, une pomme de pin…","Cocher au crayon chaque trouvaille","Au retour, ranger les trésors dans une boîte à secrets"]],
+  ['Bateaux d\'écorce','Dès 4 ans · 20 min · printemps et été','Morceaux d\'écorce tombés, brindilles, grandes feuilles',["Planter une brindille dans l'écorce pour le mât (aider avec un trou)","Enfiler une feuille comme voile","Faire la course sur un ruisseau calme ou dans une bassine, toujours avec un adulte au bord de l'eau"]],
+  ['Bâton de balade décoré','Dès 4 ans · 30 min · toute l\'année','Un beau bâton, les restes de laine du crochet, plumes trouvées',["Choisir chacun son bâton pendant la promenade","Enrouler des bandes de laine de couleur","Glisser des plumes et des feuilles sous la laine","Le ranger près de la porte pour la prochaine balade"]],
+  ['Herbier des petits','Dès 4 ans · 15 min + 2 semaines · printemps et été','Fleurs et feuilles, un vieux livre lourd, un carnet, de la colle',["Glisser chaque plante entre deux feuilles de papier dans le livre","Attendre deux semaines bien à plat","Coller dans le carnet et écrire le nom avec maman","Dessiner à côté où on l'a trouvée"]],
+  ['Lanterne de saison','Dès 3 ans · 30 min · automne et hiver','Un bocal, colle diluée, papier de soie, feuilles séchées, bougie LED',["Badigeonner le bocal de colle diluée","Coller des morceaux de papier de soie et des feuilles","Laisser sécher puis glisser la bougie LED","L'allumer pour Samhain ou la nuit de Yule"]],
+  ['Petites bêtes en glands et marrons','Dès 5 ans · 30 min · automne','Glands, marrons, cure-dents, pâte à modeler, feutre',["Un adulte perce les marrons (les marrons d'Inde ne se mangent pas)","Assembler les corps avec des cure-dents","Ajouter des chapeaux de glands, des yeux au feutre","Inventer une histoire avec la famille de bêtes"]],
+  ['Attrape-rêves en brindilles','Dès 5 ans · 40 min · toute l\'année','3 brindilles, laine, plumes, perles',["Attacher les brindilles en triangle avec de la laine","Tisser la laine d'un côté à l'autre en zigzag","Suspendre des plumes et des perles en bas","L'accrocher au-dessus du lit"]],
+  ['Hôtel à insectes en boîte','Dès 5 ans · 45 min · printemps','Une boîte de conserve sans bords coupants, tiges creuses, pommes de pin, ficelle',["Remplir la boîte de tiges creuses et de pommes de pin bien serrées","Attacher une ficelle autour","Suspendre au sec, ouverture vers le sud","Observer qui s'installe au printemps"]]
+ ]},
+ crochet:{n:'Crochet',tag:'Création',cat:'Créations',link:['Modèles gratuits DROPS (en français)','https://www.garnstudio.com/catalogues.php?lang=fr'],items:[
+  ['Tawashi, l\'éponge qui dure','Débutant · 1 h · restes de coton','Coton épais ou vieux t-shirts en lanières, crochet 5 mm',["Faire un cercle magique de 6 mailles serrées","Augmenter en rond jusqu'à 10 cm","Terminer par une bride pour suspendre","Remplacer les éponges jetables, au lave-linge à 40 °C"]],
+  ['Lingettes démaquillantes','Débutant · 20 min chacune','Coton 100 %, crochet 3,5 mm',["Faire un petit carré ou rond de 8 cm en brides","Faire une bordure de mailles serrées","En faire 10, plus une pochette en tissu pour les ranger"]],
+  ['Sac filet à provisions','Débutant + · un week-end','Coton recyclé, crochet 4 mm',["Crocheter un fond rond en mailles serrées","Monter en filet : 5 mailles en l'air, 1 maille serrée","Faire 6 rangs serrés pour le haut","Ajouter deux anses solides"]],
+  ['Panier de cueillette en trapilho','Débutant + · 3 h','Trapilho (fil de t-shirt), crochet 10 mm',["Faire un fond ovale en mailles serrées","Monter les côtés tout droit","Ajouter une anse ou deux poignées","Parfait pour l'ail des ours et les trésors des enfants"]],
+  ['Guirlande de la roue','Débutant · 2 h','Restes de laine colorée, crochet 3,5 mm, ficelle',["Faire des feuilles, des étoiles, des champignons ou des fleurs selon le sabbat","Les enfiler sur une ficelle","Changer de guirlande à chaque fête"]],
+  ['Bonnet pour Nino','Débutant + · 3 h','Laine douce, crochet 5 mm',["Mesurer le tour de tête","Crocheter une bande en côtes, puis fermer en tube","Rassembler le haut et ajouter un pompon","Choisir la couleur avec lui"]],
+  ['Doudou champignon pour Lou','Intermédiaire · 3 h','Coton rouge et blanc, rembourrage, crochet 3 mm',["Crocheter le pied en spirale","Faire le chapeau en rond, avec des points blancs","Rembourrer bien serré et coudre","Broder les yeux (pas de perles pour les petits)"]],
+  ['Sous-verres et dessous de plat','Débutant · 30 min','Coton ou ficelle, crochet 4 mm',["Faire des ronds en brides de 10 cm","Pour le dessous de plat, doubler l'épaisseur","Un joli cadeau de colocs"]],
+  ['Chouchous','Débutant · 20 min','Un élastique à cheveux, restes de laine',["Crocheter des mailles serrées tout autour de l'élastique","Ajouter un rang de volants en brides","Un pour chaque humeur"]],
+  ['Attrape-soleil de Litha','Intermédiaire · 2 h','Coton fin, cercle de bois ou de métal',["Crocheter un napperon rond ajouré","Le tendre dans le cercle avec quelques points","L'accrocher à la fenêtre au solstice"]],
+  ['Couverture en granny squares','Patience · un carré par soir','Tous les restes de laine, crochet 4 mm',["Apprendre le carré grand-mère","Faire un carré par soir, à la place de la cigarette","Assembler 48 carrés","Une couverture pour les soirées de Yule"]]
+ ]},
+ diy:{n:'DIY du quotidien',tag:'Maison',cat:'Maison',items:[
+  ['Lessive au lierre','Facile · 20 min + une nuit · presque gratuit','Une cinquantaine de feuilles de lierre, 1 L d\'eau, une casserole, une bouteille',["Laver et froisser les feuilles","Les faire bouillir 15 min dans l'eau","Laisser infuser une nuit, puis filtrer","Mettre environ 150 ml par machine. Se garde 2 semaines au frais. Le lierre est toxique s'il est avalé : étiqueter et ranger hors de portée des enfants"]],
+  ['Vinaigre ménager aux agrumes','Facile · 10 min + 2 semaines','Écorces d\'oranges ou de citrons, vinaigre blanc, un bocal, un vaporisateur',["Remplir un bocal d'écorces","Couvrir de vinaigre blanc et fermer 2 semaines","Filtrer et mélanger moitié vinaigre, moitié eau","Pour les vitres, l'évier et le calcaire (pas sur le marbre ni la pierre)"]],
+  ['Baume au plantain','Facile · 4 semaines de macération','Feuilles de plantain, huile d\'olive ou de tournesol, cire d\'abeille, petits pots',["Laisser flétrir les feuilles 24 h, les couper","Les couvrir d'huile dans un bocal, 3 à 4 semaines au soleil","Filtrer, puis faire fondre 10 g de cire dans 100 ml d'huile au bain-marie","Couler en petits pots, pour les piqûres et les égratignures"]],
+  ['Emballages à la cire d\'abeille','Facile · 30 min','Chutes de coton, cire d\'abeille râpée, papier cuisson, fer à repasser',["Découper le tissu en carrés de 20 et 30 cm","Parsemer de cire râpée","Repasser entre deux feuilles de papier cuisson","Remplace le film plastique pour les goûters"]],
+  ['Bougies avec les restes','Facile · 40 min','Restes de bougies, mèches, pots en verre ou coquilles de noix',["Faire fondre les restes au bain-marie","Fixer la mèche au fond du pot","Couler la cire et laisser prendre une nuit","Parfait pour la nuit de Yule"]],
+  ['Sel à l\'ail des ours','Facile · 15 min + séchage · printemps','Ail des ours, gros sel, petits bocaux',["Mixer une poignée de feuilles avec 200 g de gros sel","Étaler sur une plaque et laisser sécher quelques jours","Mettre en bocaux étiquetés","Garde le goût du printemps toute l'année, et fait un joli cadeau"]],
+  ['Pâte à modeler maison','Facile · 15 min','2 verres de farine, 1 verre de sel, 1 verre d\'eau, 2 cuillères d\'huile, curcuma ou jus de betterave',["Mélanger farine, sel et huile","Ajouter l'eau colorée petit à petit","Pétrir jusqu'à une pâte lisse","Se garde dans une boîte fermée"]],
+  ['Vide-poches en papier mâché','Facile · 1 h + séchage','Journaux, colle de farine (farine et eau), un bol comme moule, film étirable',["Couvrir le bol de film","Coller 4 couches de bandes de journal","Laisser sécher 2 jours puis démouler","Peindre à l'aquarelle et vernir : clés, pinces, trésors de balade"]],
+  ['Allume-feu en pommes de pin','Facile · 30 min','Pommes de pin sèches, restes de cire, ficelle',["Nouer une ficelle autour de chaque pomme de pin","La tremper dans la cire fondue, laisser durcir, recommencer","Ranger dans un panier près de la cheminée ou du feu de Samhain"]],
+  ['Colle de farine pour les bricolages','Facile · 10 min','3 cuillères de farine, 1 verre d\'eau, une casserole',["Délayer la farine dans l'eau froide","Chauffer en remuant jusqu'à épaississement","Laisser refroidir. Se garde 3 jours au frais"]]
+ ]},
+ couture:{n:'Couture',tag:'Création',cat:'Créations',items:[
+  ['Tote bag','Débutant · environ 2 h · patron gratuit','Toile de coton ou vieux drap',["Télécharger le tuto PDF","Couper les pièces","Coudre et faire les anses"],'','https://www.syvadec.fr/wp-content/uploads/2022/07/Coudre-un-Tote-bag-par-Sipofa.pdf','Tuto de Sipòfà (Syvadec)'],
+  ['Tote bag de récup','Débutant · patron gratuit','Tissus de récupération',["Télécharger le tuto PDF","Choisir les tissus","Suivre les étapes du tuto"],'','https://www.syvadec.fr/wp-content/uploads/2022/06/Realiser-un-tote-bag-par-EcoCreazione.pdf','Tuto d\'EcoCreazione (Syvadec)'],
+  ['Sac pochon','Débutant · patron gratuit','Lin ou coton, cordon',["Télécharger le tuto","Coudre le sac et la coulisse","Pour le goûter, les trésors ou la cueillette"],'','https://www.mangoeditions.com/media/wysiwyg/Pochon_coudre.pdf','Tuto de Mango Éditions'],
+  ['Chouchous enfant et adulte','Débutant · gabarits gratuits','Chutes de tissu, élastique',["Imprimer les gabarits à 100 % (vérifier le carré de 3 cm)","Couper, coudre en tube","Passer l'élastique et fermer"],'','https://www.edisaxe.com/img/cms/Gabarits/BLOG068/BLOG068_gabarits-OK.pdf','Gabarits Edisaxe'],
+  ['Pochette à lingettes','Débutant · tuto gratuit','Tissu, bouton pression',["Télécharger le tuto","Coudre la pochette","Elle contient 2 fois 5 lingettes"],'','https://www.manage-commune.be/ma-commune/administration/nature/projets-actions/campagne-eco-responsable/les-campagnes/juillet-barbecue-et-vacances-moins-de-dechets-jy-pense/tutos/tuto-2-pochette-lingettes.pdf','Tuto de la commune de Manage'],
+  ['Patrons bébé et maison','Débutant · patrons gratuits','Chutes de tissu',["Choisir un patron sur le blog","Imprimer et couper","Coudre"],'','https://gambin.co/blog/patrons-paniere-tissus-table-a-langer/','Blog Gambin'],
+  ['Lingettes lavables, sans patron','Débutant · 10 min chacune','Éponge de coton et coton imprimé',["Couper des carrés de 20 × 20 cm dans chaque tissu","Coudre endroit contre endroit en laissant une ouverture","Retourner, surpiquer tout autour","Remplace l'essuie-tout et les lingettes jetables"]],
+  ['Sac à vrac en voilage, sans patron','Débutant · 20 min','Vieux voilage, cordon',["Couper un rectangle de 25 × 60 cm","Plier en deux et coudre les côtés","Faire une coulisse en haut et passer le cordon","Pour les fruits, les légumes et la cueillette"]],
+  ['Plus de 450 patrons gratuits (en anglais)','Tous niveaux','',["Parcourir les patrons gratuits Mood Sewciety","Télécharger celui qui plaît"],'','https://www.moodfabrics.com/blog/category/free-sewing-patterns','Mood Fabrics'],
+  ['Patrons Peppermint (en anglais)','Tous niveaux','',["Parcourir la Sewing School de Peppermint","Beaucoup de patrons sont gratuits"],'','https://peppermintmag.com/sewing-school/','Peppermint magazine'],
+  ['Un patron offert par Ikatee','Tous niveaux · patron offert à l\'inscription à la lettre d\'info','',["Choisir le patron offert","S'inscrire à la lettre d'info pour le recevoir"],'','https://ikatee.fr/en/pages/4-gratis-naaipatronen','Ikatee']
+ ]}
+};
+let atK='enfants';
+function ateliers(){
+ const q=($('atQ').value||'').toLowerCase(),A=AT[atK];
+ $('atTabs').innerHTML=Object.entries(AT).map(([k,a])=>`<button type="button" data-at="${k}" aria-pressed="${k===atK}">${a.n} <span class="small">${a.items.length}</span></button>`).join('');
+ const L=A.items.map((x,i)=>[x,i]).filter(([x])=>!q||(x[0]+' '+x[1]+' '+x[2]).toLowerCase().includes(q));
+ $('atLink').innerHTML=A.link?`<a href="${A.link[1]}" target="_blank" rel="noopener">${A.link[0]}</a>`:'';
+ $('atList').innerHTML=L.map(([x,i])=>`<article class="card at"><h3>${esc(x[0])}</h3><div class="small">${esc(x[1])}</div>${x[2]?`<p style="margin:8px 0 0"><b class="small" style="color:var(--sage)">Matériel</b><br>${esc(x[2])}</p>`:''}
+  <details><summary>Les étapes</summary><ol>${x[3].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+  ${x[5]?`<p style="margin:8px 0 0"><a href="${x[5]}" target="_blank" rel="noopener">Ouvrir le patron gratuit</a> <span class="small">· ${esc(x[6])}</span></p>`:''}
+  <div class="row" style="margin-top:10px"><button type="button" class="ghost" data-wk="${i}">Dans ma semaine</button><button type="button" class="ghost" data-pj="${i}">En faire un projet</button></div><p class="small" id="atm${i}" aria-live="polite"></p></article>`).join('')||'<p class="small">Rien ne correspond à ta recherche.</p>';
+}
+$('atTabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b){atK=b.dataset.at;ateliers()}});
+$('atQ').addEventListener('input',ateliers);
+$('atList').addEventListener('click',e=>{const b=e.target.closest('[data-wk],[data-pj]');if(!b)return;const A=AT[atK],i=+(b.dataset.wk??b.dataset.pj),x=A.items[i];
+ if(b.dataset.wk!=null){const k=iso(monday(today));(S.tasks[k]??=[]).push({id:uid(),day:(today.getDay()+6)%7,t:x[0],who:A.tag,done:false});save();$('atm'+i).textContent="Ajouté à aujourd'hui dans ta semaine."}
+ else{S.projects.unshift({id:uid(),t:x[0],c:A.cat,d:'',w:'',steps:x[3].map((s,j)=>({id:uid(),t:s,d:iso(addD(today,j*3)),done:false})),at:TODAY});save();$('atm'+i).textContent='Projet créé avec ses étapes, dans Mes projets.'}});
+R.ateliers=ateliers;
 
 /* ---------- lettre et ouverture de Yule ---------- */
 const LETTER=`Ma colloc d'amour,
