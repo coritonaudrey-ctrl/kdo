@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pour Anne</title>
-<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail avec une carte illustrée : un phare et un pont d'un côté, une cathédrale de l'autre, et un cœur pile au milieu de la route. On y règle le compte à rebours des prochaines retrouvailles, on lit un mot doux différent chaque jour, on utilise des bons à échanger et on pioche des idées de rendez-vous dans chaque ville. Façon carte de Saint-Valentin, lettre d'amour ou carnet de couple à distance.">
+<meta name="claude:search" content="Une page d'amoureuse sur fond rouge corail avec une carte illustrée : un phare et un pont d'un côté, une cathédrale de l'autre, et un cœur pile au milieu de la route. On y règle le compte à rebours des prochaines retrouvailles, on lit un mot doux différent chaque jour, on utilise des bons à échanger, on pioche des idées de rendez-vous dans chaque ville et on garde ses souvenirs en photos dans un album façon polaroïd. Façon carte de Saint-Valentin, lettre d'amour ou carnet de couple à distance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
 <style>
@@ -69,9 +69,46 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .col li b{display:block;font-weight:800}
 .col li span{color:var(--mut);font-size:15px}
 .note{color:var(--mut);font-size:14px;margin:16px 0 0}
+.col li .add{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mini{font:600 14px "DM Sans",sans-serif;min-height:36px;padding:4px 12px;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.mini:hover{background:var(--acc);color:#fff}
+.done{font-weight:800;font-size:13px;color:var(--acc)}
+.album{margin-top:clamp(32px,5vw,56px)}
+.album h3{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar .tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.tabs button{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prim{font:800 16px "DM Sans",sans-serif;min-height:48px;padding:10px 20px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.prim:hover{background:var(--acc)}.prim:disabled{opacity:.6;cursor:wait}
+#sv-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:2px solid var(--red);padding:clamp(16px,3vw,28px);margin-bottom:22px}
+#sv-form[hidden]{display:none}
+#sv-form h4{grid-column:1/-1;margin:0;font:400 24px "Yeseva One",Georgia,serif}
+#sv-form label{display:grid;gap:6px;font-weight:600}
+#sv-form .full{grid-column:1/-1}
+#sv-form input,#sv-form select,#sv-form textarea{font:16px "DM Sans",sans-serif;min-height:46px;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#sv-form textarea{min-height:110px;resize:vertical}
+#sv-form .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border:2px dashed var(--red);padding:12px;cursor:pointer}
+.drop img{width:88px;height:88px;object-fit:cover;background:var(--blush)}
+.drop .ph{width:88px;height:88px;display:grid;place-items:center;background:var(--blush);color:var(--acc);font:400 34px "Yeseva One",serif}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop span{color:var(--mut);font-size:15px}.drop b{display:block;color:var(--ink)}
+.msg{color:var(--acc);font-weight:600;min-height:1.6em;margin:0}
+.pol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2.6vw,28px);align-items:start}
+.pc{background:#fff;color:#2a0f13;padding:12px 12px 16px;box-shadow:0 6px 18px #3a0d1226;transform:rotate(var(--r,0deg))}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3e3e0}
+.pc .nophoto{aspect-ratio:1.6;display:grid;place-items:center;background:#ffe6e2;font:400 46px "Yeseva One",serif;color:#e2453a}
+.pc h4{font:400 23px/1.15 "Yeseva One",Georgia,serif;margin:12px 0 2px}
+.pc small{display:block;color:#a12a20;font-weight:800;font-size:13px}
+.pc p{margin:8px 0 0;font-size:15.5px;color:#4b2a2e;white-space:pre-wrap}
+.pc .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pc .act button{font:600 13px "DM Sans",sans-serif;min-height:36px;padding:4px 10px;border:1px solid #e9c3bd;background:#fff;color:#7a3a35;cursor:pointer}
+.pc .act button.danger{background:#c8231a;color:#fff;border-color:#c8231a}
+.empty{color:var(--mut);font-style:italic;grid-column:1/-1;margin:0}
 footer.band{background:var(--red);color:#fff;text-align:center;font-size:15px}
 footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:block;margin-bottom:6px}
-@media(max-width:820px){.hero,.cd{grid-template-columns:1fr}.hero svg{max-width:560px}.cols{grid-template-columns:1fr}}
+@media(max-width:820px){#sv-form{grid-template-columns:1fr}.hero,.cd{grid-template-columns:1fr}.hero svg{max-width:560px}.cols{grid-template-columns:1fr}}
 @media(max-width:480px){.letter{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.beat{animation:beat 1.6s ease-in-out infinite;transform-origin:260px 175px}@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}36%{transform:scale(1.08)}}}
 </style>
@@ -191,6 +228,33 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
   <p class="lead">Chez toi, chez moi, ou à mi-chemin : de quoi remplir les prochains week-ends.</p>
   <div class="cols" id="cols"></div>
   <p class="note">Pour les horaires et les tarifs, mieux vaut vérifier sur place avant de partir.</p>
+  <div class="album" id="album">
+   <h3>Notre album</h3>
+   <p class="lead">Une photo, une date, quelques mots : tous nos rendez-vous, gardés ici pour nous deux.</p>
+   <div class="bar">
+    <div class="tabs" role="group" aria-label="Filtrer les souvenirs">
+     <button id="f-all" data-f="" aria-pressed="true">Tout</button>
+     <button id="f-sn" data-f="sn" aria-pressed="false">Saint-Nazaire</button>
+     <button id="f-mid" data-f="mid" aria-pressed="false">Pile au milieu</button>
+     <button id="f-rouen" data-f="rouen" aria-pressed="false">Rouen</button>
+     <button id="f-ail" data-f="ailleurs" aria-pressed="false">Ailleurs</button>
+    </div>
+    <button class="prim" id="sv-open" hidden>Ajouter un souvenir</button>
+   </div>
+   <form id="sv-form" hidden>
+    <h4 id="sv-h">Un nouveau souvenir</h4>
+    <label class="drop" for="sv-file"><span class="ph" id="sv-prev">♥</span><span><b>Ajouter une photo</b>Touche ici pour choisir une photo (facultatif).</span><input type="file" id="sv-file" accept="image/*"></label>
+    <label for="sv-titre">Titre<input id="sv-titre" required maxlength="80" placeholder="Notre balade au Croisic"></label>
+    <label for="sv-day">Date<input type="date" id="sv-day"></label>
+    <label for="sv-lieu">Où<select id="sv-lieu"><option value="sn">Saint-Nazaire</option><option value="mid">Pile au milieu</option><option value="rouen">Rouen</option><option value="ailleurs">Ailleurs</option></select></label>
+    <label for="sv-idee">Idée de rendez-vous<select id="sv-idee"><option value="">Aucune en particulier</option></select></label>
+    <label class="full" for="sv-texte">Le souvenir<textarea id="sv-texte" maxlength="2000" placeholder="Ce qu'on a fait, ce qui nous a fait rire, ce qu'on veut refaire…"></textarea></label>
+    <label class="full" id="sv-keep-l" hidden style="display:none"><span style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sv-nophoto" style="width:22px;min-height:22px"> Retirer la photo actuelle</span></label>
+    <div class="row"><button class="prim" id="sv-save" type="submit">Garder ce souvenir</button><button class="mini" type="button" id="sv-cancel">Annuler</button><p class="msg" id="sv-msg" role="status"></p></div>
+   </form>
+   <p class="msg" id="al-msg" role="status">Chargement de l'album…</p>
+   <div class="pol" id="pol"></div>
+  </div>
  </div>
 </section>
 
@@ -295,8 +359,68 @@ const R=[
   ['Le Jardin des Plantes','Une balade entre les serres tropicales quand il fait gris.'],
   ['Le musée des Beaux-Arts','Les impressionnistes, dont les cathédrales de Monet, en accès libre.']]]
 ];
-$('cols').innerHTML=R.map(([t,s,c,l])=>`<div class="col ${c}"><header><small>${esc(s)}</small><h3>${esc(t)}</h3></header><ul>${l.map(([b,d])=>`<li><b>${esc(b)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
+const LIEU={sn:'Saint-Nazaire',mid:'Pile au milieu',rouen:'Rouen',ailleurs:'Ailleurs'},KEYS=['sn','mid','rouen'];
+let S=[],canWrite=false,filter='',editId='',delId='';
+const drawCols=()=>{$('cols').innerHTML=R.map(([t,s,c,l],ci)=>`<div class="col ${c}"><header><small>${esc(s)}</small><h3>${esc(t)}</h3></header><ul>${l.map(([b,d],li)=>{const n=S.filter(x=>x.idee===b).length;return`<li><b>${esc(b)}</b><span>${esc(d)}</span><div class="add">${n?`<span class="done">♥ On l'a fait${n>1?' '+n+' fois':''}</span>`:''}${canWrite?`<button class="mini" data-l="${KEYS[ci]}" data-i="${esc(b)}" id="add-${ci}-${li}">+ Souvenir</button>`:''}</div></li>`}).join('')}</ul></div>`).join('')};
+$('sv-idee').innerHTML+=R.map(([t,,,l])=>`<optgroup label="${esc(t)}">${l.map(([b])=>`<option>${esc(b)}</option>`).join('')}</optgroup>`).join('');
+drawCols();
+
+/* album */
+const form=$('sv-form'),fi=$('sv-file');
+const assetUrl=id=>typeof id==='string'&&/^[\w.:-]+$/.test(id)?'/_blob/'+id:'';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''};
+const drawAlbum=()=>{const l=S.filter(x=>!filter||x.lieu===filter);
+ $('pol').innerHTML=l.length?l.map((x,i)=>{const u=assetUrl(x.photo);return`<article class="pc" style="--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">${u?`<img src="${esc(u)}" alt="${esc(x.titre)}" loading="lazy">`:'<div class="nophoto" aria-hidden="true">♥</div>'}<h4>${esc(x.titre)}</h4><small>${esc([fmt(x.date),LIEU[x.lieu]||''].filter(Boolean).join(' · '))}</small>${x.idee&&x.idee!==x.titre?`<small style="font-weight:600;color:#7a3a35">${esc(x.idee)}</small>`:''}${x.texte?`<p>${esc(x.texte)}</p>`:''}${canWrite?`<div class="act"><button data-e="${esc(x.id)}">Modifier</button>${delId===x.id?`<button class="danger" data-dd="${esc(x.id)}">Oui, supprimer</button><button data-dc="1">Garder</button>`:`<button data-d="${esc(x.id)}">Supprimer</button>`}</div>`:''}</article>`}).join(''):`<p class="empty">${S.length?'Pas encore de souvenir ici.':'L\'album est encore vide. Le premier souvenir vous attend.'}</p>`};
+document.querySelectorAll('.album .tabs button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.album .tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawAlbum()}));
+const setPrev=src=>{$('sv-prev').outerHTML=src?`<img id="sv-prev" src="${esc(src)}" alt="Aperçu de la photo">`:'<span class="ph" id="sv-prev">♥</span>'};
+let prevUrl='';
+fi.addEventListener('change',()=>{if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=fi.files[0]?URL.createObjectURL(fi.files[0]):'';setPrev(prevUrl||(editId?assetUrl((S.find(x=>x.id===editId)||{}).photo):''))});
+const openForm=(o={})=>{editId=o.id||'';form.reset();fi.value='';if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=''}
+ $('sv-h').textContent=editId?'Modifier le souvenir':'Un nouveau souvenir';
+ $('sv-titre').value=o.titre||'';$('sv-day').value=o.date||todayStr();$('sv-lieu').value=o.lieu||'sn';$('sv-idee').value=o.idee||'';$('sv-texte').value=o.texte||'';
+ const hasP=!!assetUrl(o.photo);$('sv-keep-l').hidden=!hasP;$('sv-keep-l').style.display=hasP?'':'none';setPrev(hasP?assetUrl(o.photo):'');
+ $('sv-msg').textContent='';form.hidden=false;form.scrollIntoView({block:'start',behavior:'smooth'});$('sv-titre').focus({preventScroll:true})};
+const closeForm=()=>{form.hidden=true;editId='';form.reset()};
+$('sv-open').addEventListener('click',()=>openForm());
+$('sv-cancel').addEventListener('click',closeForm);
+$('cols').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)openForm({lieu:b.dataset.l,idee:b.dataset.i,titre:b.dataset.i})});
+$('sv-idee').addEventListener('change',()=>{const v=$('sv-idee').value;const ci=R.findIndex(r=>r[3].some(([b])=>b===v));if(ci>=0)$('sv-lieu').value=KEYS[ci];if(v&&!$('sv-titre').value)$('sv-titre').value=v});
+const shrink=async f=>{try{const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(b)return b}catch(e){}
+ if(/^image\/(jpeg|png|webp|gif)$/.test(f.type))return f;throw new Error('Ce format de photo ne passe pas : essaie avec une photo en JPEG ou PNG.')};
+(async()=>{
+ let db=null,assets=null;
+ try{[db,assets]=await Promise.all([claude.use('db'),claude.use('assets')])}catch(e){}
+ if(!db){$('al-msg').textContent='L\'album s\'affiche une fois connecté à Claude sur la page.';return}
+ canWrite=!!assets;$('sv-open').hidden=!canWrite;
+ const col=db.collection('souvenirs');
+ let t=setTimeout(()=>{$('al-msg').textContent='L\'album met du temps à arriver… il s\'affichera dès que la connexion revient.'},10000);
+ col.onSnapshot(snap=>{S=snap.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x&&typeof x.titre==='string').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.at||0)-(a.at||0));
+  if(!snap.metadata.fromCache){clearTimeout(t);$('al-msg').textContent=''}
+  drawAlbum();drawCols()},
+  e=>{clearTimeout(t);$('al-msg').textContent='L\'album n\'est pas disponible pour le moment.'});
+ form.addEventListener('submit',async e=>{e.preventDefault();const titre=$('sv-titre').value.trim();if(!titre){$('sv-titre').focus();return}
+  const btn=$('sv-save');btn.disabled=true;const msg=$('sv-msg');
+  try{const old=editId?S.find(x=>x.id===editId)||{}:{};let photo=old.photo||'';
+   if($('sv-nophoto').checked)photo='';
+   if(fi.files[0]){msg.textContent='Envoi de la photo…';const a=await assets.upload(await shrink(fi.files[0]));photo=a.id}
+   msg.textContent='On garde ça précieusement…';
+   const body={titre,date:$('sv-day').value,lieu:$('sv-lieu').value,idee:$('sv-idee').value,texte:$('sv-texte').value.trim(),photo,at:old.at||Date.now()};
+   await (editId?col.doc(editId):col.doc()).set(body);
+   const l=body.lieu;closeForm();msg.textContent='';
+   if(filter&&filter!==l)$('f-all').click();
+   $('album').scrollIntoView({block:'start',behavior:'smooth'});
+  }catch(err){msg.textContent=err&&err.code==='quota_exceeded'?'L\'album est plein : supprime un ancien souvenir pour en ajouter un.':(err&&err.code==='unsupported_type'?String(err.message):(err instanceof Error&&err.message.startsWith('Ce format')?err.message:'Ça n\'a pas marché, réessaie dans un instant.'))}
+  finally{btn.disabled=false}});
+ $('pol').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){const x=S.find(s=>s.id===b.dataset.e);if(x){delId='';openForm(x)}}
+  else if(b.dataset.d){delId=b.dataset.d;drawAlbum();document.querySelector('[data-dd]')?.focus()}
+  else if(b.dataset.dc){delId='';drawAlbum()}
+  else if(b.dataset.dd){const id=b.dataset.dd;b.disabled=true;try{await col.doc(id).delete();delId=''}catch(err){b.disabled=false;$('al-msg').textContent='La suppression n\'a pas marché, réessaie.'}}
+ });
+})();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sv-form input,#sv-form textarea,#sv-form select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
