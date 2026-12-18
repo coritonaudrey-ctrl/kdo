@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon grimoire</title>
-<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Façon livre des ombres, oracle et calendrier lunaire.">
+<meta name="claude:search" content="Un grimoire de sorcière interactif sur fond prune nocturne, avec un chaudron fumant sous la lune du jour dessinée selon sa vraie phase. Organisé en onglets. Une roue relie les phases de la lune aux quatre saisons du cycle féminin, on y note son propre cycle, on tire une carte d'un oracle de 28 lunes, on explore la roue des huit sabbats et leur histoire, on suit des séances de yoga guidées et animées avec des sons apaisants, on cuisine des recettes selon les saisons du cycle, on prépare des potions pour les petits maux du quotidien, des rituels d'inspiration psychanalytique autour du Ça, du Moi et du Surmoi, et on tient un carnet de sorts. Chaque jour, un tableau de bord propose un rituel du jour à cocher, un suivi d'humeur et d'énergie avec des conseils, une intention, les sept prochains jours, un mois en un coup d'œil et une collection de cartes, plus la préparation pas à pas de chaque sabbat. Façon livre des ombres, oracle et calendrier lunaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -240,6 +240,83 @@ header{background:var(--deep)}
 @media(max-width:960px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}.cuhead{grid-template-columns:1fr 1fr}.cuhead>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.recs,.cuhead{grid-template-columns:1fr}}
 .sub3{font-size:clamp(22px,3vw,30px);color:var(--moon);margin:28px 0 12px}
+/* aujourd'hui */
+.today{background:var(--bg)}
+.greet{font-size:20px;color:var(--ember);font-weight:700;margin:0 0 6px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.tcardx{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:12px;align-content:start}
+.tcardx.wide{margin-bottom:16px}
+.tcardx h2{font-size:clamp(24px,3vw,32px);color:var(--moon);margin:0}
+.tcardx h3{font:800 15px "Alegreya Sans",sans-serif;color:var(--mut);margin:4px 0 -4px}
+.tcardx .chips{margin:0}
+.hint{margin:0;color:var(--mut);font-size:14.5px}
+.dhead{display:flex;gap:16px;align-items:center}
+.pring{width:84px;height:84px;flex:none}
+#ring-arc{transition:stroke-dashoffset .6s ease}
+.streak{margin:4px 0 0;font-weight:800;color:var(--ember)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--deep);border-radius:14px;padding:8px 10px}
+.tasks li.ok{opacity:.72}
+.tasks li.ok b{text-decoration:line-through;text-decoration-color:var(--leaf)}
+.tick{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
+.tick svg{width:20px;height:20px;opacity:0}
+li.ok .tick{background:var(--leaf);border-color:var(--leaf)}
+li.ok .tick svg{opacity:1}
+.tasks b{display:block;font-size:16px}
+.tasks small{color:var(--mut);font-size:14px}
+.go{font-weight:700;font-size:14px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ember);white-space:nowrap}
+.go:hover{border-color:var(--ember)}
+.lvl{margin:0;font-size:15px;color:var(--mut)}
+.lvl b{color:var(--moon)}
+.mood button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#1d0f24}
+.nrg button{min-width:48px}
+.nrg button[aria-pressed=true],.sym button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#2a0f18}
+.advice{display:grid;gap:8px}
+.advice:empty{display:none}
+.advice p{margin:0;font-weight:700;color:var(--moon)}
+.advice .sugg{display:flex;flex-wrap:wrap;gap:8px}
+.advice .sugg button{font-weight:700;font-size:14.5px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--leaf);background:transparent;color:var(--leaf)}
+.advice .sugg button:hover{background:var(--leaf);color:#14240f}
+#intent input{margin-top:0}
+.week{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.week li{display:grid;grid-template-columns:3.6em 30px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--deep)}
+.week li.t0{outline:2px solid var(--ember)}
+.week b{font-size:15px;line-height:1.15}
+.week b small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.week span{font-size:14.5px;color:var(--mut)}
+.week span em{font-style:normal;color:var(--ink);font-weight:700}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
+.month{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;align-items:end;height:170px;padding-top:24px;position:relative}
+.dbar{display:grid;grid-template-rows:16px 1fr 14px;height:100%;align-items:end;justify-items:center}
+.dbar i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--line);min-height:4px}
+.dbar i.no{background:transparent;border:1px dashed var(--line);height:8px}
+.dbar .mo{font-size:12px;line-height:1;color:var(--moon)}
+.dbar .rd{width:7px;height:7px;border-radius:50%;background:#c2334b}
+.dbar .dn{font-size:11px;color:var(--mut)}
+.dbar.td .dn{color:var(--ember);font-weight:800}
+.coll{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+.cs{aspect-ratio:.66;border-radius:8px;background:#1d0f24;border:1.5px solid var(--line);display:grid;place-items:center;align-content:center;gap:2px;padding:2px;text-align:center}
+.cs svg{width:70%;height:auto}
+.cs span{font-size:10.5px;line-height:1.1;color:var(--moon);display:block}
+.cs.on{border-color:var(--sc)}
+.cs.off svg{opacity:.25}
+.prepbox{margin-bottom:16px}
+.prepbox[hidden]{display:none}
+.prep{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);border-top:6px solid var(--sc)}
+.prep h2,.prep h4.t{font-size:clamp(24px,3vw,32px);color:var(--moon);margin:0 0 4px;font-family:"Uncial Antiqua",serif;font-weight:400}
+.prep .pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.prep .pbar i{display:block;height:100%;background:var(--sc);border-radius:99px;transition:width .5s}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pcols h5{font:800 15px "Alegreya Sans",sans-serif;color:var(--sc);margin:0 0 6px}
+.pcols h5 small{color:var(--mut);font-weight:700}
+.pcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pcols label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-weight:400;font-size:15.5px;cursor:pointer}
+.pcols input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--leaf)}
+.pcols input:checked+span{color:var(--mut);text-decoration:line-through}
+.sabd .prep{background:var(--deep);margin-top:18px;border-top-width:4px}
+@media(max-width:860px){.tgrid,.pcols{grid-template-columns:1fr}.coll{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:600px){.month{gap:1px;height:150px}.dbar .dn{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){.shoot{animation:shoot 9s linear infinite;opacity:0}@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}97%{opacity:0;transform:translate(-160px,70px)}100%{opacity:0}}}
 /* rituels */
 #rituels{background:var(--moss)}
 #rituels .lead{color:#dfe9d6}
@@ -300,9 +377,11 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
 
 <nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Ce soir</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-cuisine" aria-controls="cuisine" aria-selected="false" tabindex="-1">Cuisine</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
 
-<header class="band panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
+<div class="panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
+<header class="band">
  <div class="in hero">
   <div>
+   <p class="greet" id="greet">&nbsp;</p>
    <h1>Mon grimoire</h1>
    <p class="date" id="today">&nbsp;</p>
    <ul class="facts">
@@ -310,7 +389,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
     <li><b id="f-sea">…</b><span id="f-sea-t">Saison intérieure</span><small id="f-sea-s">&nbsp;</small></li>
     <li><b id="f-sab">…</b><span id="f-sab-t">Prochain sabbat</span><small id="f-sab-s">&nbsp;</small></li>
    </ul>
-   <nav class="jump" aria-label="Aller à"><a href="#cycle">Ma saison</a><a href="#oracle">Carte du jour</a><a href="#rituels">Un rituel pour ce soir</a></nav>
+   <nav class="jump" aria-label="Aller à"><a href="#oracle">Ma carte du jour</a><a href="#cycle">Ma saison</a><a href="#yoga">Ma séance</a></nav>
   </div>
   <svg class="scene" viewBox="0 0 560 460" role="img" aria-labelledby="scene-t">
    <title id="scene-t">Un chaudron fumant entre deux bougies, sous la lune du jour</title>
@@ -320,6 +399,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
     <circle cx="470" cy="40" r="1.8"/><circle class="twinkle" cx="520" cy="120" r="2.2" style="animation-delay:-2s"/><circle cx="90" cy="150" r="1.4"/><circle cx="500" cy="200" r="1.4"/>
     <path class="twinkle" d="M180 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" style="animation-delay:-.6s"/>
     <path d="M440 150l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/>
+   <path class="shoot" d="M520 30l-46 20" stroke="#f7f0d6" stroke-width="2" stroke-linecap="round"/>
    </g>
    <circle cx="345" cy="112" r="92" fill="#f7f0d6" opacity=".06"/>
    <circle cx="345" cy="112" r="70" fill="#3a2443"/>
@@ -341,7 +421,7 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
    <path d="M290 262 H402 Q410 390 285 400 Q360 370 350 262z" fill="#0f0912"/>
    <path d="M186 290 Q196 360 250 382" stroke="#4a3752" stroke-width="5" fill="none" stroke-linecap="round"/>
    <ellipse cx="285" cy="262" rx="124" ry="22" fill="#2d2033"/>
-   <ellipse cx="285" cy="262" rx="108" ry="15" fill="#7fbf63"/>
+   <ellipse id="liq" cx="285" cy="262" rx="108" ry="15" fill="#7fbf63"/>
    <ellipse cx="270" cy="259" rx="64" ry="7" fill="#b7e79f"/>
    <circle cx="240" cy="258" r="6" fill="#d7f6c4"/><circle cx="318" cy="263" r="4" fill="#d7f6c4"/><circle cx="296" cy="256" r="3" fill="#d7f6c4"/>
    <path d="M161 262 a124 22 0 0 0 248 0" stroke="#4a3752" stroke-width="5" fill="none"/>
@@ -356,6 +436,62 @@ footer b{display:block;font:400 26px "Uncial Antiqua",serif;color:var(--moon);ma
   </svg>
  </div>
 </header>
+<section class="band today" id="aujourdhui" aria-label="Aujourd'hui">
+ <div class="in">
+  <div class="tgrid">
+   <article class="tcardx" id="daily">
+    <div class="dhead">
+     <svg class="pring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#523460" stroke-width="8"/><circle id="ring-arc" cx="40" cy="40" r="33" fill="none" stroke="var(--sc,#9fd18a)" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)"/><text id="ring-t" x="40" y="47" text-anchor="middle" font-family="Uncial Antiqua, serif" font-size="20" fill="#f7f0d6">0/6</text></svg>
+     <div><h2>Ton rituel du jour</h2><p id="streak" class="streak">&nbsp;</p></div>
+    </div>
+    <ul class="tasks" id="tasks"></ul>
+    <p class="lvl" id="lvl">&nbsp;</p>
+   </article>
+   <article class="tcardx" id="checkin">
+    <h2>Comment tu te sens ?</h2>
+    <p class="hint">Un clic par jour suffit. Avec le temps, tu verras tes cycles se dessiner.</p>
+    <h3>Humeur</h3>
+    <div class="chips mood" id="ck-mood" role="group" aria-label="Humeur"></div>
+    <h3>Énergie</h3>
+    <div class="chips nrg" id="ck-nrg" role="group" aria-label="Énergie de 1 à 5"></div>
+    <h3>Ton corps</h3>
+    <div class="chips sym" id="ck-sym" role="group" aria-label="Ce que ressent ton corps"></div>
+    <div class="advice" id="ck-adv" aria-live="polite"></div>
+   </article>
+  </div>
+
+  <div class="prepbox" id="prep-home" hidden></div>
+
+  <div class="tgrid">
+   <article class="tcardx" id="intent">
+    <h2>Intention et gratitude</h2>
+    <label>Mon intention du jour<input id="in-int" maxlength="140" placeholder="Aujourd'hui, je choisis la douceur"></label>
+    <p class="hint" id="in-q">&nbsp;</p>
+    <label>Trois mercis<input id="in-g1" maxlength="100" placeholder="Merci pour…"></label>
+    <input id="in-g2" maxlength="100" placeholder="Merci pour…" aria-label="Deuxième merci">
+    <input id="in-g3" maxlength="100" placeholder="Merci pour…" aria-label="Troisième merci">
+    <p class="msg" id="in-msg" role="status"></p>
+   </article>
+   <article class="tcardx">
+    <h2>Les 7 prochains jours</h2>
+    <ol class="week" id="week"></ol>
+   </article>
+  </div>
+
+  <article class="tcardx wide">
+   <div class="mhead"><h2>Ton mois en un coup d'œil</h2><p class="hint" id="m-sum">&nbsp;</p></div>
+   <div class="month" id="month"></div>
+   <p class="hint">Chaque barre est une journée : sa hauteur montre ton énergie, sa couleur ton humeur. Les points rouges marquent tes règles estimées, les lunes les nouvelles et pleines lunes.</p>
+  </article>
+
+  <article class="tcardx wide">
+   <div class="mhead"><h2>Ton jeu d'oracle</h2><p class="hint" id="col-sum">&nbsp;</p></div>
+   <div class="coll" id="coll"></div>
+   <p class="hint">Chaque carte tirée rejoint ta collection. Reviens chaque jour pour compléter les 28 lunes.</p>
+  </article>
+ </div>
+</section>
+</div>
 
 <section class="band panel" id="cycle" role="tabpanel" aria-labelledby="t-cycle">
  <div class="in">
@@ -570,7 +706,8 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
-let yogaReady = false, cuisineReady = false;
+let yogaReady = false, cuisineReady = false, todayReady = false, tabHook = null;
+const dbReady = (async () => { try { return await window.claude?.use?.('db') || null; } catch { return null; } })();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TABK = ['accueil','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
 const show = (k, focus) => {
@@ -580,6 +717,7 @@ const show = (k, focus) => {
  if (focus) t.focus();
  if (location.hash.slice(1) !== k) history.replaceState(null, '', k === 'accueil' ? location.pathname + location.search : '#' + k);
  scrollTo(0, 0);
+ tabHook && tabHook(k);
 };
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show(b.id.slice(2)); });
 document.querySelector('.tabs').addEventListener('keydown', e => {
@@ -692,7 +830,7 @@ const calcCycle = () => {
   $('cy-out').innerHTML = `Tu es au <b>jour ${myDay}</b> de ton cycle, en <b>${esc(SEA[mySea].n.toLowerCase())}</b>, pendant que la lune est en ${esc(SEA[moonSea(a0)].n.toLowerCase())}. Prochaines règles vers le <b>${esc(fmt(nextP,{weekday:'long',day:'numeric',month:'long'}))}</b>, ${esc(inDays(daysTo(nextP)))}, ${esc(lune)}.`
    + (since >= myLen ? ` <span style="color:var(--mut)">(Calculé à partir d'une date de plus d'un cycle : mets-la à jour à tes prochaines règles.)</span>` : '');
  }
- drawSeason(); drawWheel(); drawRits(); if (yogaReady) { drawYoga(); if (!PL) plIdle(); } if (cuisineReady) drawCuisine();
+ drawSeason(); drawWheel(); drawRits(); if (yogaReady) { drawYoga(); if (!PL) plIdle(); } if (cuisineReady) drawCuisine(); if (todayReady) { drawDaily(); drawWeek(); drawMonth(); } $('liq') && ($('liq').style.fill = SEA[curSea()].c);
 };
 
 /* ---------- sabbats ---------- */
@@ -799,6 +937,7 @@ const drawSab = () => {
   <h4>Les traditions</h4><ul>${x.trad.map(t => `<li>${t}</li>`).join('')}</ul>
   <h4>Un rituel pour toi</h4><ol>${x.rit.map(t => `<li>${t}</li>`).join('')}</ol>
   <dl><dt>Ce qu'il en reste</dt><dd>${x.heir}, ${x.heirTxt}</dd><dt>Couleurs</dt><dd>${x.col}</dd><dt>Plantes</dt><dd>${x.pl}</dd><dt>À table</dt><dd>${x.food}</dd></dl>
+  ${prepHtml(x, false)}
   <div class="row"><button class="btn" type="button" id="b-sab">Noter ce sabbat dans mon carnet</button></div>`;
 };
 const pickSab = (n, focus) => { selSab = n; drawYear(); drawSab(); if (focus) document.querySelector(`#yrw .nd[data-n="${n}"]`)?.focus(); };
@@ -811,6 +950,39 @@ $('yrw').addEventListener('keydown', e => {
  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pickSab(SAB[(i + 7) % 8].n, true); }
 });
 $('heirs').innerHTML = SAB.map(x => `<div class="heir"><b style="color:${x.c}">${x.n}</b><i>→</i><span><strong>${x.heir}</strong>, ${x.heirTxt}</span></div>`).join('');
+/* ---------- préparer le sabbat ---------- */
+const PREP = {
+ Yule:[['Rassemble des bougies, une par vœu pour l\'année qui vient.','Cueille ou achète du houx, du lierre, des branches de sapin.','Écris ce que tu veux laisser partir avec l\'année qui s\'achève.'],['Prépare ou décore ta bûche (en gâteau ou en bois, avec des rubans).','Range et décore ton coin d\'autel avec la verdure.','Prépare les épices du philtre de Yule.'],['Dîne aux chandelles et fais le rituel du noir à la lumière.','Brûle la liste de ce que tu laisses partir, dans un récipient sûr.','Lève-toi pour voir le soleil renaître le lendemain matin.']],
+ Imbolc:[['Fais le tri d\'une pièce par jour, comme un ménage de printemps.','Achète des bougies blanches et du lait ou de la crème.','Tresse une croix de Brigid en paille, en jonc ou même en papier.'],['Prépare la pâte à crêpes.','Écris un projet ou un talent que tu veux réveiller.','Laisse un ruban dehors toute la nuit : on dit que Brigid le bénit en passant.'],['Allume une bougie blanche à chaque fenêtre.','Fais des crêpes et offre la première.','Lis ton projet à voix haute et noue le ruban à ton poignet.']],
+ Ostara:[['Achète des graines et quelques petits pots.','Vide quelques œufs en les perçant aux deux bouts, garde les coquilles.','Fais une balade pour repérer les premiers bourgeons.'],['Peins ou décore tes œufs.','Prépare le terreau et des étiquettes.','Écris un projet sur chaque étiquette.'],['Plante tes graines le matin, une par projet.','Prépare un brunch de printemps : œufs, pain au lait, jeunes pousses.','Note ce qui est en équilibre dans ta vie, et ce qui ne l\'est pas.']],
+ Beltane:[['Repère où trouver de l\'aubépine, du muguet ou des fleurs sauvages.','Écris la liste de tes désirs, sans te juger.','Organise une sortie ou une fête avec des amis.'],['Tresse une couronne ou un bouquet de fleurs.','Pose un bol dehors pour recueillir la rosée.','Prépare des fraises et une boisson pétillante.'],['À l\'aube, lave ton visage avec la rosée.','Offre du muguet à quelqu\'un que tu aimes.','Allume une bougie rouge et danse, seule ou à plusieurs.']],
+ Litha:[['Repère les herbes de la Saint-Jean près de chez toi : millepertuis, armoise, sureau.','Prévois un pique-nique ou une soirée dehors.','Note tes réussites depuis Yule.'],['Prépare de la ficelle ou un ruban pour ton bouquet.','Prépare une limonade aux herbes.','Regarde l\'heure du lever et du coucher du soleil.'],['Cueille tes herbes le matin, avant la chaleur.','Allume un feu de la Saint-Jean, ou une bougie dehors.','Reste dehors jusqu\'au coucher du soleil, le plus tardif de l\'année.']],
+ Lughnasadh:[['Choisis ta recette de pain ou de brioche.','Fais la liste de ce que l\'année t\'a déjà donné.','Invite quelqu\'un à partager un repas.'],['Prépare la pâte ou le levain.','Achète des mûres, du maïs ou des épis de blé pour décorer.','Range ta cuisine comme un lieu sacré.'],['Cuis ton pain en pensant à ce que tu as semé.','Partage le repas et dis merci à voix haute.','Offre un morceau de pain à la terre, dehors.']],
+ Mabon:[['Va au marché ou dans un verger chercher des pommes et du raisin.','Fais le bilan : ce qui a poussé cette année, ce qui n\'a pas pris.','Prépare des bocaux propres.'],['Fais une compote ou une confiture.','Décore avec des feuilles mortes et des noix.','Prépare les épices pour un cidre chaud.'],['Fais le rituel de la pomme étoilée.','Prépare un repas de gratitude.','Partage une part de ta récolte : un don, un bocal offert.']],
+ Samhain:[['Rassemble les photos ou objets de tes proches disparus.','Achète une citrouille ou un navet à creuser.','Écris les noms de celles et ceux que tu veux honorer.'],['Installe un petit autel des ancêtres.','Cuisine un plat qu\'aimait une personne disparue.','Commence la lettre que tu veux lui écrire.'],['Dîne en laissant une place et une assiette pour les défunts.','Allume une bougie à la fenêtre pour guider les âmes.','Note tes rêves de la nuit au réveil.']]
+};
+const PHL = ['Une semaine avant','La veille','Le jour J'];
+let PREPD = {};
+try { PREPD = JSON.parse(localStorage.getItem('grimoire-prep') || '{}'); } catch {}
+const prepKey = x => `${x.dt.getFullYear()}-${x.n}`;
+const prepHtml = (x, home) => {
+ const key = prepKey(x), done = PREPD[key] || [], tot = 9, dd = daysTo(x.dt);
+ const when = i => { const d = new Date(x.dt); d.setDate(d.getDate() - [7,1,0][i]); return fmt(d, {weekday:'short', day:'numeric', month:'short'}); };
+ return `<div class="prep" style="--sc:${x.c}">${home ? `<h2>${x.n} ${dd === 0 ? "c'est aujourd'hui" : dd === 1 ? "c'est demain" : `dans ${dd} jours`} : prépare-toi</h2>` : `<h4 class="t">Préparer ${x.n}</h4>`}
+  <p class="hint">${done.length} étape${done.length > 1 ? 's' : ''} sur ${tot}${done.length === tot ? ' : tout est prêt, belle fête !' : ''}</p><div class="pbar"><i style="width:${done.length / tot * 100}%"></i></div>
+  <div class="pcols">${PREP[x.n].map((g, i) => `<div><h5>${PHL[i]} <small>${when(i)}</small></h5><ul>${g.map((t, j) => { const id = `${i}-${j}`; return `<li><label><input type="checkbox" data-prep="${key}" data-id="${id}"${done.includes(id) ? ' checked' : ''}><span>${t}</span></label></li>`; }).join('')}</ul></div>`).join('')}</div>
+  ${home ? `<div class="row"><button class="btn" type="button" data-gosab="${x.n}">Lire l'histoire de ${x.n}</button></div>` : ''}</div>`;
+};
+const drawPrepHome = () => { const box = $('prep-home'), dd = daysTo(nextSab.dt); box.hidden = dd > 21; if (dd <= 21) box.innerHTML = prepHtml(nextSab, true); };
+document.addEventListener('change', e => {
+ const c = e.target.closest('[data-prep]'); if (!c) return;
+ const key = c.dataset.prep, s = new Set(PREPD[key] || []); c.checked ? s.add(c.dataset.id) : s.delete(c.dataset.id);
+ PREPD[key] = [...s];
+ try { localStorage.setItem('grimoire-prep', JSON.stringify(PREPD)); } catch {}
+ dbReady.then(db => db && db.doc('prep/' + key).set({done: PREPD[key]}).catch(() => {}));
+ drawPrepHome(); drawSab();
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-gosab]'); if (b) { pickSab(b.dataset.gosab); show('sabbats'); } });
 drawYear(); drawSab();
 
 $('today').textContent = fmt(now, {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(/^./, c => c.toUpperCase());
@@ -1099,7 +1271,7 @@ const plTick = () => {
 };
 const plEnd = done => {
  clearInterval(PL?.timer); audio?.stop();
- if (done) { $('pl-name').textContent = 'Séance terminée'; $('pl-txt').textContent = 'Reste encore un moment allongée si tu en as envie. Merci à ton corps.'; $('pl-clock').innerHTML = '&nbsp;'; say('La séance est terminée. Reste encore un moment si tu en as envie. Merci à ton corps.'); }
+ if (done) { if (todayReady) tick('yoga'); $('pl-name').textContent = 'Séance terminée'; $('pl-txt').textContent = 'Reste encore un moment allongée si tu en as envie. Merci à ton corps.'; $('pl-clock').innerHTML = '&nbsp;'; say('La séance est terminée. Reste encore un moment si tu en as envie. Merci à ton corps.'); }
  PL = null; plUi(false); if (!done) { tts?.stop?.(); plIdle(); }
 };
 $('pl-go').addEventListener('click', () => {
@@ -1157,6 +1329,156 @@ const drawCuisine = () => {
 };
 $('cu-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cuk = +b.dataset.i; drawCuisine(); $('cu-f').querySelector(`[data-i="${cuk}"]`).focus(); } });
 drawCuisine(); cuisineReady = true;
+/* ---------- aujourd'hui : guide de vie ---------- */
+const pad = n => String(n).padStart(2, '0');
+const dk = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY = dk(now);
+let JOURS = {};
+try { JOURS = JSON.parse(localStorage.getItem('grimoire-jours') || '{}'); } catch {}
+const day = k => JOURS[k] || (JOURS[k] = {d:k, ticks:[], mood:'', nrg:0, sym:[], int:'', grat:['','',''], card:-1});
+const saveT = {};
+const saveDay = k => {
+ try { localStorage.setItem('grimoire-jours', JSON.stringify(JOURS)); } catch {}
+ clearTimeout(saveT[k]); saveT[k] = setTimeout(() => dbReady.then(db => db && db.doc('jours/' + k).set(JOURS[k]).catch(() => {})), 700);
+};
+const MOODS = [['rayonnante','Rayonnante','#f2cf5b'],['sereine','Sereine','#9fd18a'],['tendre','Tendre','#f0a8c0'],['fatiguee','Fatiguée','#8f7fd0'],['sensible','À fleur de peau','#ff8a5c'],['irritable','Irritable','#e0505e'],['triste','Triste','#6f8fd0']];
+const SYMS = [['crampes','Crampes'],['ventre','Ventre gonflé'],['seins','Seins sensibles'],['tete','Mal de tête'],['fatigue','Fatigue'],['sucre','Envie de sucré'],['peau','Peau qui bouge'],['insomnie','Mal dormi'],['libido','Désir fort']];
+// conseils : [texte du bouton, action]
+const ADV = {
+ crampes:[['Infusion gingembre et camomille', () => goPot('regles')],['Yoga : douceur des règles', () => goYoga('hiver')]],
+ ventre:[['Tisane de fenouil', () => goPot('ventre')],['Yoga : ventre ballonné', () => goYoga('ventre')]],
+ seins:[['Cuisine de ta saison, moins salée', () => goCui()]],
+ tete:[['Le remède du front lourd', () => goPot('tete')],['Yoga : tête pleine', () => goYoga('stress')]],
+ fatigue:[['Élixir de clarté', () => goPot('fatigue')],['Une recette qui recharge', () => goCui()]],
+ sucre:[['Bouchées chocolat, dattes, amandes', () => { cuk = 0; drawCuisine(); show('cuisine'); }]],
+ peau:[['Cuisine de ta saison', () => goCui()]],
+ insomnie:[['Infusion du sommeil profond', () => goPot('calme')],['Yoga : avant de dormir', () => goYoga('dodo')]],
+ libido:[['Rituel : la sublimation', () => goRit('moi')],['Oracle : la carte du Désir', () => show('oracle')]],
+ irritable:[['Rituel : lettre à la juge intérieure', () => goRit('surmoi')],['Yoga : ancrage d\'automne', () => goYoga('automne')]],
+ sensible:[['Mélisse et passiflore', () => goPot('calme')],['Respirer avec la lune', () => { show('yoga'); setTimeout(() => document.querySelector('.breath')?.scrollIntoView(), 50); }]],
+ triste:[['Rituel : écriture automatique', () => goRit('ca')],['Écrire dans ton carnet', () => show('carnet')]],
+ fatiguee:[['Yoga : douceur des règles', () => goYoga('hiver')],['Lait de lune', () => goPot('plaisir')]],
+ rayonnante:[['Rituel : le conseil des trois', () => goRit('moi')],['Yoga : rayonner', () => goYoga('ete')]],
+ sereine:[['Écrire tes trois mercis', () => $('in-g1').focus()]],
+ tendre:[['Appelle quelqu\'un que tu aimes', () => {}],['Oracle : la carte du Lien', () => show('oracle')]]
+};
+const goPot = k => { pk = k; drawPots(); show('potions'); };
+const goYoga = k => { pickYoga(k); show('yoga'); };
+const goCui = () => { cuk = curSea(); drawCuisine(); show('cuisine'); };
+const goRit = k => { rk = k; drawRits(); show('rituels'); };
+let advList = [];
+const TASKS = () => {
+ const cs = curSea(), yg = YG.find(y => y.sea === cs), h = hash('d' + TODAY);
+ const rec = REC.filter(r => r.s === cs)[h % 3], rit = RIT.filter(r => r.s === cs)[h % RIT.filter(r => r.s === cs).length] || RIT[h % RIT.length];
+ return [
+  {id:'carte', t:'Tirer ta carte du jour', d:'Un message de l\'oracle des 28 lunes', go:() => show('oracle')},
+  {id:'humeur', t:'Dire comment tu te sens', d:'Humeur, énergie, corps : 10 secondes', go:() => $('checkin').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'})},
+  {id:'intention', t:'Poser ton intention', d:'Une phrase et trois mercis', go:() => { $('intent').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); $('in-int').focus({preventScroll:true}); }},
+  {id:'yoga', t:`Bouger : ${yg.n}`, d:`${yg.t}, séance guidée avec ambiance sonore`, go:() => goYoga(yg.k)},
+  {id:'soin', t:`Te nourrir : ${rec.n}`, d:'La recette de ta saison du jour', go:() => goCui()},
+  {id:'ame', t:`Rituel de l'âme : ${rit.n}`, d:`${INST[rit.i].n} · ${rit.w}`, go:() => { rk = rit.i; drawRits(); show('rituels'); }}
+ ];
+};
+let tasksNow = [];
+const tick = (id, on = true) => { const d = day(TODAY), s = new Set(d.ticks); if (on) s.add(id); else s.delete(id); if (s.size === d.ticks.length && on === d.ticks.includes(id)) return; d.ticks = [...s]; saveDay(TODAY); drawDaily(); drawMonth(); };
+const okDay = k => (JOURS[k]?.ticks?.length || 0) >= 3;
+const streakN = () => { let n = 0, d = new Date(today0); if (!okDay(dk(d))) d.setDate(d.getDate() - 1); while (okDay(dk(d))) { n++; d.setDate(d.getDate() - 1); } return n; };
+const LV = [[0,'Apprentie sorcière'],[3,'Cueilleuse d\'herbes'],[7,'Herboriste'],[14,'Gardienne du chaudron'],[28,'Sorcière de la lune'],[56,'Tisseuse de cycles'],[100,'Grande prêtresse']];
+const drawDaily = () => {
+ tasksNow = TASKS(); const d = day(TODAY), n = tasksNow.filter(t => d.ticks.includes(t.id)).length, S = SEA[curSea()];
+ $('daily').style.setProperty('--sc', S.c);
+ $('ring-arc').style.strokeDashoffset = 207.3 * (1 - n / tasksNow.length);
+ $('ring-t').textContent = `${n}/${tasksNow.length}`;
+ const st = streakN();
+ $('streak').textContent = n >= tasksNow.length ? 'Tout est fait. Ta magie est complète aujourd\'hui.' : st ? `${st} jour${st > 1 ? 's' : ''} d'affilée, ta flamme brûle. Encore ${Math.max(0, 3 - n)} pour la garder.`.replace(' Encore 0 pour la garder.', ' Flamme gardée pour aujourd\'hui.') : 'Fais 3 gestes aujourd\'hui pour allumer ta flamme.';
+ $('tasks').innerHTML = tasksNow.map((t, i) => { const ok = d.ticks.includes(t.id); return `<li class="${ok ? 'ok' : ''}"><button class="tick" type="button" data-tick="${t.id}" aria-pressed="${ok}" aria-label="${ok ? 'Décocher' : 'Cocher'} : ${esc(t.t)}"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#14240f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div><button class="go" type="button" data-go="${i}">Y aller</button></li>`; }).join('');
+ const tot = Object.keys(JOURS).filter(okDay).length; let lv = LV[0], nx = null;
+ LV.forEach((l, i) => { if (tot >= l[0]) { lv = l; nx = LV[i+1] || null; } });
+ $('lvl').innerHTML = `Ton rang : <b>${lv[1]}</b> · ${tot} jour${tot > 1 ? 's' : ''} de magie${nx ? ` · encore ${nx[0] - tot} pour devenir ${nx[1].toLowerCase()}` : ''}`;
+};
+$('tasks').addEventListener('click', e => {
+ const t = e.target.closest('[data-tick]'); if (t) { const d = day(TODAY); tick(t.dataset.tick, !d.ticks.includes(t.dataset.tick)); $('tasks').querySelector(`[data-tick="${t.dataset.tick}"]`)?.focus(); return; }
+ const g = e.target.closest('[data-go]'); if (g) tasksNow[+g.dataset.go].go();
+});
+const drawCheck = () => {
+ const d = day(TODAY);
+ $('ck-mood').innerHTML = MOODS.map(([k,l,c]) => `<button type="button" data-mood="${k}" style="--mc:${c}" aria-pressed="${d.mood === k}">${l}</button>`).join('');
+ $('ck-nrg').innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-nrg="${n}" aria-pressed="${d.nrg === n}" aria-label="Énergie ${n} sur 5">${n}</button>`).join('');
+ $('ck-sym').innerHTML = SYMS.map(([k,l]) => `<button type="button" data-sym="${k}" aria-pressed="${d.sym.includes(k)}">${l}</button>`).join('');
+ const keys = [d.mood, ...d.sym].filter(k => ADV[k]);
+ advList = keys.flatMap(k => ADV[k]).slice(0, 4);
+ $('ck-adv').innerHTML = advList.length ? `<p>Pour t'accompagner aujourd'hui :</p><div class="sugg">${advList.map(([t], i) => `<button type="button" data-adv="${i}">${t}</button>`).join('')}</div>` : (d.mood || d.nrg ? `<p>Merci de t'être écoutée.</p>` : '');
+};
+$('checkin').addEventListener('click', e => {
+ const d = day(TODAY), b = e.target.closest('button'); if (!b) return;
+ if (b.dataset.adv != null) return advList[+b.dataset.adv]?.[1]();
+ if (b.dataset.mood) d.mood = d.mood === b.dataset.mood ? '' : b.dataset.mood;
+ else if (b.dataset.nrg) d.nrg = d.nrg === +b.dataset.nrg ? 0 : +b.dataset.nrg;
+ else if (b.dataset.sym) { const s = new Set(d.sym); s.has(b.dataset.sym) ? s.delete(b.dataset.sym) : s.add(b.dataset.sym); d.sym = [...s]; }
+ else return;
+ const sel = b.dataset.mood ? `[data-mood="${b.dataset.mood}"]` : b.dataset.nrg ? `[data-nrg="${b.dataset.nrg}"]` : `[data-sym="${b.dataset.sym}"]`;
+ saveDay(TODAY); drawCheck(); $('checkin').querySelector(sel)?.focus();
+ if (d.mood || d.nrg) tick('humeur'); else drawMonth();
+});
+const fillIntent = () => { const d = day(TODAY); $('in-int').value = d.int || ''; ['in-g1','in-g2','in-g3'].forEach((id, i) => $(id).value = d.grat[i] || ''); $('in-q').textContent = `La question de ta carte du jour : ${dc[2]}`; };
+['in-int','in-g1','in-g2','in-g3'].forEach(id => $(id).addEventListener('input', () => {
+ const d = day(TODAY); d.int = $('in-int').value; d.grat = ['in-g1','in-g2','in-g3'].map(i => $(i).value);
+ saveDay(TODAY); $('in-msg').textContent = 'Gardé dans ton grimoire.';
+ if (d.int.trim() || d.grat.some(g => g.trim())) tick('intention');
+}));
+const drawWeek = () => {
+ const rows = [];
+ for (let i = 0; i < 7; i++) {
+  const d = new Date(today0); d.setDate(d.getDate() + i);
+  const a = age(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21).getTime()), ev = [];
+  nexts.forEach(x => { if (dk(x.d) === dk(d)) ev.push(`<em>${x.n}</em>`); });
+  sabs.forEach(x => { const dd = Math.round((midnight(x.dt) - d) / DAY); if (dd === 0) ev.push(`<em>${x.n}</em>, belle fête !`); else if (dd === 1) ev.push(`Veille de ${x.n} : prépare`); else if (dd === 7) ev.push(`J-7 avant ${x.n} : commence à préparer`); });
+  if (myDay != null) { const cd = (myDay - 1 + i) % myLen + 1; if (cd === 1) ev.push('<em>Règles</em> prévues'); else if (cd === myLen - 14) ev.push('Ovulation estimée'); }
+  if (!ev.length) ev.push(SEA[myDay != null ? cycSea((myDay - 1 + i) % myLen + 1, myLen, myDur) : moonSea(a)].n);
+  rows.push(`<li class="${i ? '' : 't0'}"><b>${i === 0 ? "Aujourd'hui" : i === 1 ? 'Demain' : fmt(d, {weekday:'short'})}<small>${fmt(d, {day:'numeric', month:'short'})}</small></b>${moonSvg(a, 30)}<span>${ev.join(' · ')}</span></li>`);
+ }
+ $('week').innerHTML = rows.join('');
+};
+const drawMonth = () => {
+ const cells = []; let nd = 0, sumE = 0, cntE = 0;
+ for (let i = 27; i >= 0; i--) {
+  const d = new Date(today0); d.setDate(d.getDate() - i); const k = dk(d), j = JOURS[k];
+  const a = age(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21).getTime());
+  const prevA = age(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 21).getTime());
+  const mo = a < prevA ? '●' : (prevA < SYN/2 && a >= SYN/2) ? '○' : '';
+  let red = false; if (myDay != null) { const cd = ((myDay - 1 - i) % myLen + myLen) % myLen + 1; red = cd <= myDur; }
+  const m = MOODS.find(x => x[0] === j?.mood);
+  if (j?.nrg) { sumE += j.nrg; cntE++; } if (j && (j.mood || j.nrg)) nd++;
+  cells.push(`<div class="dbar${i === 0 ? ' td' : ''}" title="${fmt(d,{day:'numeric',month:'short'})}${m ? ' · ' + m[1] : ''}${j?.nrg ? ' · énergie ' + j.nrg : ''}"><span class="mo">${mo === '●' ? moonSvg(.5, 13) : mo === '○' ? moonSvg(SYN/2, 13) : red ? '<span class="rd"></span>' : ''}</span>${j && (j.nrg || j.mood) ? `<i style="height:${(j.nrg || 1) * 20}%;background:${m ? m[2] : 'var(--mut)'}"></i>` : '<i class="no"></i>'}<span class="dn">${d.getDate()}</span></div>`);
+ }
+ $('month').innerHTML = cells.join('');
+ $('m-sum').textContent = nd ? `${nd} jour${nd > 1 ? 's' : ''} notés sur 28${cntE ? ` · énergie moyenne ${(sumE / cntE).toFixed(1)} sur 5` : ''}` : 'Note ton humeur chaque jour pour voir ton mois se dessiner.';
+};
+const drawColl = () => {
+ const got = new Set(Object.values(JOURS).map(j => j.card).filter(c => c >= 0));
+ $('coll').innerHTML = O.map((c, i) => { const on = got.has(i); return `<div class="cs ${on ? 'on' : 'off'}" style="--sc:${SCOL[oSea(i)]}" title="${on ? esc(c[0]) : 'Carte encore cachée'}">${moonSvg((i + .5) / 28 * SYN, 40).replace(/ width="40" height="40"/, '')}<span>${on ? esc(c[0]) : i + 1}</span></div>`; }).join('');
+ $('col-sum').textContent = `${got.size} carte${got.size > 1 ? 's' : ''} découverte${got.size > 1 ? 's' : ''} sur 28`;
+};
+tabHook = k => { if (k === 'oracle') { const d = day(TODAY); if (d.card !== dIdx) { d.card = dIdx; saveDay(TODAY); drawColl(); } tick('carte'); } };
+const H = now.getHours();
+$('greet').textContent = H < 5 ? 'Bonne nuit, sorcière.' : H < 12 ? 'Bonjour, sorcière.' : H < 18 ? 'Bel après-midi, sorcière.' : 'Bonsoir, sorcière.';
+const drawToday = () => { drawDaily(); drawCheck(); fillIntent(); drawWeek(); drawMonth(); drawColl(); drawPrepHome(); };
+drawToday(); todayReady = true;
+if (location.hash === '#oracle') tabHook('oracle');
+// synchronisation avec la base
+dbReady.then(db => {
+ if (!db) return;
+ db.collection('jours').onSnapshot(snap => {
+  if (snap.metadata?.fromCache && !snap.docs.length) return;
+  snap.docs.forEach(s => { const r = s.data(); if (!r?.d) return; const loc = JOURS[r.d];
+   JOURS[r.d] = loc ? {...r, ticks: [...new Set([...(r.ticks || []), ...(loc.ticks || [])])], card: loc.card >= 0 ? loc.card : r.card, mood: loc.mood || r.mood, nrg: loc.nrg || r.nrg, sym: loc.sym?.length ? loc.sym : (r.sym || []), int: loc.int || r.int || '', grat: (loc.grat || []).some(Boolean) ? loc.grat : (r.grat || ['','',''])} : {...r}; });
+  try { localStorage.setItem('grimoire-jours', JSON.stringify(JOURS)); } catch {}
+  if (!snap.metadata?.fromCache) Object.keys(JOURS).forEach(k => { if (!snap.docs.some(s => s.id === k)) db.doc('jours/' + k).set(JOURS[k]).catch(() => {}); });
+  const ae = document.activeElement; if (!ae || !/^in-/.test(ae.id)) fillIntent();
+  drawDaily(); drawCheck(); drawMonth(); drawColl();
+ }, () => {});
+ db.collection('prep').onSnapshot(snap => { snap.docs.forEach(s => { PREPD[s.id] = [...new Set([...(s.data()?.done || []), ...(PREPD[s.id] || [])])]; }); drawPrepHome(); drawSab(); }, () => {});
+});
 
 /* ---------- carnet ---------- */
 const TYPES = {sort:'Rituel', reve:'Rêve', tirage:'Oracle', note:'Note'};
@@ -1225,6 +1547,8 @@ document.addEventListener('click', e => {
  if (t.id === 'b-three' || t.id === 'b-three2') drawThree();
  if (t.id === 'b-keep') prefill(`Oracle : ${dc[0]}`, 'tirage', '', `${fmt(now,{weekday:'long',day:'numeric',month:'long'})}, ${stamp()}.\n${dc[0]} : ${dc[1]}\n\n${dc[2]}\n`);
  if (t.id === 'b-keep3' && lastThree) prefill('Tirage du Ça, du Surmoi et du Moi', 'tirage', '', 'Ma question : \n\n' + lastThree.map((i,k) => `${POS[k]} : ${O[i][0]}. ${O[i][1]}`).join('\n') + '\n\nCe que j\'en retiens : ');
+ if (t.dataset.rec != null && todayReady) tick('soin');
+ if (t.dataset.r != null && todayReady) tick('ame');
  if (t.dataset.rec != null) { const r = REC[+t.dataset.rec]; prefill(r.n, 'note', 'Cuisine · ' + SEA[r.s].n, `Ingrédients : ${r.ing.join(', ')}.\n\nCe que j'en ai pensé : `); }
  if (t.id === 'b-sab') { const x = sabs.find(v => v.n === selSab); prefill(x.n, 'sort', x.k, `${x.sub}.\n\nCe que j'ai fait pour ${x.n} : `); }
  if (t.dataset.r != null) { const r = RIT[+t.dataset.r]; prefill(r.n, 'sort', INST[r.i].n, `${r.why}\n\nCe qui est venu : `); }
@@ -1249,7 +1573,7 @@ entries = local.load();
 drawList();
 const timer = setTimeout(() => { if (!ready) { ready = true; drawList(); } }, 10000);
 (async () => {
- try { db = await window.claude?.use?.('db'); } catch { db = null; }
+ db = await dbReady;
  if (!db) { clearTimeout(timer); ready = true; drawList(); return; }
  db.doc('reglages/cycle').get().then(s => {
   cyLoaded = true;
