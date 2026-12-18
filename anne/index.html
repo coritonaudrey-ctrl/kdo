@@ -96,6 +96,7 @@ h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:8px}
 .lst li label{flex:1;display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;padding:4px 0}
 .lst li input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .lst.dog li input{accent-color:#c99a1e}
+.who{font-style:normal;font-weight:800;font-size:12.5px;padding:2px 8px;background:var(--blush);color:var(--acc);margin-inline-start:auto;flex:none}.who.mk{background:var(--gold);color:#2a0f13}
 .lst li.ok span{text-decoration:line-through;color:var(--mut)}
 .lst li button{width:40px;height:40px;border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer;flex:none}
 .lst li button:hover{color:var(--acc)}
@@ -278,7 +279,7 @@ footer b{font:400 clamp(26px,3.6vw,36px) "Yeseva One",Georgia,serif;display:bloc
 <section class="band" id="affaires">
  <div class="in">
   <h2>Rien d'oublié ?</h2>
-  <p class="lead">La liste à vérifier avant chaque départ, pour nous et pour les chiens. On coche, et l'autre voit ce qui est déjà dans le sac.</p>
+  <p class="lead">La liste à vérifier avant chaque départ, pour nous et pour Banshee et Maiko. On coche, et l'autre voit ce qui est déjà dans le sac.</p>
   <p class="msg" id="aff-msg" role="status"></p>
   <div class="lists" id="aff"></div>
  </div>
@@ -406,20 +407,20 @@ drawBons();
 /* affaires */
 const LISTS=[
  ['nous','Nos affaires','',['Chargeur de téléphone','Écouteurs','Trousse de toilette','Brosse à dents','Pyjama','Vêtements de rechange','Pull chaud et bonnet','Médicaments','Papiers d\'identité','Billet de train','Clés','Les cadeaux']],
- ['chiens','Les affaires des chiens','dog',['Laisses et harnais','Longe','Croquettes','Gamelles','Friandises','Sacs à crottes','Panier ou couverture','Jouets','Médicaments des chiens','Carnet de santé','Serviette pour les pattes']]
+ ['chiens','Banshee et Maiko','dog',['Croquettes|Les deux','Friandises|Les deux','Panier|Les deux','Laisses et harnais|Les deux','Gamelles|Les deux','Sacs à crottes|Les deux','Muselière|Maiko','Manteau, en hiver|Maiko']]
 ];
 let AF={},adb=null;
-const afItems=key=>{const L=LISTS.find(l=>l[0]===key);const base=L[3].map((t,i)=>({id:key+'-'+i,t,...(AF[key+'-'+i]||{})}));const extra=Object.entries(AF).filter(([id,v])=>v&&v.liste===key&&typeof v.t==='string').map(([id,v])=>({id,...v})).sort((a,b)=>(a.at||0)-(b.at||0));return[...base,...extra].filter(x=>!x.gone)};
+const afItems=key=>{const L=LISTS.find(l=>l[0]===key);const pre=key==='chiens'?'c2':key,base=L[3].map((x,i)=>{const[t,who]=x.split('|');return{id:pre+'-'+i,t,who,...(AF[pre+'-'+i]||{})}});const extra=Object.entries(AF).filter(([id,v])=>v&&v.liste===key&&typeof v.t==='string').map(([id,v])=>({id,...v})).sort((a,b)=>(a.at||0)-(b.at||0));return[...base,...extra].filter(x=>!x.gone)};
 const drawAff=()=>{const box=$('aff');const focus=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
  const vals={};box.querySelectorAll('form input').forEach(i=>vals[i.id]=i.value);
  box.innerHTML=LISTS.map(([key,name,cls])=>{const it=afItems(key),done=it.filter(x=>x.ok).length;
-  return`<div class="lst ${cls}"><header><h3>${esc(name)}</h3><span class="cnt">${done} / ${it.length} dans le sac</span></header><div class="prog"><i style="width:${it.length?done/it.length*100:0}%"></i></div><ul>${it.map(x=>`<li class="${x.ok?'ok':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}" ${x.ok?'checked':''}><span>${esc(x.t)}</span></label><button type="button" data-rm="${esc(x.id)}" aria-label="Retirer ${esc(x.t)}">×</button></li>`).join('')}</ul><form data-l="${key}"><input id="add-${key}" maxlength="60" placeholder="Ajouter une affaire" aria-label="Ajouter une affaire à ${esc(name)}"><button class="mini" type="submit">Ajouter</button></form><div class="foot">${done===it.length&&it.length?'<span class="done">♥ Tout est prêt</span>':'<span></span>'}<button class="mini" type="button" data-reset="${key}">Tout décocher</button></div></div>`}).join('');
+  return`<div class="lst ${cls}"><header><h3>${esc(name)}</h3><span class="cnt">${done} / ${it.length} dans le sac</span></header><div class="prog"><i style="width:${it.length?done/it.length*100:0}%"></i></div><ul>${it.map(x=>`<li class="${x.ok?'ok':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}" ${x.ok?'checked':''}><span>${esc(x.t)}</span>${x.who?`<em class="who ${x.who==='Maiko'?'mk':''}">${esc(x.who)}</em>`:''}</label><button type="button" data-rm="${esc(x.id)}" aria-label="Retirer ${esc(x.t)}">×</button></li>`).join('')}</ul><form data-l="${key}"><input id="add-${key}" maxlength="60" placeholder="Ajouter une affaire" aria-label="Ajouter une affaire à ${esc(name)}"><button class="mini" type="submit">Ajouter</button></form><div class="foot">${done===it.length&&it.length?'<span class="done">♥ Tout est prêt</span>':'<span></span>'}<button class="mini" type="button" data-reset="${key}">Tout décocher</button></div></div>`}).join('');
  Object.entries(vals).forEach(([i,v])=>{if($(i))$(i).value=v});if(focus&&$(focus))$(focus).focus()};
 const saveAf=async(id,v)=>{AF={...AF,[id]:v};drawAff();if(adb){try{await adb.doc('affaires/'+id).set(v)}catch(e){$('aff-msg').textContent='La liste ne s\'est pas enregistrée, réessaie.'}}else st.set('aff',AF)};
 const delAf=async id=>{const n={...AF};delete n[id];AF=n;drawAff();if(adb){try{await adb.doc('affaires/'+id).delete()}catch(e){}}else st.set('aff',AF)};
 $('aff').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;saveAf(id,{...(AF[id]||{}),ok:c.checked})});
 $('aff').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),z=e.target.closest('[data-reset]');
- if(r){const id=r.dataset.rm;if(/^(nous|chiens)-\d+$/.test(id))saveAf(id,{gone:true});else delAf(id)}
+ if(r){const id=r.dataset.rm;if(/^(nous|c2)-\d+$/.test(id))saveAf(id,{gone:true});else delAf(id)}
  if(z){afItems(z.dataset.reset).filter(x=>x.ok).forEach(x=>saveAf(x.id,{...(AF[x.id]||{}),ok:false}))}});
 $('aff').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form[data-l]');if(!f)return;const inp=f.querySelector('input'),t=inp.value.trim();if(!t)return;
  const id='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);inp.value='';saveAf(id,{liste:f.dataset.l,t,ok:false,at:Date.now()});$(inp.id)?.focus()});
