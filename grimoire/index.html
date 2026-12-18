@@ -40,6 +40,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ember);color:#2a0f18}
 .panel[hidden]{display:none}
 .panel{min-height:calc(100vh - 61px)}
+.panel.in-l{animation:inl .28s ease-out}.panel.in-r{animation:inr .28s ease-out}
+@keyframes inl{from{opacity:.2;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes inr{from{opacity:.2;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.in-l,.panel.in-r{animation:none}}
+body{overflow-x:hidden}
+.swtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--deep);color:var(--moon);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.swtoast.on{opacity:1}
 /* hero */
 header{background:var(--deep)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -771,6 +778,29 @@ const show = (k, focus) => {
  scrollTo(0, 0);
  tabHook && tabHook(k);
 };
+/* glisser pour changer d'onglet */
+{
+ const toast = document.createElement('div'); toast.className = 'swtoast'; toast.setAttribute('aria-hidden', 'true'); document.body.append(toast);
+ let tt; const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1400); };
+ const cur = () => TABK.find(x => !$(x).hidden) || 'accueil';
+ const go = dir => {
+  const i = TABK.indexOf(cur()), j = i + dir; if (j < 0 || j >= TABK.length) return say(dir > 0 ? 'C\'est le dernier onglet' : 'C\'est le premier onglet');
+  show(TABK[j]); const el = $(TABK[j]); el.classList.remove('in-l', 'in-r'); void el.offsetWidth; el.classList.add(dir > 0 ? 'in-l' : 'in-r');
+  say(`${j + 1}/${TABK.length} · ${$('t-' + TABK[j]).textContent.trim()}`);
+ };
+ const skip = el => { for (let n = el; n && n !== document.body; n = n.parentElement) {
+   if (n.matches?.('input,textarea,select,[contenteditable],.tabs,#stage,#orb')) return true;
+   const cs = getComputedStyle(n); if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(cs.overflowX)) return true; }
+  return false; };
+ let sx = 0, sy = 0, st = 0, ok = false;
+ document.addEventListener('touchstart', e => { if (e.touches.length !== 1) { ok = false; return; } const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); ok = !skip(e.target) && !getSelection().toString(); }, {passive: true});
+ document.addEventListener('touchend', e => {
+  if (!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 700) go(dx < 0 ? 1 : -1);
+ }, {passive: true});
+ document.addEventListener('touchcancel', () => { ok = false; }, {passive: true});
+ if (matchMedia('(pointer:coarse)').matches) { let seen = false; try { seen = localStorage.getItem('grimoire-swipe'); localStorage.setItem('grimoire-swipe', '1'); } catch {} if (!seen) setTimeout(() => say('Glisse à gauche ou à droite pour changer d\'onglet'), 1500); }
+}
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) show(b.id.slice(2)); });
 document.querySelector('.tabs').addEventListener('keydown', e => {
  const i = TABK.indexOf(document.activeElement.id?.slice(2)); if (i < 0) return;
