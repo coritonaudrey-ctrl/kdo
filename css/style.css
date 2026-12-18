@@ -406,3 +406,22 @@ body.in-workshop { padding-bottom: 0; }
 .timeline.mini::before { display: none; }
 .timeline.mini li > span { display: block; padding: .3rem 0; }
 .timeline.mini b { margin-right: .5rem; }
+
+/* Application installée */
+.topbar { padding-top: calc(.6rem + env(safe-area-inset-top)); padding-left: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left)); padding-right: max(clamp(16px, 4vw, 40px), env(safe-area-inset-right)); }
+.install-btn {
+  min-height: 40px; padding: .4rem 1rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--bg); font: 700 .9rem "Inter", sans-serif; white-space: nowrap;
+}
+@media (max-width: 900px) { .install-btn { margin-left: auto; } }
+.offline { background: var(--ink); color: var(--bg); text-align: center; font-size: .9rem; padding: .4rem 1rem; }
+.install-card {
+  display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  background: var(--soft); border-radius: var(--radius); margin-block: 1rem; padding: clamp(1.25rem, 3vw, 2rem);
+}
+.install-card > div { flex: 1 1 320px; }
+.install-card p { margin: .25rem 0; color: var(--muted); }
+.install-help { margin-top: .75rem; padding: .75rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.standalone body { -webkit-user-select: none; user-select: none; }
+.standalone .stage, .standalone input, .standalone select, .standalone p, .standalone li, .standalone blockquote { -webkit-user-select: text; user-select: text; }
+.stage { padding-top: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-top)); padding-bottom: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-bottom)); }

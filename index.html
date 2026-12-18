@@ -2,7 +2,15 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e0412c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kdo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Kdo — D'autres économies sont possibles</title>
   <meta name="claude:search" content="Application web d'éducation populaire sur l'économie, en style affiche aux couleurs vives. On suit un parcours en trois étapes (comprendre les idées reçues sur le capitalisme, découvrir des alternatives concrètes comme les coopératives et les communs, agir), avec une carte, un quiz et un mode atelier pour animer des séances en groupe.">
   <meta name="description" content="Application d'éducation populaire : comprendre l'économie capitaliste et découvrir des alternatives qui fonctionnent déjà.">
@@ -16,7 +24,9 @@
   <header class="topbar">
     <a href="#accueil" class="logo" data-nav="accueil">kdo<span>.</span></a>
     <nav class="nav" aria-label="Navigation principale"></nav>
+    <button class="install-btn" id="install" hidden>Installer l'appli</button>
   </header>
+  <div class="offline" id="offline" hidden>Hors connexion : l'appli continue de fonctionner, sauf les liens vers d'autres sites.</div>
 
   <main id="app" tabindex="-1"></main>
 

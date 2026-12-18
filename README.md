@@ -27,3 +27,20 @@ python3 -m http.server 8000
 
 Tout le contenu est dans `js/data.js` (`NOTIONS`, `ALTERNATIVES`, `COURANTS`, `TIMELINE`, `QUIZ`, `PLACES`, `ACTIONS`, `READINGS`).
 Pour ajouter une fiche, copiez un objet existant. Chaque fiche doit citer au moins une source vérifiable.
+
+## Une application installable
+
+Kdo est une application web installable (PWA) : une fois en ligne, on peut l'ajouter à l'écran d'accueil
+d'un téléphone ou d'un ordinateur. Elle s'ouvre alors en plein écran et fonctionne hors connexion
+(`manifest.webmanifest`, `sw.js`, `icons/`).
+
+Après une mise à jour du contenu, changez `VERSION` dans `sw.js` pour que les appareils rafraîchissent leur copie.
+
+### Mettre en ligne
+
+L'appli doit être servie en HTTPS pour être installable. Deux options gratuites :
+
+- **GitHub Pages** : le workflow `.github/workflows/pages.yml` publie l'appli à chaque modification de `main`.
+  Il faut l'activer une fois dans *Settings → Pages → Source : GitHub Actions*. Pages n'est gratuit que pour
+  les dépôts publics (ou avec un abonnement GitHub payant pour un dépôt privé).
+- **Netlify Drop** (https://app.netlify.com/drop) : glissez-déposez le dossier du projet, vous obtenez une adresse en HTTPS.

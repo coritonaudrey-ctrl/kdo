@@ -142,6 +142,20 @@
         </div>
       </section>
 
+      ${document.documentElement.classList.contains("standalone") ? "" : `
+      <section class="wrap block install-card">
+        <div>
+          <h2>Kdo sur votre téléphone</h2>
+          <p>Installez l'appli sur votre écran d'accueil : elle s'ouvre en plein écran et fonctionne même sans connexion, pratique en atelier.</p>
+          <div id="install-help" class="install-help" hidden>
+            <p><strong>Sur iPhone ou iPad (Safari) :</strong> touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p>
+            <p><strong>Sur Android (Chrome) :</strong> ouvrez le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+            <p><strong>Sur ordinateur (Chrome, Edge) :</strong> cliquez sur l'icône d'installation à droite de la barre d'adresse.</p>
+          </div>
+        </div>
+        <button class="btn" data-install>Installer l'appli</button>
+      </section>`}
+
       <section class="wrap block">
         <h2>Les outils</h2>
         <div class="tools">
@@ -907,6 +921,50 @@
     moreBtn.setAttribute("aria-expanded", String(open));
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreSheet.hidden) closeMore(); });
+
+  /* ---------- Application installable ---------- */
+
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add("standalone");
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* refusé (aperçu, navigation privée) : l'appli marche quand même */ });
+    });
+  }
+
+  let installPrompt = null;
+  const installBtn = document.getElementById("install");
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    installBtn.hidden = false;
+    if (location.hash === "#accueil" || !location.hash) route();
+  });
+  addEventListener("appinstalled", () => { installPrompt = null; installBtn.hidden = true; });
+  async function install() {
+    if (!installPrompt) return false;
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch (e) { /* ignoré */ }
+    installPrompt = null;
+    installBtn.hidden = true;
+    return true;
+  }
+  installBtn.addEventListener("click", install);
+  app.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-install]");
+    if (!b) return;
+    if (!(await install())) {
+      const help = document.getElementById("install-help");
+      if (help) help.hidden = !help.hidden;
+    }
+  });
+
+  const offline = document.getElementById("offline");
+  const updateOnline = () => { offline.hidden = navigator.onLine; };
+  addEventListener("online", updateOnline);
+  addEventListener("offline", updateOnline);
+  updateOnline();
 
   window.addEventListener("hashchange", route);
   route();
