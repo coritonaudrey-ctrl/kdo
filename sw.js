@@ -1,6 +1,6 @@
 /* Service worker de Kdo : l'application fonctionne hors connexion.
  * Changez VERSION à chaque mise à jour du contenu pour rafraîchir le cache. */
-const VERSION = "kdo-v1";
+const VERSION = "kdo-v2";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css", "./js/data.js", "./js/geo.js", "./js/app.js",

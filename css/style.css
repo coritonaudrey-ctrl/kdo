@@ -425,3 +425,25 @@ body.in-workshop { padding-bottom: 0; }
 .standalone body { -webkit-user-select: none; user-select: none; }
 .standalone .stage, .standalone input, .standalone select, .standalone p, .standalone li, .standalone blockquote { -webkit-user-select: text; user-select: text; }
 .stage { padding-top: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-top)); padding-bottom: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-bottom)); }
+
+/* Carte : zoom, déplacement, liste */
+.map-wrap { position: relative; }
+#map.zoomed { touch-action: none; cursor: grab; }
+#map .marker circle, #map .land { vector-effect: non-scaling-stroke; }
+.zoom { position: absolute; top: .6rem; right: .6rem; display: grid; gap: .3rem; }
+.zoom button {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer;
+  background: var(--surface); color: var(--ink); font: 700 1.3rem/1 "Inter", sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+.zoom button:hover { border-color: var(--section); }
+.map-help { font-size: .9rem; margin: .6rem 0 0; }
+#places-list { margin-top: 2rem; }
+.count { display: inline-block; font: 700 .9rem "Inter", sans-serif; background: var(--soft); border-radius: 999px; padding: .1rem .6rem; vertical-align: middle; }
+.places { columns: 3 260px; column-gap: 1.5rem; }
+.place-group { break-inside: avoid; margin-bottom: 1.25rem; }
+.place-group h3 { display: flex; align-items: center; font-size: 1rem; margin-bottom: .4rem; }
+.place-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.place-group li { line-height: 1.35; }
+.linklike.on { text-decoration: underline; }
+#map .city { fill: var(--muted); font-family: "Inter", sans-serif; font-weight: 600; paint-order: stroke; stroke: var(--bg); pointer-events: none; }

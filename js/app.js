@@ -235,7 +235,7 @@
     if (i < 0) return notFound();
     const a = ALTERNATIVES[i];
     const notions = NOTIONS.filter((n) => n.alt === a.id);
-    const places = PLACES.filter((p) => p.link === a.id);
+    const places = PLACES.filter((p) => p.link === "alternatives/" + a.id);
     return band("alternatives", a.title, a.summary, [a.title]) + `
       <div class="wrap block">
         <span class="tag">${esc(a.category)}</span>
@@ -305,6 +305,8 @@
         <div class="next-up">
           ${alt ? `<a class="next-card" href="#alternatives/${alt.id}" style="--c:${sec("alternatives").color}">
             ${icon("alternatives", 28)}<span><small>Une alternative héritière</small><strong>${esc(alt.title)}</strong></span></a>` : ""}
+          ${PLACES.filter((p) => p.link === "courants/" + k.id).slice(0, 1).map((p) => `<a class="next-card" href="#carte" data-focus-place="${p.id}" style="--c:${sec("carte").color}">
+            ${icon("carte", 28)}<span><small>Un lieu de cette histoire</small><strong>${esc(p.name)}, ${esc(p.town)}</strong></span></a>`).join("")}
           <a class="next-card" href="#quiz" style="--c:${sec("quiz").color}">
             ${icon("quiz", 28)}<span><small>Testez-vous</small><strong>Faire le quiz</strong></span></a>
         </div>
@@ -444,7 +446,32 @@
 
   /* ---------- Carte ---------- */
 
-  const mapState = { me: null, selected: null, category: "Toutes" };
+  const mapState = { me: null, selected: null, category: "Toutes", view: null };
+  const fullView = () => ({ x: 0, y: 0, w: GEO.width, h: GEO.height });
+
+  /* Zoom : facteur > 1 rapproche, centré sur (cx, cy) en coordonnées de la carte */
+  function zoomView(factor, cx, cy) {
+    const v = mapState.view || fullView();
+    const w = Math.min(GEO.width, Math.max(GEO.width / 48, v.w / factor));
+    const h = w * GEO.height / GEO.width;
+    if (cx === undefined) { cx = v.x + v.w / 2; cy = v.y + v.h / 2; }
+    mapState.view = clampView({ x: cx - w / 2, y: cy - h / 2, w, h });
+  }
+  function clampView(v) {
+    v.x = Math.min(Math.max(v.x, 0), GEO.width - v.w);
+    v.y = Math.min(Math.max(v.y, 0), GEO.height - v.h);
+    return v;
+  }
+  /* Zoom assez fort pour séparer un lieu de ses voisins proches */
+  function zoomForPlace(p) {
+    const d = Math.min(...PLACES.filter((q) => q !== p).map((q) => distanceKm(p, q)));
+    return d < 4 ? 32 : d < 15 ? 16 : d < 40 ? 8 : 4;
+  }
+  function zoomTo(lat, lon, factor = 4) {
+    const [x, y] = project(lat, lon);
+    mapState.view = fullView();
+    zoomView(factor, x, y);
+  }
   try {
     const saved = JSON.parse(localStorage.getItem("kdo-me"));
     if (saved && typeof saved.lat === "number") mapState.me = saved;
@@ -471,6 +498,8 @@
   }
 
   function mapSvg() {
+    const v = mapState.view || fullView();
+    const k = v.w / GEO.width;
     const shapes = GEO.shapes.map((s) =>
       `<path d="${s.d}" class="${s.home ? "land home" : "land"}"><title>${esc(s.name)}</title></path>`).join("");
     const markers = visiblePlaces().map((p) => {
@@ -478,18 +507,29 @@
       const sel = mapState.selected === p.id;
       return `<g class="marker${sel ? " selected" : ""}" data-place="${p.id}" tabindex="0" role="button"
         aria-label="${esc(p.name + ", " + p.town)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-        <circle r="${sel ? 11 : 8}" fill="${CATEGORY_COLORS[p.category]}"></circle>
+        <circle r="${((sel ? 11 : 8) * k).toFixed(2)}" fill="${CATEGORY_COLORS[p.category]}"></circle>
         <title>${esc(p.name + " — " + p.town)}</title></g>`;
     }).join("");
+    /* Noms des villes pour se repérer quand on zoome */
+    const labels = k < 0.6 ? CITIES.map((c) => {
+      const [x, y] = project(c.lat, c.lon);
+      return `<text class="city" x="${x.toFixed(1)}" y="${(y + 18 * k).toFixed(1)}" text-anchor="middle"
+        style="font-size:${(12 * k).toFixed(2)}px;stroke-width:${(3 * k).toFixed(2)}px">${esc(c.name)}</text>`;
+    }).join("") : "";
     let me = "";
     if (mapState.me) {
       const [x, y] = project(mapState.me.lat, mapState.me.lon);
       me = `<g class="me" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-        <circle r="14" class="halo"></circle><circle r="6"></circle>
-        <text y="-18" text-anchor="middle">${esc(mapState.me.name)}</text></g>`;
+        <circle r="${(14 * k).toFixed(2)}" class="halo"></circle><circle r="${(6 * k).toFixed(2)}"></circle>
+        <text y="${(-18 * k).toFixed(2)}" text-anchor="middle" style="font-size:${(15 * k).toFixed(2)}px;stroke-width:${(4 * k).toFixed(2)}px">${esc(mapState.me.name)}</text></g>`;
     }
-    return `<svg id="map" viewBox="0 0 ${GEO.width} ${GEO.height}" role="img"
-      aria-label="Carte de France des alternatives">${shapes}${me}${markers}</svg>`;
+    return `<svg id="map" class="${mapState.view ? "zoomed" : ""}" viewBox="${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}" role="img"
+      aria-label="Carte de France des alternatives">${shapes}${labels}${me}${markers}</svg>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button data-zoom="in" aria-label="Zoomer">+</button>
+        <button data-zoom="out" aria-label="Dézoomer">−</button>
+        <button data-zoom="reset" aria-label="Voir toute la carte">⤢</button>
+      </div>`;
   }
 
   function placePanel() {
@@ -504,7 +544,7 @@
       <h3 style="margin-top:.5rem">${esc(p.name)}</h3>
       <p class="muted">${esc(p.town)}${dist}</p>
       <p>${esc(p.text)}</p>
-      ${p.link ? `<a href="#alternatives/${p.link}">Lire la fiche →</a>` : ""}`;
+      ${p.link ? `<a href="#${p.link}">Lire la fiche →</a>` : ""}`;
   }
 
   function nearbyBlock() {
@@ -529,11 +569,27 @@
       </div>`;
   }
 
+  function placesList() {
+    const items = visiblePlaces();
+    const groups = [...new Set(items.map((p) => p.category))];
+    return `
+      <h2>Tous les lieux <span class="count">${items.length}</span></h2>
+      <div class="places">
+        ${groups.map((g) => `
+          <div class="place-group">
+            <h3><i class="dot" style="background:${CATEGORY_COLORS[g]}"></i>${esc(g)}</h3>
+            <ul>${items.filter((p) => p.category === g).map((p) => `
+              <li><button class="linklike${p.id === mapState.selected ? " on" : ""}" data-place="${p.id}" data-zoom-place>${esc(p.name)}</button>
+              <span class="muted">${esc(p.town)}</span></li>`).join("")}</ul>
+          </div>`).join("")}
+      </div>`;
+  }
+
   function mapPage() {
     const categories = ["Toutes", ...Object.keys(CATEGORY_COLORS)];
     const cityName = mapState.me && mapState.me.city ? mapState.me.name : "";
     return band("carte", "La carte des alternatives",
-      "Des exemples emblématiques partout en France, et des pistes pour trouver ceux qui existent près de chez vous.") + `
+      `${PLACES.length} lieux emblématiques : coopératives, monnaies locales, villes en transition, lieux de l'histoire ouvrière… et des pistes pour trouver ce qui existe près de chez vous.`) + `
       <div class="wrap block">
       <div class="map-controls">
         <label for="city">Où habitez-vous ?</label>
@@ -551,7 +607,9 @@
         <div class="map-wrap">${mapSvg()}</div>
         <aside class="map-panel" id="panel" aria-live="polite">${placePanel()}</aside>
       </div>
+      <p class="muted map-help">Glissez pour déplacer la carte, utilisez + et − pour zoomer. Touchez la carte pour indiquer où vous habitez.</p>
       <section class="detail" style="margin-top:1rem" id="nearby">${nearbyBlock()}</section>
+      <section id="places-list">${placesList()}</section>
       <h2>Les réseaux qui recensent les alternatives</h2>
       <div class="grid">
         ${DIRECTORIES.map((d) => `<article class="card"><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
@@ -574,7 +632,30 @@
   function refreshMap() {
     app.querySelector(".map-wrap").innerHTML = mapSvg();
     app.querySelector("#panel").innerHTML = placePanel();
+    const listEl = app.querySelector("#places-list");
+    if (listEl) listEl.innerHTML = placesList();
   }
+
+  /* Déplacer la carte en la faisant glisser */
+  let drag = null, justDragged = false;
+  app.addEventListener("pointerdown", (e) => {
+    const svg = e.target.closest("#map");
+    if (!svg || !mapState.view || mapState.view.w >= GEO.width) return;
+    drag = { x: e.clientX, y: e.clientY, v: { ...mapState.view }, svg, moved: false, id: e.pointerId };
+  });
+  app.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; try { drag.svg.setPointerCapture(e.pointerId); } catch (err) { /* ignoré */ } }
+    const scale = drag.v.w / drag.svg.clientWidth;
+    mapState.view = clampView({ ...drag.v, x: drag.v.x - dx * scale, y: drag.v.y - dy * scale });
+    const v = mapState.view;
+    drag.svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+  });
+  const endDrag = () => { if (drag && drag.moved) justDragged = true; drag = null; };
+  app.addEventListener("pointerup", endDrag);
+  app.addEventListener("pointercancel", endDrag);
 
   /* ---------- Mode atelier ---------- */
 
@@ -823,11 +904,30 @@
       refreshMap();
       return;
     }
+    const zoomBtn = e.target.closest("[data-zoom]");
+    if (zoomBtn) {
+      const z = zoomBtn.dataset.zoom;
+      if (z === "reset") mapState.view = null;
+      else zoomView(z === "in" ? 2 : 0.5);
+      if (mapState.view && mapState.view.w >= GEO.width) mapState.view = null;
+      refreshMap();
+      return;
+    }
+    if (justDragged && e.target.closest("#map")) { justDragged = false; return; }
+    justDragged = false;
     const focusPlace = e.target.closest("[data-focus-place]");
-    if (focusPlace) mapState.selected = focusPlace.dataset.focusPlace;
+    if (focusPlace) {
+      mapState.selected = focusPlace.dataset.focusPlace;
+      const fp = PLACES.find((x) => x.id === mapState.selected);
+      if (fp) zoomTo(fp.lat, fp.lon, zoomForPlace(fp));
+    }
     const place = e.target.closest("[data-place]");
     if (place) {
       mapState.selected = place.dataset.place;
+      if (place.hasAttribute("data-zoom-place") || place.tagName === "BUTTON") {
+        const pp = PLACES.find((x) => x.id === mapState.selected);
+        if (pp) zoomTo(pp.lat, pp.lon, zoomForPlace(pp));
+      }
       refreshMap();
       if (place.tagName === "BUTTON") app.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -871,6 +971,7 @@
   app.addEventListener("change", (e) => {
     if (e.target.id !== "city") return;
     const c = CITIES.find((x) => x.name === e.target.value);
+    if (c) zoomTo(c.lat, c.lon, 3); else mapState.view = null;
     setMe(c ? { name: c.name, lat: c.lat, lon: c.lon, city: true } : null);
   });
 

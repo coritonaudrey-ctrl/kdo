@@ -556,27 +556,72 @@ const READINGS = [
   { author: "Alain Supiot", title: "L'Esprit de Philadelphie", year: 2010, note: "La justice sociale face au marché total." }
 ];
 
-/* Carte : quelques exemples emblématiques (sélection, pas un recensement) */
+/* Carte : quelques exemples emblématiques (sélection, pas un recensement).
+ * « link » renvoie vers une fiche : "alternatives/…" ou "courants/…". */
 const PLACES = [
-  { id: "scopti", name: "Scop-TI (thés 1336)", town: "Gémenos", lat: 43.295, lon: 5.628, category: "Travail", text: "Usine de thé reprise en coopérative par ses salariés en 2014, après 1 336 jours de lutte.", link: "scopti" },
-  { id: "acome", name: "Acome", town: "Mortain-Bocage", lat: 48.648, lon: -0.94, category: "Travail", text: "Fabricant de câbles, l'une des plus grandes Scop de France.", link: "scop" },
-  { id: "ambiance-bois", name: "Ambiance Bois", town: "Faux-la-Montagne", lat: 45.75, lon: 1.93, category: "Travail", text: "Scierie et construction bois sur le plateau de Millevaches, gérée collectivement par ses salariés depuis 1988.", link: "scop" },
-  { id: "mondragon", name: "Mondragon", town: "Arrasate (Espagne)", lat: 43.064, lon: -2.49, category: "Travail", text: "Le plus grand groupe coopératif du Pays basque, fondé en 1956.", link: "mondragon" },
-  { id: "amap", name: "Première AMAP de France", town: "Ollioules", lat: 43.139, lon: 5.847, category: "Alimentation", text: "C'est ici qu'est née la première AMAP française, en 2001.", link: "amap" },
-  { id: "caisse", name: "Caisse alimentaire commune", town: "Montpellier", lat: 43.611, lon: 3.877, category: "Alimentation", text: "Expérimentation d'une sécurité sociale de l'alimentation, lancée en 2023.", link: "ssa" },
-  { id: "eusko", name: "L'eusko", town: "Bayonne", lat: 43.493, lon: -1.475, category: "Finance", text: "Monnaie locale du Pays basque français, lancée en 2013, l'une des plus importantes d'Europe.", link: "monnaie" },
-  { id: "gonette", name: "La Gonette", town: "Lyon", lat: 45.757, lon: 4.832, category: "Finance", text: "Monnaie locale citoyenne de la région lyonnaise.", link: "monnaie" },
-  { id: "nef", name: "La Nef", town: "Vaulx-en-Velin", lat: 45.778, lon: 4.92, category: "Finance", text: "Coopérative de finances solidaires qui publie la liste des projets qu'elle finance.", link: "banques" },
-  { id: "village-vertical", name: "Le Village Vertical", town: "Villeurbanne", lat: 45.771, lon: 4.88, category: "Logement", text: "Coopérative d'habitants pionnière en France, ouverte en 2013.", link: "logement" },
-  { id: "budget-paris", name: "Budget participatif", town: "Paris", lat: 48.857, lon: 2.352, category: "Démocratie", text: "Depuis 2014, les habitants proposent et votent des projets financés par la ville.", link: "budget" },
+  /* Travail */
+  { id: "scopti", name: "Scop-TI (thés 1336)", town: "Gémenos", lat: 43.295, lon: 5.628, category: "Travail", text: "Usine de thé reprise en coopérative par ses salariés en 2014, après 1 336 jours de lutte.", link: "alternatives/scopti" },
+  { id: "acome", name: "Acome", town: "Mortain-Bocage", lat: 48.648, lon: -0.94, category: "Travail", text: "Fabricant de câbles, l'une des plus grandes Scop de France.", link: "alternatives/scop" },
+  { id: "ambiance-bois", name: "Ambiance Bois", town: "Faux-la-Montagne", lat: 45.75, lon: 1.93, category: "Travail", text: "Scierie et construction bois sur le plateau de Millevaches, gérée collectivement par ses salariés depuis 1988.", link: "alternatives/scop" },
+  { id: "mondragon", name: "Mondragon", town: "Arrasate (Espagne)", lat: 43.064, lon: -2.49, category: "Travail", text: "Le plus grand groupe coopératif du Pays basque, fondé en 1956.", link: "alternatives/mondragon" },
+  { id: "up", name: "Groupe Up (ex-Chèque Déjeuner)", town: "Gennevilliers", lat: 48.933, lon: 2.293, category: "Travail", text: "Créée en coopérative en 1964, l'entreprise des titres-restaurant est devenue un groupe international, toujours sous statut Scop.", link: "alternatives/scop" },
+  { id: "duralex", name: "Duralex", town: "La Chapelle-Saint-Mesmin", lat: 47.89, lon: 1.83, category: "Travail", text: "La célèbre verrerie a été reprise en Scop par ses salariés en 2024.", link: "alternatives/scop" },
+  { id: "ceralep", name: "Ceralep", town: "Saint-Vallier", lat: 45.176, lon: 4.819, category: "Travail", text: "Fabricant d'isolateurs en porcelaine repris en coopérative par ses salariés en 2004.", link: "alternatives/scop" },
+  { id: "fabrique-sud", name: "La Fabrique du Sud", town: "Carcassonne", lat: 43.213, lon: 2.353, category: "Travail", text: "Après la fermeture de leur usine de glaces, des salariés la relancent en Scop en 2014, avec la marque La Belle Aude.", link: "alternatives/scop" },
+  { id: "coopaname", name: "Coopaname", town: "Paris", lat: 48.865, lon: 2.40, category: "Travail", text: "Coopérative d'activité et d'emploi créée en 2004 : des indépendants deviennent salariés et associés d'une entreprise partagée.", link: "alternatives/scop" },
+
+  /* Alimentation */
+  { id: "amap", name: "Première AMAP de France", town: "Ollioules", lat: 43.139, lon: 5.847, category: "Alimentation", text: "C'est ici qu'est née la première AMAP française, en 2001.", link: "alternatives/amap" },
+  { id: "caisse", name: "Caisse alimentaire commune", town: "Montpellier", lat: 43.611, lon: 3.877, category: "Alimentation", text: "Expérimentation d'une sécurité sociale de l'alimentation, lancée en 2023.", link: "alternatives/ssa" },
+  { id: "la-louve", name: "La Louve", town: "Paris", lat: 48.892, lon: 2.352, category: "Alimentation", text: "Supermarché coopératif et participatif ouvert en 2016 : les membres sont propriétaires et y travaillent quelques heures par mois.", link: null },
+  { id: "mouans", name: "Cantines 100 % bio", town: "Mouans-Sartoux", lat: 43.62, lon: 6.97, category: "Alimentation", text: "La commune a créé une régie agricole municipale qui fournit ses cantines scolaires, entièrement bio.", link: null },
+
+  /* Finance */
+  { id: "eusko", name: "L'eusko", town: "Bayonne", lat: 43.493, lon: -1.475, category: "Finance", text: "Monnaie locale du Pays basque français, lancée en 2013, l'une des plus importantes d'Europe.", link: "alternatives/monnaie" },
+  { id: "gonette", name: "La Gonette", town: "Lyon", lat: 45.757, lon: 4.832, category: "Finance", text: "Monnaie locale citoyenne de la région lyonnaise.", link: "alternatives/monnaie" },
+  { id: "sol-violette", name: "Le Sol-Violette", town: "Toulouse", lat: 43.605, lon: 1.444, category: "Finance", text: "Monnaie locale toulousaine lancée en 2011, l'une des pionnières en France.", link: "alternatives/monnaie" },
+  { id: "stuck", name: "Le Stück", town: "Strasbourg", lat: 48.573, lon: 7.752, category: "Finance", text: "Monnaie locale de l'Eurométropole de Strasbourg.", link: "alternatives/monnaie" },
+  { id: "leman", name: "Le Léman", town: "Genève (Suisse)", lat: 46.204, lon: 6.143, category: "Finance", text: "Monnaie locale transfrontalière du bassin lémanique, utilisable en France et en Suisse.", link: "alternatives/monnaie" },
+  { id: "wir", name: "Banque WIR", town: "Bâle (Suisse)", lat: 47.558, lon: 7.587, category: "Finance", text: "Coopérative fondée en 1934 en pleine crise : des PME s'accordent du crédit entre elles dans leur propre monnaie complémentaire.", link: "alternatives/monnaie" },
+  { id: "nef", name: "La Nef", town: "Vaulx-en-Velin", lat: 45.778, lon: 4.92, category: "Finance", text: "Coopérative de finances solidaires qui publie la liste des projets qu'elle finance.", link: "alternatives/banques" },
+
+  /* Logement */
+  { id: "village-vertical", name: "Le Village Vertical", town: "Villeurbanne", lat: 45.771, lon: 4.88, category: "Logement", text: "Coopérative d'habitants pionnière en France, ouverte en 2013.", link: "alternatives/logement" },
+  { id: "babayagas", name: "La Maison des Babayagas", town: "Montreuil", lat: 48.861, lon: 2.443, category: "Logement", text: "Une résidence pour femmes âgées pensée et autogérée par ses habitantes, ouverte en 2013.", link: "alternatives/logement" },
+
+  /* Démocratie */
+  { id: "budget-paris", name: "Budget participatif", town: "Paris", lat: 48.857, lon: 2.352, category: "Démocratie", text: "Depuis 2014, les habitants proposent et votent des projets financés par la ville.", link: "alternatives/budget" },
+  { id: "saillans", name: "Gouvernance participative", town: "Saillans", lat: 44.70, lon: 5.195, category: "Démocratie", text: "En 2014, ce village de la Drôme élit une liste collégiale qui associe les habitants à toutes les décisions municipales.", link: "alternatives/budget" },
+  { id: "kingersheim", name: "Maison de la citoyenneté", town: "Kingersheim", lat: 47.79, lon: 7.33, category: "Démocratie", text: "Une commune alsacienne qui a fait de la démocratie participative une méthode, avec des conseils réunissant élus, habitants et experts.", link: "alternatives/budget" },
+
+  /* Services publics */
+  { id: "dunkerque", name: "Bus gratuits", town: "Dunkerque", lat: 51.034, lon: 2.377, category: "Services publics", text: "Depuis 2018, tout le réseau de bus de l'agglomération est gratuit pour tout le monde.", link: null },
+  { id: "montpellier-tram", name: "Transports gratuits", town: "Montpellier", lat: 43.60, lon: 3.895, category: "Services publics", text: "Depuis fin 2023, bus et tramways sont gratuits pour les habitants de la métropole.", link: null },
+  { id: "case-sante", name: "La Case de santé", town: "Toulouse", lat: 43.611, lon: 1.435, category: "Services publics", text: "Centre de santé communautaire où soignants et habitants construisent ensemble l'accès aux soins.", link: null },
+
+  /* Énergie */
   { id: "enercoop", name: "Enercoop", town: "Paris", lat: 48.885, lon: 2.40, category: "Énergie", text: "Fournisseur d'électricité renouvelable organisé en coopérative (Scic), créé en 2005.", link: null },
-  { id: "familistere", name: "Familistère de Guise", town: "Guise", lat: 49.899, lon: 3.628, category: "Histoire", text: "Cité ouvrière fondée par Jean-Baptiste Godin. L'usine a été gérée en association coopérative de 1880 à 1968.", link: null },
-  { id: "lip", name: "Lip", town: "Besançon", lat: 47.238, lon: 6.024, category: "Histoire", text: "En 1973, les salariés de l'horlogerie relancent eux-mêmes la production : « On fabrique, on vend, on se paie ».", link: null }
+  { id: "beganne", name: "Parc éolien citoyen", town: "Béganne", lat: 47.60, lon: -2.24, category: "Énergie", text: "Premier parc éolien de France financé et détenu par des citoyens, mis en service en 2014.", link: null },
+  { id: "ungersheim", name: "Village en transition", town: "Ungersheim", lat: 47.878, lon: 7.31, category: "Énergie", text: "Centrale solaire, régie agricole, cantine bio, monnaie locale : un village qui organise sa transition écologique.", link: null },
+
+  /* Communs */
+  { id: "larzac", name: "Les terres du Larzac", town: "La Cavalerie", lat: 44.01, lon: 3.16, category: "Communs", text: "Après dix ans de lutte paysanne contre l'extension d'un camp militaire (1971-1981), les terres sont gérées collectivement par les paysans eux-mêmes.", link: "alternatives/communs-nat" },
+  { id: "belle-de-mai", name: "La Friche la Belle de Mai", town: "Marseille", lat: 43.31, lon: 5.39, category: "Communs", text: "Une ancienne manufacture de tabac devenue lieu culturel, gérée par une coopérative (Scic) qui associe artistes, habitants et collectivités.", link: null },
+
+  /* Histoire */
+  { id: "canuts", name: "La révolte des canuts", town: "Lyon (Croix-Rousse)", lat: 45.775, lon: 4.832, category: "Histoire", text: "En 1831, les ouvriers de la soie se soulèvent : « Vivre en travaillant ou mourir en combattant ».", link: "courants/socialisme" },
+  { id: "commune-montmartre", name: "Début de la Commune", town: "Paris (Montmartre)", lat: 48.8867, lon: 2.3431, category: "Histoire", text: "Le 18 mars 1871, les Parisiens empêchent l'armée de reprendre les canons de la butte : la Commune commence.", link: "courants/commune" },
+  { id: "fourmies", name: "La fusillade de Fourmies", town: "Fourmies", lat: 50.016, lon: 4.054, category: "Histoire", text: "Le 1er mai 1891, la troupe tire sur des ouvriers qui manifestent pour la journée de huit heures : neuf morts.", link: "courants/syndicalisme" },
+  { id: "carmaux", name: "Les mineurs de Carmaux", town: "Carmaux", lat: 44.05, lon: 2.158, category: "Histoire", text: "Après la grève de 1892, les mineurs élisent Jean Jaurès député en 1893.", link: "courants/social-democratie" },
+  { id: "familistere", name: "Familistère de Guise", town: "Guise", lat: 49.899, lon: 3.628, category: "Histoire", text: "Cité ouvrière fondée par Jean-Baptiste Godin. L'usine a été gérée en association coopérative de 1880 à 1968.", link: "courants/socialisme" },
+  { id: "lip", name: "Lip", town: "Besançon", lat: 47.238, lon: 6.024, category: "Histoire", text: "En 1973, les salariés de l'horlogerie relancent eux-mêmes la production : « On fabrique, on vend, on se paie ».", link: "courants/syndicalisme" },
+  { id: "sorbonne-68", name: "Mai 68", town: "Paris (Quartier latin)", lat: 48.8485, lon: 2.3431, category: "Histoire", text: "Parti des universités, le mouvement débouche sur la plus grande grève générale de l'histoire de France.", link: "courants/extreme-gauche" }
 ];
 
 const CATEGORY_COLORS = {
-  "Travail": "#c2410c", "Alimentation": "#15803d", "Finance": "#7c3aed",
-  "Logement": "#0369a1", "Démocratie": "#be185d", "Énergie": "#ca8a04", "Histoire": "#57534e"
+  "Travail": "#c2410c", "Alimentation": "#15803d", "Finance": "#7c3aed", "Logement": "#0369a1",
+  "Démocratie": "#be185d", "Services publics": "#4338ca", "Énergie": "#ca8a04", "Communs": "#0d9488",
+  "Histoire": "#57534e"
 };
 
 /* Villes proposées pour « près de chez moi » */
