@@ -105,6 +105,12 @@ button:hover{filter:brightness(1.1)}
 .menu .h{font-weight:800;color:var(--soft);font-size:14px}
 .menu .dn{font-family:Fraunces,serif;font-size:18px}.menu .dn.td{color:var(--gold)}
 @media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.menu .dn{grid-column:1/-1;margin-top:8px}.menu .h0{display:none}}
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.rc{background:var(--bg3);color:var(--ink);border-radius:14px;text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-weight:400}
+.rc b{font-family:Fraunces,serif;font-size:17px;font-weight:600}.rc span{font-size:13px;color:var(--soft)}.rc em{color:var(--sage);font-style:normal;font-weight:800}
+h4{margin:14px 0 0;color:var(--sage);font-size:15px}
+.list li b{color:var(--gold);font-weight:800}
+.shop.best .bar i{background:var(--gold)}
 .ideas{display:flex;flex-wrap:wrap;gap:8px}
 .ideas button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:15px}
 .list{list-style:none;padding:0;margin:10px 0}
@@ -253,6 +259,32 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
  <div class="nav"><button class="ghost" id="wPrev" aria-label="Semaine précédente">‹</button><b id="wLbl"></b><button class="ghost" id="wNext" aria-label="Semaine suivante">›</button><button class="ghost" id="wToday">Cette semaine</button></div>
  <div class="week" id="week"></div>
  <p class="small" style="margin-top:12px">Coche « chaque semaine » pour une routine qui revient (piscine du mercredi, marché du samedi…).</p>
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h2>Idées de menus de saison</h2>
+   <p class="small">Touche une recette pour la placer au prochain repas libre de la semaine.</p>
+   <p class="hand" id="rcMsg" aria-live="polite" style="min-height:1.2em"></p>
+   <div class="rcs" id="rcIdeas"></div>
+  </div>
+  <div>
+   <h2>Courses de la semaine</h2>
+   <div class="row">
+    <div><label for="pA">Adultes</label><input type="number" id="pA" min="0" value="1"></div>
+    <div><label for="pE">Enfants</label><input type="number" id="pE" min="0" value="2"></div>
+   </div>
+   <p class="small" id="genSum" style="margin-top:10px"></p>
+   <div id="genList"></div>
+   <p class="small" id="genUnk"></p>
+   <button id="genAdd" hidden>Mettre dans ma liste de courses</button>
+   <p class="hand" id="genMsg" aria-live="polite"></p>
+   <div class="card" style="margin-top:18px">
+    <h3>Où faire ces courses ?</h3>
+    <p class="small">Le moins cher en 2026 : <b style="color:var(--gold)">E.Leclerc</b>, d'après le classement UFC-Que Choisir des prix en drive. Le montant est une estimation faite avec des prix moyens approximatifs.</p>
+    <div class="envs" id="shops"></div>
+    <p class="small" style="margin-top:10px">Lidl et Aldi ne sont pas dans ce classement, faute de drive. Sur un panier de marques distributeur, Lidl est souvent au niveau de Leclerc, voire un peu moins cher. Les ingrédients sauvages sont gratuits, mais on ne cueille que ce qu'on reconnaît à coup sûr.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section role="tabpanel" id="p-menus" hidden>
@@ -263,7 +295,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
   </div>
   <div>
    <h3>Idées de saison</h3>
-   <p class="small">Touche une idée pour la placer au prochain repas vide.</p>
+   <p class="small">Touche une idée pour la placer au prochain repas libre. La liste de courses calculée selon le nombre de personnes est dans l'onglet Semaine.</p>
    <div class="ideas" id="ideas"></div>
    <h3 style="margin-top:24px">Liste de courses</h3>
    <form id="coF" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="coI" placeholder="Farine, œufs, potimarron…" aria-label="Article"><button>Ajouter</button></form>
@@ -477,6 +509,7 @@ function week(focusDay){
   <form data-day="${i}"><input id="wt${i}" placeholder="Ajouter…" aria-label="Ajouter pour ${dn}"><button aria-label="Ajouter">+</button>
   <div class="opts"><select id="wg${i}" aria-label="Pour qui">${TAGS.map(t=>`<option>${t[0]}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400"><input type="checkbox" id="wr${i}">chaque semaine</label></div></form></div>`}).join('');
  if(focusDay!=null)$('wt'+focusDay)?.focus();
+ gen();
 }
 $('week').addEventListener('submit',e=>{e.preventDefault();const i=+e.target.dataset.day,t=$('wt'+i).value.trim();if(!t)return;const who=$('wg'+i).value;
  if($('wr'+i).checked)S.rout.push({id:uid(),day:i,t,who});else(S.tasks[iso(wk)]??=[]).push({id:uid(),day:i,t,who,done:false});week(i);save()});
@@ -489,15 +522,80 @@ $('wPrev').onclick=()=>{wk=addD(wk,-7);week()};$('wNext').onclick=()=>{wk=addD(w
 R.semaine=()=>week();
 
 /* ---------- menus ---------- */
-const IDEAS={1:['Soupe de potimarron','Gratin de chou-fleur','Galette des rois maison','Hachis parmentier'],2:['Crêpes de la Chandeleur','Pot-au-feu','Velouté de poireaux','Pesto d\'ail des ours (fin février)'],3:['Pesto d\'ail des ours','Soupe d\'ortie','Omelette aux morilles','Quiche aux épinards'],4:['Salade de pissenlit','Risotto à l\'ail des ours','Œufs mimosa d\'Ostara','Asperges vertes'],5:['Beignets de fleurs de sureau','Tarte à la rhubarbe','Taboulé de printemps','Radis beurre'],6:['Limonade de sureau','Tarte aux fraises','Salade de lentilles','Pique-nique de Litha'],7:['Poêlée de girolles','Tomates farcies','Clafoutis aux cerises','Ratatouille'],8:['Crumble aux mûres','Pain de Lughnasadh','Courgettes farcies','Omelette aux cèpes'],9:['Tagliatelles aux cèpes','Tarte aux prunes','Soupe de courge','Compote de pommes'],10:['Châtaignes grillées','Velouté de potiron de Samhain','Gâteau aux pommes','Poêlée de champignons'],11:['Soupe aux trompettes de la mort','Gratin dauphinois','Tisane de cynorhodon','Potée aux choux'],12:['Velouté de châtaignes','Bûche de Yule','Oranges et biscuits à la cannelle','Raclette entre colocs']};
+/* ---------- recettes, courses, magasins ---------- */
+const FL='Fruits et légumes',CR='Crèmerie',EP='Épicerie',BO='Boucherie',BL='Boulangerie',CU='À cueillir',SU='Surgelés';
+const ING={potimarron:['Potimarron','g',FL,2],oignon:['Oignons','pc',FL,.25],creme:['Crème fraîche','g',CR,4.5],baguette:['Baguette','pc',BL,1.1],choufleur:['Chou-fleur','pc',FL,2.5],lait:['Lait','L',CR,1.1],gruyere:['Gruyère râpé','g',CR,11],beurre:['Beurre','g',CR,9],farine:['Farine','g',EP,1],pdt:['Pommes de terre','g',FL,1.5],boeufh:['Bœuf haché','g',BO,12],chataigne:['Châtaignes cuites','g',EP,12],bouillon:['Cubes de bouillon','pc',EP,.15],raclette:['Fromage à raclette','g',CR,14],charcut:['Charcuterie','g',BO,18],cornichon:['Cornichons','g',EP,6],boeufb:['Bœuf à braiser','g',BO,14],carotte:['Carottes','g',FL,1.5],poireau:['Poireaux','pc',FL,.8],navet:['Navets','g',FL,2.5],oeuf:['Œufs','pc',CR,.3],sucre:['Sucre','g',EP,1.3],adours:["Ail des ours",'g',CU,0],pates:['Pâtes','g',EP,1.8],parmesan:['Parmesan','g',CR,20],huile:["Huile d'olive",'L',EP,10],noisette:['Noisettes','g',EP,15],ortie:['Jeunes orties','g',CU,0],brisee:['Pâte brisée','pc',CR,1.2],epinard:['Épinards','g',FL,4],riza:['Riz à risotto','g',EP,4],pissenlit:['Pissenlit','g',CU,0],lardons:['Lardons','g',BO,12],semoule:['Semoule','g',EP,2],tomate:['Tomates','g',FL,3],concombre:['Concombre','pc',FL,.9],menthe:['Menthe (botte)','pc',FL,1.2],citron:['Citrons','pc',FL,.4],courgette:['Courgettes','g',FL,2.5],aubergine:['Aubergines','g',FL,3],poivron:['Poivrons','pc',FL,.9],riz:['Riz','g',EP,2],chair:['Chair à saucisse','g',BO,9],girolle:['Girolles','g',CU,0],persil:['Persil (botte)','pc',FL,1],cepe:['Cèpes','g',CU,0],champi:['Champignons de Paris','g',FL,4],tagl:['Tagliatelles','g',EP,2.5],ail:['Ail (tête)','pc',FL,.5],mure:['Mûres','g',CU,0],lentille:['Lentilles vertes','g',EP,3],saucisse:['Saucisses','pc',BO,.9],pomme:['Pommes','pc',FL,.35],poulet:['Poulet','pc',BO,9],coulis:['Coulis de tomate','g',EP,2],painmie:['Pain de mie (paquet)','pc',BL,1.6],jambon:['Jambon (tranches)','pc',BO,.5],salade:['Salade','pc',FL,1],feuill:['Pâte feuilletée','pc',CR,1.3],amande:["Poudre d'amande",'g',EP,14],sureau:['Ombelles de sureau','pc',CU,0],huilef:['Huile de friture','L',EP,2.5],poisson:['Poisson pané','g',SU,9],brocoli:['Brocoli','g',FL,3],thym:['Thym (botte)','pc',FL,1],orange:['Oranges','pc',FL,.4]};
+const W=[10,11,12,1,2,3],ALL=[1,2,3,4,5,6,7,8,9,10,11,12];
+const RC=[
+ ['Soupe de potimarron',[9,10,11,12,1,2],[['potimarron',250],['oignon',.25],['creme',30],['baguette',.25]]],
+ ['Gratin de chou-fleur',W,[['choufleur',.3],['lait',.15],['gruyere',40],['beurre',10],['farine',15]]],
+ ['Hachis parmentier',W,[['pdt',250],['boeufh',100],['oignon',.25],['lait',.05],['beurre',10]]],
+ ['Velouté de châtaignes',[11,12,1],[['chataigne',100],['oignon',.25],['bouillon',.25],['creme',30],['baguette',.25]]],
+ ['Raclette entre colocs',[11,12,1,2],[['raclette',180],['pdt',300],['charcut',80],['cornichon',20],['salade',.15]]],
+ ['Pot-au-feu',[11,12,1,2],[['boeufb',200],['carotte',150],['poireau',.5],['navet',100],['pdt',150]]],
+ ['Velouté de poireaux',W,[['poireau',1],['pdt',150],['creme',20],['bouillon',.25]]],
+ ['Lentilles saucisses',[9,10,11,12,1,2,3],[['lentille',70],['saucisse',1],['carotte',80],['oignon',.25],['thym',.1]]],
+ ['Galette des rois maison',[1],[['feuill',.25],['amande',30],['sucre',20],['beurre',15],['oeuf',.5]]],
+ ['Crêpes de la Chandeleur',[1,2,3],[['farine',60],['oeuf',1],['lait',.12],['beurre',10],['sucre',10]]],
+ ["Pâtes au pesto d'ail des ours",[3,4,5],[['adours',30],['pates',100],['parmesan',20],['huile',.02],['noisette',10]]],
+ ["Risotto à l'ail des ours",[3,4,5],[['adours',20],['riza',80],['parmesan',20],['oignon',.25],['bouillon',.5]]],
+ ["Soupe d'ortie",[3,4,5,9,10],[['ortie',80],['pdt',150],['oignon',.25],['creme',20],['bouillon',.25]]],
+ ['Salade de pissenlit aux lardons',[3,4,5],[['pissenlit',60],['oeuf',1],['lardons',50],['baguette',.2]]],
+ ['Quiche aux épinards',[3,4,5,9,10],[['brisee',.25],['epinard',100],['oeuf',1],['creme',40],['gruyere',30],['salade',.15]]],
+ ['Beignets de fleurs de sureau',[5,6],[['sureau',3],['farine',40],['oeuf',.5],['lait',.05],['sucre',10],['huilef',.05]]],
+ ['Taboulé',[5,6,7,8,9],[['semoule',60],['tomate',100],['concombre',.25],['menthe',.1],['citron',.25],['huile',.01]]],
+ ['Ratatouille et riz',[6,7,8,9],[['courgette',150],['aubergine',100],['poivron',.5],['tomate',150],['oignon',.25],['riz',70]]],
+ ['Tomates farcies',[6,7,8,9],[['tomate',250],['chair',100],['riz',50],['persil',.1]]],
+ ['Courgettes farcies',[6,7,8,9],[['courgette',250],['boeufh',80],['riz',40],['gruyere',20]]],
+ ['Poêlée de girolles et pommes de terre',[6,7,8,9,10],[['girolle',80],['pdt',250],['persil',.1],['beurre',10]]],
+ ['Omelette aux cèpes',[8,9,10,11],[['cepe',80],['oeuf',2],['persil',.1],['baguette',.25]]],
+ ['Tagliatelles aux champignons',[9,10,11],[['champi',120],['tagl',100],['creme',40],['ail',.1]]],
+ ['Crumble aux mûres',[8,9],[['mure',100],['farine',30],['beurre',25],['sucre',25]]],
+ ['Gâteau aux pommes',[9,10,11,12,1,2],[['pomme',1],['farine',30],['sucre',20],['oeuf',.5],['beurre',15]]],
+ ['Salade d\'oranges à la cannelle',[12,1,2],[['orange',1],['sucre',5]]],
+ ['Poulet rôti et pommes de terre',ALL,[['poulet',.25],['pdt',250],['thym',.1],['salade',.15]]],
+ ['Pâtes bolognaise',ALL,[['pates',100],['boeufh',80],['coulis',120],['oignon',.25],['carotte',40]]],
+ ['Croque-monsieur et salade',ALL,[['painmie',.15],['jambon',1],['gruyere',30],['beurre',10],['salade',.2]]],
+ ['Poisson pané, riz et brocoli',ALL,[['poisson',130],['riz',70],['brocoli',150]]]
+];
+const recipeOf=t=>{t=(t||'').trim().toLowerCase();if(!t)return null;return RC.find(r=>r[0].toLowerCase()===t)||RC.find(r=>t.includes(r[0].toLowerCase()))||null};
+const seasonRC=d=>RC.filter(r=>r[1].includes(d.getMonth()+1)||r[1].includes(addD(d,6).getMonth()+1));
+const placeMeal=(w,name)=>{const k=iso(w),M=(S.menus[k]??={}),st=k===iso(monday(today))?(today.getDay()+6)%7:0;
+ const slot=[0,1,2,3,4,5,6].filter(i=>i>=st).flatMap(i=>[i+'s',i+'m']).find(s=>!M[s]);if(!slot)return null;M[slot]=name;save();return slot};
+const slotName=s=>DAYS[+s[0]].toLowerCase()+(s[1]==='m'?' midi':' soir');
+/* Classement UFC-Que Choisir 2026 (prix des drives), écart par rapport à E.Leclerc */
+const SHOPS=[['E.Leclerc',0],['Intermarché Hyper',3],['Hyper U',3.3],['Carrefour Hyper',6.3],['Auchan',14]];
+const RAY=[FL,CR,BO,BL,EP,SU,CU];
+const qtyTxt=(q,u)=>u==='pc'?String(Math.ceil(q-1e-9)):u==='L'?(Math.ceil(q*4-1e-9)/4).toLocaleString('fr-FR')+' L':q>=1000?(Math.ceil(q/100-1e-9)/10).toLocaleString('fr-FR')+' kg':Math.max(50,Math.ceil(q/50-1e-9)*50)+' g';
+function shopping(w){
+ const k=iso(w),M=S.menus[k]||{},P=S.ppl||{a:1,e:2},port=(+P.a||0)+(+P.e||0)*.6,agg={},unk=[],used=[];
+ for(let i=0;i<7;i++)for(const x of['m','s']){const t=M[i+x];if(!t)continue;const r=recipeOf(t);if(!r){unk.push(t);continue}used.push(r[0]);
+  for(const[key,q]of r[2])agg[key]=(agg[key]||0)+q*port}
+ let cost=0;const rows=Object.entries(agg).map(([key,q])=>{const[l,u,ray,p]=ING[key];const c=u==='pc'?Math.ceil(q-1e-9)*p:u==='g'?q/1000*p:q*p;cost+=c;return{l,u,ray,q,txt:qtyTxt(q,u)}});
+ return{rows,cost,unk,used,port}}
+function gen(){
+ const P=S.ppl||{a:1,e:2};if(document.activeElement!==$('pA'))$('pA').value=P.a;if(document.activeElement!==$('pE'))$('pE').value=P.e;
+ $('rcIdeas').innerHTML=seasonRC(wk).map(r=>`<button type="button" class="rc" data-rc="${esc(r[0])}"><b>${esc(r[0])}</b><span>${r[2].map(([k])=>ING[k][0]).slice(0,4).join(', ')}${r[2].some(([k])=>ING[k][2]===CU)?' · <em>cueillette</em>':''}</span></button>`).join('');
+ const{rows,cost,unk,used,port}=shopping(wk);
+ $('genSum').textContent=used.length?`${used.length} repas de la semaine, pour ${port.toLocaleString('fr-FR')} portion${port>1?'s':''} adulte${port>1?'s':''} à chaque repas.`:"Ajoute des repas dans tes menus (ou choisis une idée de saison) pour générer la liste.";
+ $('genList').innerHTML=RAY.map(ray=>{const L=rows.filter(r=>r.ray===ray).sort((a,b)=>a.l.localeCompare(b.l));return L.length?`<h4>${ray}${ray===CU?' (gratuit, avec prudence)':''}</h4><ul class="list">${L.map(r=>`<li><span>${esc(r.l)}</span><b>${esc(r.txt)}</b></li>`).join('')}</ul>`:''}).join('');
+ $('genUnk').textContent=unk.length?`À compléter à la main (pas dans mes recettes) : ${unk.join(', ')}.`:'';
+ $('genAdd').hidden=!rows.length;
+ $('shops').innerHTML=SHOPS.map(([n,g],i)=>{const c=cost*(1+g/100);return`<div class="shop${i===0?' best':''}"><div class="lr"><span><b>${n}</b>${i===0?' · le moins cher':' · +'+g.toLocaleString('fr-FR')+' %'}</span><b>${rows.length?'≈ '+eur(c):''}</b></div><div class="bar"><i style="width:${100/(1.14)*(1+g/100)}%"></i></div></div>`}).join('');
+}
+$('pA').addEventListener('input',e=>{(S.ppl??={a:1,e:2}).a=Math.max(0,+e.target.value||0);gen();save()});
+$('pE').addEventListener('input',e=>{(S.ppl??={a:1,e:2}).e=Math.max(0,+e.target.value||0);gen();save()});
+$('rcIdeas').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const s=placeMeal(wk,b.dataset.rc);$('rcMsg').textContent=s?`« ${b.dataset.rc} » ajouté ${slotName(s)}.`:'Tous les repas de la semaine sont déjà prévus.';week()});
+$('genAdd').addEventListener('click',()=>{const k=iso(wk),{rows}=shopping(wk);S.co=S.co.filter(c=>c.g!==k);
+ for(const ray of RAY)for(const r of rows.filter(r=>r.ray===ray&&ray!==CU))S.co.push({id:uid(),t:`${r.l} · ${r.txt}`,done:false,g:k});
+ save();$('rcMsg').textContent='';$('genMsg').textContent=`${rows.filter(r=>r.ray!==CU).length} articles mis dans ta liste de courses (onglet Menus).`});
 let mw=monday(today);
 function menus(){const k=iso(mw),M=S.menus[k]||{};$('mLbl').textContent=wlbl(mw);
  $('menu').innerHTML='<div class="h0"></div><div class="h">Midi</div><div class="h">Soir</div>'+DAYS.map((dn,i)=>{const d=addD(mw,i);return`<div class="dn${iso(d)===TODAY?' td':''}">${dn} <span class="small">${d.getDate()}</span></div>`+['m','s'].map(x=>`<input id="mn${i}${x}" data-slot="${i}${x}" value="${esc(M[i+x]||'')}" aria-label="${dn} ${x==='m'?'midi':'soir'}" placeholder="${x==='m'?'Midi':'Soir'}">`).join('')}).join('');
- $('ideas').innerHTML=(IDEAS[mw.getMonth()+1]||[]).concat(IDEAS[addD(mw,6).getMonth()+1]!==IDEAS[mw.getMonth()+1]?IDEAS[addD(mw,6).getMonth()+1]:[]).map(t=>`<button type="button">${esc(t)}</button>`).join('');
+ $('ideas').innerHTML=seasonRC(mw).map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
  courses()}
 $('menu').addEventListener('input',e=>{const s=e.target.dataset.slot;if(!s)return;(S.menus[iso(mw)]??={})[s]=e.target.value;save()});
-$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=iso(mw),M=(S.menus[k]??={});
- const st=iso(mw)===iso(monday(today))?(today.getDay()+6)%7:0;const slot=[0,1,2,3,4,5,6].filter(i=>i>=st).flatMap(i=>[i+'s',i+'m']).find(s=>!M[s]);if(!slot)return;M[slot]=b.textContent;$('mn'+slot).value=b.textContent;save()});
+$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const slot=placeMeal(mw,b.textContent);if(slot)$('mn'+slot).value=b.textContent});
 $('mPrev').onclick=()=>{mw=addD(mw,-7);menus()};$('mNext').onclick=()=>{mw=addD(mw,7);menus()};
 $('mCopy').onclick=()=>{const p=S.menus[iso(addD(mw,-7))];if(!p)return;S.menus[iso(mw)]={...p};menus();save()};
 function courses(){$('co').innerHTML=S.co.map(c=>`<li class="${c.done?'done':''}"><input type="checkbox" ${c.done?'checked':''} data-co="${esc(c.id)}" aria-label="Acheté"><span>${esc(c.t)}</span><button class="x" data-cod="${esc(c.id)}" aria-label="Retirer">×</button></li>`).join('')}
