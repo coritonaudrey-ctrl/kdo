@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimoire de la roue</title>
+<meta name="claude:search" content="Un grimoire personnel de la Roue de l'Année, sur fond vert sapin nocturne : les huit sabbats païens (Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon, Samhain) sur une roue illustrée, avec rituels, ateliers créatifs et activités pour les enfants. On y trouve aussi un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec exercice de respiration et une frise pour se projeter dans sa vie année après année. Agenda de sorcière verte, carnet de saison et journal d'intentions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13241b;--bg2:#1b3326;--bg3:#24432f;--ink:#f4ecdc;--soft:#c9d8c4;--sage:#9cc5a1;--red:#ff6b57;--gold:#f3c969;--line:#335a41}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(36px,6vw,54px)}
+h2{font-size:clamp(30px,4.5vw,44px)}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.hand{font-family:Caveat,cursive;font-size:26px;color:var(--gold);line-height:1.2}
+.muted{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;max-width:1340px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--bg3)}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical;font-family:Caveat,cursive;font-size:23px;line-height:1.3}
+label{display:block;font-weight:700;font-size:14px;color:var(--soft);margin-bottom:4px}
+button{background:var(--red);color:#2a0d08;border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:800;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+#wheel{width:100%;max-width:560px;display:block;margin:0 auto}
+.next{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;margin:18px 0}
+.big{font-family:Fraunces,serif;font-size:clamp(44px,7vw,72px);font-weight:800;color:var(--gold);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--bg3);border-radius:18px;padding:20px}
+.card.now{outline:2px solid var(--gold)}
+.card dl{margin:0}.card dt{font-weight:800;color:var(--sage);font-size:14px;margin-top:10px}.card dd{margin:0}
+.date{color:var(--gold);font-weight:800;font-size:14px}
+.cal{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(12,minmax(0,1fr));gap:3px 2px;font-size:14px;align-items:center}
+.cal .m{text-align:center;color:var(--soft);font-weight:700;padding:6px 0;border-radius:6px}
+.cal .m.cur{background:var(--gold);color:#2b2108}
+.cal .n{font-weight:700;padding-right:8px;cursor:pointer;line-height:1.2;padding-block:6px}
+.cal .c{height:22px;border-radius:4px;background:color-mix(in srgb,var(--line) 40%,transparent)}
+.cal .c.on{background:var(--sage)}.cal .c.on.mush{background:#d9a273}.cal .c.on.cur{box-shadow:0 0 0 2px var(--gold) inset}
+.cal .c.curcol{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.warn{border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg2));padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.row>div{flex:1 1 150px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:20px 0}
+.stat b{display:block;font-family:Fraunces,serif;font-size:clamp(34px,5vw,50px);line-height:1.05;color:var(--gold)}
+.stat span{color:var(--soft);font-size:14px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li b{color:var(--soft)}.steps li.done b{color:var(--sage)}.steps li.done b::after{content:" ✓"}
+.steps li.next{background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px;padding-inline:8px}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--sage);border-radius:99px}
+.treas{display:grid;gap:12px}
+.breath{display:grid;place-items:center;gap:14px;padding:20px;text-align:center}
+#orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c5e3c6,var(--sage) 55%,#4f7d5a);transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 60px color-mix(in srgb,var(--sage) 40%,transparent)}
+#orbtxt{font-family:Fraunces,serif;font-size:26px;min-height:1.3em}
+@media(prefers-reduced-motion:reduce){#orb{transition:none}html{scroll-behavior:auto}}
+.life{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--bg3);border-radius:16px;padding:16px}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr)}}
+.lrow .yr{font-family:Fraunces,serif;font-size:30px;color:var(--gold);line-height:1}
+.ages{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ages span{background:var(--bg);border-radius:99px;padding:3px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-family:Caveat,cursive;font-size:22px;line-height:1.1}
+.chip em{font-family:Nunito,sans-serif;font-style:normal;font-size:12px;color:var(--bg);background:var(--c,var(--sage));border-radius:6px;padding:1px 6px}
+.chip button{background:none;color:var(--soft);padding:0;min-height:32px;width:32px;font-size:18px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:8px}
+@media(max-width:600px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add button{grid-column:1/-1}}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-size:13px}
+.msg{font-family:Caveat,cursive;font-size:clamp(26px,3.5vw,34px);line-height:1.25;color:var(--ink);max-width:30ch}
+footer{text-align:center}
+#sync{font-size:13px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <p class="hand">Pour toi, ma colloc d'amour</p>
+   <h1>Le grimoire de la roue</h1>
+   <p>Ton carnet pour tourner avec les saisons : les fêtes de la roue, les trésors à cueillir, ton souffle qui revient, et toute la vie que tu imagines devant toi.</p>
+   <div class="next"><span class="big" id="nDays">…</span><span id="nTxt" class="muted"></span></div>
+   <p class="msg" id="nMsg"></p>
+  </div>
+  <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="La roue de l'année avec les huit sabbats et la date du jour"></svg>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#roue">La roue</a><a href="#cueillette">Cueillette</a><a href="#souffle">Souffle libre</a><a href="#vie">Ma vie devant moi</a><a href="#intentions">Intentions</a>
+</div></nav>
+
+<section class="band alt" id="roue">
+ <div class="in">
+  <h2>Huit fêtes, huit portes dans l'année</h2>
+  <p>Pour chaque sabbat : un rituel simple, un atelier pour tes mains et de quoi faire avec les petits de 3 et 5 ans.</p>
+  <div class="grid" id="sabbats"></div>
+ </div>
+</section>
+
+<section class="band" id="cueillette">
+ <div class="in">
+  <h2>Ce que la forêt offre, mois par mois</h2>
+  <p>Le mois en cours est surligné. Touche une plante pour lire ses conseils.</p>
+  <div class="legend"><span style="--c:var(--sage)">Plantes</span><span style="--c:#d9a273">Champignons</span></div>
+  <div class="scroll"><div class="cal" id="cal"></div></div>
+  <div class="card" id="plantInfo" style="margin-top:16px"></div>
+  <div class="warn"><b>Règle d'or.</b> Ail des ours : il se confond avec le muguet, le colchique et l'arum, qui sont mortels. Froisse la feuille : sans odeur d'ail, on laisse. Champignons : en cas de doute, montre ta récolte à un pharmacien ou à une association de mycologie avant de la cuisiner, et ne laisse pas les enfants goûter pendant la cueillette.</div>
+  <h3>Mon carnet de cueillette</h3>
+  <form id="logF" class="row" style="margin:12px 0 16px">
+   <div><label for="lgD">Date</label><input type="date" id="lgD" required></div>
+   <div><label for="lgP">Trouvaille</label><input id="lgP" placeholder="Ail des ours" required></div>
+   <div><label for="lgL">Coin secret</label><input id="lgL" placeholder="Sous les hêtres, après le pont"></div>
+   <div style="flex:0 0 auto"><button>Noter</button></div>
+  </form>
+  <div class="scroll"><table class="stack" id="logT"><thead><tr><th>Date</th><th>Trouvaille</th><th>Coin secret</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="logEmpty">Ta première trouvaille s'inscrira ici.</p>
+ </div>
+</section>
+
+<section class="band alt" id="souffle">
+ <div class="in">
+  <h2>Souffle libre</h2>
+  <p>Chaque jour sans cigarette te rend un peu de souffle et remplit ton trésor de laine et de pinceaux.</p>
+  <div class="row">
+   <div><label for="qD">Ma dernière cigarette</label><input type="datetime-local" id="qD"></div>
+   <div><label for="qN">Cigarettes par jour, avant</label><input type="number" id="qN" min="1" value="10"></div>
+   <div><label for="qP">Prix du paquet (€)</label><input type="number" id="qP" min="0" step="0.1" value="12.5"></div>
+   <div><label for="qC">Cigarettes par paquet</label><input type="number" id="qC" min="1" value="20"></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sT">–</b><span>de liberté</span></div>
+   <div class="stat"><b id="sN">–</b><span>cigarettes pas fumées</span></div>
+   <div class="stat"><b id="sM">–</b><span>gardés pour toi</span></div>
+   <div class="stat"><b id="sW">0</b><span>envies surmontées</span></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>Ton corps se répare</h3>
+    <ul class="steps" id="steps"></ul>
+    <p class="small">D'après Tabac Info Service ; repères approximatifs. Aide gratuite : 39 89, ou tabac-info-service.fr.</p>
+   </div>
+   <div>
+    <div class="card breath">
+     <h3>Une envie ? Respire avec moi</h3>
+     <div id="orb"></div>
+     <div id="orbtxt">Deux minutes, et ça passe</div>
+     <button id="bBtn">Commencer</button>
+     <p class="small">Inspire 4 s, garde 2 s, souffle 6 s. Une envie dure en général quelques minutes.</p>
+    </div>
+    <h3 style="margin-top:24px">Ton trésor</h3>
+    <div class="treas" id="treas"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="vie">
+ <div class="in">
+  <h2>Ma vie devant moi</h2>
+  <p>Ta vie année après année, avec l'âge que vous aurez, toi et tes enfants. Écris ce que tu veux vivre à chaque étape.</p>
+  <div class="row" style="margin-bottom:18px">
+   <div><label for="vB">Mon année de naissance</label><input type="number" id="vB" placeholder="1992" min="1940" max="2010"></div>
+   <div><label for="vK1">Prénom de mon aîné·e (5 ans)</label><input id="vK1" placeholder="Aîné·e"></div>
+   <div><label for="vK2">Prénom de mon ou ma petit·e (3 ans)</label><input id="vK2" placeholder="Petit·e"></div>
+  </div>
+  <div class="life" id="life"></div>
+  <h3 style="margin-top:28px">Lettre à moi dans 10 ans</h3>
+  <textarea id="letter" placeholder="Chère moi de dans dix ans…"></textarea>
+ </div>
+</section>
+
+<section class="band alt" id="intentions">
+ <div class="in">
+  <h2>Mes intentions de saison</h2>
+  <p>À Yule, la nuit la plus longue, on sème une intention pour la lumière qui revient. Écris-en une à chaque fête et relis-la à la suivante.</p>
+  <div class="grid" id="ints"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <p class="hand">Avec tout mon amour, de ta colloc</p>
+ <p id="sync">Tes notes sont gardées sur cet appareil.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MO=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+const today=new Date();const Y=today.getFullYear();
+
+const SAB=[
+ {k:'yule',n:'Yule',m:12,d:21,col:'#f3c969',sens:"Solstice d'hiver : la nuit la plus longue, puis la lumière revient.",rit:"Éteindre toutes les lumières, rester un moment dans le noir, puis rallumer une bougie et dire à voix haute ce que tu veux voir grandir.",enf:"Guirlande d'oranges séchées et de pommes de pin, lanternes en bocal, et un petit-déjeuner pour accueillir le soleil.",at:"Étoiles et boules en papier mâché, bûche décorée de houx et de lierre.",cue:"Pommes de pin, branches de sapin tombées, cynorhodons pour une tisane."},
+ {k:'imbolc',n:'Imbolc',m:2,d:1,col:'#e8e4f0',sens:"La fête de Brigid : sous la terre, la vie se réveille.",rit:"Grand ménage de la maison, une bougie à chaque fenêtre.",enf:"Crêpes dorées comme le soleil, croix de Brigid en paille ou en papier.",at:"Aquarelle des perce-neige et des chatons de noisetier.",cue:"Les premières feuilles d'ail des ours pointent fin février."},
+ {k:'ostara',n:'Ostara',m:3,d:20,col:'#b9e0a5',sens:"Équinoxe de printemps : jour et nuit à égalité, tout germe.",rit:"Planter une graine en y confiant un projet.",enf:"Œufs peints à l'aquarelle, semis de radis et de cresson dans des coquilles.",at:"Lièvres et poules en papier mâché.",cue:"Pesto d'ail des ours, jeunes orties, pissenlits."},
+ {k:'beltane',n:'Beltane',m:5,d:1,col:'#ff8fa3',sens:"Le feu de mai : fertilité, joie, amour.",rit:"Un petit feu ou une bougie : sauter par-dessus (en vrai ou en pensée) pour brûler le vieux.",enf:"Couronnes de fleurs, mât de mai avec des rubans autour d'un bâton.",at:"Couronne de fleurs au crochet.",cue:"Fin mai, les fleurs de sureau pour le sirop."},
+ {k:'litha',n:'Litha',m:6,d:21,col:'#ffd166',sens:"Solstice d'été : le soleil au plus haut.",rit:"Veiller jusqu'au coucher du soleil le plus tardif, cueillir des herbes à la Saint-Jean.",enf:"Attrape-soleil en papier calque, pique-nique au coucher du soleil.",at:"Herbier et macérat huileux de plantain pour les piqûres.",cue:"Plantain, millepertuis, premières girolles."},
+ {k:'lugh',n:'Lughnasadh',m:8,d:1,col:'#e9a35c',sens:"Les premières moissons : remercier pour ce qui pousse.",rit:"Pétrir un pain et le partager.",enf:"Petits pains en forme de soleil, poupée de paille.",at:"Confitures de mûres et étiquettes peintes.",cue:"Mûres, prunelles, cèpes après l'orage."},
+ {k:'mabon',n:'Mabon',m:9,d:22,col:'#d47a4a',sens:"Équinoxe d'automne : récolte, équilibre et gratitude.",rit:"Écrire trois mercis sur des feuilles mortes.",enf:"Bocal de gratitude, collecte de feuilles et de glands.",at:"Aquarelle des champignons trouvés en forêt.",cue:"Cèpes, girolles, pieds de mouton, châtaignes."},
+ {k:'samhain',n:'Samhain',m:10,d:31,col:'#a57bd8',sens:"Le nouvel an celtique : le voile est fin, on honore les ancêtres.",rit:"Une place à table et une bougie pour ceux qui sont partis.",enf:"Lanternes en courge, gâteau aux pommes et histoires au coin du feu.",at:"Masques en papier mâché.",cue:"Trompettes de la mort, pleurotes."}
+];
+const doy=(m,d)=>(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5;
+const nowD=doy(today.getMonth()+1,today.getDate());
+const dateOf=(s,y)=>new Date(y,s.m-1,s.d);
+const t0=new Date(Y,today.getMonth(),today.getDate());
+let nx=null;for(const s of SAB){let dt=dateOf(s,Y);if(dt<t0)dt=dateOf(s,Y+1);const dd=Math.round((dt-t0)/864e5);if(!nx||dd<nx.dd)nx={s,dd,dt}}
+let cur=SAB.reduce((a,s)=>{let x=nowD-doy(s.m,s.d);if(x<0)x+=365;return(!a||x<a.x)?{s,x}:a},null).s;
+
+$('nDays').textContent=nx.dd===0?"Aujourd'hui":nx.dd+(nx.dd>1?' jours':' jour');
+$('nTxt').textContent=nx.dd===0?`c'est ${nx.s.n} !`:`avant ${nx.s.n}, le ${nx.dt.getDate()} ${MO[nx.s.m-1]}.`;
+$('nMsg').textContent=nx.s.k==='yule'?"La lumière revient bientôt. Et toi avec elle, plus libre que jamais.":nx.s.sens;
+
+/* wheel */
+{
+ const C=200,ang=d=>(d/365)*2*Math.PI-Math.PI/2+Math.PI/2*0;
+ const rot=-doy(12,21)/365*2*Math.PI+Math.PI; // Yule at bottom? place Yule at top instead
+ const A=d=>(d-doy(12,21))/365*2*Math.PI-Math.PI/2;
+ const P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+ let g='';
+ const seasons=[[doy(12,21),doy(3,20)+365,'#21405a'],[doy(3,20),doy(6,21),'#2f6b45'],[doy(6,21),doy(9,22),'#7a6a2a'],[doy(9,22),doy(12,21),'#7a3f26']];
+ for(const[a0,a1,c]of seasons){const s=A(a0),e=A(a1),[x0,y0]=P(150,s),[x1,y1]=P(150,e),[x2,y2]=P(96,e),[x3,y3]=P(96,s),lg=(a1-a0)>182?1:0;
+  g+=`<path d="M${x0} ${y0}A150 150 0 ${lg} 1 ${x1} ${y1}L${x2} ${y2}A96 96 0 ${lg} 0 ${x3} ${y3}Z" fill="${c}"/>`}
+ g=`<circle cx="200" cy="200" r="196" fill="#0e1b14"/><circle cx="200" cy="200" r="190" fill="none" stroke="#335a41"/>`+g;
+ for(let i=0;i<12;i++){const a=A(doy(i+1,15)),[x,y]=P(170,a);g+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#c9d8c4" font-family="Nunito">${MO[i]}</text>`;
+  const[a1,b1]=P(150,A(doy(i+1,1))),[a2,b2]=P(160,A(doy(i+1,1)));g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#335a41"/>`}
+ const sl={spring:'printemps'};
+ for(const s of SAB){const a=A(doy(s.m,s.d)),[x,y]=P(123,a),[lx,ly]=P(70,a);
+  g+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#f4ecdc" stroke-opacity=".12"/><circle cx="${x}" cy="${y}" r="${s===cur?10:7}" fill="${s.col}" stroke="#13241b" stroke-width="3"/>`;
+  g+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="${s.n.length>8?10:12}" font-weight="700" fill="#f4ecdc" font-family="Nunito">${s.n}</text>`}
+ // sun center
+ g+=`<circle cx="200" cy="200" r="30" fill="#f3c969"/><circle cx="192" cy="192" r="12" fill="#fff3c4" opacity=".6"/>`;
+ const a=A(nowD),[x,y]=P(186,a),[x2,y2]=P(36,a);
+ g+=`<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="#ff6b57" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6" fill="#ff6b57"/>`;
+ const [tx,ty]=P(186,a);const out=P(210,a);
+ $('wheel').innerHTML=g+`<title>Aujourd'hui : ${today.getDate()} ${MO[today.getMonth()]}</title>`;
+}
+
+/* sabbats */
+$('sabbats').innerHTML=SAB.map(s=>`<article class="card${s===nx.s?' now':''}">
+ <div class="date">${s.d} ${MO[s.m-1]}${s===nx.s?' · la prochaine':''}</div>
+ <h3 style="color:${s.col}">${s.n}</h3><p class="muted">${s.sens}</p>
+ <dl><dt>Rituel</dt><dd>${s.rit}</dd><dt>Avec les enfants</dt><dd>${s.enf}</dd><dt>Atelier</dt><dd>${s.at}</dd><dt>À cueillir</dt><dd>${s.cue}</dd></dl></article>`).join('');
+
+/* foraging */
+const PL=[
+ {n:'Ail des ours',ms:[2,3,4,5],t:'p',i:"Feuilles en sous-bois humides, avant la floraison. Pesto, beurre, soupe. Froisser : ça doit sentir l'ail. Jamais à côté du muguet."},
+ {n:'Ortie',ms:[3,4,5,6,9,10],t:'p',i:"Les quatre feuilles du haut, avec des gants. Soupe, chips au four, purin pour le jardin. Les enfants adorent le défi des gants."},
+ {n:'Pissenlit',ms:[3,4,5],t:'p',i:"Jeunes feuilles en salade, fleurs pour la « cramaillotte » (gelée de fleurs). Loin des routes et des chiens."},
+ {n:'Plantain',ms:[4,5,6,7,8,9,10],t:'p',i:"Plantain lancéolé ou majeur. Feuille mâchée sur une piqûre d'ortie ou d'insecte ; macérat huileux pour un baume maison."},
+ {n:'Fleurs de sureau',ms:[5,6],t:'p',i:"Ombelles bien ouvertes, par temps sec. Sirop, beignets, limonade. Ne pas confondre avec le sureau hièble (petit, toxique)."},
+ {n:'Baies de sureau',ms:[8,9],t:'p',i:"Bien noires, toujours cuites : crues, elles rendent malade. Sirop d'hiver, gelée."},
+ {n:'Mûres',ms:[8,9],t:'p',i:"La cueillette parfaite avec les petits. Confitures, crumbles, aquarelle aux jus de mûre !"},
+ {n:'Châtaignes',ms:[10,11],t:'p',i:"Bogue avec plusieurs fruits plats (le marron d'Inde est seul et rond, toxique). Grillées au feu de Samhain."},
+ {n:'Cynorhodon',ms:[10,11,12],t:'p',i:"Fruit de l'églantier, après les premières gelées. Ouvrir et retirer les poils (« poil à gratter ») : tisane, confiture riche en vitamine C."},
+ {n:'Morilles',ms:[3,4,5],t:'m',i:"Sous les frênes, dans les vieux vergers, près des feux de bois. Toujours cuites. Attention à la gyromitre, toxique."},
+ {n:'Girolles',ms:[6,7,8,9,10],t:'m',i:"Mousse sous chênes, hêtres et pins. Plis (et non lames) qui descendent sur le pied. Odeur d'abricot."},
+ {n:'Cèpes',ms:[8,9,10,11],t:'m',i:"Une à deux semaines après les pluies chaudes. Des tubes sous le chapeau, pas de lames. Couper au couteau, laisser la terre."},
+ {n:'Pieds de mouton',ms:[8,9,10,11,12],t:'m',i:"Des aiguillons sous le chapeau, très facile à reconnaître : un bon premier champignon pour apprendre."},
+ {n:'Trompettes de la mort',ms:[9,10,11,12],t:'m',i:"Noires, en cornet, sous les feuillus dans les feuilles mortes. Elles sèchent très bien pour l'hiver."},
+ {n:'Pleurotes',ms:[10,11,12,1,2],t:'m',i:"En étages sur les troncs morts, même en hiver. Poêlées à l'ail des ours séché."}
+];
+const cm=today.getMonth()+1;
+let h='<div></div>'+MO.map((m,i)=>`<div class="m${i+1===cm?' cur':''}">${m}</div>`).join('');
+PL.forEach((p,j)=>{h+=`<div class="n" tabindex="0" role="button" data-j="${j}">${p.n}</div>`+MO.map((_,i)=>{const on=p.ms.includes(i+1);return`<div class="c${on?' on':''}${on&&p.t==='m'?' mush':''}${i+1===cm?(on?' cur':' curcol'):''}" title="${on?p.n+' en '+MO[i]:''}"></div>`}).join('')});
+$('cal').innerHTML=h;
+const showP=j=>{const p=PL[j];$('plantInfo').innerHTML=`<h3>${p.n}</h3><p class="small">${p.ms.map(m=>MO[m-1]).join(', ')}</p><p>${p.i}</p>`};
+const nowP=PL.findIndex(p=>p.ms.includes(cm));showP(nowP<0?0:nowP);
+$('cal').addEventListener('click',e=>{const n=e.target.closest('.n');if(n)showP(+n.dataset.j)});
+$('cal').addEventListener('keydown',e=>{const n=e.target.closest('.n');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showP(+n.dataset.j)}});
+
+/* state */
+const KEY='grimoire-roue-v1';
+let S={quit:{d:'',n:10,p:12.5,c:20},wins:0,logs:[],life:{b:'',k1:'',k2:'',w:{}},letter:'',ints:{},at:0};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S=Object.assign(S,r)}catch(e){}
+let dbDoc=null,saveT=null;
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).then(()=>$('sync').textContent="Tes notes sont gardées dans ton grimoire, sur tous tes appareils.").catch(()=>{})},700)};
+
+/* quit tracker */
+const STEPS=[[1/3,'20 min',"Le pouls et la tension reviennent à la normale."],[8,'8 h',"Le monoxyde de carbone dans le sang diminue de moitié, tes cellules respirent mieux."],[24,'24 h',"Plus de nicotine dans le corps ; les poumons commencent à se nettoyer."],[48,'48 h',"Le goût et l'odorat se réveillent : l'ail des ours n'aura jamais eu autant de goût."],[72,'72 h',"Respirer devient plus facile."],[336,'2 semaines',"La circulation s'améliore, la toux et la fatigue diminuent."],[2160,'3 mois',"Tu retrouves du souffle pour grimper les sentiers avec les enfants."],[6570,'9 mois',"Les cils des bronches ont repoussé, moins d'essoufflement."],[8760,'1 an',"Le risque d'infarctus est divisé par deux."],[43800,'5 ans',"Le risque de cancer du poumon a nettement baissé."],[131400,'15 ans',"Ton espérance de vie rejoint celle d'une non-fumeuse."]];
+const TR=[[6,'Une pelote de belle laine'],[9,'Un tube d’aquarelle extra-fine'],[18,'Un carnet de papier aquarelle'],[25,'Un guide des champignons'],[40,'Un panier de cueillette en osier'],[60,'Une boîte de crochets en bois'],[150,'Un week-end en forêt avec les enfants']];
+const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:0});
+function quit(){
+ const q=S.quit;const t=q.d?new Date(q.d):null;const hrs=t&&!isNaN(t)?Math.max(0,(Date.now()-t)/36e5):0;
+ if(!t||isNaN(t)){['sT','sN','sM'].forEach(i=>$(i).textContent='–')}
+ else{const d=Math.floor(hrs/24),hh=Math.floor(hrs%24);$('sT').textContent=d>0?`${d} j ${hh} h`:`${hh} h`;
+  const cig=q.n*hrs/24;$('sN').textContent=fmt(cig);$('sM').textContent=(cig/q.c*q.p).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0})}
+ $('sW').textContent=S.wins;
+ const ni=STEPS.findIndex(s=>hrs<s[0]);
+ $('steps').innerHTML=STEPS.map((s,i)=>`<li class="${t&&hrs>=s[0]?'done':''}${t&&i===ni?' next':''}"><b>${s[1]}</b><span>${s[2]}</span></li>`).join('');
+ const money=t&&!isNaN(t)?q.n*hrs/24/q.c*q.p:0;
+ $('treas').innerHTML=TR.map(([p,n])=>{const k=Math.floor(money/p),f=Math.min(100,(money%p)/p*100);return`<div><div style="display:flex;justify-content:space-between;gap:8px"><span>${n}</span><b style="color:var(--gold)">${k?'× '+k:p+' €'}</b></div><div class="bar"><i style="width:${k?100:f}%"></i></div></div>`}).join('')+(t?'':'<p class="small">Indique la date de ta dernière cigarette pour remplir le trésor.</p>');
+}
+const bindQ=()=>{$('qD').value=S.quit.d;$('qN').value=S.quit.n;$('qP').value=S.quit.p;$('qC').value=S.quit.c};
+for(const[i,k]of[['qD','d'],['qN','n'],['qP','p'],['qC','c']])$(i).addEventListener('input',e=>{S.quit[k]=k==='d'?e.target.value:Math.max(+e.target.value||0,k==='p'?0:1);quit();save()});
+setInterval(quit,60000);
+
+/* breathing */
+let bT=null;
+$('bBtn').addEventListener('click',()=>{
+ if(bT){clearTimeout(bT);bT=null;$('orb').style.transform='scale(.55)';$('orbtxt').textContent='Deux minutes, et ça passe';$('bBtn').textContent='Commencer';return}
+ const end=Date.now()+120000;$('bBtn').textContent='Arrêter';
+ const ph=[['Inspire…',4000,'scale(1)','4s'],['Garde…',2000,'scale(1)','0s'],['Souffle…',6000,'scale(.55)','6s']];let i=0;
+ const go=()=>{if(Date.now()>end){bT=null;$('orbtxt').textContent='Bravo. Une envie de moins.';$('bBtn').textContent='Encore une fois';S.wins++;quit();save();return}
+  const[p,ms,tf,du]=ph[i%3];$('orbtxt').textContent=p;$('orb').style.transitionDuration=du;$('orb').style.transform=tf;i++;bT=setTimeout(go,ms)};
+ go()});
+
+/* log */
+$('lgD').value=`${Y}-${String(cm).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+function logs(){const L=[...S.logs].sort((a,b)=>b.d.localeCompare(a.d));
+ $('logT').tBodies[0].innerHTML=L.map(l=>`<tr><td>${esc(new Date(l.d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))}</td><td>${esc(l.p)}</td><td>${esc(l.l)}</td><td><button class="ghost" data-id="${esc(l.id)}" aria-label="Effacer">×</button></td></tr>`).join('');
+ $('logT').style.display=L.length?'':'none';$('logEmpty').style.display=L.length?'none':''}
+$('logF').addEventListener('submit',e=>{e.preventDefault();S.logs.push({id:Date.now().toString(36),d:$('lgD').value,p:$('lgP').value.trim(),l:$('lgL').value.trim()});$('lgP').value='';$('lgL').value='';logs();save()});
+$('logT').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){S.logs=S.logs.filter(l=>l.id!==b.dataset.id);logs();save()}});
+
+/* life */
+const HZ=[0,1,2,3,5,7,10,13,15,20,25,30,40];
+const CATS=[['Maison','#9cc5a1'],['Créations','#f3c969'],['Nature','#b9e0a5'],['Famille','#ff8fa3'],['Voyages','#8fc7ff'],['Souffle','#ff6b57'],['Rêve fou','#c9a7f0']];
+const kidNote=a=>a===6?'entre au CP':a===11?'entre au collège':a===15?'entre au lycée':a===18?'devient majeur·e':a===3?'entre en maternelle':'';
+function life(){const L=S.life,k1=L.k1||'Aîné·e',k2=L.k2||'Petit·e',b=+L.b;
+ $('life').innerHTML=HZ.map(o=>{const y=Y+o,a1=5+o,a2=3+o,w=L.w[y]||[];
+  const notes=[[k1,a1],[k2,a2]].map(([n,a])=>kidNote(a)?`${esc(n)} ${kidNote(a)}`:'').filter(Boolean).join(' · ');
+  return`<div class="lrow"><div><div class="yr">${y}</div><div class="small">${o===0?'cette année':o===1?'dans 1 an':'dans '+o+' ans'}</div></div><div>
+  <div class="ages">${b>1900?`<span>Toi : ${y-b} ans</span>`:''}<span>${esc(k1)} : ${a1} ans</span><span>${esc(k2)} : ${a2} ans</span></div>
+  ${notes?`<p class="small">${notes}</p>`:''}
+  <div class="chips">${w.map((x,i)=>`<span class="chip" style="--c:${(CATS.find(c=>c[0]===x.c)||CATS[0])[1]}"><em>${esc(x.c)}</em>${esc(x.t)}<button data-y="${y}" data-i="${i}" aria-label="Retirer">×</button></span>`).join('')}</div>
+  <form class="add" data-y="${y}"><input id="w${y}" placeholder="${o===0?'Arrêter de fumer pour de bon':o===3?'Un atelier de crochet à la maison':o===10?'Partir cueillir en Écosse avec les enfants':'Ce que je veux vivre…'}" aria-label="Souhait pour ${y}"><select id="c${y}" aria-label="Thème">${CATS.map(c=>`<option>${c[0]}</option>`).join('')}</select><button>Ajouter</button></form></div></div>`}).join('')}
+$('life').addEventListener('submit',e=>{e.preventDefault();const y=e.target.dataset.y,t=$('w'+y).value.trim();if(!t)return;(S.life.w[y]??=[]).push({t,c:$('c'+y).value});life();save();$('w'+y)?.focus()});
+$('life').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){S.life.w[b.dataset.y].splice(+b.dataset.i,1);life();save()}});
+for(const[i,k]of[['vB','b'],['vK1','k1'],['vK2','k2']])$(i).addEventListener('input',e=>{S.life[k]=e.target.value;life();save()});
+$('letter').addEventListener('input',e=>{S.letter=e.target.value;save()});
+
+/* intentions */
+$('ints').innerHTML=SAB.map(s=>`<div class="card${s===nx.s?' now':''}"><label for="i_${s.k}" style="color:${s.col};font-size:16px">${s.n} · ${s.d} ${MO[s.m-1]}</label><textarea id="i_${s.k}" placeholder="${s.k==='yule'?'Cette année, je laisse entrer…':'Mon intention…'}"></textarea></div>`).join('');
+$('ints').addEventListener('input',e=>{if(e.target.id?.startsWith('i_')){S.ints[e.target.id.slice(2)]=e.target.value;save()}});
+
+function renderAll(){bindQ();quit();logs();life();$('vB').value=S.life.b;$('vK1').value=S.life.k1;$('vK2').value=S.life.k2;$('letter').value=S.letter;SAB.forEach(s=>$('i_'+s.k).value=S.ints[s.k]||'')}
+renderAll();
+
+/* shared storage across devices */
+(async()=>{try{
+ const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');if(!db||!user)return;
+ const id=await user.id();if(!id)return;
+ dbDoc=db.doc('data/users/'+id+'/grimoire');
+ const snap=await dbDoc.get();
+ if(snap.exists){const r=snap.data();if((r.at||0)>(S.at||0)){S=Object.assign(S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))renderAll()}else if((S.at||0)>(r.at||0))save()}
+ else if(S.at&&!snap.metadata?.fromCache)save();
+ $('sync').textContent="Tes notes sont gardées dans ton grimoire, sur tous tes appareils.";
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
