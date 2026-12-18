@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grimoire de la roue</title>
-<meta name="claude:search" content="Un grimoire personnel en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens avec rituels, ateliers et activités pour enfants, un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec respiration guidée. Il sert aussi d'organiseur familial : budget mensuel par enveloppes, planning de la semaine avec routines, menus avec recettes de saison et liste de courses calculée, et projets personnels avec plans d'action à cocher. Agenda, bullet journal et carnet de sorcière verte en un.">
+<meta name="claude:search" content="Un grimoire personnel en onglets sur fond vert sapin : la Roue de l'Année et ses huit sabbats païens avec rituels, ateliers et activités pour enfants, un calendrier de cueillette sauvage, un suivi pour arrêter de fumer avec respiration guidée. Il sert aussi d'organiseur familial : budget mensuel par enveloppes, planning de la semaine avec routines, menus avec recettes de saison et liste de courses calculée, projets personnels avec plans d'action à cocher, bilan à chaque sabbat et lettre d'ouverture à la bougie. Agenda, bullet journal et carnet de sorcière verte en un.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ header.top .hand{font-size:21px;margin-left:auto}
 #tabs button{flex:none;background:transparent;color:var(--soft);border-radius:999px;padding:9px 16px;font-weight:800;min-height:44px}
 #tabs button[aria-selected=true]{background:var(--gold);color:#2b2108}
 main{flex:1;overflow-y:auto}
-section[role=tabpanel]{padding:clamp(20px,3.5vw,48px) max(4vw,16px) 56px;max-width:1300px;margin:0 auto}
+section[role=tabpanel]{padding:clamp(20px,3.5vw,48px) max(4vw,16px) 96px;max-width:1300px;margin:0 auto}
 section[hidden]{display:none}
 button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
@@ -82,9 +82,24 @@ button:hover{filter:brightness(1.1)}
 .treas,.envs{display:grid;gap:12px}
 .lr{display:flex;justify-content:space-between;gap:8px}
 .breath{display:grid;place-items:center;gap:12px;padding:20px;text-align:center}
-#orb{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c5e3c6,var(--sage) 55%,#4f7d5a);transform:scale(.55);transition:transform 4s ease-in-out}
-#orbtxt{font-family:Fraunces,serif;font-size:25px;min-height:1.3em}
-@media(prefers-reduced-motion:reduce){#orb{transition:none}}
+.orb{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c5e3c6,var(--sage) 55%,#4f7d5a);transform:scale(.55);transition:transform 4s ease-in-out}
+.orbtxt{font-family:Fraunces,serif;font-size:25px;min-height:1.3em}
+@media(prefers-reduced-motion:reduce){.orb{transition:none}}
+.lt{margin-left:12px;min-height:38px;padding:6px 14px;font-size:14px}
+@media(max-width:520px){.lt{margin-left:auto}}
+.ov{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#1b3326,#08110c 70%);display:flex;overflow-y:auto;padding:24px 16px}
+.ov[hidden]{display:none}
+.introIn{margin:auto;max-width:560px;width:100%;text-align:center;display:grid;justify-items:center;gap:10px}
+.candle{width:min(220px,50vw);height:auto}
+.candle .flame{opacity:0;transform-origin:100px 90px;transition:opacity 1.2s}
+.candle .glow{transition:opacity 1.5s}
+.ov.lit .flame{opacity:1;animation:fl 2.4s ease-in-out infinite}
+.ov.lit .glow{opacity:.14}.ov.lit .glow+.glow{opacity:.22}
+@keyframes fl{0%,100%{transform:scale(1,1)}30%{transform:scale(.94,1.06)}60%{transform:scale(1.04,.97)}}
+@media(prefers-reduced-motion:reduce){.ov.lit .flame{animation:none}}
+.letter{font-family:Caveat,cursive;font-size:clamp(23px,3.4vw,29px);line-height:1.3;white-space:pre-line;text-align:left;max-width:34ch;margin:10px auto 18px}
+#sos{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:10;background:var(--sage);color:#13241b;box-shadow:0 6px 20px rgba(0,0,0,.4);padding:12px 20px}
+.bil{border-top:6px solid var(--c);margin-bottom:20px}
 .nav{display:flex;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}
 .nav b{font-family:Fraunces,serif;font-size:22px;min-width:200px;text-align:center}
 .week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
@@ -148,7 +163,38 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><b>Le grimoire de la roue</b><span class="hand">pour ma colloc d'amour</span></header>
+<header class="top"><b>Le grimoire de la roue</b><span class="hand">pour ma colloc d'amour</span><button class="ghost lt" id="openLetter">Ma lettre</button></header>
+<div id="intro" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
+ <div class="introIn">
+  <svg viewBox="0 0 200 260" class="candle" aria-hidden="true">
+   <circle class="glow" cx="100" cy="70" r="90" fill="#f3c969" opacity="0"/>
+   <circle class="glow" cx="100" cy="70" r="45" fill="#ffd98a" opacity="0"/>
+   <ellipse cx="100" cy="248" rx="70" ry="9" fill="#0a140f"/>
+   <rect x="68" y="110" width="64" height="138" rx="8" fill="#efe2c4"/>
+   <rect x="68" y="110" width="20" height="138" rx="8" fill="#fff6e3"/>
+   <rect x="112" y="110" width="20" height="138" rx="8" fill="#d8c69f"/>
+   <path d="M68 118q10 14 0 34" stroke="#fff6e3" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M100 110v-16" stroke="#3a2b1c" stroke-width="3" stroke-linecap="round"/>
+   <g class="flame"><path d="M100 30c14 22 18 34 18 44a18 18 0 0 1-36 0c0-10 4-22 18-44z" fill="#ff9a3c"/><path d="M100 52c7 12 9 18 9 24a9 9 0 0 1-18 0c0-6 2-12 9-24z" fill="#fff1b8"/></g>
+   <g fill="#c9d8c4" opacity=".7"><circle cx="30" cy="40" r="1.6"/><circle cx="170" cy="26" r="1.4"/><circle cx="150" cy="80" r="1.2"/><circle cx="44" cy="110" r="1.3"/><circle cx="180" cy="140" r="1.6"/><circle cx="18" cy="170" r="1.2"/></g>
+  </svg>
+  <h1 id="introT">La nuit la plus longue</h1>
+  <p id="introP" class="muted">Avant d'ouvrir ton grimoire, allume la bougie.</p>
+  <button id="light">Allumer la bougie</button>
+  <div id="letterBox" hidden><p class="letter" id="letterTxt"></p><button id="introGo">Ouvrir mon grimoire</button></div>
+ </div>
+</div>
+<div id="breathe" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="sosT">
+ <div class="introIn breath">
+  <h2 id="sosT">Une envie ? Respire avec moi</h2>
+  <div id="orb2" class="orb"></div>
+  <div id="orbtxt2" class="orbtxt">Deux minutes, et ça passe</div>
+  <button id="bBtn2">Commencer</button>
+  <p class="small" id="sosWins"></p>
+  <button class="ghost" id="sosClose">Fermer</button>
+ </div>
+</div>
+<button id="sos" aria-label="Une envie de fumer ? Respirer">Respirer</button>
 <div id="tabs" role="tablist" aria-label="Sections du grimoire"></div>
 <main>
 
@@ -167,6 +213,7 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
 <section role="tabpanel" id="p-roue" hidden>
  <h2>Huit fêtes, huit portes dans l'année</h2>
  <p>Pour chaque sabbat : un rituel simple, un atelier pour tes mains, de quoi faire avec les petits de 3 et 5 ans, et la place pour écrire ton intention.</p>
+ <div id="bilan"></div>
  <div class="grid" id="sabbats"></div>
 </section>
 
@@ -209,8 +256,8 @@ summary{cursor:pointer;font-weight:800;min-height:32px}
   <div>
    <div class="card breath">
     <h3>Une envie ? Respire avec moi</h3>
-    <div id="orb"></div>
-    <div id="orbtxt">Deux minutes, et ça passe</div>
+    <div id="orb" class="orb"></div>
+    <div id="orbtxt" class="orbtxt">Deux minutes, et ça passe</div>
     <button id="bBtn">Commencer</button>
     <p class="small">Inspire 4 s, garde 2 s, souffle 6 s. Une envie dure en général quelques minutes.</p>
    </div>
@@ -486,14 +533,7 @@ function quit(){
 for(const[i,k]of[['qD','d'],['qN','n'],['qP','p'],['qC','c']])$(i).addEventListener('input',e=>{S.quit[k]=k==='d'?e.target.value:Math.max(+e.target.value||0,k==='p'?0:1);quit();save()});
 setInterval(()=>{if(!$('p-souffle').hidden)quit()},60000);
 R.souffle=quit;
-let bT=null;
-$('bBtn').addEventListener('click',()=>{
- if(bT){clearTimeout(bT);bT=null;$('orb').style.transform='scale(.55)';$('orbtxt').textContent='Deux minutes, et ça passe';$('bBtn').textContent='Commencer';return}
- const end=Date.now()+120000;$('bBtn').textContent='Arrêter';
- const ph=[['Inspire…',4000,'scale(1)','4s'],['Garde…',2000,'scale(1)','0s'],['Souffle…',6000,'scale(.55)','6s']];let i=0;
- const go=()=>{if(Date.now()>end){bT=null;$('orbtxt').textContent='Bravo. Une envie de moins.';$('bBtn').textContent='Encore une fois';S.wins++;quit();save();return}
-  const[p,ms,tf,du]=ph[i%3];$('orbtxt').textContent=p;$('orb').style.transitionDuration=du;$('orb').style.transform=tf;i++;bT=setTimeout(go,ms)};
- go()});
+
 
 /* ---------- budget ---------- */
 let bm=new Date(Y,cm-1,1);
@@ -698,11 +738,79 @@ $('pjs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='cancel'){delete props[p.id];projets()}
  if(a==='dels'){p.steps=p.steps.filter(x=>x!==s);save();projets()}
  if(a==='wk'&&s){const k=iso(monday(today));(S.tasks[k]??=[]).push({id:uid(),day:(today.getDay()+6)%7,t:s.t,who:'Moi',done:false});save();b.textContent='✓';b.title='Ajouté à aujourd\'hui dans Semaine'}});
-$('pjs').addEventListener('change',e=>{if(e.target.dataset.act!=='chk')return;const p=S.projects.find(x=>x.id===e.target.closest('[data-p]').dataset.p),s=p?.steps.find(x=>x.id===e.target.dataset.s);if(s){s.done=e.target.checked;save();projets()}});
+$('pjs').addEventListener('change',e=>{if(e.target.dataset.act!=='chk')return;const p=S.projects.find(x=>x.id===e.target.closest('[data-p]').dataset.p),s=p?.steps.find(x=>x.id===e.target.dataset.s);if(s){s.done=e.target.checked;s.da=s.done?TODAY:'';save();projets()}});
 $('pjs').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.p,p=S.projects.find(x=>x.id===id),t=$('st_'+id).value.trim();if(!p||!t)return;p.steps.push({id:uid(),t,d:$('sd_'+id).value,done:false});save();projets();$('st_'+id)?.focus()});
 for(const[i,k]of[['vB','b'],['vK1','k1'],['vK2','k2']])$(i).addEventListener('input',e=>{S.life[k]=e.target.value;save()});
 $('letter').addEventListener('input',e=>{S.letter=e.target.value;save()});
 R.projets=projets;
+
+/* ---------- lettre et ouverture de Yule ---------- */
+const LETTER=`Ma colloc d'amour,
+
+Pour la nuit la plus longue de l'année, je voulais t'offrir un peu de lumière.
+
+Ce grimoire est à toi : pour tes cueillettes, tes pinceaux et tes pelotes, tes fêtes de la roue, tes deux petits trésors et tous les projets que tu portes.
+
+Tu as le droit de respirer, de rêver grand et d'avancer à petits pas. Je serai là pour cocher les étapes avec toi.
+
+Joyeux Yule.
+Ta colloc`;
+const isYule=cm===12&&(today.getDate()===21||today.getDate()===22);
+function openIntro(force){$('intro').hidden=false;$('intro').classList.toggle('lit',!!force);$('light').hidden=!!force;$('letterBox').hidden=!force;$('letterTxt').textContent=LETTER;$('introT').textContent=isYule?'Joyeux Yule':'La nuit la plus longue';(force?$('introGo'):$('light')).focus()}
+$('light').addEventListener('click',()=>{$('intro').classList.add('lit');$('light').hidden=true;$('introP').textContent='La lumière revient.';setTimeout(()=>{$('letterBox').hidden=false;$('introGo').focus()},900)});
+$('introGo').addEventListener('click',()=>{$('intro').hidden=true;S.introSeen=1;if(isYule)S.introYule=Y;save()});
+$('openLetter').addEventListener('click',()=>openIntro(true));
+if(!S.introSeen||(isYule&&S.introYule!==Y))openIntro(false);
+
+/* ---------- respiration (onglet et bouton flottant) ---------- */
+function breather(orb,txt,btn){let T=null;
+ btn.addEventListener('click',()=>{
+  if(T){clearTimeout(T);T=null;$(orb).style.transform='scale(.55)';$(txt).textContent='Deux minutes, et ça passe';btn.textContent='Commencer';return}
+  const end=Date.now()+120000;btn.textContent='Arrêter';
+  const ph=[['Inspire…',4000,'scale(1)','4s'],['Garde…',2000,'scale(1)','0s'],['Souffle…',6000,'scale(.55)','6s']];let i=0;
+  const go=()=>{if(Date.now()>end){T=null;$(txt).textContent='Bravo. Une envie de moins.';btn.textContent='Encore une fois';S.wins++;quit();save();return}
+   const[p,ms,tf,du]=ph[i%3];$(txt).textContent=p;$(orb).style.transitionDuration=du;$(orb).style.transform=tf;i++;T=setTimeout(go,ms)};
+  go()});
+ return()=>{if(T)btn.click()}}
+breather('orb','orbtxt',$('bBtn'));
+const stopSos=breather('orb2','orbtxt2',$('bBtn2'));
+const closeSos=()=>{stopSos();$('breathe').hidden=true;$('sos').focus()};
+$('sos').addEventListener('click',()=>{$('breathe').hidden=false;$('sosWins').textContent=S.wins?`Tu as déjà surmonté ${S.wins} envie${S.wins>1?'s':''}.`:'';$('bBtn2').focus()});
+$('sosClose').addEventListener('click',closeSos);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('breathe').hidden)closeSos()});
+
+/* ---------- bilan de sabbat ---------- */
+const sabDate=(s,y)=>new Date(y,s.m-1,s.d);
+function bilanTarget(){for(const s of SAB)for(const y of[Y-1,Y,Y+1]){const dt=sabDate(s,y),dd=Math.round((dt-t0)/864e5);if(dd>=-10&&dd<=3)return{s,dt,dd,key:y+'-'+s.k}}return null}
+function bilan(){
+ const T=bilanTarget();S.bilans??={};
+ const past=Object.entries(S.bilans).filter(([k,b])=>b.done&&(!T||k!==T.key)).sort((a,b)=>b[0].localeCompare(a[0]));
+ const hist=past.length?`<details><summary>Mes bilans passés (${past.length})</summary>${past.map(([k,b])=>{const s=SAB.find(x=>x.k===k.split('-')[1]);return`<div style="margin-top:12px"><b style="color:${s?.col}">${esc(s?.n)} ${esc(k.split('-')[0])}</b>${b.f?`<p><span class="small">Ce qui a fleuri</span><br>${esc(b.f)}</p>`:''}${b.p?`<p><span class="small">Ce que j'ai laissé partir</span><br>${esc(b.p)}</p>`:''}</div>`}).join('')}</details>`:'';
+ if(!T){$('bilan').innerHTML=`<p class="small">Prochain bilan à ${nx.s.n}, le ${nx.dt.getDate()} ${MOL[nx.s.m-1]} : tu feras le point sur ton intention, tes projets et ton souffle.</p>${hist}`;return}
+ const i=SAB.indexOf(T.s),prev=SAB[(i+SAB.length-1)%SAB.length],from=iso(sabDate(prev,prev.m>T.s.m||(prev.m===T.s.m&&prev.d>T.s.d)?T.dt.getFullYear()-1:T.dt.getFullYear()));
+ const B=S.bilans[T.key]||{},q=quitInfo();
+ const steps=(S.projects||[]).flatMap(p=>p.steps.filter(s=>s.done&&s.da&&s.da>=from)).length;
+ const finds=S.logs.filter(l=>l.d>=from).length;
+ const when=T.dd>0?`dans ${T.dd} jour${T.dd>1?'s':''}`:T.dd===0?"aujourd'hui":`il y a ${-T.dd} jour${T.dd<-1?'s':''}`;
+ $('bilan').innerHTML=`<div class="card bil" style="--c:${T.s.col}">
+  <span class="date">${T.s.n} · ${when}</span><h2 style="color:var(--c)">Le bilan de ${T.s.n}</h2>
+  <p>Depuis ${prev.n}, le ${parse(from).getDate()} ${MOL[prev.m-1]}, tu avais semé cette intention :</p>
+  <p class="hand">${S.ints[prev.k]?esc(S.ints[prev.k]):'(pas d\'intention écrite à '+prev.n+')'}</p>
+  <div class="stats"><div class="stat"><b>${q.ok?Math.floor(q.hrs/24):'–'}</b><span>jours sans tabac</span></div><div class="stat"><b>${S.wins}</b><span>envies surmontées</span></div><div class="stat"><b>${steps}</b><span>étapes de projets cochées</span></div><div class="stat"><b>${finds}</b><span>trouvailles en forêt</span></div></div>
+  ${B.done?`<p class="hand">Bilan clos le ${esc(parse(B.done).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))}. Belle saison à toi.</p>`:''}
+  <div class="grid">
+   <div><label for="bF">Ce qui a fleuri depuis ${prev.n}</label><textarea id="bF" placeholder="Ce dont je suis fière…">${esc(B.f||'')}</textarea></div>
+   <div><label for="bP">Ce que je laisse partir</label><textarea id="bP" placeholder="Ce que je dépose dans la nuit…">${esc(B.p||'')}</textarea></div>
+   <div><label for="bI">Mon intention pour ${T.s.n}</label><textarea id="bI" placeholder="Ce que je sème…">${esc(S.ints[T.s.k]||'')}</textarea></div>
+  </div>
+  ${B.done?'':'<button id="bDone" style="margin-top:12px">Clore mon bilan</button>'}
+ </div>${hist}`;
+ const set=(f,v)=>{(S.bilans[T.key]??={})[f]=v;save()};
+ $('bF').oninput=e=>set('f',e.target.value);$('bP').oninput=e=>set('p',e.target.value);
+ $('bI').oninput=e=>{S.ints[T.s.k]=e.target.value;$('i_'+T.s.k).value=e.target.value;save()};
+ $('bDone')?.addEventListener('click',()=>{set('done',TODAY);bilan()});
+}
+R.roue=bilan;
 
 /* ---------- accueil ---------- */
 function home(){
@@ -711,7 +819,9 @@ function home(){
  const todo=items.filter(t=>!t.done);
  const q=quitInfo(),k=mk(today),B=S.bud,rest=sum(B.inc)-sum(B.fix)-sum(S.sp[k]||[]);
  const pl=PL.filter(p=>p.ms.includes(cm)).map(p=>p.n);
+ const BT=bilanTarget(),bd=BT&&S.bilans?.[BT.key]?.done;
  $('todayCards').innerHTML=[
+  ...(BT&&!bd?[['roue',`Bilan de ${BT.s.n}`,`<b class="k" style="font-size:22px">Le moment de faire le point</b><span class="small">Relis ton intention, vois le chemin parcouru, sème la suivante.</span>`]]:[]),
   ['semaine',"À faire aujourd'hui",todo.length?`<b class="k">${todo.length}</b><ul>${todo.slice(0,4).map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:`<b class="k">Libre</b><span class="small">${items.length?'Tout est coché, bravo.':'Rien de prévu. Ajoute tes routines dans Semaine.'}</span>`],
   ['menus','Ce soir on mange',`<b class="k" style="font-size:24px">${esc(M[di+'s']||'À décider')}</b>${M[di+'m']?`<span class="small">Ce midi : ${esc(M[di+'m'])}</span>`:'<span class="small">Prépare tes menus de la semaine.</span>'}`],
   ['souffle','Souffle libre',q.ok?`<b class="k">${Math.floor(q.hrs/24)} jours</b><span class="small">${eur(q.money)} gardés pour toi</span>`:`<b class="k">Jour 1</b><span class="small">Note ta dernière cigarette pour commencer le compte.</span>`],
