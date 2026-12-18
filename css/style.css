@@ -373,3 +373,36 @@ body.in-workshop { padding-bottom: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .tag + h2 { margin-top: .6rem; }
+
+/* Quiz : choix du mode et bilan */
+.quiz-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .75rem; }
+.mode {
+  display: flex; flex-direction: column; gap: .3rem; text-align: left; padding: 1.25rem; cursor: pointer;
+  border-radius: var(--radius); border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 1rem "Inter", sans-serif; border-top: 6px solid var(--section);
+}
+.mode strong { font: 800 1.3rem var(--title); }
+.mode span { color: var(--muted); }
+.mode:hover { border-color: var(--section); }
+.missed { padding-left: 1.2rem; display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+.inline-link { color: var(--section); font-weight: 700; white-space: nowrap; }
+
+/* Courants */
+.period { align-self: flex-start; font-size: .85rem; font-weight: 700; color: var(--c, var(--section)); }
+.box.ideas { background: color-mix(in srgb, #0e7490 11%, var(--surface)); }
+.box.ideas h3 { color: light-dark(#0e7490, #5fd0e6); }
+.box.people { background: var(--soft); }
+.timeline { list-style: none; padding: 0; margin: 0 0 1.5rem; position: relative; display: grid; gap: .5rem; }
+.timeline::before { content: ""; position: absolute; left: 2.6rem; top: .5rem; bottom: .5rem; width: 3px; background: var(--line); }
+.timeline a, .timeline li > span {
+  position: relative; display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 1rem; align-items: baseline;
+  padding: .6rem .8rem .6rem 0; border-radius: 12px; text-decoration: none;
+}
+.timeline a:hover { background: var(--soft); }
+.timeline b {
+  justify-self: center; font: 800 1rem var(--title); background: var(--section); color: #fff;
+  padding: .15rem .5rem; border-radius: 999px; position: relative;
+}
+.timeline.mini::before { display: none; }
+.timeline.mini li > span { display: block; padding: .3rem 0; }
+.timeline.mini b { margin-right: .5rem; }

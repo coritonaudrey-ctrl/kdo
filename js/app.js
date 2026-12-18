@@ -24,6 +24,7 @@
     quiz: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01",
     atelier: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
     sources: "M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V4.5M20 19v3H6.5",
+    courants: "M5 21V4M5 4h11l-2 4 2 4H5",
     plus: "M5 12h.01M12 12h.01M19 12h.01"
   };
 
@@ -38,10 +39,12 @@
       desc: "12 organisations qui fonctionnent déjà autrement, avec leurs limites." },
     { id: "agir", label: "Agir", color: "#d6246e", step: 3,
       desc: "Passer de la réflexion à l'action, seul ou à plusieurs." },
+    { id: "courants", label: "Courants", color: "#0e7490",
+      desc: "Socialisme, marxisme, anarchisme, syndicalisme… les grands mouvements et leur histoire." },
     { id: "carte", label: "Carte", color: "#2463d6",
       desc: "Trouver des exemples et des pistes près de chez soi." },
     { id: "quiz", label: "Quiz", color: "#7442d8",
-      desc: "8 questions pour tester ses connaissances." },
+      desc: `${QUIZ.length} questions pour tester ses connaissances.` },
     { id: "atelier", label: "Atelier", color: "#b45309",
       desc: "Animer une séance de 45 minutes en groupe, pas à pas." },
     { id: "sources", label: "Sources", color: "#475569",
@@ -120,7 +123,7 @@
             </div>
           </div>
           <div class="mosaic" aria-label="Rubriques">
-            ${SECTIONS.slice(0, 6).map((s) => sectionTile(s)).join("")}
+            ${SECTIONS.map((s) => sectionTile(s)).join("")}
           </div>
         </div>
       </section>
@@ -241,57 +244,151 @@
       </div>`;
   }
 
-  const quizState = { index: 0, score: 0, answered: false };
+  function courantsList() {
+    const c = sec("courants").color;
+    return band("courants", "Les grands courants",
+      "Socialisme, marxisme, anarchisme, syndicalisme, communisme… D'où viennent ces mouvements, que proposent-ils, qu'ont-ils obtenu, et quelles sont leurs pages sombres ?") + `
+      <div class="wrap block">
+        <div class="grid">
+          ${COURANTS.map((k) => `
+            <a class="card link-card" href="#courants/${k.id}" style="--c:${c}">
+              <span class="period">${esc(k.period)}</span>
+              <h3>${esc(k.title)}</h3>
+              <p>${esc(k.summary)}</p>
+              <span class="more">Lire la fiche →</span>
+            </a>`).join("")}
+        </div>
+        <h2 style="margin-top:2.5rem">Frise chronologique</h2>
+        <p class="lead">Touchez un événement pour ouvrir la fiche du courant correspondant.</p>
+        <ol class="timeline">
+          ${TIMELINE.map(([y, t, id]) => `
+            <li><a href="#courants/${id}"><b>${y}</b><span>${esc(t)}</span></a></li>`).join("")}
+        </ol>
+        <div class="note"><strong>Une démarche critique.</strong> Chaque fiche présente les idées, les acquis, mais aussi les
+        débats internes et les pages sombres. Comprendre une histoire, c'est aussi regarder ses échecs en face.</div>
+      </div>`;
+  }
+
+  function courantDetail(id) {
+    const i = COURANTS.findIndex((x) => x.id === id);
+    if (i < 0) return notFound();
+    const k = COURANTS[i];
+    const alt = ALTERNATIVES.find((a) => a.id === k.alt);
+    const dates = TIMELINE.filter((t) => t[2] === k.id);
+    return band("courants", k.title, k.summary, [k.title]) + `
+      <div class="wrap block">
+        <span class="period">${esc(k.period)}</span>
+        <div class="cols">
+          <div class="box ideas"><h3>Les idées clés</h3>${list(k.ideas)}</div>
+          <div class="box people"><h3>Quelques figures</h3>${list(k.figures)}</div>
+        </div>
+        <div class="cols">
+          <div class="box plus"><h3>Ce qu'il en reste, ce qui a été obtenu</h3>${list(k.legacy)}</div>
+          <div class="box limits"><h3>Débats et pages sombres</h3>${list(k.debates)}</div>
+        </div>
+        ${dates.length ? `<ol class="timeline mini">${dates.map(([y, t]) => `<li><span><b>${y}</b> ${esc(t)}</span></li>`).join("")}</ol>` : ""}
+        <div class="question"><strong>Pour en débattre :</strong> ${esc(k.question)}</div>
+        <div class="next-up">
+          ${alt ? `<a class="next-card" href="#alternatives/${alt.id}" style="--c:${sec("alternatives").color}">
+            ${icon("alternatives", 28)}<span><small>Une alternative héritière</small><strong>${esc(alt.title)}</strong></span></a>` : ""}
+          <a class="next-card" href="#quiz" style="--c:${sec("quiz").color}">
+            ${icon("quiz", 28)}<span><small>Testez-vous</small><strong>Faire le quiz</strong></span></a>
+        </div>
+        ${sourcesBlock(k.sources)}
+        ${pager(COURANTS, i, "courants", "Fiche")}
+      </div>`;
+  }
+
+  const quizState = { deck: null, index: 0, score: 0, answered: false, missed: [] };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* Tire n questions et mélange leurs réponses (sauf les réponses ordonnées : oui/non, dates, nombres) */
+  function newDeck(n) {
+    return shuffle(QUIZ).slice(0, n).map((item) => {
+      const order = item.order ? item.options.map((_, i) => i) : shuffle(item.options.map((_, i) => i));
+      return { ...item, options: order.map((i) => item.options[i]), answer: order.indexOf(item.answer) };
+    });
+  }
+
+  const learnMore = (link) => link ? ` <a class="inline-link" href="#${link}">En savoir plus →</a>` : "";
 
   function quiz() {
-    const total = QUIZ.length;
-    const head = band("quiz", "Quiz", "8 questions pour tester ce que vous savez, et apprendre au passage.");
+    const head = band("quiz", "Quiz", `${QUIZ.length} questions pour tester ce que vous savez, et apprendre au passage.`);
+    const deck = quizState.deck;
+    if (!deck) {
+      return head + `
+        <div class="wrap block quiz">
+          <h2>Choisissez votre partie</h2>
+          <p class="lead">Les questions sont tirées au hasard à chaque partie : rejouez pour en découvrir de nouvelles.</p>
+          <div class="quiz-modes">
+            <button class="mode" data-action="start" data-n="10"><strong>Partie rapide</strong><span>10 questions au hasard · 5 minutes environ</span></button>
+            <button class="mode" data-action="start" data-n="${QUIZ.length}"><strong>Le grand quiz</strong><span>Les ${QUIZ.length} questions · 15 minutes environ</span></button>
+          </div>
+        </div>`;
+    }
+    const total = deck.length;
     if (quizState.index >= total) {
       const ratio = quizState.score / total;
       const msg = ratio === 1 ? "Parfait ! Vous pourriez animer un atelier."
-        : ratio >= 0.5 ? "Bien joué ! Les fiches vous aideront à aller plus loin."
+        : ratio >= 0.7 ? "Très bien ! Vous connaissez déjà bien le sujet."
+        : ratio >= 0.4 ? "Bien joué ! Les fiches vous aideront à aller plus loin."
         : "C'est un bon début : les fiches sont là pour ça.";
       return head + `
         <div class="wrap block quiz">
           <p class="score">${quizState.score}<small> / ${total}</small></p>
           <p class="lead">${msg}</p>
+          ${quizState.missed.length ? `
+            <h3>À revoir</h3>
+            <ul class="missed">${quizState.missed.map((m) => `<li><strong>${esc(m.q)}</strong><br>
+              <span class="muted">Réponse : ${esc(m.options[m.answer])}.</span>${learnMore(m.link)}</li>`).join("")}</ul>` : ""}
           <div class="cta-row">
-            <button class="btn" data-action="restart">Recommencer</button>
-            <a class="btn secondary" href="#comprendre">Lire les fiches</a>
+            <button class="btn" data-action="start" data-n="10">Nouvelle partie rapide</button>
+            <button class="btn secondary" data-action="restart">Changer de mode</button>
           </div>
         </div>`;
     }
-    const item = QUIZ[quizState.index];
+    const item = deck[quizState.index];
     return head + `
       <div class="wrap block quiz">
         <div class="progress" aria-hidden="true"><div style="width:${(quizState.index / total) * 100}%"></div></div>
         <p class="muted"><strong>Question ${quizState.index + 1} sur ${total}</strong> · score : ${quizState.score}</p>
         <h2 style="margin-top:.25rem">${esc(item.q)}</h2>
         <div class="options">
-          ${item.options.map((o, i) => `<button class="option" data-option="${i}"><b>${"ABC"[i]}</b>${esc(o)}</button>`).join("")}
+          ${item.options.map((o, i) => `<button class="option" data-option="${i}"><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("")}
         </div>
         <div id="feedback" aria-live="polite"></div>
       </div>`;
   }
 
   function answerQuiz(choice) {
-    if (quizState.answered) return;
+    if (quizState.answered || !quizState.deck) return;
     quizState.answered = true;
-    const item = QUIZ[quizState.index];
+    const item = quizState.deck[quizState.index];
     const good = choice === item.answer;
     if (good) quizState.score++;
+    else quizState.missed.push(item);
     app.querySelectorAll(".option").forEach((btn) => {
       const i = Number(btn.dataset.option);
       btn.disabled = true;
       if (i === item.answer) btn.classList.add("correct");
       else if (i === choice) btn.classList.add("wrong");
     });
-    const last = quizState.index === QUIZ.length - 1;
+    const last = quizState.index === quizState.deck.length - 1;
     app.querySelector("#feedback").innerHTML = `
       <div class="explain ${good ? "good" : "bad"}">
-        <p><strong>${good ? "Bonne réponse !" : "Pas tout à fait."}</strong> ${esc(item.explain)}</p>
+        <p><strong>${good ? "Bonne réponse !" : "Pas tout à fait."}</strong> ${esc(item.explain)}${learnMore(item.link)}</p>
         <button class="btn" data-action="next">${last ? "Voir mon résultat" : "Question suivante →"}</button>
       </div>`;
+    const next = app.querySelector("[data-action=next]");
+    if (next) next.focus({ preventScroll: true });
   }
 
   function act() {
@@ -679,6 +776,7 @@
       alternatives: () => (id ? alternativeDetail(id) : alternativesList()),
       quiz: quiz,
       carte: mapPage,
+      courants: () => (id ? courantDetail(id) : courantsList()),
       atelier: () => (id ? startWorkshop(id) : workshopPicker()),
       agir: act,
       sources: sources
@@ -747,8 +845,10 @@
       if (action.dataset.action === "next") {
         quizState.index++;
         quizState.answered = false;
+      } else if (action.dataset.action === "start") {
+        Object.assign(quizState, { deck: newDeck(Number(action.dataset.n)), index: 0, score: 0, answered: false, missed: [] });
       } else if (action.dataset.action === "restart") {
-        Object.assign(quizState, { index: 0, score: 0, answered: false });
+        Object.assign(quizState, { deck: null, index: 0, score: 0, answered: false, missed: [] });
       }
       app.innerHTML = quiz();
     }
@@ -783,7 +883,7 @@
   /* ---------- Navigation ---------- */
 
   const TABS = ["accueil", "comprendre", "alternatives"];
-  const MORE = ["agir", "carte", "quiz", "atelier", "sources"];
+  const MORE = ["courants", "agir", "carte", "quiz", "atelier", "sources"];
   const navLink = (id, label, cls) =>
     `<a href="#${id}" data-nav="${id}" class="${cls}" style="--c:${sec(id) ? sec(id).color : "#16161d"}">${icon(id, 20)}<span>${label}</span></a>`;
 
