@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6e1a37">
 <title>Pour Sana</title>
-<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent des conseils de future mariée, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et des idées de sorties en ville.">
+<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on fait défiler des photos souvenirs en polaroïd, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent des conseils de future mariée, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et des idées de sorties en ville.">
 <meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,6 +180,17 @@
   .home-tabs a.c-ink{background:#2b1a20;border-color:#2b1a20;color:var(--cream)}
   .home-tabs a[class^="c-"] span{color:inherit;opacity:.8}
 
+  /* ---- Souvenirs ---- */
+  #souvenirs{padding-bottom:40px}
+  .pola{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px max(22px,calc(50% - 170px)) 26px;outline:none}
+  .pola::-webkit-scrollbar{display:none}
+  .pola figure{flex:0 0 min(78%,340px);min-width:0;scroll-snap-align:center;margin:0;background:#fff;padding:12px 12px 14px;border-radius:6px;box-shadow:0 14px 32px rgba(110,26,55,.16);transform:rotate(-1.6deg)}
+  .pola figure:nth-child(even){transform:rotate(1.6deg)}
+  .pola img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:var(--rose)}
+  .pola figcaption{font-family:Fraunces,serif;font-style:italic;text-align:center;color:var(--wine);margin-top:10px;font-size:1.1rem}
+  .pola-nav{display:flex;justify-content:center;gap:16px}
+  .pola-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-size:1.2rem}
+
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -236,6 +247,7 @@
   </nav>
   <p class="small" style="margin:0 0 10px">Et sur cette page :</p>
   <nav class="menu" aria-label="Sommaire">
+    <a href="#souvenirs" id="menu-souvenirs">Souvenirs</a>
     <a href="#bocal">Le bocal</a>
     <a href="#ouvre">Ouvre quand…</a>
     <a href="#souffle">Respire</a>
@@ -243,6 +255,23 @@
     <a href="#lettre">Ma lettre</a>
   </nav>
 </header>
+
+<section id="souvenirs" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Nous</div>
+    <h2>Nos souvenirs</h2>
+    <p class="lead">Les couchers de soleil, les pieds dans l'eau, les fous rires. Et ce n'est que le début.</p>
+  </div>
+  <div class="pola" id="pola" tabindex="0" aria-label="Photos, utilise les flèches pour les faire défiler">
+    <figure><img src="photos/1.jpg" alt="Sur une terrasse face à la mer, au coucher du soleil" width="1000" height="1333" loading="lazy"><figcaption>Ce coucher de soleil</figcaption></figure>
+    <figure><img src="photos/2.jpg" alt="Assise au bord de l'eau, au crépuscule, en robe corail" width="1000" height="1333" loading="lazy"><figcaption>Les pieds dans l'eau</figcaption></figure>
+    <figure><img src="photos/3.jpg" alt="Selfie à deux, grands sourires, devant des lauriers-roses en fleurs" width="1000" height="1333" loading="lazy"><figcaption>Nos fous rires</figcaption></figure>
+  </div>
+  <div class="pola-nav">
+    <button id="p-prev" aria-label="Photo précédente">←</button>
+    <button id="p-next" aria-label="Photo suivante">→</button>
+  </div>
+</section>
 
 <section id="bocal" class="reveal">
   <div class="wrap jar-zone">
@@ -824,6 +853,19 @@
   if (pastDays) document.getElementById('g-saved').textContent = `Tu as déjà noté de belles choses ${pastDays} jour${pastDays > 1 ? 's' : ''}.`;
 
 
+
+  // ---------- Souvenirs ----------
+  const pola = document.getElementById('pola');
+  const polaImgs = [...pola.querySelectorAll('img')];
+  const hideSouv = () => { document.getElementById('souvenirs').hidden = true; document.getElementById('menu-souvenirs').hidden = true; };
+  polaImgs.forEach(img => { img.addEventListener('error', hideSouv); if (img.complete && !img.naturalWidth && img.currentSrc) hideSouv(); });
+  const pStep = () => (pola.querySelector('figure').offsetWidth + 22);
+  document.getElementById('p-prev').addEventListener('click', () => pola.scrollBy({ left: -pStep(), behavior: 'smooth' }));
+  document.getElementById('p-next').addEventListener('click', () => pola.scrollBy({ left: pStep(), behavior: 'smooth' }));
+  pola.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); pola.scrollBy({ left: pStep(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pola.scrollBy({ left: -pStep(), behavior: 'smooth' }); }
+  });
 
   // ---------- Cœurs ----------
   function hearts(n) {
