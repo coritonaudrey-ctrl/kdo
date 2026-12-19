@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6e1a37">
 <title>Pour Sana</title>
-<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
+<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent des conseils de future mariée, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et des idées de sorties en ville.">
 <meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,10 +229,10 @@
   <h1>Coucou <em class="js-prenom">Sana</em> 💛</h1>
   <p class="lead"><strong>Tu prends soin de tout le monde. Ici, c'est toi qu'on chouchoute.</strong><br>Choisis ton onglet, reviens quand tu veux.</p>
   <nav class="home-tabs" aria-label="Tes onglets">
-    <a href="#mariee" class="c-gold"><b>Future mariée 💍</b><span>Le guide de survie</span></a>
+    <a href="#mariee" class="c-gold"><b>Future mariée 💍</b><span>Conseils de copine</span></a>
     <a href="#foi" class="c-sage"><b>Foi 🤲</b><span>Versets, dou'as, tasbih</span></a>
     <a href="#bien-etre" class="c-rose"><b>Bien-être 🌿</b><span>Ta météo du jour</span></a>
-    <a href="#bordeaux" class="c-ink"><b>Bordeaux 📍</b><span>Quoi de neuf ?</span></a>
+    <a href="#bordeaux" class="c-ink"><b>Bordeaux 📍</b><span>Sorties pour te faire du bien</span></a>
   </nav>
   <p class="small" style="margin:0 0 10px">Et sur cette page :</p>
   <nav class="menu" aria-label="Sommaire">
@@ -375,14 +375,6 @@
         <li><strong>Contrat de mariage :</strong> sans contrat, c'est le régime de la communauté réduite aux acquêts qui s'applique. Un notaire peut vous expliquer les options.</li>
         <li><strong>Pour la nikah :</strong> le mahr se discute sereinement entre vous et avec vos familles. Pensez aussi aux témoins, à la personne qui l'officiera et au rôle du wali selon votre pratique.</li>
       </ul>
-    </div>
-
-    <div class="card checks" id="planning">
-      <h3>Ton rétroplanning</h3>
-      <p class="small">Coche au fur et à mesure : c'est gardé sur ton téléphone.</p>
-      <div class="bar"><i id="plan-bar" style="width:0"></i></div>
-      <p class="small" id="plan-count"></p>
-      <div id="plan-list"></div>
     </div>
 
     <div class="grid2">
@@ -551,27 +543,9 @@
 
 <!-- ================= BORDEAUX ================= -->
 <div class="tab" id="bordeaux" hidden>
-  <div class="wrap page-head">
-    <div class="kicker">Ta ville</div>
-    <h2>Quoi de neuf à Bordeaux ?</h2>
-    <p class="lead">Les actus de la semaine, triées pour toi : l'essentiel à savoir et les bonnes nouvelles. Sélection au 19 décembre 2026.</p>
-  </div>
-  <div class="wrap tight" style="padding-bottom:0">
-    <div id="news"></div>
-    <div class="card">
-      <h3>Suivre l'actu en direct</h3>
-      <div class="links">
-        <a href="https://www.sudouest.fr/gironde/bordeaux/">Sud Ouest Bordeaux</a>
-        <a href="https://rue89bordeaux.com/">Rue89 Bordeaux</a>
-        <a href="https://www.bordeaux.fr/">Ville de Bordeaux</a>
-        <a href="https://www.infotbm.com/">Info trafic TBM</a>
-        <a href="https://news.google.com/search?q=Bordeaux&amp;hl=fr&amp;gl=FR&amp;ceid=FR:fr">Google Actualités</a>
-      </div>
-    </div>
-  </div>
-  <section id="evasions" class="reveal">
+<section id="evasions" class="reveal">
   <div class="wrap">
-    <div class="kicker">Pour te faire du bien</div>
+    <div class="kicker">Ta ville</div>
     <h2>Petites évasions bordelaises</h2>
     <p class="lead">Des idées toutes simples pour te faire du bien, à deux pas de chez toi. Coche-les au fur et à mesure (ça se garde sur ton téléphone).</p>
     <div class="spots" id="spots"></div>
@@ -658,10 +632,10 @@
       body: ["Rien n'est plus urgent que toi, là, maintenant.",
              "Annule ce qui peut l'être. Mets un plaid, une série que tu connais par cœur, quelque chose de chaud dans une tasse.",
              "Tu passes tes journées à dénouer les tensions des autres. Ce soir, on dénoue les tiennes. Ne fais rien. C'est un ordre (affectueux)."] },
-    { when: "tu as besoin de rire", title: "Petite séance de rire",
-      body: ["Imagine un patient qui arrive en disant : « Docteure, j'ai mal partout. » Tu touches son épaule : il a mal. Son genou : il a mal. Sa tête : il a mal.",
-             "Diagnostic : il a le doigt cassé. 🙃",
-             "Bon, elle est nulle. Mais tu as souri, non ? Mission accomplie. Maintenant appelle-moi, j'en ai des pires."] },
+    { when: "tu as besoin de rire", title: "Mission fou rire",
+      body: ["Je te lance un défi : envoie-moi le mème le plus nul que tu trouves.",
+             "Je dois te répondre avec un pire. La perdante paie les canelés. 🥐",
+             "Et si tu n'as pas la force de chercher, envoie juste « rire » : je m'occupe de tout."] },
     { when: "tu te sens seule", title: "Tu ne l'es pas",
       body: ["Même quand les kilomètres sont là, même quand tout le monde a l'air occupé : je pense à toi.",
              "Écris-moi. Là, tout de suite. Pas besoin d'avoir quelque chose à dire, « coucou » suffit largement.",
@@ -767,32 +741,6 @@
   addEventListener('hashchange', route);
   route();
 
-  // ---------- Rétroplanning ----------
-  const PLAN = [
-    ['Dès maintenant', ['Fixer un budget ensemble', 'Choisir une période ou une date', 'Faire un premier brouillon de la liste des invités', 'Choisir vos témoins']],
-    ['De 6 à 12 mois avant', ['Réserver le lieu', 'Choisir le traiteur', 'Réserver photographe ou vidéaste', 'Trouver ta ou tes tenues', 'Se renseigner à la mairie sur le dossier et les délais']],
-    ['De 2 à 3 mois avant', ['Envoyer les faire-part', 'Faire les essayages', 'Essai coiffure et maquillage', 'Organiser la soirée henné ou l\'EVJF', 'Prévoir l\'hébergement des invités qui viennent de loin']],
-    ['Le dernier mois', ['Confirmer chaque prestataire', 'Faire le plan de table', 'Préparer les enveloppes de paiement', 'Préparer le kit de survie', 'Garder une journée rien que pour toi']]
-  ];
-  let plan = get('sana-plan', []);
-  const total = PLAN.reduce((n, [, items]) => n + items.length, 0);
-  const planList = document.getElementById('plan-list');
-  planList.innerHTML = PLAN.map(([title, items], g) => `<h4>${title}</h4>` + items.map((t, i) => {
-    const id = `p${g}-${i}`;
-    return `<label><input type="checkbox" data-id="${id}" ${plan.includes(id) ? 'checked' : ''}><span>${t}</span></label>`;
-  }).join('')).join('');
-  const planUpdate = () => {
-    document.getElementById('plan-bar').style.width = (plan.length / total * 100) + '%';
-    document.getElementById('plan-count').textContent = `${plan.length} étape${plan.length > 1 ? 's' : ''} sur ${total}`;
-  };
-  planUpdate();
-  planList.addEventListener('change', e => {
-    const id = e.target.dataset.id; if (!id) return;
-    plan = e.target.checked ? [...plan, id] : plan.filter(x => x !== id);
-    put('sana-plan', plan); planUpdate();
-    if (e.target.checked) hearts(4);
-  });
-
   // ---------- Versets et invocations ----------
   const VERSES = [
     ['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا', 'Allah n\'impose à aucune âme une charge supérieure à sa capacité.', 'Al-Baqara, 2:286'],
@@ -875,12 +823,6 @@
   const pastDays = Object.keys(grat).filter(k => k !== today && grat[k].some(Boolean)).length;
   if (pastDays) document.getElementById('g-saved').textContent = `Tu as déjà noté de belles choses ${pastDays} jour${pastDays > 1 ? 's' : ''}.`;
 
-  // ---------- Actus Bordeaux ----------
-  const NEWS = [["À savoir ce week-end", [["Samedi 19 décembre : sécurité renforcée et manifestations interdites dans le centre-ville", "Le Figaro · 18 déc.", "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZnZ6VEMwTGgzWDZYd1IySTl3azd6N2tpaEhwYXV2OWQ3VFBGQ2Zkb2Q2ak9xOG95TTVtZGJpRmNVNFhLM0ZXUUxuWUNuYjJpS1JwRE9vSGFrNVdtTVM0SnZvTmtFSzktQVU4TGRSSmxnbnFpTi1xXzFrLXdIRUkwbXdPcDdDeTBfdFpuOEotckw1MmZDWmkzN005bk02cmQ5eWpncVhjX1U4ZHVlM0wwdnZIM0VnaUtvYVhYR25MOEo3SHpUOEdLODBkcWJONjhHZ3h2eTVtdkplS1NoclhyX1I5WGJXNTkzWTJtU3dpVzZFUlMtSmc?oc=5"], ["Les syndicats contestent l'interdiction : le tribunal tranche samedi matin", "Sud Ouest · 18 déc.", "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQakZYUlhta2o0MHptQU1hbGJOSWxZSHlnNloyUjU2TnNZdnlramphQUVhbjZrM0RKSWh2bXFOZzlTU3RUcUNheWwyZFdLUUlrMVFfRzE3M1J0dl9FSy1lNm5sWlVJcmFOUXdRTlBBZENGSEpGSlY0S1BwOEhkRDVmR1l5VHY0aUlEQmVCR19tTFZiTElrRzNlcm55TW5yQ1FmNjh5WjFzODdJUWJGTjhqbEI2ODhyYWJaX0NETldJQTdLdlhSVHhDb3JhRkF5MENrdl9pZGpRTDE4S3J2UVJENDdhVldaYWVlaTRZLUJpRnJoUENJek9ZQVZNWXFVSkMzX0VLVzNnOGkzNEpldkMtX1VpSEhET0VRWUNDclNQVEgtd0JjYU9WdEI1cEk4SWd4UUh1N19uWDA?oc=5"], ["Perturbations à prévoir sur le réseau TBM (tram et bus) samedi", "Sud Ouest · 18 déc.", "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbk5pR0VqOFZPdGdvd3U0Mjg4ejl3QmJvRHR0VlRxT1BmLXF3V3dIRmtyOTAzYWFmZ2hGUzlzMm5lOGxaeDM0dmVlSkJ0RlpEZDY4YWFhSHduSHlVaFlJdVRDaklOTG9kenVqSmZkeHpMM3RvdG9LUW5KY1NaYUc0RjladGVLYXJNQUh3aEJ5YmxxWktHWjZGY1gxajZrakItM3MwTE5EODRnRmhlMGhqM3ZJVmd1VWVqbHdqUGR6OVR6N28wS005c1NUSU9jZ3l5cS16dGd3?oc=5"]]], ["Sorties et fêtes", [["22 sorties de Noël à ne pas rater ce week-end", "Quoi Faire à Bordeaux · 17 déc.", "https://news.google.com/rss/articles/CBMie0FVX3lxTE5lT05CbHFWMThNM01ybGlpTnRrSDlMNkhQaEgwV0RqYUd5SGJxWTBOR1drUEhEN3Z1THJ5WV9ZSWhNdkpTWm84Q3ZEWVM4WG1jUlp5cUNmeUVmN2Z5clcxY1pheGpZVTVvVlVQSTl0andwZ0ppaW13NHFzWQ?oc=5"], ["Bonnes adresses de commerces pour les fêtes, centre-ville", "Ville de Bordeaux · 15 déc.", "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeVYyVV9veDlKV0JQeEhPM2pSS3JDS05pNHYwd0FVX3NVd0NEUmUzMXNuRlE2bWZDVF9vejZJZFFwNFRRMjRuRTVQQ1lMb2NYYXRRLVBZNS1nS1UxZGg0c0tPREp0RFY5NGhnYVZiZmdBcHNVQ2xpMFR0OHdfWEMzVV9MblZFZkJGakpwZW9CWEJfLWxzNlVITEVn?oc=5"], ["Bonnes adresses de commerces pour les fêtes, Bordeaux Sud", "Ville de Bordeaux · 16 déc.", "https://news.google.com/rss/articles/CBMilgFBVV95cUxNLUJQeDJyeVVDX2NDOHN1RkczNWlXaGZyREY2djBhclVKRjFheldJbl9tREx0UGhVRXk5NERLUV83SjJXZmNERnhGTGg5aXZ3RVlZRjROVGZqR3BCQUNPaFJrbU5RRUczckFfUVlZX3FZYk1ZS3FBWGlBbkllbFlIQzVRaDRtYWNGTmdVOUV3ODZIQ0pOZ2c?oc=5"], ["Un « distributeur d'art » installé à la gare Saint-Jean", "Sud Ouest · 16 déc.", "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTDNRZ0ZtUWVZc25TVUNCZHV3SkRtZjdzUzVaNGxEOC1oT1NSZWlFNE9nRUhFWWtibDN6cXBvdWh5SEZydURMN29aU1JSdTJXYlZDWGh6MzBhNjRldlNYS1hMRmVCcC1fQnZFS2RfbThMX2J5V0pqS0MyVDFDRF9sN0FvUmJOcklWdjV1UnowZ0U3TWRZQmpFREs1eW44SUtvRXp1QjlOb0c0aFRGYklQUmsxd3k5VUFVWGo5ZFJ0TQ?oc=5"], ["Des huîtres en distributeur automatique, désormais à Bordeaux", "Sud Ouest · 15 déc.", "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMjh5OXg1WDlVZU9HOWZld0dUamRjTmt6QmxhUElqQzlyWXhDaWhRV1EyaGtkZENqNjJvN1dfdDktVEdPNktkbE5DWGR1Tjd2RjQxREZMQ0l3cGdoemg5b2Z1Ymc1em9hME9QdHlyWm1CcjE4bkRUXy1SRTJRRnNjT2gxZVhtQzZOdF9OWjBVT28zazdpR0xTY1piU1pMYzdSWXlVRWtFb09zRF9nTWNiSA?oc=5"]]], ["Sport", [["Les Girondins retrouvent le stade Chaban-Delmas ce samedi face aux Croisés de Bayonne : plus de 20 000 billets vendus", "Sud Ouest · 13 déc.", "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQbXduTnNDZ2dtZFR2X2J0YUcwakJZekszc1lsWEMzS1FvcEZEN3d2YmJRbG52WGlLcjNOdWo4dVpyVmxTTUdvXzBxVFVFVVI1OWNGMmN3aGdPYmZPTDVuTDFWTFNEeHRmLXVBWDZPN2s4TDFQUjU1Slk5RnFKUUdIT3JUUk8wV2ZxOHZvVkZKX0lGdUZPaEFyd0thYXFRWTUtYTFEV3JwYjZTQS0ydDVVM2c1VTE4NWlDTDJpc3NvR29pT0NiekthNVQ5bVNIYXJ2b0I2eWl4UFJpWkl6Y21FbjJLNjVLWEVxV3lmUUZER29BOEVOVkEwcWhyQUhFb1VPMTdlelE2YlZHSGNqQ2g4UDd2VXllRXpqbVgySVBOcFUzS3RTS2Y1UzdKZw?oc=5"], ["UBB : Matthieu Jalibert a repris l'entraînement avant le match contre Pau", "Sud Ouest · 17 déc.", "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcG43VEZ0SS05d1BUek5zd2RYRzJGM1YyMllPM0otN0N6X1lZcHhfU0M4ejVMRjBiM0FrWXAwSjE3YUgwTFU5Mmg3UnVEaG9xTlJ5QWtrN3hYcGVuTXpqczlOUFdSaW9FVnJqSFc4ZWx1bHpKU2k2eFJ3TENEVmpHUDR3YXJyc3REZVFpc0VsdS1wNGZpcUZEbHhHU2htQ00yMFBwTHRMUVY4SFlSM1Q5WTNFcHRtUXpnSllodHJ3LU5nT0JQVTVESWRjQVlIYkNlLWliVl94ejNQS285TzdyZGVHcjhhN2tqVUhHZlJkMjZVbjVjS1pFdFVWRm13UQ?oc=5"], ["Bordeaux 7S 2027 : la billetterie du rugby à sept est ouverte", "FFR · 18 déc.", "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR3kzOXNWR2dPakIxb3hyT2dITlB4Nl9JU0xmdlFUVkI0dl9ZUDRpRC1Uck1NYW9NcDRBdDBCQURPT3RhN05DZEZNLVNtUjhFMFI3UmJEMnJpZ2oyMUpoS1JWV040djBHQkdZWnh1LVBqc1dnTkNqdmlVTk9SZk9nQkRDZWdHMzJydUNOb1VleEJ3OTR6MV9vWW1qU1hTdFJGV2ZhdjN4aC1VQ2t2X2xHNnZvOA?oc=5"]]], ["Bientôt", [["Bassins des Lumières : un programme Astérix à partir d'avril 2027", "Sud Ouest · 14 déc.", "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPak95THN3ZU1CTDQwZGVLRTZBZ1pTbkZTU2gtNkxqME81a2o3LWl2U0hOMG9MYy1vaUFGazhHeWgwdVR2MFgyZkxlcmpKM1RXcGdQZUlqWGpxSEcxTXR6aFN2bjhhNGN3aGQ5R2lzT1NVT1Nsd2JxRWVVWTdiZEplNnBHTUJhdzlyaE1Kenc2WWUzaXpvbFIwdVpQb0V6MkxlczltQllEc3BBcUR0U3hhSTNJejE4b3VPSGRYWXR2V2w1U3NVN0tnZVJreDk5NGRyR3dpOWR2S0xCRDMtQ3J6aUU4aFZJaWxEdTJ6dWRSMGYxTFNYQUZ6aVhSTQ?oc=5"], ["Un train Ouigo direct Bordeaux-Lyon chaque jour dès l'été 2027", "Lyon Capitale · 13 déc.", "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVG84VHlqcDIxcTE2OENxSlRRZjNzOEhQVXRyTW8yZ1Q3UGFIR29kenhqQ0Q4NExYazJhU2dUcFcyNWhLU0pKMGEtRTVKeWx0QmdoWHFyd3pfcVM3RlFZRWFMMzFxMm9WVnE4cThrOUJodmlrUzRnYW1CcGpoaFQyUEZ3MHNTRHBZYlE2M2VGbXVLWjBGSVJfRFB6N3NjTDdwMUt0TElR?oc=5"], ["easyJet ajoute un avion et de nouvelles lignes d'été au départ de Bordeaux (idée voyage de noces ?)", "L'Écho touristique · 17 déc.", "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSF9VclNuVGI1MGdZT3BtWjhpSmxHTUtiWVA0d1FEOEZtRVN3S1FxMnBOOG9xMVRDeER3QlZBaW5PLXRSdDBkWU4wWG80YmFGU1l4MzRKcGt6a1FQS2dKcmw5bU90NU9ZeDd6dFI5emVFZHJYSDdpZ0w5d0RhbURwOXY1VjNyZHJpY3U0bXBjZ0xTM3NHY3F0dVU0RElGTDhsdUFNRWFvOGcxRGNkWnFxQThQeEl0VTNheW5xWE1Xd25WUGJKNnpxM1NEOWtGS2V1Rmc?oc=5"]]]];
-  document.getElementById('news').innerHTML = NEWS.map(([title, items], g) =>
-    `<div class="card news${g === 0 ? ' alert' : ''}"><h3>${esc(title)}</h3>${g === 0 ? '<p class="small">Si tu vas en ville samedi, vérifie avant de partir.</p>' : ''}` +
-    items.map(([t, src, url]) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(src)}</span></a>`).join('') +
-    `</div>`).join('');
 
 
   // ---------- Cœurs ----------
