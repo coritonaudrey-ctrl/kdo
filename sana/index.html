@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6e1a37">
 <title>Pour Sana</title>
-<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
+<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème, avec un diaporama à faire défiler. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
 <meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,9 +98,6 @@
 
   /* ---- Fiançailles ---- */
   #fiancailles{background:var(--rose)}
-  .vows{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
-  .vows li{background:var(--paper);border-radius:14px;padding:14px 18px 14px 46px;position:relative}
-  .vows li::before{content:"♡";position:absolute;left:18px;top:13px;color:var(--wine)}
 
   /* ---- Lettre ---- */
   #lettre{background:var(--wine);color:var(--cream)}
@@ -171,6 +168,42 @@
   .links a{text-decoration:none;color:var(--wine);border:1.5px solid var(--wine);border-radius:999px;padding:0 1em;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:.92rem}
   .small{font-size:.85rem;color:var(--muted)}
 
+  /* ---- Onglets en accueil ---- */
+  .home-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:6px auto 26px}
+  .home-tabs a{display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;text-decoration:none;background:var(--paper);color:var(--wine);border:1px solid #ecdcd2;border-radius:18px;padding:18px 18px;min-height:92px;transition:transform .15s,border-color .2s}
+  .home-tabs a:hover{transform:translateY(-2px);border-color:var(--wine)}
+  .home-tabs a b{font-family:Fraunces,serif;font-size:1.2rem;font-weight:600}
+  .home-tabs a span{font-size:.86rem;color:var(--muted)}
+  .home-tabs a.main{grid-column:1/-1;background:var(--wine);color:var(--cream);border-color:var(--wine)}
+  .home-tabs a.main span{color:#f1dde2}
+  /* ---- Diaporama ---- */
+  .slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;outline:none}
+  .slides::-webkit-scrollbar{display:none}
+  #diaporama .page-head{padding-top:28px}
+  #diaporama .tight{padding-top:12px}
+  .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;min-height:min(500px,58vh);border-radius:26px;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:0 10px 30px rgba(110,26,55,.08)}
+  .slide.w{background:var(--wine);color:var(--cream);text-align:center;align-items:center}
+  .slide.r{background:var(--rose)}
+  .slide .k{font-size:.8rem;font-weight:600;color:#8a6a2c;margin:0 0 .8em}
+  .slide.w .k{color:#e2c48a}
+  .slide h3{font-family:Fraunces,serif;font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.08;color:var(--wine);margin:0 0 .5em}
+  .slide.w h3{color:var(--cream);font-weight:400;font-style:italic;font-size:clamp(2.4rem,10vw,3.6rem)}
+  .slide p{font-size:1.06rem;color:#5a4249;margin:0 0 .8em}
+  .slide.w p{color:#f1dde2}
+  .slide .pts{display:grid;gap:10px;margin-top:6px}
+  .slide .pts div{background:var(--paper);border-radius:16px;padding:14px 16px}
+  .slide.r .pts div{background:#fffaf4}
+  .slide .pts b{display:block;font-family:Fraunces,serif;color:var(--wine);font-size:1.1rem}
+  .slide .pts span{font-size:.95rem;color:#5a4249}
+  .slide .line{width:70px;height:3px;background:var(--gold);margin:6px auto 18px}
+  .slide .orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b9cdb5);margin:16px auto 0;animation:orb 10s ease-in-out infinite}
+  @keyframes orb{0%,100%{transform:scale(1)}50%{transform:scale(.6)}}
+  .slide .ar{text-align:center}
+  .deck-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+  .deck-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-size:1.3rem}
+  .deck-nav button:disabled{opacity:.35}
+  .deck-nav span{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4em;text-align:center}
+
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -208,6 +241,7 @@
 
 <nav class="tabs" aria-label="Onglets">
   <a href="#accueil">Accueil</a>
+  <a href="#diaporama">Diaporama</a>
   <a href="#mariee">Future mariée</a>
   <a href="#foi">Foi</a>
   <a href="#bien-etre">Bien-être</a>
@@ -218,7 +252,15 @@
 <header class="hero wrap">
   <div class="kicker">Une petite boîte à réconfort</div>
   <h1>Coucou <em class="js-prenom">Sana</em>,</h1>
-  <p class="lead">Toi qui passes tes journées à soulager les autres, à remettre les corps d'aplomb… cette fois, c'est à ton tour d'être chouchoutée. Garde cette page dans un coin de ton téléphone, et reviens-y aussi souvent que tu veux.</p>
+  <p class="lead">Toi qui passes tes journées à soulager les autres, à remettre les corps d'aplomb… cette fois, c'est à ton tour d'être chouchoutée. Choisis un onglet, et reviens aussi souvent que tu veux.</p>
+  <nav class="home-tabs" aria-label="Tes onglets">
+    <a href="#diaporama" class="main"><b>Ton diaporama</b><span>Fais défiler, rien que pour toi</span></a>
+    <a href="#mariee"><b>Future mariée</b><span>Conseils et rétroplanning</span></a>
+    <a href="#foi"><b>Foi</b><span>Versets, dou'as, tasbih</span></a>
+    <a href="#bien-etre"><b>Bien-être</b><span>Ta météo et du soutien</span></a>
+    <a href="#bordeaux"><b>Bordeaux</b><span>Actus et sorties</span></a>
+  </nav>
+  <p class="small" style="margin:0 0 10px">Et sur cette page :</p>
   <nav class="menu" aria-label="Sommaire">
     <a href="#bocal">Le bocal</a>
     <a href="#ouvre">Ouvre quand…</a>
@@ -292,13 +334,7 @@
     <div class="kicker">Ce qui s'annonce</div>
     <h2>Bientôt fiancée 💍</h2>
     <p>Il y a les jours gris, et puis il y a cette belle chose qui arrive. Les deux peuvent exister en même temps, et c'est normal. Ce n'est pas parce qu'un grand bonheur approche qu'on doit aller bien tout le temps.</p>
-    <p>Alors quelques petites promesses, de moi à toi :</p>
-    <ul class="vows">
-      <li>Je serai là pour fêter ça avec toi, en grand ou en tout petit, comme tu préfères.</li>
-      <li>Tu peux me parler de tes doutes, de tes joies, de tes listes interminables : je prends tout.</li>
-      <li>Si un jour c'est trop, je viens à Bordeaux avec des canelés et on ne parle de rien.</li>
-      <li>Je continuerai à te rappeler à quel point tu es une personne précieuse.</li>
-    </ul>
+    <p><a href="#mariee" class="btn">Mes conseils de future mariée</a></p>
   </div>
 </section>
 
@@ -318,6 +354,32 @@
 </section>
 
 </div><!-- /accueil -->
+
+<!-- ================= DIAPORAMA ================= -->
+<div class="tab" id="diaporama" hidden>
+  <div class="wrap page-head">
+    <div class="kicker">Rien que pour toi</div>
+    <h2>Ton diaporama</h2>
+  </div>
+  <div class="wrap tight">
+    <div class="slides" id="slides" tabindex="0" aria-label="Diaporama, utilise les flèches pour avancer">
+      <div class="slide w"><p class="k">Une petite boîte à réconfort</p><h3>Pour <span class="js-prenom">Sana</span></h3><div class="line"></div><p>De la part d'<span class="js-sign"></span>, avec tout mon cœur</p></div>
+      <div class="slide"><p class="k">Pour une fois</p><h3>Toi qui soignes les autres, c'est ton tour d'être chouchoutée.</h3><p>Tu passes tes journées à soulager les corps et à remettre les gens d'aplomb, avec tes mains et ta patience. Ces quelques pages sont là pour te rendre un peu de tout ça.</p></div>
+      <div class="slide r"><p class="k">Quand ça ne va pas trop</p><h3>Les jours gris ont le droit d'exister</h3><div class="pts"><div><b>Tu n'as rien à prouver</b><span>Tu es déjà assez, même les jours où tu n'en as pas l'impression.</span></div><div><b>Ralentir n'est pas reculer</b><span>Le repos fait partie du chemin.</span></div><div><b>Ce que tu ressens compte</b><span>Même si tu ne sais pas l'expliquer.</span></div></div></div>
+      <div class="slide"><p class="k">Une minute rien qu'à toi</p><h3>Respire avec moi</h3><p>Expire pendant que le cercle rétrécit, cinq secondes. Inspire pendant qu'il grandit, cinq secondes. Six fois, et c'est une minute pour toi.</p><div class="orb" aria-hidden="true"></div></div>
+      <div class="slide"><p class="k">Ta ville</p><h3>Bordeaux a de quoi te faire du bien</h3><div class="pts"><div><b>Le Miroir d'eau</b><span>Au coucher du soleil, pieds nus dans la brume.</span></div><div><b>Le Jardin Public</b><span>Un livre, un banc, les canards.</span></div><div><b>La tournée des canelés</b><span>Trois maisons, un verdict.</span></div><div><b>Les quais à vélo</b><span>Le vent de la Garonne dans les cheveux.</span></div></div></div>
+      <div class="slide w"><p class="k">Ce qui s'annonce</p><h3>Bientôt fiancée</h3><p>Il y a les jours gris, et puis il y a cette belle chose qui arrive. Les deux peuvent exister en même temps, et c'est normal.</p></div>
+      <div class="slide"><p class="k" style="text-align:center">La dou'a que je te fais</p><p class="ar" lang="ar">بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p class="tr" style="text-align:center">Bârakallâhu laki, wa bâraka 'alayki, wa jama'a baynakumâ fî khayr</p><p style="text-align:center">« Qu'Allah te bénisse, qu'Il répande Sa bénédiction sur toi, et qu'Il vous unisse dans le bien. »</p></div>
+      <div class="slide r"><p class="k">Si un jour c'est trop lourd</p><h3>Tu n'es pas seule</h3><div class="pts"><div><b>Moi</b><span>N'importe quand, pour n'importe quoi. Même juste un emoji.</span></div><div><b>Ton médecin ou un psy</b><span>Avec Mon soutien psy, des séances sont remboursées, sans ordonnance.</span></div><div><b>SOS Amitié</b><span>Une écoute anonyme, 24&nbsp;h/24, au 09&nbsp;72&nbsp;39&nbsp;40&nbsp;50.</span></div></div></div>
+      <div class="slide w"><h3>Je t'embrasse fort</h3><div class="line"></div><p style="font-family:Fraunces,serif;font-style:italic;font-size:1.5rem;color:var(--cream)" class="js-sign"></p></div>
+    </div>
+    <div class="deck-nav">
+      <button id="d-prev" aria-label="Diapositive précédente">←</button>
+      <span id="d-count">1 / 9</span>
+      <button id="d-next" aria-label="Diapositive suivante">→</button>
+    </div>
+  </div>
+</div>
 
 <!-- ================= FUTURE MARIÉE ================= -->
 <div class="tab" id="mariee" hidden>
@@ -742,7 +804,7 @@
   const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   // ---------- Onglets ----------
-  const TABS = ['accueil', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
+  const TABS = ['accueil', 'diaporama', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
   const route = () => {
     const h = decodeURIComponent(location.hash.slice(1));
     let tab = TABS.includes(h) ? h : null, target = null;
@@ -752,7 +814,7 @@
     document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.querySelector('.tabs a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
-    else window.scrollTo(0, 0);
+    else { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 0); }
   };
   addEventListener('hashchange', route);
   route();
@@ -871,6 +933,23 @@
     `<div class="card news${g === 0 ? ' alert' : ''}"><h3>${esc(title)}</h3>${g === 0 ? '<p class="small">Si tu vas en ville samedi, vérifie avant de partir.</p>' : ''}` +
     items.map(([t, src, url]) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(src)}</span></a>`).join('') +
     `</div>`).join('');
+
+  // ---------- Diaporama ----------
+  const sl = document.getElementById('slides'), dPrev = document.getElementById('d-prev'), dNext = document.getElementById('d-next'), dCount = document.getElementById('d-count');
+  const nSlides = sl.children.length;
+  let dCur = 0, dT;
+  const dIdx = () => Math.round(sl.scrollLeft / (sl.clientWidth + 16));
+  const dUpd = () => { dCount.textContent = `${dCur + 1} / ${nSlides}`; dPrev.disabled = dCur === 0; dNext.disabled = dCur === nSlides - 1; };
+  const dGo = i => { dCur = Math.max(0, Math.min(nSlides - 1, i)); sl.scrollTo({ left: dCur * (sl.clientWidth + 16), behavior: 'smooth' }); dUpd(); if (dCur === nSlides - 1) hearts(12); };
+  dPrev.addEventListener('click', () => dGo(dCur - 1));
+  dNext.addEventListener('click', () => dGo(dCur + 1));
+  sl.addEventListener('scroll', () => { clearTimeout(dT); dT = setTimeout(() => { dCur = dIdx(); dUpd(); }, 140); });
+  addEventListener('keydown', e => {
+    if (document.getElementById('diaporama').hidden || dlg.open) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); dGo(dCur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); dGo(dCur - 1); }
+  });
+  dUpd();
 
   // ---------- Cœurs ----------
   function hearts(n) {
