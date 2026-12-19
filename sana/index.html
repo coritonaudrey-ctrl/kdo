@@ -46,7 +46,7 @@
 
   /* ---- Héros ---- */
   .hero{padding-top:56px;text-align:center}
-  .hero h1{font-size:clamp(2.4rem,9vw,4rem);color:var(--wine);font-weight:400}
+  .hero h1{font-size:clamp(2.8rem,12vw,4.6rem);line-height:1.02;color:var(--wine);font-weight:400}
   .hero h1 em{font-style:italic}
   .hero .lead{max-width:34em;margin:0 auto 1.6em}
   .menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -176,33 +176,52 @@
   .home-tabs a span{font-size:.86rem;color:var(--muted)}
   .home-tabs a.main{grid-column:1/-1;background:var(--wine);color:var(--cream);border-color:var(--wine)}
   .home-tabs a.main span{color:#f1dde2}
-  /* ---- Diaporama ---- */
-  .slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;outline:none}
-  .slides::-webkit-scrollbar{display:none}
-  #diaporama .page-head{padding-top:28px}
-  #diaporama .tight{padding-top:12px}
-  .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;min-height:min(500px,58vh);border-radius:26px;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:0 10px 30px rgba(110,26,55,.08)}
-  .slide.w{background:var(--wine);color:var(--cream);text-align:center;align-items:center}
-  .slide.r{background:var(--rose)}
-  .slide .k{font-size:.8rem;font-weight:600;color:#8a6a2c;margin:0 0 .8em}
-  .slide.w .k{color:#e2c48a}
-  .slide h3{font-family:Fraunces,serif;font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.08;color:var(--wine);margin:0 0 .5em}
-  .slide.w h3{color:var(--cream);font-weight:400;font-style:italic;font-size:clamp(2.4rem,10vw,3.6rem)}
-  .slide p{font-size:1.06rem;color:#5a4249;margin:0 0 .8em}
-  .slide.w p{color:#f1dde2}
-  .slide .pts{display:grid;gap:10px;margin-top:6px}
-  .slide .pts div{background:var(--paper);border-radius:16px;padding:14px 16px}
-  .slide.r .pts div{background:#fffaf4}
-  .slide .pts b{display:block;font-family:Fraunces,serif;color:var(--wine);font-size:1.1rem}
-  .slide .pts span{font-size:.95rem;color:#5a4249}
-  .slide .line{width:70px;height:3px;background:var(--gold);margin:6px auto 18px}
-  .slide .orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b9cdb5);margin:16px auto 0;animation:orb 10s ease-in-out infinite}
-  @keyframes orb{0%,100%{transform:scale(1)}50%{transform:scale(.6)}}
-  .slide .ar{text-align:center}
-  .deck-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
-  .deck-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-size:1.3rem}
-  .deck-nav button:disabled{opacity:.35}
-  .deck-nav span{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4em;text-align:center}
+  .home-tabs a.main b{font-size:1.5rem}
+  .home-tabs a.main{min-height:110px;animation:glow 2.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(110,26,55,.35)}50%{box-shadow:0 0 0 10px rgba(110,26,55,0)}}
+  .home-tabs a.c-gold{background:#f0c75e;border-color:#f0c75e;color:#2b1a20}
+  .home-tabs a.c-sage{background:#cfe0c9;border-color:#cfe0c9;color:#22401c}
+  .home-tabs a.c-rose{background:#f6c9d2;border-color:#f6c9d2;color:#5a1530}
+  .home-tabs a.c-ink{background:#2b1a20;border-color:#2b1a20;color:var(--cream)}
+  .home-tabs a[class^="c-"] span{color:inherit;opacity:.8}
+  /* ---- Diaporama en stories ---- */
+  #diaporama .page-head{padding-top:22px;padding-bottom:0;text-align:center}
+  #diaporama .page-head h2{font-size:clamp(1.7rem,6vw,2.2rem);margin:0}
+  #diaporama .tight{padding-top:12px;padding-bottom:40px}
+  .story{position:relative;height:min(calc(100svh - 190px),760px);min-height:460px;aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:28px;overflow:hidden;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px rgba(110,26,55,.25);background:var(--wine)}
+  .bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
+  .bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
+  .bars b{display:block;height:100%;width:0;background:#fff}
+  .story.light .bars i{background:rgba(43,26,32,.15)}
+  .story.light .bars b{background:#2b1a20}
+  .st{position:absolute;inset:0;padding:70px 26px 70px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+  .st.on{opacity:1;visibility:visible}
+  .st.on>*{animation:pop .6s cubic-bezier(.2,.8,.3,1.2) both}
+  .st.on>*:nth-child(2){animation-delay:.12s}.st.on>*:nth-child(3){animation-delay:.24s}.st.on>*:nth-child(4){animation-delay:.36s}
+  @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
+  .st .k{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:0 0 .9em}
+  .st h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(2.3rem,10vw,3.3rem);line-height:1;margin:0 0 .45em}
+  .st h3.xl{font-size:clamp(3rem,14vw,4.4rem)}
+  .st h3 em{font-style:italic;font-weight:400}
+  .st p{font-size:1.15rem;line-height:1.45;margin:0 0 .6em}
+  .st ul{list-style:none;padding:0;margin:.4em 0 0;display:grid;gap:10px}
+  .st li{background:rgba(255,255,255,.6);border-radius:16px;padding:13px 16px;font-weight:600;font-size:1.05rem}
+  .st.c{text-align:center;align-items:center}
+  .t-wine{background:var(--wine);color:var(--cream)}
+  .t-gold{background:#f0c75e;color:#2b1a20}
+  .t-rose{background:#f6c9d2;color:#5a1530}
+  .t-sage{background:#cfe0c9;color:#22401c}
+  .t-cream{background:var(--cream);color:var(--wine)}
+  .t-ink{background:#2b1a20;color:var(--cream)}
+  .t-wine li,.t-ink li{background:rgba(255,255,255,.12)}
+  .st .orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#9fbf98);margin:18px auto;animation:orb 10s ease-in-out infinite}
+  .st.on .orb{animation:orb 10s ease-in-out infinite}
+  @keyframes orb{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
+  .st .ar{font-size:1.9rem;color:inherit;text-align:center}
+  .tap{position:absolute;top:0;bottom:0;z-index:2;background:transparent;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+  .tap.l{left:0;width:33%}.tap.r{right:0;width:67%}
+  #s-play{position:absolute;bottom:16px;right:16px;z-index:4;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;font-size:1.05rem}
+  .hint{text-align:center;color:var(--muted);font-size:.92rem;margin:14px 0 0}
 
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
@@ -235,7 +254,7 @@
       <div class="body"></div><div class="flap"></div><div class="seal">S</div>
     </div>
     <h1>Pour <span class="js-prenom">Sana</span></h1>
-    <p>Quelque chose t'attend. Touche l'enveloppe.</p>
+    <p><strong>Quelque chose t'attend.</strong> Touche l'enveloppe 👆</p>
   </div>
 </div>
 
@@ -251,14 +270,14 @@
 <div class="tab" id="accueil">
 <header class="hero wrap">
   <div class="kicker">Une petite boîte à réconfort</div>
-  <h1>Coucou <em class="js-prenom">Sana</em>,</h1>
-  <p class="lead">Toi qui passes tes journées à soulager les autres, à remettre les corps d'aplomb… cette fois, c'est à ton tour d'être chouchoutée. Choisis un onglet, et reviens aussi souvent que tu veux.</p>
+  <h1>Coucou <em class="js-prenom">Sana</em> 💛</h1>
+  <p class="lead"><strong>Tu prends soin de tout le monde. Ici, c'est toi qu'on chouchoute.</strong><br>Choisis ton onglet, reviens quand tu veux.</p>
   <nav class="home-tabs" aria-label="Tes onglets">
-    <a href="#diaporama" class="main"><b>Ton diaporama</b><span>Fais défiler, rien que pour toi</span></a>
-    <a href="#mariee"><b>Future mariée</b><span>Conseils et rétroplanning</span></a>
-    <a href="#foi"><b>Foi</b><span>Versets, dou'as, tasbih</span></a>
-    <a href="#bien-etre"><b>Bien-être</b><span>Ta météo et du soutien</span></a>
-    <a href="#bordeaux"><b>Bordeaux</b><span>Actus et sorties</span></a>
+    <a href="#diaporama" class="main"><b>▶ Lance ton diaporama</b><span>9 stories rien que pour toi, ça dure une minute</span></a>
+    <a href="#mariee" class="c-gold"><b>Future mariée 💍</b><span>Le guide de survie</span></a>
+    <a href="#foi" class="c-sage"><b>Foi 🤲</b><span>Versets, dou'as, tasbih</span></a>
+    <a href="#bien-etre" class="c-rose"><b>Bien-être 🌿</b><span>Ta météo du jour</span></a>
+    <a href="#bordeaux" class="c-ink"><b>Bordeaux 📍</b><span>Quoi de neuf ?</span></a>
   </nav>
   <p class="small" style="margin:0 0 10px">Et sur cette page :</p>
   <nav class="menu" aria-label="Sommaire">
@@ -358,26 +377,25 @@
 <!-- ================= DIAPORAMA ================= -->
 <div class="tab" id="diaporama" hidden>
   <div class="wrap page-head">
-    <div class="kicker">Rien que pour toi</div>
     <h2>Ton diaporama</h2>
   </div>
   <div class="wrap tight">
-    <div class="slides" id="slides" tabindex="0" aria-label="Diaporama, utilise les flèches pour avancer">
-      <div class="slide w"><p class="k">Une petite boîte à réconfort</p><h3>Pour <span class="js-prenom">Sana</span></h3><div class="line"></div><p>De la part d'<span class="js-sign"></span>, avec tout mon cœur</p></div>
-      <div class="slide"><p class="k">Pour une fois</p><h3>Toi qui soignes les autres, c'est ton tour d'être chouchoutée.</h3><p>Tu passes tes journées à soulager les corps et à remettre les gens d'aplomb, avec tes mains et ta patience. Ces quelques pages sont là pour te rendre un peu de tout ça.</p></div>
-      <div class="slide r"><p class="k">Quand ça ne va pas trop</p><h3>Les jours gris ont le droit d'exister</h3><div class="pts"><div><b>Tu n'as rien à prouver</b><span>Tu es déjà assez, même les jours où tu n'en as pas l'impression.</span></div><div><b>Ralentir n'est pas reculer</b><span>Le repos fait partie du chemin.</span></div><div><b>Ce que tu ressens compte</b><span>Même si tu ne sais pas l'expliquer.</span></div></div></div>
-      <div class="slide"><p class="k">Une minute rien qu'à toi</p><h3>Respire avec moi</h3><p>Expire pendant que le cercle rétrécit, cinq secondes. Inspire pendant qu'il grandit, cinq secondes. Six fois, et c'est une minute pour toi.</p><div class="orb" aria-hidden="true"></div></div>
-      <div class="slide"><p class="k">Ta ville</p><h3>Bordeaux a de quoi te faire du bien</h3><div class="pts"><div><b>Le Miroir d'eau</b><span>Au coucher du soleil, pieds nus dans la brume.</span></div><div><b>Le Jardin Public</b><span>Un livre, un banc, les canards.</span></div><div><b>La tournée des canelés</b><span>Trois maisons, un verdict.</span></div><div><b>Les quais à vélo</b><span>Le vent de la Garonne dans les cheveux.</span></div></div></div>
-      <div class="slide w"><p class="k">Ce qui s'annonce</p><h3>Bientôt fiancée</h3><p>Il y a les jours gris, et puis il y a cette belle chose qui arrive. Les deux peuvent exister en même temps, et c'est normal.</p></div>
-      <div class="slide"><p class="k" style="text-align:center">La dou'a que je te fais</p><p class="ar" lang="ar">بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p class="tr" style="text-align:center">Bârakallâhu laki, wa bâraka 'alayki, wa jama'a baynakumâ fî khayr</p><p style="text-align:center">« Qu'Allah te bénisse, qu'Il répande Sa bénédiction sur toi, et qu'Il vous unisse dans le bien. »</p></div>
-      <div class="slide r"><p class="k">Si un jour c'est trop lourd</p><h3>Tu n'es pas seule</h3><div class="pts"><div><b>Moi</b><span>N'importe quand, pour n'importe quoi. Même juste un emoji.</span></div><div><b>Ton médecin ou un psy</b><span>Avec Mon soutien psy, des séances sont remboursées, sans ordonnance.</span></div><div><b>SOS Amitié</b><span>Une écoute anonyme, 24&nbsp;h/24, au 09&nbsp;72&nbsp;39&nbsp;40&nbsp;50.</span></div></div></div>
-      <div class="slide w"><h3>Je t'embrasse fort</h3><div class="line"></div><p style="font-family:Fraunces,serif;font-style:italic;font-size:1.5rem;color:var(--cream)" class="js-sign"></p></div>
+    <div class="story" id="story" aria-roledescription="diaporama" aria-label="Diaporama pour Sana">
+      <div class="bars" id="bars"></div>
+      <div class="st t-wine c"><p class="k">Une boîte à réconfort</p><h3 class="xl">Pour toi, <em class="js-prenom">Sana</em>.</h3><p>De la part d'<span class="js-sign"></span> 💛</p></div>
+      <div class="st t-gold" data-light="1"><h3>Tu soignes tout le monde.</h3><h3 class="xl"><em>Aujourd'hui, c'est ton tour.</em></h3></div>
+      <div class="st t-rose" data-light="1"><h3 class="xl">Jour gris ?<br>Normal.</h3><ul><li>Tu n'as rien à prouver.</li><li>Ralentir, ce n'est pas reculer.</li><li>Ce que tu ressens compte.</li></ul></div>
+      <div class="st t-sage c" data-light="1" data-d="10000"><h3 class="xl">Respire.</h3><div class="orb" aria-hidden="true"></div><p>Le cercle rétrécit : tu expires.<br>Il grandit : tu inspires.</p></div>
+      <div class="st t-cream" data-light="1"><p class="k">Ta ville</p><h3 class="xl">Bordeaux t'attend.</h3><ul><li>🌅 Le Miroir d'eau au coucher du soleil</li><li>🥐 La tournée officielle des canelés</li><li>🚲 Les quais à vélo</li><li>📖 Le Jardin Public et un bon livre</li></ul></div>
+      <div class="st t-wine c"><p class="k">Ce qui s'annonce</p><h3 class="xl">Bientôt fiancée 💍</h3><p>Le meilleur arrive.</p></div>
+      <div class="st t-cream c" data-light="1" data-d="8000"><p class="k">Ma dou'a pour toi</p><p class="ar" lang="ar">بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p>« Qu'Allah te bénisse, et qu'Il vous unisse dans le bien. »</p></div>
+      <div class="st t-ink"><h3 class="xl">T'es pas seule.<br><em>Jamais.</em></h3><ul><li>Moi, n'importe quand.</li><li>SOS Amitié, 24&nbsp;h/24 : 09&nbsp;72&nbsp;39&nbsp;40&nbsp;50</li></ul></div>
+      <div class="st t-wine c"><h3 class="xl"><em>Je t'aime fort.</em></h3><p style="font-family:Fraunces,serif;font-size:1.6rem" class="js-sign"></p></div>
+      <button class="tap l" id="s-prev" aria-label="Slide précédente"></button>
+      <button class="tap r" id="s-next" aria-label="Slide suivante"></button>
+      <button id="s-play" aria-label="Pause">❚❚</button>
     </div>
-    <div class="deck-nav">
-      <button id="d-prev" aria-label="Diapositive précédente">←</button>
-      <span id="d-count">1 / 9</span>
-      <button id="d-next" aria-label="Diapositive suivante">→</button>
-    </div>
+    <p class="hint">Ça défile tout seul, comme une story.<br>Touche à droite pour avancer, à gauche pour revenir.</p>
   </div>
 </div>
 
@@ -934,22 +952,47 @@
     items.map(([t, src, url]) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(src)}</span></a>`).join('') +
     `</div>`).join('');
 
-  // ---------- Diaporama ----------
-  const sl = document.getElementById('slides'), dPrev = document.getElementById('d-prev'), dNext = document.getElementById('d-next'), dCount = document.getElementById('d-count');
-  const nSlides = sl.children.length;
-  let dCur = 0, dT;
-  const dIdx = () => Math.round(sl.scrollLeft / (sl.clientWidth + 16));
-  const dUpd = () => { dCount.textContent = `${dCur + 1} / ${nSlides}`; dPrev.disabled = dCur === 0; dNext.disabled = dCur === nSlides - 1; };
-  const dGo = i => { dCur = Math.max(0, Math.min(nSlides - 1, i)); sl.scrollTo({ left: dCur * (sl.clientWidth + 16), behavior: 'smooth' }); dUpd(); if (dCur === nSlides - 1) hearts(12); };
-  dPrev.addEventListener('click', () => dGo(dCur - 1));
-  dNext.addEventListener('click', () => dGo(dCur + 1));
-  sl.addEventListener('scroll', () => { clearTimeout(dT); dT = setTimeout(() => { dCur = dIdx(); dUpd(); }, 140); });
-  addEventListener('keydown', e => {
-    if (document.getElementById('diaporama').hidden || dlg.open) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); dGo(dCur + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); dGo(dCur - 1); }
+  // ---------- Diaporama en stories ----------
+  const story = document.getElementById('story'), diapo = document.getElementById('diaporama');
+  const sts = [...story.querySelectorAll('.st')], nSt = sts.length, sPlay = document.getElementById('s-play');
+  document.getElementById('bars').innerHTML = sts.map(() => '<i><b></b></i>').join('');
+  const fills = [...story.querySelectorAll('.bars b')];
+  let sCur = 0, sProg = 0, sPlaying = true, sLast = performance.now();
+  const sDur = i => +sts[i].dataset.d || 6000;
+  const sBtn = () => { const end = !sPlaying && sCur === nSt - 1 && sProg >= 1; sPlay.textContent = end ? '↺' : sPlaying ? '❚❚' : '▶'; sPlay.setAttribute('aria-label', end ? 'Revoir' : sPlaying ? 'Pause' : 'Lecture'); };
+  const sShow = i => {
+    sCur = Math.max(0, Math.min(nSt - 1, i)); sProg = 0;
+    sts.forEach((el, k) => el.classList.toggle('on', k === sCur));
+    story.classList.toggle('light', sts[sCur].dataset.light === '1');
+    fills.forEach((f, k) => f.style.width = k < sCur ? '100%' : '0');
+    if (sCur === nSt - 1) hearts(14);
+    sBtn();
+  };
+  const sNext = () => { if (sCur < nSt - 1) sShow(sCur + 1); else { sShow(0); sPlaying = true; sBtn(); } };
+  document.getElementById('s-next').addEventListener('click', sNext);
+  document.getElementById('s-prev').addEventListener('click', () => sShow(sCur - 1));
+  sPlay.addEventListener('click', () => {
+    if (!sPlaying && sCur === nSt - 1 && sProg >= 1) { sShow(0); sPlaying = true; }
+    else sPlaying = !sPlaying;
+    sBtn();
   });
-  dUpd();
+  const sLoop = now => {
+    const dt = now - sLast; sLast = now;
+    if (sPlaying && !diapo.hidden && !document.hidden && !dlg.open) {
+      sProg += dt / sDur(sCur);
+      if (sProg >= 1) { if (sCur < nSt - 1) sShow(sCur + 1); else { sProg = 1; sPlaying = false; sBtn(); } }
+    }
+    fills[sCur].style.width = Math.min(1, sProg) * 100 + '%';
+    requestAnimationFrame(sLoop);
+  };
+  addEventListener('keydown', e => {
+    if (diapo.hidden || dlg.open) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); sNext(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); sShow(sCur - 1); }
+  });
+  addEventListener('hashchange', () => { if (location.hash === '#diaporama') { sShow(0); sPlaying = true; sBtn(); } });
+  sShow(0);
+  requestAnimationFrame(sLoop);
 
   // ---------- Cœurs ----------
   function hearts(n) {
