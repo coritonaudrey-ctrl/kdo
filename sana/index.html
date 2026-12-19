@@ -191,6 +191,13 @@
   .pola-nav{display:flex;justify-content:center;gap:16px}
   .pola-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--wine);background:var(--paper);color:var(--wine);font-size:1.2rem}
 
+  /* ---- Glisser entre onglets ---- */
+  .tab.in-r{animation:inR .35s ease-out}
+  .tab.in-l{animation:inL .35s ease-out}
+  @keyframes inR{from{opacity:0;transform:translateX(48px)}}
+  @keyframes inL{from{opacity:0;transform:translateX(-48px)}}
+  .swipe-hint{font-size:.85rem;color:var(--muted);margin:-8px 0 18px}
+
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -245,6 +252,7 @@
     <a href="#bien-etre" class="c-rose"><b>Bien-être 🌿</b><span>Ta météo du jour</span></a>
     <a href="#bordeaux" class="c-ink"><b>Bordeaux 📍</b><span>Sorties pour te faire du bien</span></a>
   </nav>
+  <p class="swipe-hint">👆 Glisse ton doigt à gauche ou à droite pour changer d'onglet</p>
   <p class="small" style="margin:0 0 10px">Et sur cette page :</p>
   <nav class="menu" aria-label="Sommaire">
     <a href="#souvenirs" id="menu-souvenirs">Souvenirs</a>
@@ -756,12 +764,14 @@
 
   // ---------- Onglets ----------
   const TABS = ['accueil', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
+  let swipeDir = 0;
   const route = () => {
     const h = decodeURIComponent(location.hash.slice(1));
     let tab = TABS.includes(h) ? h : null, target = null;
     if (!tab && h) { target = document.getElementById(h); tab = target?.closest('.tab')?.id || null; }
     tab = tab || 'accueil';
     TABS.forEach(t => { document.getElementById(t).hidden = t !== tab; });
+    if (swipeDir) { const el = document.getElementById(tab); el.classList.remove('in-l', 'in-r'); void el.offsetWidth; el.classList.add(swipeDir > 0 ? 'in-r' : 'in-l'); swipeDir = 0; }
     document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.querySelector('.tabs a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
@@ -769,6 +779,25 @@
   };
   addEventListener('hashchange', route);
   route();
+
+  // ---------- Glisser pour changer d'onglet ----------
+  let tX = null, tY = 0, tT = 0;
+  addEventListener('touchstart', e => {
+    const el = e.target;
+    if (e.touches.length > 1 || !gate.classList.contains('gone') || dlg.open || el.closest('.pola, .tabs, input, textarea, button.tap, dialog')) { tX = null; return; }
+    tX = e.touches[0].clientX; tY = e.touches[0].clientY; tT = Date.now();
+  }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tX === null) return;
+    const dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY;
+    tX = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - tT > 800) return;
+    const cur = TABS.findIndex(t => !document.getElementById(t).hidden);
+    const next = cur + (dx < 0 ? 1 : -1);
+    if (next < 0 || next >= TABS.length) return;
+    swipeDir = dx < 0 ? 1 : -1;
+    location.hash = '#' + TABS[next];
+  }, { passive: true });
 
   // ---------- Versets et invocations ----------
   const VERSES = [
