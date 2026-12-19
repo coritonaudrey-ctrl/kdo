@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6e1a37">
 <title>Pour Sana</title>
-<meta name="claude:search" content="Page cadeau de réconfort, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots doux, on lit des enveloppes « ouvre quand… », on suit un exercice de respiration de trois minutes et on coche des idées de sorties.">
+<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
 <meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Amiri&display=swap">
 <style>
   :root{
     --wine:#6e1a37; --wine-2:#8c2a4b; --cream:#fbf5ee; --paper:#fffaf4;
@@ -45,7 +45,7 @@
   .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
 
   /* ---- Héros ---- */
-  .hero{padding-top:90px;text-align:center}
+  .hero{padding-top:56px;text-align:center}
   .hero h1{font-size:clamp(2.4rem,9vw,4rem);color:var(--wine);font-weight:400}
   .hero h1 em{font-style:italic}
   .hero .lead{max-width:34em;margin:0 auto 1.6em}
@@ -109,6 +109,68 @@
   .paper p:last-child{margin:0}
   .paper .sign{text-align:right;font-style:italic;margin-top:1.4em}
 
+  /* ---- Onglets ---- */
+  .tabs{position:sticky;top:0;z-index:20;background:rgba(251,245,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ecdcd2;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;text-decoration:none;color:var(--muted);padding:0 1em;border-radius:999px;font-weight:500;font-size:.95rem;min-height:44px;display:flex;align-items:center}
+  .tabs a[aria-current=page]{background:var(--wine);color:var(--cream)}
+  .tabs a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .tab[hidden]{display:none}
+  .page-head{padding-top:56px;padding-bottom:8px}
+  .tab a:not([class]){color:var(--wine)}
+  .page-head h2{font-size:clamp(2rem,6vw,2.8rem)}
+  .card{background:var(--paper);border-radius:var(--radius);padding:24px 22px;margin-top:16px;box-shadow:0 6px 18px rgba(110,26,55,.06)}
+  .card h3{color:var(--wine);font-size:1.25rem}
+  .card ul,.card ol{margin:0;padding-left:1.2em}
+  .card li{margin:.45em 0}
+  .card li::marker{color:var(--wine)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 16px}
+  .tight{padding-top:28px;padding-bottom:72px}
+  .checks h4{font-family:Fraunces,serif;color:var(--wine);margin:1.2em 0 .3em;font-size:1.05rem}
+  .checks label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e4dc;min-height:44px;cursor:pointer}
+  .checks input{accent-color:var(--wine);width:20px;height:20px;flex:none}
+  .checks input:checked+span{text-decoration:line-through;color:var(--muted)}
+  .bar{height:8px;border-radius:9px;background:#f0e4dc;overflow:hidden;margin:6px 0 4px}
+  .bar i{display:block;height:100%;background:var(--wine);transition:width .4s}
+  .ar{font-family:Amiri,serif;font-size:1.55rem;line-height:2;direction:rtl;text-align:right;color:var(--ink);margin:0 0 .3em}
+  .tr{font-style:italic;color:var(--muted);font-size:.95rem;margin:0 0 .4em}
+  .ref{font-size:.8rem;color:var(--gold);font-weight:600}
+  .verse{border-top:1px solid #f0e4dc;padding:16px 0}
+  .verse:first-of-type{border-top:0;padding-top:4px}
+  .verse p{margin-bottom:.3em}
+  #tasbih{display:grid;justify-items:center;gap:12px;text-align:center}
+  #tasbih-btn{width:170px;height:170px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,var(--wine-2),var(--wine));color:var(--cream);box-shadow:0 14px 30px rgba(110,26,55,.3);display:grid;place-items:center;align-content:center;gap:2px;transition:transform .1s}
+  #tasbih-btn:active{transform:scale(.95)}
+  #tasbih-btn b{font-family:Fraunces,serif;font-size:2.6rem;font-weight:400;line-height:1}
+  #tasbih-btn span{font-size:.9rem;opacity:.9}
+  .moods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .moods button{border:1.5px solid #ecdcd2;background:#fff;border-radius:14px;padding:8px 12px;min-height:44px;display:flex;gap:6px;align-items:center;color:var(--ink)}
+  .moods button[aria-pressed=true]{border-color:var(--wine);background:var(--rose)}
+  .strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .strip span{width:34px;text-align:center;font-size:.7rem;color:var(--muted)}
+  .strip span b{display:block;font-size:1.25rem;font-weight:400;line-height:1.4}
+  .reply{background:var(--rose);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .reply:empty{display:none}
+  .three input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid #ecdcd2;background:#fff;margin-top:8px;color:var(--ink)}
+  .three input:focus{outline:none;border-color:var(--wine)}
+  .help li{list-style:none;margin:0;padding:12px 0;border-top:1px solid #f0e4dc}
+  .help ul{padding:0}
+  .help strong{color:var(--wine)}
+  .help .num{font-family:Fraunces,serif;font-size:1.3rem;color:var(--wine);text-decoration:none;white-space:nowrap}
+  .sos{background:var(--wine);color:var(--cream)}
+  .sos h3,.sos .num,.sos strong{color:var(--cream)}
+  .sos li{border-color:rgba(255,255,255,.18)}
+  .news h3{margin-top:4px}
+  .news a.item{display:block;text-decoration:none;color:inherit;padding:12px 0;border-top:1px solid #f0e4dc}
+  .news a.item:first-of-type{border-top:0}
+  .news a.item b{display:block;font-weight:600;color:var(--ink)}
+  .news a.item span{font-size:.85rem;color:var(--muted)}
+  .news a.item:hover b{color:var(--wine)}
+  .alert{border-left:4px solid var(--gold)}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .links a{text-decoration:none;color:var(--wine);border:1.5px solid var(--wine);border-radius:999px;padding:0 1em;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:.92rem}
+  .small{font-size:.85rem;color:var(--muted)}
+
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -144,6 +206,15 @@
   </div>
 </div>
 
+<nav class="tabs" aria-label="Onglets">
+  <a href="#accueil">Accueil</a>
+  <a href="#mariee">Future mariée</a>
+  <a href="#foi">Foi</a>
+  <a href="#bien-etre">Bien-être</a>
+  <a href="#bordeaux">Bordeaux</a>
+</nav>
+
+<div class="tab" id="accueil">
 <header class="hero wrap">
   <div class="kicker">Une petite boîte à réconfort</div>
   <h1>Coucou <em class="js-prenom">Sana</em>,</h1>
@@ -152,7 +223,6 @@
     <a href="#bocal">Le bocal</a>
     <a href="#ouvre">Ouvre quand…</a>
     <a href="#souffle">Respire</a>
-    <a href="#bordeaux">Bordeaux</a>
     <a href="#fiancailles">Fiançailles</a>
     <a href="#lettre">Ma lettre</a>
   </nav>
@@ -217,15 +287,6 @@
   </div>
 </section>
 
-<section id="bordeaux" class="reveal">
-  <div class="wrap">
-    <div class="kicker">Ta ville</div>
-    <h2>Petites évasions bordelaises</h2>
-    <p class="lead">Des idées toutes simples pour te faire du bien, à deux pas de chez toi. Coche-les au fur et à mesure (ça se garde sur ton téléphone).</p>
-    <div class="spots" id="spots"></div>
-  </div>
-</section>
-
 <section id="fiancailles" class="reveal">
   <div class="wrap">
     <div class="kicker">Ce qui s'annonce</div>
@@ -256,6 +317,260 @@
   </div>
 </section>
 
+</div><!-- /accueil -->
+
+<!-- ================= FUTURE MARIÉE ================= -->
+<div class="tab" id="mariee" hidden>
+  <div class="wrap page-head">
+    <div class="kicker">Conseils de copine</div>
+    <h2>Future mariée : le guide de survie</h2>
+    <p class="lead">Tout ce qu'on aimerait qu'on nous dise avant de se lancer. À lire tranquillement, sans pression : il n'y a pas de bonne ou de mauvaise façon de se marier.</p>
+  </div>
+  <div class="wrap tight">
+    <div class="card">
+      <h3>Les cinq règles d'or</h3>
+      <ol>
+        <li><strong>Vous d'abord, la fête ensuite.</strong> Le but, c'est un mariage, pas seulement une journée.</li>
+        <li><strong>Un budget décidé à deux</strong>, avant de signer quoi que ce soit, avec environ 10 % de marge pour les imprévus.</li>
+        <li><strong>Trois priorités chacun.</strong> La tenue, le repas, la musique, les photos… Mettez le paquet sur ce qui compte pour vous, et restez simples sur le reste.</li>
+        <li><strong>Délègue.</strong> Les gens qui t'aiment veulent aider : donne-leur des missions précises.</li>
+        <li><strong>Tout le monde aura un avis.</strong> Tu as le droit de sourire, de dire merci… et de faire comme vous l'avez décidé.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Les vraies conversations à avoir avant</h3>
+      <p>Pas pour tout régler d'avance, mais pour savoir que vous savez en parler.</p>
+      <div class="grid2">
+        <ul>
+          <li>L'argent : compte commun ou non, qui paie quoi, vos projets.</li>
+          <li>Où vivre, et comment vous imaginez votre quotidien.</li>
+          <li>Les enfants : si, quand, comment les élever.</li>
+          <li>La place des familles et des belles-familles.</li>
+        </ul>
+        <ul>
+          <li>La pratique religieuse au quotidien, et ce que vous voulez transmettre.</li>
+          <li>Vos carrières, vos rêves, vos besoins de temps pour soi.</li>
+          <li>Comment chacun réagit quand ça va mal.</li>
+          <li>Comment vous vous réconciliez après une dispute.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Côté démarches, en France</h3>
+      <ul>
+        <li><strong>Le mariage civil passe en premier.</strong> C'est lui qui vous marie aux yeux de la loi, et il doit avoir lieu avant toute cérémonie religieuse.</li>
+        <li><strong>Le dossier se dépose à la mairie</strong> de la commune de l'un de vous (ou de l'un de vos parents). Renseigne-toi tôt sur les délais : selon les villes, il faut s'y prendre plusieurs semaines voire plusieurs mois avant. Les bans sont publiés au moins 10 jours avant la date.</li>
+        <li><strong>Contrat de mariage :</strong> sans contrat, c'est le régime de la communauté réduite aux acquêts qui s'applique. Un notaire peut vous expliquer les options.</li>
+        <li><strong>Pour la nikah :</strong> le mahr se discute sereinement entre vous et avec vos familles. Pensez aussi aux témoins, à la personne qui l'officiera et au rôle du wali selon votre pratique.</li>
+      </ul>
+    </div>
+
+    <div class="card checks" id="planning">
+      <h3>Ton rétroplanning</h3>
+      <p class="small">Coche au fur et à mesure : c'est gardé sur ton téléphone.</p>
+      <div class="bar"><i id="plan-bar" style="width:0"></i></div>
+      <p class="small" id="plan-count"></p>
+      <div id="plan-list"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Le kit de survie du jour J</h3>
+        <ul>
+          <li>Épingles à nourrice et petit kit de couture</li>
+          <li>Pansements (pour les chaussures neuves !)</li>
+          <li>Mouchoirs, eau et un en-cas</li>
+          <li>Chargeur et batterie externe</li>
+          <li>Rouge à lèvres, poudre, déodorant</li>
+          <li>Des ballerines pour la fin de soirée</li>
+        </ul>
+        <p class="small" style="margin-top:1em">Et surtout : confie ton téléphone à une amie, mange vraiment, et prends cinq minutes seule avec lui pour réaliser ce qui se passe.</p>
+      </div>
+      <div class="card">
+        <h3>Ton moral dans tout ça</h3>
+        <ul>
+          <li>Être heureuse et stressée, ou même un peu triste, en même temps : c'est très courant avant un mariage.</li>
+          <li>Garde des soirées « interdit de parler mariage ».</li>
+          <li>Pas de régime extrême pour une robe : tu es déjà belle.</li>
+          <li>Si c'est lourd, parles-en. À lui, à moi, ou à un professionnel.</li>
+        </ul>
+        <p style="margin-top:1em"><a href="#bien-etre" class="btn ghost">Aller à l'espace bien-être</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOI ================= -->
+<div class="tab" id="foi" hidden>
+  <div class="wrap page-head">
+    <div class="kicker">Pour ton cœur</div>
+    <h2>Un espace pour ta foi</h2>
+    <p class="lead">Quelques versets et invocations pour les jours lourds, et pour ce beau projet de mariage. Les traductions donnent le sens approché.</p>
+  </div>
+  <div class="wrap tight">
+    <div class="card">
+      <h3>La dou'a que je te fais</h3>
+      <p class="ar" lang="ar">بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="tr">Bârakallâhu laki, wa bâraka 'alayki, wa jama'a baynakumâ fî khayr.</p>
+      <p>« Qu'Allah te bénisse, qu'Il répande Sa bénédiction sur toi, et qu'Il vous unisse dans le bien. »</p>
+      <p class="ref">L'invocation du Prophète ﷺ pour les mariés · Abû Dâwûd, Tirmidhî</p>
+    </div>
+
+    <div class="card">
+      <h3>Des versets qui apaisent</h3>
+      <div id="verses"></div>
+    </div>
+
+    <div class="card">
+      <h3>Des invocations pour les moments difficiles</h3>
+      <div id="duas"></div>
+    </div>
+
+    <div class="card" id="tasbih">
+      <h3>Ton tasbih</h3>
+      <p class="small" style="margin:0">Touche le cercle à chaque évocation. 33, 33, puis 34.</p>
+      <button id="tasbih-btn" aria-live="polite"><b id="t-count">0</b><span id="t-word">SubhânAllâh</span></button>
+      <p class="small" id="t-total"></p>
+      <button class="btn ghost" id="t-reset">Remettre à zéro</button>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Foi et santé mentale</h3>
+        <p>« Allah n'a fait descendre aucune maladie sans faire descendre aussi son remède. » <span class="ref">Bukhârî</span></p>
+        <p>Aller voir un psychologue ou un médecin, ce n'est pas manquer de foi : c'est prendre les moyens, et placer sa confiance en Allah en même temps.</p>
+        <p style="margin:0">Le Prophète ﷺ lui-même a connu une année si douloureuse qu'on l'appelle « l'année de la tristesse ». Être triste n'enlève rien à ta foi.</p>
+      </div>
+      <div class="card">
+        <h3>Des petits gestes</h3>
+        <ul>
+          <li>Une seule page de Coran par jour, même lentement.</li>
+          <li>Les adhkâr du matin et du soir, pour encadrer la journée.</li>
+          <li>Une petite sadaqa, même un sourire.</li>
+          <li>Faire une dou'a pour quelqu'un d'autre : l'ange répond « et pour toi de même ». <span class="ref">Muslim</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BIEN-ÊTRE ================= -->
+<div class="tab" id="bien-etre" hidden>
+  <div class="wrap page-head">
+    <div class="kicker">Prendre soin de ta tête aussi</div>
+    <h2>Ta santé mentale compte</h2>
+    <p class="lead">Tu sais mieux que personne que le corps et la tête sont liés. Cet espace, c'est pour la tête. Rien de ce que tu notes ici ne quitte ton téléphone.</p>
+  </div>
+  <div class="wrap tight">
+    <div class="card">
+      <h3>Ta météo du jour</h3>
+      <p class="small" style="margin:0">Comment tu te sens aujourd'hui ?</p>
+      <div class="moods" id="moods"></div>
+      <div class="reply" id="mood-reply"></div>
+      <div class="strip" id="mood-strip" aria-label="Tes 14 derniers jours"></div>
+    </div>
+
+    <div class="card three">
+      <h3>Trois petites choses de bien</h3>
+      <p class="small" style="margin:0">Même minuscules : un café chaud, un patient qui t'a remerciée, un rayon de soleil.</p>
+      <input id="g1" aria-label="Première chose" placeholder="1.">
+      <input id="g2" aria-label="Deuxième chose" placeholder="2.">
+      <input id="g3" aria-label="Troisième chose" placeholder="3.">
+      <p class="small" id="g-saved" style="margin:.6em 0 0"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Quand l'angoisse monte : 5-4-3-2-1</h3>
+        <ol>
+          <li>Nomme <strong>5</strong> choses que tu vois.</li>
+          <li><strong>4</strong> choses que tu peux toucher.</li>
+          <li><strong>3</strong> sons que tu entends.</li>
+          <li><strong>2</strong> odeurs autour de toi.</li>
+          <li><strong>1</strong> goût dans ta bouche.</li>
+        </ol>
+        <p class="small" style="margin-top:1em">Ça ramène dans le présent. Et la respiration de l'accueil marche aussi : <a href="#souffle">par ici</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Ce qui aide vraiment</h3>
+        <ul>
+          <li>La lumière du jour le matin, même 10 minutes.</li>
+          <li>Bouger un peu : marcher, s'étirer, danser.</li>
+          <li>Des heures de coucher régulières.</li>
+          <li>Moins d'écrans et de réseaux le soir.</li>
+          <li>Voir ou appeler quelqu'un, même brièvement.</li>
+          <li>Manger à heures fixes.</li>
+          <li>Une seule chose à la fois.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Quand en parler à un professionnel</h3>
+      <ul>
+        <li>La tristesse, la fatigue ou le manque d'envie durent plus de deux semaines.</li>
+        <li>Le sommeil ou l'appétit sont très chamboulés.</li>
+        <li>Tu n'arrives plus à faire ce que tu faisais avant.</li>
+        <li>Tu te sens vide, ou sans espoir.</li>
+      </ul>
+      <p style="margin:1em 0 0">Consulter, ce n'est pas être faible. C'est ce que tu conseilles toi-même à tes patients quand quelque chose dépasse ton champ.</p>
+    </div>
+
+    <div class="card help">
+      <h3>Qui appeler</h3>
+      <ul>
+        <li><strong>Ton médecin traitant</strong> : une bonne première porte, il peut t'orienter.</li>
+        <li><strong>Mon soutien psy</strong> : des séances chez un psychologue partenaire, remboursées par l'Assurance Maladie, sans passer par le médecin. Détails et annuaire sur <a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy">ameli.fr</a>.</li>
+        <li><strong>Psycom</strong> : des infos fiables sur la santé mentale et où trouver de l'aide, sur <a href="https://www.psycom.org">psycom.org</a>.</li>
+        <li><strong>SOS Amitié</strong> : une écoute anonyme, 24 h/24, pour parler quand ça ne va pas.<br><a class="num" href="tel:+33972394050">09 72 39 40 50</a></li>
+      </ul>
+    </div>
+
+    <div class="card help sos">
+      <h3>Si un jour c'est vraiment trop lourd</h3>
+      <ul>
+        <li><strong>3114</strong>, le numéro national de prévention du suicide : gratuit, 24 h/24, pour soi ou pour un proche.<br><a class="num" href="tel:3114">3114</a></li>
+        <li><strong>Urgence</strong> : le 15 (Samu) ou le 112.<br><a class="num" href="tel:15">15</a> · <a class="num" href="tel:112">112</a></li>
+      </ul>
+      <p style="margin:1em 0 0">Et moi. N'importe quand.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BORDEAUX ================= -->
+<div class="tab" id="bordeaux" hidden>
+  <div class="wrap page-head">
+    <div class="kicker">Ta ville</div>
+    <h2>Quoi de neuf à Bordeaux ?</h2>
+    <p class="lead">Les actus de la semaine, triées pour toi : l'essentiel à savoir et les bonnes nouvelles. Sélection au 19 décembre 2026.</p>
+  </div>
+  <div class="wrap tight" style="padding-bottom:0">
+    <div id="news"></div>
+    <div class="card">
+      <h3>Suivre l'actu en direct</h3>
+      <div class="links">
+        <a href="https://www.sudouest.fr/gironde/bordeaux/">Sud Ouest Bordeaux</a>
+        <a href="https://rue89bordeaux.com/">Rue89 Bordeaux</a>
+        <a href="https://www.bordeaux.fr/">Ville de Bordeaux</a>
+        <a href="https://www.infotbm.com/">Info trafic TBM</a>
+        <a href="https://news.google.com/search?q=Bordeaux&amp;hl=fr&amp;gl=FR&amp;ceid=FR:fr">Google Actualités</a>
+      </div>
+    </div>
+  </div>
+  <section id="evasions" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Pour te faire du bien</div>
+    <h2>Petites évasions bordelaises</h2>
+    <p class="lead">Des idées toutes simples pour te faire du bien, à deux pas de chez toi. Coche-les au fur et à mesure (ça se garde sur ton téléphone).</p>
+    <div class="spots" id="spots"></div>
+  </div>
+</section>
+
+
+</div>
+
 <footer>
   Fait avec beaucoup d'amour, pour <span class="js-prenom">Sana</span>.<br>
   <button class="btn ghost" id="hearts" style="margin-top:14px">Envoyer des cœurs ♡</button>
@@ -263,6 +578,7 @@
 
 <script>
 (() => {
+  let LS; try { LS = window.localStorage; LS.getItem('x'); } catch (e) { LS = { getItem: () => null, setItem: () => {} }; }
   // ---------- Personnalisation ----------
   document.querySelectorAll('.js-prenom').forEach(e => e.textContent = PRENOM);
   document.querySelectorAll('.js-sign').forEach(e => e.textContent = SIGNATURE);
@@ -305,7 +621,7 @@
     "Un pas après l'autre. Même les tout petits pas avancent."
   ];
   const jar = document.getElementById('jar'), note = document.getElementById('note'), count = document.getElementById('count');
-  let seen = JSON.parse(localStorage.getItem('sana-seen') || '[]');
+  let seen = JSON.parse(LS.getItem('sana-seen') || '[]');
   const updateCount = () => count.textContent = seen.length
     ? `${seen.length} mot${seen.length > 1 ? 's' : ''} découvert${seen.length > 1 ? 's' : ''} sur ${NOTES.length}`
     : `${NOTES.length} petits mots t'attendent`;
@@ -315,7 +631,7 @@
     let pool = NOTES.map((_, i) => i).filter(i => !seen.includes(i));
     if (!pool.length) { seen = []; pool = NOTES.map((_, i) => i); }
     const i = pool[Math.floor(Math.random() * pool.length)];
-    seen.push(i); localStorage.setItem('sana-seen', JSON.stringify(seen));
+    seen.push(i); LS.setItem('sana-seen', JSON.stringify(seen));
     note.classList.add('hide');
     setTimeout(() => { note.textContent = '« ' + NOTES[i] + ' »'; note.classList.remove('hide'); updateCount(); }, 300);
   };
@@ -355,7 +671,7 @@
   ];
   const lettersEl = document.getElementById('letters');
   const dlg = document.getElementById('dlg');
-  let read = JSON.parse(localStorage.getItem('sana-read') || '[]');
+  let read = JSON.parse(LS.getItem('sana-read') || '[]');
   LETTERS.forEach((l, i) => {
     const b = document.createElement('button');
     b.className = 'letter' + (read.includes(i) ? ' read' : '');
@@ -363,7 +679,7 @@
     b.addEventListener('click', () => {
       document.getElementById('dlg-title').textContent = l.title;
       document.getElementById('dlg-body').innerHTML = l.body.map(p => `<p>${p}</p>`).join('');
-      if (!read.includes(i)) { read.push(i); localStorage.setItem('sana-read', JSON.stringify(read)); }
+      if (!read.includes(i)) { read.push(i); LS.setItem('sana-read', JSON.stringify(read)); }
       b.classList.add('read');
       dlg.showModal();
     });
@@ -406,18 +722,155 @@
     ["🛁", "Une soirée cocooning chez toi", "Bain chaud, bougie, téléphone en mode avion. Une adresse qui marche à tous les coups."]
   ];
   const spotsEl = document.getElementById('spots');
-  let done = JSON.parse(localStorage.getItem('sana-spots') || '[]');
+  let done = JSON.parse(LS.getItem('sana-spots') || '[]');
   SPOTS.forEach(([ico, t, d], i) => {
     const el = document.createElement('label');
     el.className = 'spot';
     el.innerHTML = `<span class="ico" aria-hidden="true">${ico}</span><div><h3>${t}</h3><p>${d}</p></div><input type="checkbox" aria-label="Fait : ${t}" ${done.includes(i) ? 'checked' : ''}>`;
     el.querySelector('input').addEventListener('change', e => {
       done = e.target.checked ? [...done, i] : done.filter(x => x !== i);
-      localStorage.setItem('sana-spots', JSON.stringify(done));
+      LS.setItem('sana-spots', JSON.stringify(done));
       if (e.target.checked) hearts(5);
     });
     spotsEl.appendChild(el);
   });
+
+  // ---------- Petits outils ----------
+  const get = (k, d) => { try { return JSON.parse(LS.getItem(k)) ?? d; } catch (e) { return d; } };
+  const put = (k, v) => { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  // ---------- Onglets ----------
+  const TABS = ['accueil', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let tab = TABS.includes(h) ? h : null, target = null;
+    if (!tab && h) { target = document.getElementById(h); tab = target?.closest('.tab')?.id || null; }
+    tab = tab || 'accueil';
+    TABS.forEach(t => { document.getElementById(t).hidden = t !== tab; });
+    document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelector('.tabs a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
+    else window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', route);
+  route();
+
+  // ---------- Rétroplanning ----------
+  const PLAN = [
+    ['Dès maintenant', ['Fixer un budget ensemble', 'Choisir une période ou une date', 'Faire un premier brouillon de la liste des invités', 'Choisir vos témoins']],
+    ['De 6 à 12 mois avant', ['Réserver le lieu', 'Choisir le traiteur', 'Réserver photographe ou vidéaste', 'Trouver ta ou tes tenues', 'Se renseigner à la mairie sur le dossier et les délais']],
+    ['De 2 à 3 mois avant', ['Envoyer les faire-part', 'Faire les essayages', 'Essai coiffure et maquillage', 'Organiser la soirée henné ou l\'EVJF', 'Prévoir l\'hébergement des invités qui viennent de loin']],
+    ['Le dernier mois', ['Confirmer chaque prestataire', 'Faire le plan de table', 'Préparer les enveloppes de paiement', 'Préparer le kit de survie', 'Garder une journée rien que pour toi']]
+  ];
+  let plan = get('sana-plan', []);
+  const total = PLAN.reduce((n, [, items]) => n + items.length, 0);
+  const planList = document.getElementById('plan-list');
+  planList.innerHTML = PLAN.map(([title, items], g) => `<h4>${title}</h4>` + items.map((t, i) => {
+    const id = `p${g}-${i}`;
+    return `<label><input type="checkbox" data-id="${id}" ${plan.includes(id) ? 'checked' : ''}><span>${t}</span></label>`;
+  }).join('')).join('');
+  const planUpdate = () => {
+    document.getElementById('plan-bar').style.width = (plan.length / total * 100) + '%';
+    document.getElementById('plan-count').textContent = `${plan.length} étape${plan.length > 1 ? 's' : ''} sur ${total}`;
+  };
+  planUpdate();
+  planList.addEventListener('change', e => {
+    const id = e.target.dataset.id; if (!id) return;
+    plan = e.target.checked ? [...plan, id] : plan.filter(x => x !== id);
+    put('sana-plan', plan); planUpdate();
+    if (e.target.checked) hearts(4);
+  });
+
+  // ---------- Versets et invocations ----------
+  const VERSES = [
+    ['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا', 'Allah n\'impose à aucune âme une charge supérieure à sa capacité.', 'Al-Baqara, 2:286'],
+    ['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا', 'À côté de la difficulté est, certes, une facilité. Oui, à côté de la difficulté est une facilité.', 'Ash-Sharh, 94:5-6'],
+    ['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', 'N\'est-ce point par l\'évocation d\'Allah que se tranquillisent les cœurs ?', 'Ar-Ra\'d, 13:28'],
+    ['لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ', 'Ne désespérez pas de la miséricorde d\'Allah.', 'Az-Zumar, 39:53'],
+    ['وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً', 'Et parmi Ses signes, Il a créé pour vous, de vous-mêmes, des conjoints afin que vous trouviez auprès d\'eux la tranquillité, et Il a mis entre vous affection et bonté.', 'Ar-Rûm, 30:21']
+  ];
+  const DUAS = [
+    ['Contre le souci et la tristesse', 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ', 'Allâhumma innî a\'ûdhu bika mina-l-hammi wa-l-hazan, wa-l-\'ajzi wa-l-kasal, wa-l-bukhli wa-l-jubn, wa dala\'i-d-dayni wa ghalabati-r-rijâl.', 'Ô Allah, je cherche refuge auprès de Toi contre le souci et la tristesse, l\'incapacité et la paresse, l\'avarice et la lâcheté, le poids des dettes et la domination des hommes.', 'Bukhârî'],
+    ['Quand on se sent au fond du puits', 'لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ', 'Lâ ilâha illâ anta, subhânaka, innî kuntu mina-dh-dhâlimîn.', 'Pas de divinité à part Toi, gloire à Toi ! J\'ai été du nombre des injustes. (L\'invocation de Yûnus dans le ventre de la baleine.)', 'Al-Anbiyâ\', 21:87'],
+    ['Quand tout semble trop', 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'Hasbunallâhu wa ni\'ma-l-wakîl.', 'Allah nous suffit, Il est notre meilleur garant.', 'Âl \'Imrân, 3:173'],
+    ['Pour votre couple', 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا', 'Rabbanâ hab lanâ min azwâjinâ wa dhurriyyâtinâ qurrata a\'yun, waj\'alnâ li-l-muttaqîna imâmâ.', 'Seigneur, accorde-nous, en nos conjoints et nos descendants, la joie des yeux, et fais de nous un modèle pour les pieux.', 'Al-Furqân, 25:74']
+  ];
+  document.getElementById('verses').innerHTML = VERSES.map(([ar, fr, ref]) =>
+    `<div class="verse"><p class="ar" lang="ar">${ar}</p><p>« ${fr} »</p><p class="ref">${ref}</p></div>`).join('');
+  document.getElementById('duas').innerHTML = DUAS.map(([t, ar, tr, fr, ref]) =>
+    `<div class="verse"><p><strong>${t}</strong></p><p class="ar" lang="ar">${ar}</p><p class="tr">${tr}</p><p>« ${fr} »</p><p class="ref">${ref}</p></div>`).join('');
+
+  // ---------- Tasbih ----------
+  const WORDS = [['SubhânAllâh', 33], ['Alhamdulillâh', 33], ['Allâhu akbar', 34]];
+  let tb = get('sana-tasbih', { step: 0, n: 0, total: 0 });
+  const tDraw = () => {
+    document.getElementById('t-count').textContent = tb.n;
+    document.getElementById('t-word').textContent = WORDS[tb.step][0];
+    document.getElementById('t-total').textContent = tb.total ? `${tb.total} évocations en tout` : '';
+  };
+  tDraw();
+  document.getElementById('tasbih-btn').addEventListener('click', () => {
+    tb.n++; tb.total++;
+    if (tb.n >= WORDS[tb.step][1]) {
+      tb.n = 0; tb.step = (tb.step + 1) % WORDS.length;
+      if (tb.step === 0) hearts(8);
+      if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+    }
+    put('sana-tasbih', tb); tDraw();
+  });
+  document.getElementById('t-reset').addEventListener('click', () => { tb = { step: 0, n: 0, total: 0 }; put('sana-tasbih', tb); tDraw(); });
+
+  // ---------- Météo intérieure ----------
+  const MOODS = [
+    ['☀️', 'Ça va bien', 'Trop bien ! Profite, et note en dessous ce qui rend cette journée belle.'],
+    ['🌤️', 'Plutôt bien', 'Une journée douce, ça se savoure aussi.'],
+    ['☁️', 'Bof', 'Les journées bof ont le droit d\'exister. Un petit mot du bocal, peut-être ?'],
+    ['🌧️', 'Pas terrible', 'Je suis désolée que ce soit gris. Va ouvrir l\'enveloppe « tu es épuisée » à l\'accueil, et sois douce avec toi ce soir.'],
+    ['⛈️', 'Très dur', 'Je suis là. Ne reste pas seule avec ça : écris-moi, appelle quelqu\'un de confiance, ou regarde plus bas qui peut t\'écouter, même tout de suite.']
+  ];
+  const today = dayKey(new Date());
+  let moods = get('sana-moods', {});
+  const moodsEl = document.getElementById('moods');
+  moodsEl.innerHTML = MOODS.map(([e, t], i) => `<button data-i="${i}" aria-pressed="false"><span aria-hidden="true">${e}</span>${t}</button>`).join('');
+  const mDraw = () => {
+    const cur = moods[today];
+    moodsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === cur)));
+    document.getElementById('mood-reply').textContent = cur != null ? MOODS[cur][2] : '';
+    const days = [];
+    for (let k = 13; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push(d); }
+    document.getElementById('mood-strip').innerHTML = Object.keys(moods).length
+      ? days.map(d => { const m = moods[dayKey(d)]; return `<span title="${dayKey(d)}"><b>${m != null ? MOODS[m][0] : '·'}</b>${d.getDate()}</span>`; }).join('')
+      : '';
+  };
+  mDraw();
+  moodsEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    moods[today] = +b.dataset.i; put('sana-moods', moods); mDraw();
+  });
+
+  // ---------- Trois choses ----------
+  let grat = get('sana-grat', {});
+  const gIds = ['g1', 'g2', 'g3'];
+  gIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.value = grat[today]?.[i] || '';
+    el.addEventListener('input', () => {
+      grat[today] = gIds.map(x => document.getElementById(x).value);
+      put('sana-grat', grat);
+      document.getElementById('g-saved').textContent = 'Gardé sur ton téléphone ♡';
+    });
+  });
+  const pastDays = Object.keys(grat).filter(k => k !== today && grat[k].some(Boolean)).length;
+  if (pastDays) document.getElementById('g-saved').textContent = `Tu as déjà noté de belles choses ${pastDays} jour${pastDays > 1 ? 's' : ''}.`;
+
+  // ---------- Actus Bordeaux ----------
+  const NEWS = [["À savoir ce week-end", [["Samedi 19 décembre : sécurité renforcée et manifestations interdites dans le centre-ville", "Le Figaro · 18 déc.", "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZnZ6VEMwTGgzWDZYd1IySTl3azd6N2tpaEhwYXV2OWQ3VFBGQ2Zkb2Q2ak9xOG95TTVtZGJpRmNVNFhLM0ZXUUxuWUNuYjJpS1JwRE9vSGFrNVdtTVM0SnZvTmtFSzktQVU4TGRSSmxnbnFpTi1xXzFrLXdIRUkwbXdPcDdDeTBfdFpuOEotckw1MmZDWmkzN005bk02cmQ5eWpncVhjX1U4ZHVlM0wwdnZIM0VnaUtvYVhYR25MOEo3SHpUOEdLODBkcWJONjhHZ3h2eTVtdkplS1NoclhyX1I5WGJXNTkzWTJtU3dpVzZFUlMtSmc?oc=5"], ["Les syndicats contestent l'interdiction : le tribunal tranche samedi matin", "Sud Ouest · 18 déc.", "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQakZYUlhta2o0MHptQU1hbGJOSWxZSHlnNloyUjU2TnNZdnlramphQUVhbjZrM0RKSWh2bXFOZzlTU3RUcUNheWwyZFdLUUlrMVFfRzE3M1J0dl9FSy1lNm5sWlVJcmFOUXdRTlBBZENGSEpGSlY0S1BwOEhkRDVmR1l5VHY0aUlEQmVCR19tTFZiTElrRzNlcm55TW5yQ1FmNjh5WjFzODdJUWJGTjhqbEI2ODhyYWJaX0NETldJQTdLdlhSVHhDb3JhRkF5MENrdl9pZGpRTDE4S3J2UVJENDdhVldaYWVlaTRZLUJpRnJoUENJek9ZQVZNWXFVSkMzX0VLVzNnOGkzNEpldkMtX1VpSEhET0VRWUNDclNQVEgtd0JjYU9WdEI1cEk4SWd4UUh1N19uWDA?oc=5"], ["Perturbations à prévoir sur le réseau TBM (tram et bus) samedi", "Sud Ouest · 18 déc.", "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbk5pR0VqOFZPdGdvd3U0Mjg4ejl3QmJvRHR0VlRxT1BmLXF3V3dIRmtyOTAzYWFmZ2hGUzlzMm5lOGxaeDM0dmVlSkJ0RlpEZDY4YWFhSHduSHlVaFlJdVRDaklOTG9kenVqSmZkeHpMM3RvdG9LUW5KY1NaYUc0RjladGVLYXJNQUh3aEJ5YmxxWktHWjZGY1gxajZrakItM3MwTE5EODRnRmhlMGhqM3ZJVmd1VWVqbHdqUGR6OVR6N28wS005c1NUSU9jZ3l5cS16dGd3?oc=5"]]], ["Sorties et fêtes", [["22 sorties de Noël à ne pas rater ce week-end", "Quoi Faire à Bordeaux · 17 déc.", "https://news.google.com/rss/articles/CBMie0FVX3lxTE5lT05CbHFWMThNM01ybGlpTnRrSDlMNkhQaEgwV0RqYUd5SGJxWTBOR1drUEhEN3Z1THJ5WV9ZSWhNdkpTWm84Q3ZEWVM4WG1jUlp5cUNmeUVmN2Z5clcxY1pheGpZVTVvVlVQSTl0andwZ0ppaW13NHFzWQ?oc=5"], ["Bonnes adresses de commerces pour les fêtes, centre-ville", "Ville de Bordeaux · 15 déc.", "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeVYyVV9veDlKV0JQeEhPM2pSS3JDS05pNHYwd0FVX3NVd0NEUmUzMXNuRlE2bWZDVF9vejZJZFFwNFRRMjRuRTVQQ1lMb2NYYXRRLVBZNS1nS1UxZGg0c0tPREp0RFY5NGhnYVZiZmdBcHNVQ2xpMFR0OHdfWEMzVV9MblZFZkJGakpwZW9CWEJfLWxzNlVITEVn?oc=5"], ["Bonnes adresses de commerces pour les fêtes, Bordeaux Sud", "Ville de Bordeaux · 16 déc.", "https://news.google.com/rss/articles/CBMilgFBVV95cUxNLUJQeDJyeVVDX2NDOHN1RkczNWlXaGZyREY2djBhclVKRjFheldJbl9tREx0UGhVRXk5NERLUV83SjJXZmNERnhGTGg5aXZ3RVlZRjROVGZqR3BCQUNPaFJrbU5RRUczckFfUVlZX3FZYk1ZS3FBWGlBbkllbFlIQzVRaDRtYWNGTmdVOUV3ODZIQ0pOZ2c?oc=5"], ["Un « distributeur d'art » installé à la gare Saint-Jean", "Sud Ouest · 16 déc.", "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTDNRZ0ZtUWVZc25TVUNCZHV3SkRtZjdzUzVaNGxEOC1oT1NSZWlFNE9nRUhFWWtibDN6cXBvdWh5SEZydURMN29aU1JSdTJXYlZDWGh6MzBhNjRldlNYS1hMRmVCcC1fQnZFS2RfbThMX2J5V0pqS0MyVDFDRF9sN0FvUmJOcklWdjV1UnowZ0U3TWRZQmpFREs1eW44SUtvRXp1QjlOb0c0aFRGYklQUmsxd3k5VUFVWGo5ZFJ0TQ?oc=5"], ["Des huîtres en distributeur automatique, désormais à Bordeaux", "Sud Ouest · 15 déc.", "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMjh5OXg1WDlVZU9HOWZld0dUamRjTmt6QmxhUElqQzlyWXhDaWhRV1EyaGtkZENqNjJvN1dfdDktVEdPNktkbE5DWGR1Tjd2RjQxREZMQ0l3cGdoemg5b2Z1Ymc1em9hME9QdHlyWm1CcjE4bkRUXy1SRTJRRnNjT2gxZVhtQzZOdF9OWjBVT28zazdpR0xTY1piU1pMYzdSWXlVRWtFb09zRF9nTWNiSA?oc=5"]]], ["Sport", [["Les Girondins retrouvent le stade Chaban-Delmas ce samedi face aux Croisés de Bayonne : plus de 20 000 billets vendus", "Sud Ouest · 13 déc.", "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQbXduTnNDZ2dtZFR2X2J0YUcwakJZekszc1lsWEMzS1FvcEZEN3d2YmJRbG52WGlLcjNOdWo4dVpyVmxTTUdvXzBxVFVFVVI1OWNGMmN3aGdPYmZPTDVuTDFWTFNEeHRmLXVBWDZPN2s4TDFQUjU1Slk5RnFKUUdIT3JUUk8wV2ZxOHZvVkZKX0lGdUZPaEFyd0thYXFRWTUtYTFEV3JwYjZTQS0ydDVVM2c1VTE4NWlDTDJpc3NvR29pT0NiekthNVQ5bVNIYXJ2b0I2eWl4UFJpWkl6Y21FbjJLNjVLWEVxV3lmUUZER29BOEVOVkEwcWhyQUhFb1VPMTdlelE2YlZHSGNqQ2g4UDd2VXllRXpqbVgySVBOcFUzS3RTS2Y1UzdKZw?oc=5"], ["UBB : Matthieu Jalibert a repris l'entraînement avant le match contre Pau", "Sud Ouest · 17 déc.", "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcG43VEZ0SS05d1BUek5zd2RYRzJGM1YyMllPM0otN0N6X1lZcHhfU0M4ejVMRjBiM0FrWXAwSjE3YUgwTFU5Mmg3UnVEaG9xTlJ5QWtrN3hYcGVuTXpqczlOUFdSaW9FVnJqSFc4ZWx1bHpKU2k2eFJ3TENEVmpHUDR3YXJyc3REZVFpc0VsdS1wNGZpcUZEbHhHU2htQ00yMFBwTHRMUVY4SFlSM1Q5WTNFcHRtUXpnSllodHJ3LU5nT0JQVTVESWRjQVlIYkNlLWliVl94ejNQS285TzdyZGVHcjhhN2tqVUhHZlJkMjZVbjVjS1pFdFVWRm13UQ?oc=5"], ["Bordeaux 7S 2027 : la billetterie du rugby à sept est ouverte", "FFR · 18 déc.", "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR3kzOXNWR2dPakIxb3hyT2dITlB4Nl9JU0xmdlFUVkI0dl9ZUDRpRC1Uck1NYW9NcDRBdDBCQURPT3RhN05DZEZNLVNtUjhFMFI3UmJEMnJpZ2oyMUpoS1JWV040djBHQkdZWnh1LVBqc1dnTkNqdmlVTk9SZk9nQkRDZWdHMzJydUNOb1VleEJ3OTR6MV9vWW1qU1hTdFJGV2ZhdjN4aC1VQ2t2X2xHNnZvOA?oc=5"]]], ["Bientôt", [["Bassins des Lumières : un programme Astérix à partir d'avril 2027", "Sud Ouest · 14 déc.", "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPak95THN3ZU1CTDQwZGVLRTZBZ1pTbkZTU2gtNkxqME81a2o3LWl2U0hOMG9MYy1vaUFGazhHeWgwdVR2MFgyZkxlcmpKM1RXcGdQZUlqWGpxSEcxTXR6aFN2bjhhNGN3aGQ5R2lzT1NVT1Nsd2JxRWVVWTdiZEplNnBHTUJhdzlyaE1Kenc2WWUzaXpvbFIwdVpQb0V6MkxlczltQllEc3BBcUR0U3hhSTNJejE4b3VPSGRYWXR2V2w1U3NVN0tnZVJreDk5NGRyR3dpOWR2S0xCRDMtQ3J6aUU4aFZJaWxEdTJ6dWRSMGYxTFNYQUZ6aVhSTQ?oc=5"], ["Un train Ouigo direct Bordeaux-Lyon chaque jour dès l'été 2027", "Lyon Capitale · 13 déc.", "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVG84VHlqcDIxcTE2OENxSlRRZjNzOEhQVXRyTW8yZ1Q3UGFIR29kenhqQ0Q4NExYazJhU2dUcFcyNWhLU0pKMGEtRTVKeWx0QmdoWHFyd3pfcVM3RlFZRWFMMzFxMm9WVnE4cThrOUJodmlrUzRnYW1CcGpoaFQyUEZ3MHNTRHBZYlE2M2VGbXVLWjBGSVJfRFB6N3NjTDdwMUt0TElR?oc=5"], ["easyJet ajoute un avion et de nouvelles lignes d'été au départ de Bordeaux (idée voyage de noces ?)", "L'Écho touristique · 17 déc.", "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSF9VclNuVGI1MGdZT3BtWjhpSmxHTUtiWVA0d1FEOEZtRVN3S1FxMnBOOG9xMVRDeER3QlZBaW5PLXRSdDBkWU4wWG80YmFGU1l4MzRKcGt6a1FQS2dKcmw5bU90NU9ZeDd6dFI5emVFZHJYSDdpZ0w5d0RhbURwOXY1VjNyZHJpY3U0bXBjZ0xTM3NHY3F0dVU0RElGTDhsdUFNRWFvOGcxRGNkWnFxQThQeEl0VTNheW5xWE1Xd25WUGJKNnpxM1NEOWtGS2V1Rmc?oc=5"]]]];
+  document.getElementById('news').innerHTML = NEWS.map(([title, items], g) =>
+    `<div class="card news${g === 0 ? ' alert' : ''}"><h3>${esc(title)}</h3>${g === 0 ? '<p class="small">Si tu vas en ville samedi, vérifie avant de partir.</p>' : ''}` +
+    items.map(([t, src, url]) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(src)}</span></a>`).join('') +
+    `</div>`).join('');
 
   // ---------- Cœurs ----------
   function hearts(n) {
