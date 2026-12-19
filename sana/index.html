@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6e1a37">
+<title>Pour Sana</title>
+<meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --wine:#6e1a37; --wine-2:#8c2a4b; --cream:#fbf5ee; --paper:#fffaf4;
+    --ink:#2b1a20; --muted:#7a6268; --gold:#c9a25b; --rose:#f3dfe0; --sage:#dfe8dd;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--wine)}
+  p{margin:0 0 1em}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6em}
+  .lead{font-size:1.08rem;color:var(--muted)}
+
+  /* ---- Ouverture ---- */
+  #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,var(--wine-2),var(--wine) 70%);color:var(--cream);text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
+  #gate.gone{opacity:0;visibility:hidden}
+  .envelope{width:min(300px,78vw);aspect-ratio:3/2;position:relative;margin:0 auto 28px;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+  .envelope .body{position:absolute;inset:0;background:var(--paper);border-radius:10px}
+  .envelope .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#f1e6da;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;border-radius:10px 10px 0 0}
+  .envelope .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--wine-2);color:var(--cream);display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.5rem;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .4s}
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .envelope.open .seal{opacity:0}
+  #gate h1{font-size:clamp(2.2rem,8vw,3.4rem);font-weight:400;font-style:italic}
+  #gate p{opacity:.85}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:.85em 1.6em;font-weight:600;background:var(--wine);color:var(--cream);transition:transform .15s,background .2s}
+  .btn:hover{background:var(--wine-2)} .btn:active{transform:scale(.97)}
+  .btn.light{background:var(--cream);color:var(--wine)}
+  .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+
+  /* ---- Héros ---- */
+  .hero{padding-top:90px;text-align:center}
+  .hero h1{font-size:clamp(2.4rem,9vw,4rem);color:var(--wine);font-weight:400}
+  .hero h1 em{font-style:italic}
+  .hero .lead{max-width:34em;margin:0 auto 1.6em}
+  .menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .menu a{text-decoration:none;color:var(--wine);background:var(--paper);border:1px solid #ecdcd2;border-radius:999px;padding:.5em 1em;font-size:.92rem;font-weight:500}
+  .menu a:hover{border-color:var(--wine)}
+
+  /* ---- Bocal ---- */
+  .jar-zone{display:grid;gap:22px;justify-items:center;text-align:center}
+  .jar{width:150px;height:180px;position:relative;cursor:pointer;transition:transform .2s}
+  .jar:active{transform:rotate(-6deg)}
+  .jar.shake{animation:shake .5s}
+  @keyframes shake{25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+  .note{min-height:7.5em;max-width:30em;background:var(--paper);border-radius:var(--radius);padding:26px 28px;box-shadow:0 10px 30px rgba(110,26,55,.08);font-family:Fraunces,serif;font-size:1.2rem;font-style:italic;color:var(--ink);display:grid;place-items:center;transition:opacity .3s,transform .3s}
+  .note.hide{opacity:0;transform:translateY(8px)}
+  .count{font-size:.85rem;color:var(--muted)}
+
+  /* ---- Ouvre quand ---- */
+  .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:26px}
+  .letter{text-align:left;border:0;background:var(--paper);border-radius:var(--radius);padding:20px;box-shadow:0 6px 18px rgba(110,26,55,.07);position:relative;overflow:hidden;transition:transform .15s}
+  .letter:hover{transform:translateY(-3px)}
+  .letter small{display:block;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin-bottom:6px}
+  .letter span{font-family:Fraunces,serif;font-size:1.15rem;color:var(--wine)}
+  .letter.read::after{content:"✓ ouverte";position:absolute;top:14px;right:16px;font-size:.72rem;color:var(--muted)}
+
+  dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,92vw);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(43,26,32,.55);backdrop-filter:blur(3px)}
+  .dlg{padding:34px 30px 28px}
+  .dlg h3{color:var(--wine);font-size:1.5rem}
+  .dlg p{font-size:1.04rem}
+  .dlg .sign{font-family:Fraunces,serif;font-style:italic;color:var(--muted)}
+  .dlg .actions{display:flex;justify-content:flex-end;margin-top:18px}
+
+  /* ---- Respiration ---- */
+  #souffle{background:var(--sage)}
+  .breath{display:grid;justify-items:center;gap:22px;text-align:center}
+  .circle-wrap{width:240px;height:240px;display:grid;place-items:center;position:relative}
+  .circle{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b9cdb5);box-shadow:0 0 0 12px rgba(255,255,255,.35),0 0 60px rgba(120,150,115,.5);transition:transform 5s ease-in-out}
+  .circle.in{transform:scale(2)}
+  .circle-label{position:absolute;font-family:Fraunces,serif;font-size:1.25rem;color:#3d5239;pointer-events:none}
+  .timer{font-variant-numeric:tabular-nums;color:#4d6248}
+
+  /* ---- Bordeaux ---- */
+  .spots{display:grid;gap:14px;margin-top:24px}
+  .spot{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border-radius:var(--radius);padding:18px 20px}
+  .spot .ico{font-size:1.6rem;line-height:1}
+  .spot h3{font-size:1.1rem;margin:0 0 .2em;color:var(--wine)}
+  .spot p{margin:0;color:var(--muted);font-size:.96rem}
+  .spot input{margin-left:auto;accent-color:var(--wine);width:20px;height:20px;flex:none;margin-top:3px}
+
+  /* ---- Fiançailles ---- */
+  #fiancailles{background:var(--rose)}
+  .vows{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+  .vows li{background:var(--paper);border-radius:14px;padding:14px 18px 14px 46px;position:relative}
+  .vows li::before{content:"♡";position:absolute;left:18px;top:13px;color:var(--wine)}
+
+  /* ---- Lettre ---- */
+  #lettre{background:var(--wine);color:var(--cream)}
+  #lettre h2{color:var(--cream)}
+  .paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:38px 32px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:Fraunces,serif;font-size:1.12rem;line-height:1.75;transform:rotate(-.6deg)}
+  .paper p:last-child{margin:0}
+  .paper .sign{text-align:right;font-style:italic;margin-top:1.4em}
+
+  footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  /* petits cœurs qui flottent */
+  .heart{position:fixed;bottom:-30px;pointer-events:none;z-index:60;font-size:22px;color:var(--wine-2);animation:float 3.2s ease-in forwards}
+  @keyframes float{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     À PERSONNALISER : change juste ces deux lignes.
+     ====================================================== -->
+<script>
+  const SIGNATURE = "Ton amie qui t'aime";   // ← ton prénom ici
+  const PRENOM = "Sana";
+</script>
+
+<div id="gate" role="dialog" aria-label="Ouvrir le cadeau">
+  <div>
+    <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Ouvrir l'enveloppe">
+      <div class="body"></div><div class="flap"></div><div class="seal">S</div>
+    </div>
+    <h1>Pour <span class="js-prenom">Sana</span></h1>
+    <p>Quelque chose t'attend. Touche l'enveloppe.</p>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="kicker">Une petite boîte à réconfort</div>
+  <h1>Coucou <em class="js-prenom">Sana</em>,</h1>
+  <p class="lead">Toi qui passes tes journées à soulager les autres, à remettre les corps d'aplomb… cette fois, c'est à ton tour d'être chouchoutée. Garde cette page dans un coin de ton téléphone, et reviens-y aussi souvent que tu veux.</p>
+  <nav class="menu" aria-label="Sommaire">
+    <a href="#bocal">Le bocal</a>
+    <a href="#ouvre">Ouvre quand…</a>
+    <a href="#souffle">Respire</a>
+    <a href="#bordeaux">Bordeaux</a>
+    <a href="#fiancailles">Fiançailles</a>
+    <a href="#lettre">Ma lettre</a>
+  </nav>
+</header>
+
+<section id="bocal" class="reveal">
+  <div class="wrap jar-zone">
+    <div>
+      <div class="kicker">Un mot doux</div>
+      <h2>Le bocal à petits mots</h2>
+      <p class="lead">Secoue-le. Un mot par jour, ou dix d'un coup, pas de règle.</p>
+    </div>
+    <svg class="jar" id="jar" viewBox="0 0 150 180" role="button" tabindex="0" aria-label="Tirer un mot du bocal">
+      <rect x="40" y="6" width="70" height="20" rx="5" fill="#c9a25b"/>
+      <path d="M32 30h86c6 0 10 4 10 10v118c0 9-7 16-16 16H38c-9 0-16-7-16-16V40c0-6 4-10 10-10z" fill="#fff" fill-opacity=".7" stroke="#d9c6bd" stroke-width="2"/>
+      <g opacity=".95">
+        <rect x="38" y="120" width="26" height="16" rx="3" fill="#f3dfe0" transform="rotate(-12 51 128)"/>
+        <rect x="70" y="128" width="28" height="16" rx="3" fill="#dfe8dd" transform="rotate(9 84 136)"/>
+        <rect x="52" y="146" width="30" height="16" rx="3" fill="#f6e7c8" transform="rotate(4 67 154)"/>
+        <rect x="88" y="104" width="24" height="16" rx="3" fill="#f3dfe0" transform="rotate(16 100 112)"/>
+        <rect x="44" y="96" width="26" height="16" rx="3" fill="#f6e7c8" transform="rotate(-6 57 104)"/>
+        <rect x="90" y="146" width="22" height="15" rx="3" fill="#e9d3e6" transform="rotate(-14 101 153)"/>
+      </g>
+      <text x="75" y="76" text-anchor="middle" font-family="Fraunces,serif" font-size="15" fill="#6e1a37">secoue-moi</text>
+    </svg>
+    <div class="note hide" id="note" aria-live="polite"></div>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<section id="ouvre" class="reveal" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="kicker">Des enveloppes</div>
+    <h2>Ouvre quand…</h2>
+    <p class="lead">Une enveloppe pour chaque météo intérieure. Ouvre celle qui te ressemble aujourd'hui.</p>
+    <div class="letters" id="letters"></div>
+  </div>
+</section>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <h3 id="dlg-title"></h3>
+    <div id="dlg-body"></div>
+    <p class="sign">— <span class="js-sign"></span></p>
+    <div class="actions"><button class="btn" id="dlg-close">Refermer</button></div>
+  </div>
+</dialog>
+
+<section id="souffle" class="reveal">
+  <div class="wrap breath">
+    <div>
+      <div class="kicker">Trois minutes pour toi</div>
+      <h2>Pour une fois, c'est toi qu'on soigne</h2>
+      <p class="lead">Cohérence cardiaque : 5 secondes pour inspirer, 5 pour expirer. Tu connais sûrement la théorie… voilà la pratique, rien que pour toi.</p>
+    </div>
+    <div class="circle-wrap">
+      <div class="circle" id="circle"></div>
+      <div class="circle-label" id="circle-label">prête ?</div>
+    </div>
+    <div class="timer" id="timer">3:00</div>
+    <button class="btn" id="breath-btn">Commencer</button>
+  </div>
+</section>
+
+<section id="bordeaux" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Ta ville</div>
+    <h2>Petites évasions bordelaises</h2>
+    <p class="lead">Des idées toutes simples pour te faire du bien, à deux pas de chez toi. Coche-les au fur et à mesure (ça se garde sur ton téléphone).</p>
+    <div class="spots" id="spots"></div>
+  </div>
+</section>
+
+<section id="fiancailles" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Ce qui s'annonce</div>
+    <h2>Bientôt fiancée 💍</h2>
+    <p>Il y a les jours gris, et puis il y a cette belle chose qui arrive. Les deux peuvent exister en même temps, et c'est normal. Ce n'est pas parce qu'un grand bonheur approche qu'on doit aller bien tout le temps.</p>
+    <p>Alors quelques petites promesses, de moi à toi :</p>
+    <ul class="vows">
+      <li>Je serai là pour fêter ça avec toi, en grand ou en tout petit, comme tu préfères.</li>
+      <li>Tu peux me parler de tes doutes, de tes joies, de tes listes interminables : je prends tout.</li>
+      <li>Si un jour c'est trop, je viens à Bordeaux avec des canelés et on ne parle de rien.</li>
+      <li>Je continuerai à te rappeler à quel point tu es une personne précieuse.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lettre" class="reveal">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--gold)">Pour finir</div>
+    <h2>Ma lettre</h2>
+    <div class="paper">
+      <p>Ma <span class="js-prenom">Sana</span>,</p>
+      <p>Je sais que ces temps-ci ne sont pas les plus légers. Je ne vais pas te dire « ça va passer » comme si c'était simple. Je voulais juste que tu aies, quelque part, un petit endroit qui te rappelle que tu n'es pas seule.</p>
+      <p>Tu es douce, drôle, solide même quand tu ne te sens pas solide. Tu passes ta vie à aider les gens à aller mieux, avec tes mains et ta patience. Tu mérites qu'on prenne soin de toi de la même façon.</p>
+      <p>Prends ton temps. Repose-toi sans culpabiliser. Et quand tu seras prête, on fêtera tes fiançailles comme il se doit.</p>
+      <p>Je t'embrasse très fort.</p>
+      <p class="sign js-sign"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Fait avec beaucoup d'amour, pour <span class="js-prenom">Sana</span>.<br>
+  <button class="btn ghost" id="hearts" style="margin-top:14px">Envoyer des cœurs ♡</button>
+</footer>
+
+<script>
+(() => {
+  // ---------- Personnalisation ----------
+  document.querySelectorAll('.js-prenom').forEach(e => e.textContent = PRENOM);
+  document.querySelectorAll('.js-sign').forEach(e => e.textContent = SIGNATURE);
+
+  // ---------- Ouverture ----------
+  const gate = document.getElementById('gate');
+  const env = document.getElementById('envelope');
+  const open = () => {
+    env.classList.add('open');
+    setTimeout(() => { gate.classList.add('gone'); hearts(14); }, 800);
+  };
+  env.addEventListener('click', open);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  // ---------- Bocal ----------
+  const NOTES = [
+    "Tu as le droit d'avoir des jours sans. Ça ne retire rien à qui tu es.",
+    "Aujourd'hui, une seule mission : être douce avec toi-même.",
+    "Quelqu'un, quelque part, va mieux grâce à tes mains. Rappelle-t'en.",
+    "Bois un verre d'eau, étire ton dos. Oui, toi aussi, docteure.",
+    "Tu n'as rien à prouver à personne. Tu es déjà assez.",
+    "Les nuages finissent toujours par passer au-dessus de la Garonne.",
+    "Je suis fière de toi. Pas pour ce que tu fais, pour ce que tu es.",
+    "Un canelé n'a jamais résolu un problème. Mais il n'en a jamais créé non plus.",
+    "Ralentir, ce n'est pas reculer.",
+    "Tu vas te fiancer ! Prends deux secondes pour sourire à cette idée.",
+    "Pense à une personne qui t'aime. Voilà, elle pense à toi aussi.",
+    "Tu prends soin de tout le monde. Qui prend soin de toi aujourd'hui ? (Indice : commence par toi.)",
+    "Ce que tu ressens est valable. Même si tu ne sais pas l'expliquer.",
+    "Tu as déjà traversé des jours difficiles. Tu as un taux de réussite de 100 %.",
+    "Envoie-moi un message, n'importe lequel. Même juste un emoji.",
+    "Le repos fait partie du chemin, pas une pause dans le chemin.",
+    "Tu es bien plus forte que ce que ta fatigue te raconte.",
+    "Mets ta chanson préférée. Fort. Danse si personne ne regarde (ou si quelqu'un regarde).",
+    "Ton sourire est contagieux. Même un petit, ça compte.",
+    "Aujourd'hui, dis non à une chose qui te pèse. Juste une.",
+    "Va marcher dix minutes dehors. Le ciel de Bordeaux t'attend.",
+    "Les belles choses arrivent aussi aux gens qui doutent.",
+    "Tu mérites tout l'amour que tu donnes. Et il y en a beaucoup.",
+    "Un pas après l'autre. Même les tout petits pas avancent."
+  ];
+  const jar = document.getElementById('jar'), note = document.getElementById('note'), count = document.getElementById('count');
+  let seen = JSON.parse(localStorage.getItem('sana-seen') || '[]');
+  const updateCount = () => count.textContent = seen.length
+    ? `${seen.length} mot${seen.length > 1 ? 's' : ''} découvert${seen.length > 1 ? 's' : ''} sur ${NOTES.length}`
+    : `${NOTES.length} petits mots t'attendent`;
+  updateCount();
+  const draw = () => {
+    jar.classList.remove('shake'); void jar.offsetWidth; jar.classList.add('shake');
+    let pool = NOTES.map((_, i) => i).filter(i => !seen.includes(i));
+    if (!pool.length) { seen = []; pool = NOTES.map((_, i) => i); }
+    const i = pool[Math.floor(Math.random() * pool.length)];
+    seen.push(i); localStorage.setItem('sana-seen', JSON.stringify(seen));
+    note.classList.add('hide');
+    setTimeout(() => { note.textContent = '« ' + NOTES[i] + ' »'; note.classList.remove('hide'); updateCount(); }, 300);
+  };
+  jar.addEventListener('click', draw);
+  jar.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
+
+  // ---------- Ouvre quand ----------
+  const LETTERS = [
+    { when: "tu doutes de toi", title: "Toi, douter ?",
+      body: ["Je sais que ça arrive. Alors laisse-moi te rappeler deux ou trois choses.",
+             "Tu as fait des années d'études exigeantes. Tu exerces un métier où les gens te confient leur corps, leurs douleurs, leur confiance. Ce n'est pas rien.",
+             "Le doute, c'est souvent le signe que tu prends les choses à cœur. Pas que tu n'es pas à la hauteur."] },
+    { when: "tu es épuisée", title: "Pose-toi",
+      body: ["Rien n'est plus urgent que toi, là, maintenant.",
+             "Annule ce qui peut l'être. Mets un plaid, une série que tu connais par cœur, quelque chose de chaud dans une tasse.",
+             "Tu passes tes journées à dénouer les tensions des autres. Ce soir, on dénoue les tiennes. Ne fais rien. C'est un ordre (affectueux)."] },
+    { when: "tu as besoin de rire", title: "Petite séance de rire",
+      body: ["Imagine un patient qui arrive en disant : « Docteure, j'ai mal partout. » Tu touches son épaule : il a mal. Son genou : il a mal. Sa tête : il a mal.",
+             "Diagnostic : il a le doigt cassé. 🙃",
+             "Bon, elle est nulle. Mais tu as souri, non ? Mission accomplie. Maintenant appelle-moi, j'en ai des pires."] },
+    { when: "tu te sens seule", title: "Tu ne l'es pas",
+      body: ["Même quand les kilomètres sont là, même quand tout le monde a l'air occupé : je pense à toi.",
+             "Écris-moi. Là, tout de suite. Pas besoin d'avoir quelque chose à dire, « coucou » suffit largement.",
+             "Et il y a aussi quelqu'un, tout près, qui a décidé de partager sa vie avec toi. Ça dit beaucoup de ce que tu vaux."] },
+    { when: "tu penses aux fiançailles", title: "Le grand jour approche",
+      body: ["Peut-être que tu as hâte. Peut-être que ça te stresse un peu. Peut-être les deux à la fois, et c'est parfaitement normal.",
+             "Tu n'as pas besoin que tout soit parfait. Ce qui compte, c'est vous deux et les gens qui vous aiment.",
+             "Et si tu as besoin d'aide pour organiser quoi que ce soit, je suis là. Vraiment."] },
+    { when: "tu n'arrives pas à dormir", title: "Pour les nuits longues",
+      body: ["Pose ton téléphone juste après avoir lu ça. Promis ?",
+             "Allonge-toi sur le dos. Relâche la mâchoire, les épaules, les mains. Tu connais tout ça mieux que moi.",
+             "Pense à un endroit où tu t'es sentie bien, un vrai. Les quais au coucher du soleil, une plage, une cuisine qui sent bon. Reste-y un moment. Bonne nuit, ma belle."] },
+    { when: "c'est une bonne journée", title: "Yes !",
+      body: ["Ça me fait tellement plaisir que tu ouvres celle-ci.",
+             "Savoure-la. Note quelque part ce qui l'a rendue belle, pour les jours où tu en auras besoin.",
+             "Et raconte-moi tout !"] }
+  ];
+  const lettersEl = document.getElementById('letters');
+  const dlg = document.getElementById('dlg');
+  let read = JSON.parse(localStorage.getItem('sana-read') || '[]');
+  LETTERS.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'letter' + (read.includes(i) ? ' read' : '');
+    b.innerHTML = `<small>Ouvre quand</small><span>${l.when}</span>`;
+    b.addEventListener('click', () => {
+      document.getElementById('dlg-title').textContent = l.title;
+      document.getElementById('dlg-body').innerHTML = l.body.map(p => `<p>${p}</p>`).join('');
+      if (!read.includes(i)) { read.push(i); localStorage.setItem('sana-read', JSON.stringify(read)); }
+      b.classList.add('read');
+      dlg.showModal();
+    });
+    lettersEl.appendChild(b);
+  });
+  document.getElementById('dlg-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // ---------- Respiration ----------
+  const circle = document.getElementById('circle'), label = document.getElementById('circle-label');
+  const timerEl = document.getElementById('timer'), bBtn = document.getElementById('breath-btn');
+  let breathing = false, phase, tick, remain;
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const stop = (done) => {
+    breathing = false; clearInterval(phase); clearInterval(tick);
+    circle.classList.remove('in');
+    label.textContent = done ? 'bravo ♡' : 'prête ?';
+    timerEl.textContent = done ? 'Tu as pris 3 minutes pour toi.' : '3:00';
+    bBtn.textContent = done ? 'Recommencer' : 'Commencer';
+  };
+  bBtn.addEventListener('click', () => {
+    if (breathing) return stop(false);
+    breathing = true; remain = 180; bBtn.textContent = 'Arrêter';
+    let inhale = true;
+    const step = () => { circle.classList.toggle('in', inhale); label.textContent = inhale ? 'inspire' : 'expire'; inhale = !inhale; };
+    step(); phase = setInterval(step, 5000);
+    timerEl.textContent = fmt(remain);
+    tick = setInterval(() => { remain--; timerEl.textContent = fmt(remain); if (remain <= 0) { stop(true); hearts(10); } }, 1000);
+  });
+
+  // ---------- Bordeaux ----------
+  const SPOTS = [
+    ["🌅", "Le Miroir d'eau au coucher du soleil", "Marcher pieds nus dans la brume, regarder la place de la Bourse se refléter. Gratuit et magique."],
+    ["🌳", "Une après-midi au Jardin Public", "Un livre, un banc, les canards. Rien d'autre au programme."],
+    ["🥐", "La tournée des canelés", "Goûter les canelés de trois maisons différentes et désigner LE meilleur. Recherche scientifique, évidemment."],
+    ["🚲", "Les quais à vélo", "Du pont de pierre jusqu'aux Bassins à flot, le vent de la Garonne dans les cheveux."],
+    ["🧺", "Le marché des Capucins un dimanche matin", "Des huîtres, un verre de blanc, des gens qui rient. Le dimanche parfait."],
+    ["🌿", "Darwin, rive droite", "Traverser le fleuve, flâner dans l'ancienne caserne, prendre un café au soleil."],
+    ["🏖️", "Une journée à la dune du Pilat ou au Cap Ferret", "Un peu plus loin, mais l'océan remet toujours les idées en place."],
+    ["🛁", "Une soirée cocooning chez toi", "Bain chaud, bougie, téléphone en mode avion. Une adresse qui marche à tous les coups."]
+  ];
+  const spotsEl = document.getElementById('spots');
+  let done = JSON.parse(localStorage.getItem('sana-spots') || '[]');
+  SPOTS.forEach(([ico, t, d], i) => {
+    const el = document.createElement('label');
+    el.className = 'spot';
+    el.innerHTML = `<span class="ico" aria-hidden="true">${ico}</span><div><h3>${t}</h3><p>${d}</p></div><input type="checkbox" aria-label="Fait : ${t}" ${done.includes(i) ? 'checked' : ''}>`;
+    el.querySelector('input').addEventListener('change', e => {
+      done = e.target.checked ? [...done, i] : done.filter(x => x !== i);
+      localStorage.setItem('sana-spots', JSON.stringify(done));
+      if (e.target.checked) hearts(5);
+    });
+    spotsEl.appendChild(el);
+  });
+
+  // ---------- Cœurs ----------
+  function hearts(n) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let k = 0; k < n; k++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart'; h.textContent = '♥';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = 14 + Math.random() * 22 + 'px';
+        h.style.opacity = .5 + Math.random() * .5;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3400);
+      }, k * 120);
+    }
+  }
+  document.getElementById('hearts').addEventListener('click', () => hearts(20));
+
+  // ---------- Apparition au défilement ----------
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
