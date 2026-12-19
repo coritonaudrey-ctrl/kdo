@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6e1a37">
 <title>Pour Sana</title>
-<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème, avec un diaporama à faire défiler. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
+<meta name="claude:search" content="Page cadeau de réconfort en onglets, façon lettre d’amitié aux tons bordeaux et crème. On ouvre une enveloppe, on secoue un bocal à petits mots, on lit des enveloppes « ouvre quand… » et on respire avec un cercle animé. D’autres onglets offrent un guide de future mariée avec rétroplanning, un espace de foi musulmane avec versets, invocations et tasbih, un espace bien-être avec météo d’humeur et numéros d’écoute, et une sélection d’actus locales.">
 <meta name="description" content="Une petite boîte à réconfort, rien que pour Sana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,54 +174,11 @@
   .home-tabs a:hover{transform:translateY(-2px);border-color:var(--wine)}
   .home-tabs a b{font-family:Fraunces,serif;font-size:1.2rem;font-weight:600}
   .home-tabs a span{font-size:.86rem;color:var(--muted)}
-  .home-tabs a.main{grid-column:1/-1;background:var(--wine);color:var(--cream);border-color:var(--wine)}
-  .home-tabs a.main span{color:#f1dde2}
-  .home-tabs a.main b{font-size:1.5rem}
-  .home-tabs a.main{min-height:110px;animation:glow 2.6s ease-in-out infinite}
-  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(110,26,55,.35)}50%{box-shadow:0 0 0 10px rgba(110,26,55,0)}}
   .home-tabs a.c-gold{background:#f0c75e;border-color:#f0c75e;color:#2b1a20}
   .home-tabs a.c-sage{background:#cfe0c9;border-color:#cfe0c9;color:#22401c}
   .home-tabs a.c-rose{background:#f6c9d2;border-color:#f6c9d2;color:#5a1530}
   .home-tabs a.c-ink{background:#2b1a20;border-color:#2b1a20;color:var(--cream)}
   .home-tabs a[class^="c-"] span{color:inherit;opacity:.8}
-  /* ---- Diaporama en stories ---- */
-  #diaporama .page-head{padding-top:22px;padding-bottom:0;text-align:center}
-  #diaporama .page-head h2{font-size:clamp(1.7rem,6vw,2.2rem);margin:0}
-  #diaporama .tight{padding-top:12px;padding-bottom:40px}
-  .story{position:relative;height:min(calc(100svh - 190px),760px);min-height:460px;aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:28px;overflow:hidden;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px rgba(110,26,55,.25);background:var(--wine)}
-  .bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
-  .bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
-  .bars b{display:block;height:100%;width:0;background:#fff}
-  .story.light .bars i{background:rgba(43,26,32,.15)}
-  .story.light .bars b{background:#2b1a20}
-  .st{position:absolute;inset:0;padding:70px 26px 70px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
-  .st.on{opacity:1;visibility:visible}
-  .st.on>*{animation:pop .6s cubic-bezier(.2,.8,.3,1.2) both}
-  .st.on>*:nth-child(2){animation-delay:.12s}.st.on>*:nth-child(3){animation-delay:.24s}.st.on>*:nth-child(4){animation-delay:.36s}
-  @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
-  .st .k{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:0 0 .9em}
-  .st h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(2.3rem,10vw,3.3rem);line-height:1;margin:0 0 .45em}
-  .st h3.xl{font-size:clamp(3rem,14vw,4.4rem)}
-  .st h3 em{font-style:italic;font-weight:400}
-  .st p{font-size:1.15rem;line-height:1.45;margin:0 0 .6em}
-  .st ul{list-style:none;padding:0;margin:.4em 0 0;display:grid;gap:10px}
-  .st li{background:rgba(255,255,255,.6);border-radius:16px;padding:13px 16px;font-weight:600;font-size:1.05rem}
-  .st.c{text-align:center;align-items:center}
-  .t-wine{background:var(--wine);color:var(--cream)}
-  .t-gold{background:#f0c75e;color:#2b1a20}
-  .t-rose{background:#f6c9d2;color:#5a1530}
-  .t-sage{background:#cfe0c9;color:#22401c}
-  .t-cream{background:var(--cream);color:var(--wine)}
-  .t-ink{background:#2b1a20;color:var(--cream)}
-  .t-wine li,.t-ink li{background:rgba(255,255,255,.12)}
-  .st .orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#9fbf98);margin:18px auto;animation:orb 10s ease-in-out infinite}
-  .st.on .orb{animation:orb 10s ease-in-out infinite}
-  @keyframes orb{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
-  .st .ar{font-size:1.9rem;color:inherit;text-align:center}
-  .tap{position:absolute;top:0;bottom:0;z-index:2;background:transparent;border:0;padding:0;-webkit-tap-highlight-color:transparent}
-  .tap.l{left:0;width:33%}.tap.r{right:0;width:67%}
-  #s-play{position:absolute;bottom:16px;right:16px;z-index:4;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;font-size:1.05rem}
-  .hint{text-align:center;color:var(--muted);font-size:.92rem;margin:14px 0 0}
 
   footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.9rem}
 
@@ -260,7 +217,6 @@
 
 <nav class="tabs" aria-label="Onglets">
   <a href="#accueil">Accueil</a>
-  <a href="#diaporama">Diaporama</a>
   <a href="#mariee">Future mariée</a>
   <a href="#foi">Foi</a>
   <a href="#bien-etre">Bien-être</a>
@@ -273,7 +229,6 @@
   <h1>Coucou <em class="js-prenom">Sana</em> 💛</h1>
   <p class="lead"><strong>Tu prends soin de tout le monde. Ici, c'est toi qu'on chouchoute.</strong><br>Choisis ton onglet, reviens quand tu veux.</p>
   <nav class="home-tabs" aria-label="Tes onglets">
-    <a href="#diaporama" class="main"><b>▶ Lance ton diaporama</b><span>9 stories rien que pour toi, ça dure une minute</span></a>
     <a href="#mariee" class="c-gold"><b>Future mariée 💍</b><span>Le guide de survie</span></a>
     <a href="#foi" class="c-sage"><b>Foi 🤲</b><span>Versets, dou'as, tasbih</span></a>
     <a href="#bien-etre" class="c-rose"><b>Bien-être 🌿</b><span>Ta météo du jour</span></a>
@@ -373,31 +328,6 @@
 </section>
 
 </div><!-- /accueil -->
-
-<!-- ================= DIAPORAMA ================= -->
-<div class="tab" id="diaporama" hidden>
-  <div class="wrap page-head">
-    <h2>Ton diaporama</h2>
-  </div>
-  <div class="wrap tight">
-    <div class="story" id="story" aria-roledescription="diaporama" aria-label="Diaporama pour Sana">
-      <div class="bars" id="bars"></div>
-      <div class="st t-wine c"><p class="k">Une boîte à réconfort</p><h3 class="xl">Pour toi, <em class="js-prenom">Sana</em>.</h3><p>De la part d'<span class="js-sign"></span> 💛</p></div>
-      <div class="st t-gold" data-light="1"><h3>Tu soignes tout le monde.</h3><h3 class="xl"><em>Aujourd'hui, c'est ton tour.</em></h3></div>
-      <div class="st t-rose" data-light="1"><h3 class="xl">Jour gris ?<br>Normal.</h3><ul><li>Tu n'as rien à prouver.</li><li>Ralentir, ce n'est pas reculer.</li><li>Ce que tu ressens compte.</li></ul></div>
-      <div class="st t-sage c" data-light="1" data-d="10000"><h3 class="xl">Respire.</h3><div class="orb" aria-hidden="true"></div><p>Le cercle rétrécit : tu expires.<br>Il grandit : tu inspires.</p></div>
-      <div class="st t-cream" data-light="1"><p class="k">Ta ville</p><h3 class="xl">Bordeaux t'attend.</h3><ul><li>🌅 Le Miroir d'eau au coucher du soleil</li><li>🥐 La tournée officielle des canelés</li><li>🚲 Les quais à vélo</li><li>📖 Le Jardin Public et un bon livre</li></ul></div>
-      <div class="st t-wine c"><p class="k">Ce qui s'annonce</p><h3 class="xl">Bientôt fiancée 💍</h3><p>Le meilleur arrive.</p></div>
-      <div class="st t-cream c" data-light="1" data-d="8000"><p class="k">Ma dou'a pour toi</p><p class="ar" lang="ar">بَارَكَ اللَّهُ لَكِ، وَبَارَكَ عَلَيْكِ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p><p>« Qu'Allah te bénisse, et qu'Il vous unisse dans le bien. »</p></div>
-      <div class="st t-ink"><h3 class="xl">T'es pas seule.<br><em>Jamais.</em></h3><ul><li>Moi, n'importe quand.</li><li>SOS Amitié, 24&nbsp;h/24 : 09&nbsp;72&nbsp;39&nbsp;40&nbsp;50</li></ul></div>
-      <div class="st t-wine c"><h3 class="xl"><em>Je t'aime fort.</em></h3><p style="font-family:Fraunces,serif;font-size:1.6rem" class="js-sign"></p></div>
-      <button class="tap l" id="s-prev" aria-label="Slide précédente"></button>
-      <button class="tap r" id="s-next" aria-label="Slide suivante"></button>
-      <button id="s-play" aria-label="Pause">❚❚</button>
-    </div>
-    <p class="hint">Ça défile tout seul, comme une story.<br>Touche à droite pour avancer, à gauche pour revenir.</p>
-  </div>
-</div>
 
 <!-- ================= FUTURE MARIÉE ================= -->
 <div class="tab" id="mariee" hidden>
@@ -822,7 +752,7 @@
   const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   // ---------- Onglets ----------
-  const TABS = ['accueil', 'diaporama', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
+  const TABS = ['accueil', 'mariee', 'foi', 'bien-etre', 'bordeaux'];
   const route = () => {
     const h = decodeURIComponent(location.hash.slice(1));
     let tab = TABS.includes(h) ? h : null, target = null;
@@ -952,47 +882,6 @@
     items.map(([t, src, url]) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(src)}</span></a>`).join('') +
     `</div>`).join('');
 
-  // ---------- Diaporama en stories ----------
-  const story = document.getElementById('story'), diapo = document.getElementById('diaporama');
-  const sts = [...story.querySelectorAll('.st')], nSt = sts.length, sPlay = document.getElementById('s-play');
-  document.getElementById('bars').innerHTML = sts.map(() => '<i><b></b></i>').join('');
-  const fills = [...story.querySelectorAll('.bars b')];
-  let sCur = 0, sProg = 0, sPlaying = true, sLast = performance.now();
-  const sDur = i => +sts[i].dataset.d || 6000;
-  const sBtn = () => { const end = !sPlaying && sCur === nSt - 1 && sProg >= 1; sPlay.textContent = end ? '↺' : sPlaying ? '❚❚' : '▶'; sPlay.setAttribute('aria-label', end ? 'Revoir' : sPlaying ? 'Pause' : 'Lecture'); };
-  const sShow = i => {
-    sCur = Math.max(0, Math.min(nSt - 1, i)); sProg = 0;
-    sts.forEach((el, k) => el.classList.toggle('on', k === sCur));
-    story.classList.toggle('light', sts[sCur].dataset.light === '1');
-    fills.forEach((f, k) => f.style.width = k < sCur ? '100%' : '0');
-    if (sCur === nSt - 1) hearts(14);
-    sBtn();
-  };
-  const sNext = () => { if (sCur < nSt - 1) sShow(sCur + 1); else { sShow(0); sPlaying = true; sBtn(); } };
-  document.getElementById('s-next').addEventListener('click', sNext);
-  document.getElementById('s-prev').addEventListener('click', () => sShow(sCur - 1));
-  sPlay.addEventListener('click', () => {
-    if (!sPlaying && sCur === nSt - 1 && sProg >= 1) { sShow(0); sPlaying = true; }
-    else sPlaying = !sPlaying;
-    sBtn();
-  });
-  const sLoop = now => {
-    const dt = now - sLast; sLast = now;
-    if (sPlaying && !diapo.hidden && !document.hidden && !dlg.open) {
-      sProg += dt / sDur(sCur);
-      if (sProg >= 1) { if (sCur < nSt - 1) sShow(sCur + 1); else { sProg = 1; sPlaying = false; sBtn(); } }
-    }
-    fills[sCur].style.width = Math.min(1, sProg) * 100 + '%';
-    requestAnimationFrame(sLoop);
-  };
-  addEventListener('keydown', e => {
-    if (diapo.hidden || dlg.open) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); sNext(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); sShow(sCur - 1); }
-  });
-  addEventListener('hashchange', () => { if (location.hash === '#diaporama') { sShow(0); sPlaying = true; sBtn(); } });
-  sShow(0);
-  requestAnimationFrame(sLoop);
 
   // ---------- Cœurs ----------
   function hearts(n) {
