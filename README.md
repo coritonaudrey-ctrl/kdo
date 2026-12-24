@@ -44,3 +44,7 @@ L'appli doit être servie en HTTPS pour être installable. Deux options gratuite
   Il faut l'activer une fois dans *Settings → Pages → Source : GitHub Actions*. Pages n'est gratuit que pour
   les dépôts publics (ou avec un abonnement GitHub payant pour un dépôt privé).
 - **Netlify Drop** (https://app.netlify.com/drop) : glissez-déposez le dossier du projet, vous obtenez une adresse en HTTPS.
+
+## Aussi dans ce dépôt
+
+[`mi-chemin/`](mi-chemin/README.md) : une application indépendante pour les couples à distance.

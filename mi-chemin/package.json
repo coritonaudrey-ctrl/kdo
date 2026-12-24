@@ -1,0 +1,15 @@
+{
+  "name": "mi-chemin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "L'application des couples à distance",
+  "scripts": {
+    "start": "node server/dev.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  },
+  "engines": { "node": ">=20" }
+}
