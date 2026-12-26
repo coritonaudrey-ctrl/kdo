@@ -8,6 +8,7 @@ const MENU = [
   ["souvenirs", "photo", "Souvenirs", "Votre histoire en photos"],
   ["lettres", "letter", "Lettres « ouvre quand… »", "À écrire maintenant, à lire au bon moment"],
   ["listes", "list", "Listes", "Envies, films, lieux, idées de cadeaux"],
+  ["pages", "eye", "Nos pages", "Vos autres pages à deux, à portée de main"],
   ["humeurs", "smile", "Humeurs", "Comment vous allez, jour après jour"],
   ["reglages", "gear", "Réglages", "Profil, invitation, notifications, données"],
 ];
@@ -102,6 +103,31 @@ export function Listes() {
       <ul class="stack" style="gap:8px">${list.map((x) => html`<li class="todo ${x.fait ? "done" : ""}" key=${x.id}><label><input type="checkbox" checked=${x.fait} onChange=${() => patch(x.id, { fait: !x.fait })} /><span>${x.texte}</span></label><button type="button" class="ibtn" aria-label=${`Supprimer ${x.texte}`} onClick=${() => del(x.id)}><${Icon} n="x" size=${19} /></button></li>`)}</ul>
       ${left.length > 1 && html`<div><button type="button" class="btn quiet" onClick=${() => toast(`Le sort a choisi : ${left[Math.floor(Math.random() * left.length)].texte}`)}><${Icon} n="dice" />Tirer au sort</button></div>`}
       ${mine.some((x) => x.fait) && html`<p class="soft">${plural(mine.length - left.length, "case cochée", "cases cochées")} sur ${mine.length}.</p>`}</div>`;
+}
+
+/* ---- Pages web épinglées ---- */
+/* Le lien peut venir de l'autre ou de l'adresse : seul https est accepté, à l'écriture comme à l'affichage. */
+export function safeUrl(text) {
+  try { const u = new URL(text); return u.protocol === "https:" ? u.href : null; } catch { return null; }
+}
+export const pages = () => all("page").filter((p) => safeUrl(p.url));
+/* #/pages/ajouter/<titre>/<adresse> : une page peut proposer de s'épingler elle-même. */
+export function Pages({ arg, more = [] }) {
+  const offered = arg === "ajouter" && safeUrl(more[1]) ? { titre: more[0].slice(0, 80), url: safeUrl(more[1]) } : null;
+  const list = pages(), known = offered && list.some((p) => p.url === offered.url);
+  const [form, setForm] = useState(offered && !known ? offered : null);
+  const close = () => { setForm(null); if (arg) location.hash = "#/pages"; };
+  const save = (d) => {
+    const url = safeUrl(d.url);
+    if (!d.titre) return "Donne un nom à cette page.";
+    if (!url) return "Colle une adresse complète, qui commence par https://";
+    if (!list.some((p) => p.url === url)) add("page", { titre: d.titre, url }, { ring: true });
+    toast("Page épinglée, aussi sur l'accueil"); close();
+  };
+  return html`<${Head} title="Nos pages" back="#/nous"><button type="button" class="btn" onClick=${() => setForm({ titre: "", url: "" })}><${Icon} n="plus" size=${20} />Ajouter</button><//>
+    <div class="stack">${list.map((p) => html`<div class="row" key=${p.id}><a class="ev grow" href=${p.url} target="_blank" rel="noopener noreferrer"><${Icon} n="share" /><p class="grow"><b>${p.titre}</b><br /><span class="soft">${new URL(p.url).hostname}</span></p></a><button type="button" class="ibtn" aria-label=${`Retirer ${p.titre}`} onClick=${() => confirm("Retirer cette page pour vous deux ? La page elle-même ne sera pas supprimée.") && del(p.id)}><${Icon} n="x" size=${19} /></button></div>`)}
+      ${!list.length && html`<${Empty}>Épinglez ici une page que vous avez créée, un album partagé, une playlist.<//>`}</div>
+    ${form && html`<${Modal} title="Épingler une page" close=${close}><${Form} save=${save} submit="Épingler"><${Field} label="Nom" name="titre" maxlength="80" defaultValue=${form.titre} /><${Field} label="Adresse" name="url" type="url" inputmode="url" placeholder="https://" defaultValue=${form.url} hint="L'autre la verra aussi. Il faut parfois lui en donner l'accès sur le site d'origine." /><//><//>`}`;
 }
 
 /* ---- Retrouvailles ---- */

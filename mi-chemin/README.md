@@ -8,7 +8,7 @@ L'application des couples à distance : un espace privé pour deux, sur téléph
 - **Messages** : textes, photos, vocaux, réactions, accusés de lecture. Appels audio et vidéo.
 - **Ensemble** : question du jour, ciné synchronisé, dessin à deux, puissance 4, « Tu préfères ? », « Qui de nous deux ? », action ou vérité.
 - **Agenda** : rendez-vous convertis dans les deux fuseaux, créneaux libres en commun, export `.ics`.
-- **Nous** : retrouvailles (trajet, valise, cagnotte, dépenses partagées), souvenirs, lettres « ouvre quand… », listes, humeurs.
+- **Nous** : retrouvailles (trajet, valise, cagnotte, dépenses partagées), souvenirs, lettres « ouvre quand… », listes, humeurs, pages web épinglées.
 
 ## Essayer sur un ordinateur
 

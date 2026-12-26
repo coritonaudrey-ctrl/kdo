@@ -5,6 +5,7 @@ import { DAY, dateIn, daysBetween, distanceKm, hm, nextYearly, niceDate, parts, 
 import { today as todayQuestion, streak } from "./question.js";
 import { MoodModal } from "./humeur.js";
 import { upcoming } from "./agenda.js";
+import { pages } from "./nous.js";
 
 /* ---- Météo : Open-Meteo, gardée 30 minutes ---- */
 const weather = new Map();
@@ -106,6 +107,7 @@ export function Home() {
         ${sealed > 0 && html`<a class="ev" href="#/lettres"><${Icon} n="letter" /><p><b>${plural(sealed, "lettre")} à ouvrir</b><br /><span class="soft">Quand ce sera le bon moment</span></p></a>`}
         ${old.map((s) => html`<a class="ev" href="#/souvenirs"><${Icon} n="photo" /><p><b>${s.titre}</b><br /><span class="soft">Il y a ${plural(+here.slice(0, 4) - +s.date.slice(0, 4), "an")}, jour pour jour</span></p></a>`)}
         ${next.map((e) => html`<a class="ev" href="#/agenda"><${Icon} n="cal" /><p><b>${e.titre}</b><br /><span class="soft">${e.quand}</span></p></a>`)}
+        ${pages().slice(-3).map((p) => html`<a class="ev" key=${p.id} href=${p.url} target="_blank" rel="noopener noreferrer"><${Icon} n="share" /><p><b>${p.titre}</b><br /><span class="soft">Votre page épinglée</span></p></a>`)}
         ${!next.length && html`<a class="ev" href="#/agenda"><${Icon} n="cal" /><p><b>Caler un appel</b><br /><span class="soft">Voir vos heures libres en commun</span></p></a>`}
       </div></div>
     ${mood && html`<${MoodModal} close=${() => setMood(false)} />`}`;

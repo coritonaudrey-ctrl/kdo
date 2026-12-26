@@ -1,5 +1,5 @@
 /* Changez VERSION à chaque mise à jour pour rafraîchir les appareils. */
-const VERSION = "mi-chemin-v1";
+const VERSION = "mi-chemin-v2";
 const SHELL = [
   "./", "./manifest.webmanifest", "./css/app.css", "./fonts/bricolage.woff2", "./fonts/instrument.woff2",
   "./icons/icon.svg", "./icons/icon-192.png",

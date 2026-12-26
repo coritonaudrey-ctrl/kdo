@@ -5,7 +5,7 @@ import { Chat, unread } from "./views/chat.js";
 import { Question } from "./views/question.js";
 import { Cine, Defis, Dessin, Ensemble, Preferes, Puissance4, Qui } from "./views/ensemble.js";
 import { Agenda } from "./views/agenda.js";
-import { Lettres, Listes, Nous, Souvenirs, Voyages } from "./views/nous.js";
+import { Lettres, Listes, Nous, Pages, Souvenirs, Voyages } from "./views/nous.js";
 import { Humeurs } from "./views/humeur.js";
 import { Reglages } from "./views/reglages.js";
 import { Arrivee } from "./views/arrivee.js";
@@ -16,10 +16,10 @@ const ROUTES = {
   ensemble: [Ensemble, "ensemble"], question: [Question, "ensemble"], cine: [Cine, "ensemble"], dessin: [Dessin, "ensemble"],
   puissance4: [Puissance4, "ensemble"], preferes: [Preferes, "ensemble"], qui: [Qui, "ensemble"], defis: [Defis, "ensemble"],
   nous: [Nous, "nous"], voyages: [Voyages, "nous"], souvenirs: [Souvenirs, "nous"], lettres: [Lettres, "nous"],
-  listes: [Listes, "nous"], humeurs: [Humeurs, "nous"], reglages: [Reglages, "nous"],
+  listes: [Listes, "nous"], humeurs: [Humeurs, "nous"], pages: [Pages, "nous"], reglages: [Reglages, "nous"],
 };
 const NAV = [["", "home", "Accueil"], ["messages", "chat", "Messages"], ["ensemble", "play", "Ensemble"], ["agenda", "cal", "Agenda"], ["nous", "duo", "Nous"]];
-const route = () => location.hash.replace(/^#\/?/, "").split("/");
+const route = () => location.hash.replace(/^#\/?/, "").split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
 
 /* ---- Ce qui arrive de l'autre ---- */
 const ARRIVE = {
@@ -31,6 +31,7 @@ const ARRIVE = {
   souvenir: (r, n) => [`${n} a ajouté un souvenir`, "souvenirs"],
   ev: (r, n) => [`Dans l'agenda : ${r.d.titre}`, "agenda"],
   p4: (r, n) => [`À toi de jouer au puissance 4`, "puissance4"],
+  page: (r, n) => [`${n} a épinglé une page : ${r.d.titre}`, "pages"],
   moi: (r, n) => [`${n} est là`, ""],
 };
 function Arrivals() {
@@ -60,7 +61,7 @@ function Arrivals() {
 
 function App() {
   useStore();
-  const [[page, arg], setRoute] = useState(route());
+  const [[page, arg, ...more], setRoute] = useState(route());
   const [ready, setReady] = useState(!!session?.ready);
   useEffect(() => {
     const go = () => { setRoute(route()); scrollTo(0, 0); };
@@ -79,7 +80,7 @@ function App() {
       ${NAV.map(([h, i, l]) => html`<a href=${`#/${h}`} aria-current=${tab === h ? "page" : null}><${Icon} n=${i} size=${24} />${l}${h === "messages" && news > 0 && html`<span class="badge">${news > 99 ? "99+" : news}<span class="sr"> non lus</span></span>`}</a>`)}</nav>
     <main>${status.full && html`<p class="banner" role="alert">La mémoire de cet appareil est pleine ou indisponible : certaines données pourraient ne pas être gardées ici.</p>`}
       ${status.tried && !status.online && html`<p class="banner" role="status">Hors connexion.${pending() ? " Tes ajouts partiront au retour du réseau." : ""}</p>`}
-      <${View} key=${page} arg=${arg} /></main>
+      <${View} key=${page} arg=${arg} more=${more} /></main>
     <${Arrivals} /><${Call} /><${Toasts} /></div>`;
 }
 
