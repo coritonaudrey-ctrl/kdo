@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><radialGradient id="bg" cx="30%" cy="22%" r="90%"><stop offset="0" stop-color="#2a1f4d"/><stop offset=".55" stop-color="#110d1c"/><stop offset="1" stop-color="#08070c"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4ecd8" stop-opacity=".28"/><stop offset="1" stop-color="#f4ecd8" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4b8"/><stop offset="1" stop-color="#b8904f"/></linearGradient>
+<mask id="cres"><rect width="512" height="512" fill="#000"/><circle cx="256" cy="256" r="118" fill="#fff"/><circle cx="318" cy="222" r="104" fill="#000"/></mask></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="190" fill="url(#glow)"/>
+<circle cx="256" cy="256" r="178" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".7"/>
+<circle cx="256" cy="256" r="150" fill="none" stroke="url(#gold)" stroke-width="2" stroke-dasharray="3 10" opacity=".55"/>
+<circle cx="256" cy="256" r="118" fill="#0b0912" opacity=".6"/>
+<rect width="512" height="512" fill="#f4ecd8" mask="url(#cres)"/>
+<path d="M406 130C407.92 144.08 407.92 144.08 422 146C407.92 147.92 407.92 147.92 406 162C404.08 147.92 404.08 147.92 390 146C404.08 144.08 404.08 144.08 406 130Z" fill="url(#gold)"/><path d="M116 365C117.32 374.68 117.32 374.68 127 376C117.32 377.32 117.32 377.32 116 387C114.68 377.32 114.68 377.32 105 376C114.68 374.68 114.68 374.68 116 365Z" fill="url(#gold)"/><path d="M376 399C376.84 405.16 376.84 405.16 383 406C376.84 406.84 376.84 406.84 376 413C375.16 406.84 375.16 406.84 369 406C375.16 405.16 375.16 405.16 376 399Z" fill="url(#gold)"/>
+</svg>
