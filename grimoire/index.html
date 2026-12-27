@@ -555,6 +555,16 @@ body[data-tab=accueil] .tabs{display:none}
  .ringnav button{animation:popin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 60ms)}
  @keyframes popin{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}}
 @media(max-width:860px){.ringwrap{max-width:520px}}
+
+/* allègement */
+.chips button[hidden]{display:none}
+.chips button.more{border-style:dashed;color:var(--gold)}
+.opts3{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tasks li .opts3 .go{padding-inline:10px}
+#sym-tog{margin-top:2px}
+#ck-sym[hidden]{display:none}
+.note{font-size:13px;opacity:.85}
+@media(max-width:600px){.tasks li:has(.opts3){grid-template-columns:44px minmax(0,1fr)}.tasks li .opts3{grid-column:2;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -610,7 +620,7 @@ body[data-tab=accueil] .tabs{display:none}
 
 <div class="panel" id="jour" role="tabpanel" aria-labelledby="t-jour" hidden>
 <section class="band today" id="aujourdhui" aria-label="Mon jour">
- <div class="in"><h2>Mon jour</h2><p class="lead">Ton rituel du jour, ton humeur, ta lune et ton suivi.</p></div>
+ <div class="in"><h2>Mon jour</h2><p class="lead">Tes gestes du jour, ta lune et ton suivi.</p></div>
  <div class="in">
   <div class="subnav" role="tablist" aria-label="Sections" data-p="accueil"><button type="button" role="tab" data-s="jour" aria-selected="true">Aujourd'hui</button><button type="button" role="tab" data-s="lune" aria-selected="false">Ma lune</button><button type="button" role="tab" data-s="suivi" aria-selected="false">Mon suivi</button></div>
   <div class="sub" data-sub="accueil:jour">
@@ -621,7 +631,7 @@ body[data-tab=accueil] .tabs{display:none}
      <div><h2>Ton rituel du jour</h2><p id="streak" class="streak">&nbsp;</p></div>
     </div>
     <ul class="tasks" id="tasks"></ul>
-    <p class="lvl" id="lvl">&nbsp;</p>
+    <p class="lvl" id="lvl" hidden>&nbsp;</p>
    </article>
    <article class="tcardx" id="checkin">
     <h2>Comment tu te sens ?</h2>
@@ -630,8 +640,8 @@ body[data-tab=accueil] .tabs{display:none}
     <div class="chips mood" id="ck-mood" role="group" aria-label="Humeur"></div>
     <h3>Énergie</h3>
     <div class="chips nrg" id="ck-nrg" role="group" aria-label="Énergie de 1 à 5"></div>
-    <h3>Ton corps</h3>
-    <div class="chips sym" id="ck-sym" role="group" aria-label="Ce que ressent ton corps"></div>
+    <button class="ftog" type="button" aria-expanded="false" id="sym-tog">Mon corps</button>
+    <div class="chips sym" id="ck-sym" role="group" aria-label="Ce que ressent ton corps" hidden></div>
     <div class="advice" id="ck-adv" aria-live="polite"></div>
    </article>
    </div>
@@ -677,7 +687,7 @@ body[data-tab=accueil] .tabs{display:none}
     <p class="hint" id="bi-more">&nbsp;</p>
    </article>
    </div>
-   <article class="tcardx wide">
+   <article class="tcardx wide" hidden>
    <div class="mhead"><h2>Ton mois en un coup d'œil</h2><p class="hint" id="m-sum">&nbsp;</p></div>
    <div class="month" id="month"></div>
    <p class="hint">Chaque barre est une journée : sa hauteur montre ton énergie, sa couleur ton humeur. Les points rouges marquent tes règles estimées, les lunes les nouvelles et pleines lunes.</p>
@@ -695,7 +705,7 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="cycle" role="tabpanel" aria-labelledby="t-cycle">
  <div class="in">
   <h2>La lune et mon cycle</h2>
-  <p class="lead">Le mois lunaire dure 29 jours et demi, un cycle menstruel autour de 28. Depuis toujours, on les lit ensemble : la nouvelle lune comme les règles, la pleine lune comme l'ovulation. Chaque phase devient une saison intérieure.</p>
+  <p class="lead">La lune et ton cycle se lisent ensemble : chaque phase est une saison intérieure.</p>
   <div class="subnav" role="tablist" aria-label="Sections" data-p="cycle"><button type="button" role="tab" data-s="saison" aria-selected="true">Ma saison</button><button type="button" role="tab" data-s="quatre" aria-selected="false">Les 4 saisons</button><button type="button" role="tab" data-s="phases" aria-selected="false">Les phases</button></div>
   <div class="sub" data-sub="cycle:saison">
   <div class="cyc">
@@ -727,7 +737,7 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="oracle" role="tabpanel" aria-labelledby="t-oracle">
  <div class="in">
   <h2>L'oracle des 28 lunes</h2>
-  <p class="lead">Un oracle de 28 cartes, une pour chaque jour du cycle, réparties dans les quatre saisons. Chaque jour, une carte te choisit et reste la même jusqu'à minuit. Pas de carte à l'envers ni de mauvais présage : chaque carte porte un message et une question.</p>
+  <p class="lead">Une carte par jour, qui reste la même jusqu'à minuit.</p>
   <div class="draw">
    <div id="day-card"></div>
    <div class="meaning" id="day-meaning"></div>
@@ -739,7 +749,7 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="rituels" role="tabpanel" aria-labelledby="t-rituels">
  <div class="in">
   <h2>Rituels de l'âme</h2>
-  <p class="lead">Freud décrit la psyché en trois instances qui se disputent la place : le Ça qui désire, le Surmoi qui juge, et le Moi qui négocie entre les deux et la réalité. Ces rituels donnent la parole à chacune. Touche une couche du dessin pour choisir.</p>
+  <p class="lead">Le Ça désire, le Surmoi juge, le Moi négocie : touche une couche pour ses rituels.</p>
   <div class="psy">
    <svg id="psy-svg" viewBox="0 0 420 380" role="group" aria-label="Les trois instances de la psyché">
     <rect width="420" height="380" fill="none"/>
@@ -770,7 +780,7 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="sabbats" role="tabpanel" aria-labelledby="t-sabbats">
  <div class="in">
   <h2>La roue de l'année</h2>
-  <p class="lead">Huit fêtes qui suivent le soleil : deux solstices, deux équinoxes, et quatre fêtes du feu entre les deux. Touche une fête sur la roue pour lire son histoire.</p>
+  <p class="lead">Huit fêtes qui suivent le soleil. Touche une fête sur la roue.</p>
   <div class="subnav" role="tablist" aria-label="Sections" data-p="sabbats"><button type="button" role="tab" data-s="roue" aria-selected="true">La roue</button><button type="button" role="tab" data-s="pourquoi" aria-selected="false">Pourquoi les païens ?</button></div>
   <div class="sub" data-sub="sabbats:roue">
   <div class="yr">
@@ -808,17 +818,18 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="potions" role="tabpanel" aria-labelledby="t-potions">
  <div class="in">
   <h2>Potions pour les petits maux</h2>
-  <p class="lead">Des remèdes de grand-mère, simples et connus, pour soulager les petits bobos du quotidien. Choisis ce qui te gêne.</p>
-  <div class="warn" style="margin:0 0 20px"><b>À lire avant de touiller</b><p>Ces potions soulagent, elles ne soignent pas. Si un mal dure plus de trois jours, s'il est violent ou inhabituel, ou si tu es enceinte, allaites ou prends un traitement, demande à un médecin ou à un pharmacien : même les plantes peuvent interagir avec des médicaments. En cas d'urgence, appelle le 15 ou le 112.</p></div>
+  <p class="lead">Des remèdes de grand-mère pour les petits bobos. Choisis ce qui te gêne.</p>
+
   <div class="chips" id="pot-f" role="group" aria-label="Petit mal"></div>
   <div class="pots" id="pots"></div>
+  <p class="note"><b>Avant de touiller :</b> Ces potions soulagent, elles ne soignent pas. Si un mal dure plus de trois jours, s'il est violent ou inhabituel, ou si tu es enceinte, allaites ou prends un traitement, demande à un médecin ou à un pharmacien : même les plantes peuvent interagir avec des médicaments. En cas d'urgence, appelle le 15 ou le 112.</p>
  </div>
 </section>
 
 <section class="band panel" id="yoga" role="tabpanel" aria-labelledby="t-yoga">
  <div class="in">
   <h2>Yoga de sorcière</h2>
-  <p class="lead">Des enchaînements courts, à faire sur un tapis ou un tapis de bain. Choisis-en un pour ta saison du cycle, ou pour ce qui te gêne aujourd'hui.</p>
+  <p class="lead">Une séance courte pour ta saison, ou pour ce qui te gêne.</p>
   <div class="subnav" role="tablist" aria-label="Sections" data-p="yoga"><button type="button" role="tab" data-s="seance" aria-selected="true">Ma séance</button><button type="button" role="tab" data-s="postures" aria-selected="false">Les postures</button><button type="button" role="tab" data-s="souffle" aria-selected="false">Respirer</button></div>
   <div class="sub" data-sub="yoga:seance">
   <div class="chips" id="yg-f" role="group" aria-label="Enchaînement"></div>
@@ -862,14 +873,14 @@ body[data-tab=accueil] .tabs{display:none}
    <div class="brw"><div class="orb" id="orb"><span id="br-t">Prête ?</span></div></div>
   </div>
   </div>
-  <p class="warn" style="color:var(--mut)"><b>Doucement :</b> jamais jusqu'à la douleur, et toujours en respirant. Si tu es enceinte, blessée, si tu as mal au dos, à la nuque ou de la tension, demande conseil à un professionnel de santé ou à un professeur de yoga avant de commencer.</p>
+  <p class="note"><b>Doucement :</b> jamais jusqu'à la douleur, et toujours en respirant. Si tu es enceinte, blessée, si tu as mal au dos, à la nuque ou de la tension, demande conseil à un professionnel de santé ou à un professeur de yoga avant de commencer.</p>
  </div>
 </section>
 
 <section class="band panel" id="cuisine" role="tabpanel" aria-labelledby="t-cuisine">
  <div class="in">
   <h2>La cuisine du cycle</h2>
-  <p class="lead">Des recettes simples pour chaque saison intérieure. L'idée : écouter ce dont le corps a envie à chaque moment du cycle, et le nourrir en conséquence.</p>
+  <p class="lead">Des recettes simples pour chaque saison du cycle.</p>
   <div class="chips" id="cu-f" role="group" aria-label="Saison du cycle"></div>
   <div class="cuhead" id="cuhead"></div>
   <div class="recs" id="recs"></div>
@@ -880,7 +891,7 @@ body[data-tab=accueil] .tabs{display:none}
 <section class="band panel" id="carnet" role="tabpanel" aria-labelledby="t-carnet">
  <div class="in">
   <h2>Mon carnet de sorts</h2>
-  <p class="lead">Tes rituels, tes rêves, tes cartes et tes notes, rangés avec la lune et la saison du jour où tu les as écrits.</p>
+  <p class="lead">Tes rituels, rêves, cartes et notes, rangés avec la lune.</p>
   <div class="cwrap">
    <form id="f" novalidate>
     <h3 id="f-h">Nouvelle page</h3>
@@ -920,7 +931,7 @@ const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const daysTo = d => Math.round((midnight(d) - midnight(now)) / DAY);
 const inDays = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : n < 0 ? `il y a ${-n} jours` : `dans ${n} jours`;
-let yogaReady = false, cuisineReady = false, todayReady = false, lunReady = false, tabHook = null;
+let ygMore = false, yogaReady = false, cuisineReady = false, todayReady = false, lunReady = false, tabHook = null;
 const dbReady = (async () => { try { return await window.claude?.use?.('db') || null; } catch { return null; } })();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TABK = ['accueil','jour','cycle','oracle','rituels','yoga','cuisine','potions','sabbats','carnet'];
@@ -954,6 +965,7 @@ document.querySelectorAll('.subnav').forEach(n => n.addEventListener('keydown', 
  if (j >= 0) { e.preventDefault(); e.stopPropagation(); bs[j].focus(); bs[j].click(); }
 }));
 { const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const pn = this.closest?.('.panel'); if (pn && pn.hidden && TABK.includes(pn.id)) show(pn.id); const d = this.closest?.('.sub[hidden]'); if (d) { const [p, k] = d.dataset.sub.split(':'); setSub(p, k); } return siv.apply(this, a); }; }
+$('sym-tog').addEventListener('click', e => { e.stopPropagation(); const o = $('ck-sym').hidden; $('ck-sym').hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); });
 /* ---------- cartes repliées ---------- */
 const FOLD = [['pots','.pot',null,'header,p.int','Voir la potion'],['recs','.rec','.bd','h3,.meta,p.why','Voir la recette'],['rits','.rit',null,'.now,h4,p.when,p.why','Voir le rituel'],['poses','li',null,'svg,h4,p.sk,p.tm','Voir les étapes']];
 const foldify = ([id, card, body, keep, l]) => $(id).querySelectorAll(':scope > ' + card).forEach(c => {
@@ -1443,7 +1455,7 @@ const YG = [
 let yk = YG.find(y => y.sea === curSea()).k;
 const drawYoga = () => {
  const cs = curSea();
- $('yg-f').innerHTML = YG.map(y => `<button type="button" data-k="${y.k}" aria-pressed="${y.k===yk}">${y.n}${y.sea === cs ? ' · ta saison' : ''}</button>`).join('');
+ $('yg-f').innerHTML = YG.map(y => `<button type="button" data-k="${y.k}" aria-pressed="${y.k===yk}"${y.k === yk || y.sea === cs || ygMore ? '' : ' hidden'}>${y.n}${y.sea === cs ? ' · ta saison' : ''}</button>`).join('') + (ygMore ? '' : '<button type="button" class="more" data-more-yg>Autres séances</button>');
  const y = YG.find(v => v.k === yk);
  const h = $('yhead'); h.style.setProperty('--sc', y.c);
  h.innerHTML = `<div><h3>${y.n}</h3><p>${y.d}</p></div><b>${y.t}</b>`;
@@ -1452,7 +1464,7 @@ const drawYoga = () => {
  $('poses-for').textContent = `Les ${y.p.length} postures de « ${y.n} ». Touche une posture pour voir ses étapes.`;
 };
 const pickYoga = k => { if (PL) plEnd(false); yk = k; drawYoga(); plIdle(); };
-$('yg-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickYoga(b.dataset.k); $('yg-f').querySelector(`[data-k="${yk}"]`).focus(); } });
+$('yg-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.hasAttribute('data-more-yg')) { ygMore = true; drawYoga(); $('yg-f').querySelector('button[hidden]')?.focus(); $('yg-f').querySelectorAll('button')[1]?.focus(); return; } if (b) { pickYoga(b.dataset.k); $('yg-f').querySelector(`[data-k="${yk}"]`).focus(); } });
 drawYoga(); yogaReady = true;
 // respiration
 let brT = null, brEnd = 0;
@@ -1539,7 +1551,7 @@ const plTick = () => {
 };
 const plEnd = done => {
  clearInterval(PL?.timer); audio?.stop();
- if (done) { if (todayReady) tick('yoga'); $('pl-name').textContent = 'Séance terminée'; $('pl-txt').textContent = 'Reste encore un moment allongée si tu en as envie. Merci à ton corps.'; $('pl-clock').innerHTML = '&nbsp;'; say('La séance est terminée. Reste encore un moment si tu en as envie. Merci à ton corps.'); }
+ if (done) { if (todayReady) tick('soin'); $('pl-name').textContent = 'Séance terminée'; $('pl-txt').textContent = 'Reste encore un moment allongée si tu en as envie. Merci à ton corps.'; $('pl-clock').innerHTML = '&nbsp;'; say('La séance est terminée. Reste encore un moment si tu en as envie. Merci à ton corps.'); }
  PL = null; plUi(false); if (!done) { tts?.stop?.(); plIdle(); }
 };
 $('pl-go').addEventListener('click', () => {
@@ -1646,9 +1658,7 @@ const TASKS = () => {
   {id:'carte', t:'Tirer ta carte du jour', d:'Un message de l\'oracle des 28 lunes', go:() => show('oracle')},
   {id:'humeur', t:'Dire comment tu te sens', d:'Humeur, énergie, corps : 10 secondes', go:() => $('checkin').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'})},
   {id:'intention', t:'Poser ton intention', d:'Une phrase et trois mercis', go:() => { $('intent').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); $('in-int').focus({preventScroll:true}); }},
-  {id:'yoga', t:`Bouger : ${yg.n}`, d:`${yg.t}, séance guidée avec ambiance sonore`, go:() => goYoga(yg.k)},
-  {id:'soin', t:`Te nourrir : ${rec.n}`, d:'La recette de ta saison du jour', go:() => goCui()},
-  {id:'ame', t:`Rituel de l'âme : ${rit.n}`, d:`${INST[rit.i].n} · ${rit.w}`, go:() => { rk = rit.i; drawRits(); show('rituels'); }},
+  {id:'soin', t:'Un soin pour toi', d:'Au choix, un seul suffit', go:() => goYoga(yg.k), opts:[['Yoga', () => goYoga(yg.k)],['Recette', () => goCui()],['Rituel', () => { rk = rit.i; drawRits(); show('rituels'); }]], yg, rec, rit},
   ...(a0 < 3.7 || Math.abs(a0 - SYN/2) < 1.5 ? [{id:'lune', t: a0 < 3.7 ? 'Poser tes intentions de nouvelle lune' : 'Relire tes intentions à la pleine lune', d:'Le rendez-vous du mois avec toi-même', go:() => { $('lunint').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }}] : [])
  ];
 };
@@ -1664,13 +1674,14 @@ const drawDaily = () => {
  $('ring-t').textContent = `${n}/${tasksNow.length}`;
  const st = streakN();
  $('streak').textContent = n >= tasksNow.length ? 'Tout est fait. Ta magie est complète aujourd\'hui.' : st ? `${st} jour${st > 1 ? 's' : ''} d'affilée, ta flamme brûle. Encore ${Math.max(0, 3 - n)} pour la garder.`.replace(' Encore 0 pour la garder.', ' Flamme gardée pour aujourd\'hui.') : 'Fais 3 gestes aujourd\'hui pour allumer ta flamme.';
- $('tasks').innerHTML = tasksNow.map((t, i) => { const ok = d.ticks.includes(t.id); return `<li class="${ok ? 'ok' : ''}"><button class="tick" type="button" data-tick="${t.id}" aria-pressed="${ok}" aria-label="${ok ? 'Décocher' : 'Cocher'} : ${esc(t.t)}"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#1a130a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div><button class="go" type="button" data-go="${i}">Y aller</button></li>`; }).join('');
+ $('tasks').innerHTML = tasksNow.map((t, i) => { const ok = d.ticks.includes(t.id); return `<li class="${ok ? 'ok' : ''}"><button class="tick" type="button" data-tick="${t.id}" aria-pressed="${ok}" aria-label="${ok ? 'Décocher' : 'Cocher'} : ${esc(t.t)}"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#1a130a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>${esc(t.t)}</b><small>${esc(t.d)}</small></div>${t.opts ? `<span class="opts3">${t.opts.map((o, j) => `<button class="go" type="button" data-opt="${i}:${j}">${o[0]}</button>`).join('')}</span>` : `<button class="go" type="button" data-go="${i}">Y aller</button>`}</li>`; }).join('');
  const tot = Object.keys(JOURS).filter(okDay).length; let lv = LV[0], nx = null;
  LV.forEach((l, i) => { if (tot >= l[0]) { lv = l; nx = LV[i+1] || null; } });
  $('lvl').innerHTML = `Ton rang : <b>${lv[1]}</b> · ${tot} jour${tot > 1 ? 's' : ''} de magie${nx ? ` · encore ${nx[0] - tot} pour devenir ${nx[1].toLowerCase()}` : ''}`;
 };
 $('tasks').addEventListener('click', e => {
  const t = e.target.closest('[data-tick]'); if (t) { const d = day(TODAY); tick(t.dataset.tick, !d.ticks.includes(t.dataset.tick)); $('tasks').querySelector(`[data-tick="${t.dataset.tick}"]`)?.focus(); return; }
+ const o = e.target.closest('[data-opt]'); if (o) { const [i, j] = o.dataset.opt.split(':'); tasksNow[+i].opts[+j][1](); return; }
  const g = e.target.closest('[data-go]'); if (g) tasksNow[+g.dataset.go].go();
 });
 const drawCheck = () => {
@@ -1955,7 +1966,7 @@ document.addEventListener('click', e => {
  if (t.id === 'b-keep') prefill(`Oracle : ${dc[0]}`, 'tirage', '', `${fmt(now,{weekday:'long',day:'numeric',month:'long'})}, ${stamp()}.\n${dc[0]} : ${dc[1]}\n\n${dc[2]}\n`);
  if (t.id === 'b-keep3' && lastThree) prefill('Tirage du Ça, du Surmoi et du Moi', 'tirage', '', 'Ma question : \n\n' + lastThree.map((i,k) => `${POS[k]} : ${O[i][0]}. ${O[i][1]}`).join('\n') + '\n\nCe que j\'en retiens : ');
  if (t.dataset.rec != null && todayReady) tick('soin');
- if (t.dataset.r != null && todayReady) tick('ame');
+ if (t.dataset.r != null && todayReady) tick('soin');
  if (t.dataset.rec != null) { const r = REC[+t.dataset.rec]; prefill(r.n, 'note', 'Cuisine · ' + SEA[r.s].n, `Ingrédients : ${r.ing.join(', ')}.\n\nCe que j'en ai pensé : `); }
  if (t.id === 'b-sab') { const x = sabs.find(v => v.n === selSab); prefill(x.n, 'sort', x.k, `${x.sub}.\n\nCe que j'ai fait pour ${x.n} : `); }
  if (t.dataset.r != null) { const r = RIT[+t.dataset.r]; prefill(r.n, 'sort', INST[r.i].n, `${r.why}\n\nCe qui est venu : `); }
@@ -2028,26 +2039,27 @@ window.drawHome = () => {
  const sym = (d.sym || []).find(x => SYMPOT[x]);
  const pk2 = sym ? SYMPOT[sym] : d.mood === 'sensible' || d.mood === 'irritable' ? 'calme' : cs === 0 ? 'regles' : null;
  const potL = POT.filter(p => p.k !== 'plaisir'), pot = pk2 ? POT.find(p => p.k === pk2) : potL[hash('p' + TODAY) % potL.length];
- const yg = T('yoga'), rc = T('soin'), rt = T('ame');
+ const so = T('soin'), yg = {t: so.yg.n, d: `${so.yg.t}, séance guidée`, go: so.opts[0][1]}, rc = {t: so.rec.n, go: so.opts[1][1]}, rt = {t: so.rit.n, d: `${INST[so.rit.i].n} · ${so.rit.w}`, go: so.opts[2][1]};
  const L = LUNES[lunKey], li = L?.int?.length || 0, la = L?.int?.filter(x => x.st === 'acc').length || 0;
  const pd = (PREPD[prepKey(nextSab)] || []).length, sd = daysTo(nextSab.dt);
  const last = [...entries].sort((x, y) => (y.at || 0) - (x.at || 0))[0];
  const C = 2 * Math.PI * 24, ring = `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="rgba(231,212,170,.15)" stroke-width="3"/><circle cx="28" cy="28" r="24" fill="none" stroke="var(--tc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - done / (tot || 1))}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" fill="#f4ecd8">${done}/${tot}</text></svg>`;
  const tiles = [
-  {k:'jour', big:true, c:'var(--gold)', ic:`<span class="ic ring">${ring}</span>`, ey:'Mon jour', tt: done >= tot ? 'Ton rituel est complet, bravo' : done >= 3 ? `Ta flamme est allumée · ${done} gestes sur ${tot}` : `Ton rituel du jour : ${done} geste${done > 1 ? 's' : ''} sur ${tot}`, ds: `${mood ? 'Humeur : ' + mood[1].toLowerCase() + ' · ' : 'Dis comment tu te sens · '}${st ? `${st} jour${st > 1 ? 's' : ''} de suite` : 'fais 3 gestes pour allumer ta flamme'}`, go: () => { setSub('accueil', 'jour'); show('jour'); }},
+  {k:'jour', c:'var(--gold)', ic:`<span class="ic ring">${ring}</span>`, ey:'Mon jour', tt: done >= tot ? 'Ton rituel est complet, bravo' : done >= 3 ? `Ta flamme est allumée · ${done} gestes sur ${tot}` : `Ton rituel du jour : ${done} geste${done > 1 ? 's' : ''} sur ${tot}`, ds: `${mood ? 'Humeur : ' + mood[1].toLowerCase() + ' · ' : 'Dis comment tu te sens · '}${st ? `${st} jour${st > 1 ? 's' : ''} de suite` : 'fais 3 gestes pour allumer ta flamme'}`, go: () => { setSub('accueil', 'jour'); show('jour'); }},
   {k:'lune', c:S.c, ey:'Lune et cycle', tt:`${PHN[pi]} · ${illum} %`, ds:`${S.n}, ${S.arch}${mySea != null ? ` · jour ${myDay} de ton cycle` : ''}`, go: () => show('cycle')},
   {k:'oracle', c:SCOL[oSea(dIdx)], ey:'Carte du jour', tt:O[dIdx][0], ds:O[dIdx][1], go: () => show('oracle')},
-  {k:'rituel', c:INST[RIT.find(r => r.n === rt.t.replace("Rituel de l'âme : ", ''))?.i || 'moi'].c, ey:"Rituel de l'âme", tt:rt.t.replace("Rituel de l'âme : ", ''), ds:rt.d, go: rt.go},
-  {k:'yoga', c:S.c, ey:'Yoga', tt:yg.t.replace('Bouger : ', ''), ds:yg.d, go: yg.go},
-  {k:'cuisine', c:S.c, ey:'À table', tt:rc.t.replace('Te nourrir : ', ''), ds:'La recette de ta saison du jour', go: rc.go},
+  {k:'rituel', c:INST[so.rit.i].c, ey:"Rituel de l'âme", tt:rt.t, ds:rt.d, go: rt.go},
+  {k:'yoga', c:S.c, ey:'Yoga', tt:yg.t, ds:yg.d, go: yg.go},
+  {k:'cuisine', c:S.c, ey:'À table', tt:rc.t, ds:'La recette de ta saison du jour', go: rc.go},
   {k:'potion', c:pot.c, ey: sym ? `Pour : ${SYMS.find(x => x[0] === sym)[1].toLowerCase()}` : 'Potion du jour', tt:pot.n, ds:pot.int, go: () => goPot(pot.k)},
   {k:'sabbat', c:nextSab.c, ey:'Prochain sabbat', tt:`${nextSab.n} ${sd === 0 ? "aujourd'hui" : inDays(sd)}`, ds:`Préparation : ${pd} étape${pd > 1 ? 's' : ''} sur 9`, go: () => { pickSab(nextSab.n); setSub('sabbats', 'roue'); show('sabbats'); }},
   {k:'intent', c:'var(--gold)', ey:'Intentions de lune', tt: li ? `${li} intention${li > 1 ? 's' : ''} · ${la} accomplie${la > 1 ? 's' : ''}` : 'Pose tes intentions', ds: $('li-phase')?.textContent || '', go: () => { show('jour'); setSub('accueil', 'lune'); }},
   {k:'carnet', c:'#b4a6ff', ey:'Carnet', tt: entries.length ? `${entries.length} page${entries.length > 1 ? 's' : ''} écrite${entries.length > 1 ? 's' : ''}` : 'Ton carnet t\'attend', ds: last ? `Dernière page : ${last.title || 'sans titre'}` : 'Rêves, rituels, oracles et notes', go: () => show('carnet')}
  ];
  ringBadge('jour', tot - done > 0 ? tot - done : ''); ringBadge('sabbats', sd <= 7 ? (sd === 0 ? '✦' : 'J-' + sd) : ''); ringBadge('oracle', d.card === dIdx ? '' : '1');
+ const keep = ['jour', 'oracle', sd <= 14 ? 'sabbat' : 'lune'];
  HOMEGO.length = 0;
- $('tiles').innerHTML = tiles.map((t, i) => { HOMEGO.push(t.go); return `<button type="button" class="tile${t.big ? ' big' : ''}" style="--tc:${t.c}" data-h="${i}">${t.ic || `<span class="ic">${icon(t.k)}</span>`}<span class="ey">${esc(t.ey)}</span><span class="tt">${esc(t.tt)}</span><span class="ds">${esc(t.ds)}</span><i class="ar" aria-hidden="true"></i></button>`; }).join('');
+ $('tiles').innerHTML = tiles.filter(t => keep.includes(t.k)).map((t, i) => { HOMEGO.push(t.go); return `<button type="button" class="tile${t.big ? ' big' : ''}" style="--tc:${t.c}" data-h="${i}">${t.ic || `<span class="ic">${icon(t.k)}</span>`}<span class="ey">${esc(t.ey)}</span><span class="tt">${esc(t.tt)}</span><span class="ds">${esc(t.ds)}</span><i class="ar" aria-hidden="true"></i></button>`; }).join('');
 };
 $('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) HOMEGO[+b.dataset.h]?.(); });
 
