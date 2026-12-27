@@ -6,14 +6,18 @@ monnaies locales, budget participatif, logement hors marché…).
 
 ## Rubriques
 
-- **Comprendre** : 7 fiches « idée reçue / ce que disent les faits », avec une question de débat et des sources.
-- **Alternatives** : 12 exemples concrets filtrables par thème, avec leurs points forts **et** leurs limites.
-- **Courants** : 9 fiches (premiers socialismes, marxisme, anarchisme, syndicalisme, Commune de Paris, communisme, extrême gauche, social-démocratie, écologie politique) avec idées, figures, acquis, débats et pages sombres, plus une frise chronologique.
-- **Carte** : exemples emblématiques et pistes pour trouver des alternatives près de chez soi.
-- **Quiz** : 36 questions, tirées au hasard à chaque partie (rapide ou complète), avec un bilan des réponses à revoir.
-- **Atelier** : animer une fiche en groupe pendant 45 minutes, en plein écran avec minuteur.
-- **Agir** : des pistes d'action et un déroulé pour animer un atelier.
-- **Sources** : une bibliographie pour aller plus loin.
+L'appli est organisée en 4 rubriques, chacune avec ses onglets :
+
+- **Apprendre** : *Idées reçues* (7 fiches « idée reçue / ce que disent les faits ») et *Grands courants*
+  (9 fiches sur les mouvements de gauche et du mouvement ouvrier, avec leurs conquêtes et leurs pages sombres, plus une frise).
+- **Alternatives** : *Les fiches* (12 organisations qui fonctionnent autrement, avec leurs limites) et *La carte*
+  (40 lieux, zoom, liste des lieux, pistes près de chez soi).
+- **Quiz** : 36 questions tirées au hasard, en partie rapide ou complète.
+- **Agir** : *Passer à l'action*, *Animer un atelier* (séance de 45 minutes en plein écran avec minuteur)
+  et *Pour aller plus loin* (bibliographie).
+
+Sur chaque fiche, l'essentiel est visible tout de suite ; les sources, figures et questions de débat
+sont rangées dans des blocs repliables.
 
 ## Lancer l'application
 

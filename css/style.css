@@ -447,3 +447,44 @@ body.in-workshop { padding-bottom: 0; }
 .place-group li { line-height: 1.35; }
 .linklike.on { text-decoration: underline; }
 #map .city { fill: var(--muted); font-family: "Inter", sans-serif; font-weight: 600; paint-order: stroke; stroke: var(--bg); pointer-events: none; }
+
+/* ---------- Simplification : onglets, blocs repliables ---------- */
+.card { --c: var(--section); }
+.band { padding-block: clamp(1.25rem, 3.5vw, 2.25rem) 0; }
+.band .wrap { padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.band:has(.tabs) .wrap { padding-bottom: 0; }
+.band h1 { margin-top: 0; }
+.tabs { display: flex; gap: .4rem; margin-top: 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.tabs a {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem;
+  border-radius: 14px 14px 0 0; color: #fff; text-decoration: none; font-weight: 700;
+  background: rgba(255, 255, 255, .16);
+}
+.tabs a:hover { background: rgba(255, 255, 255, .28); }
+.tabs a.on { background: var(--bg); color: var(--ink); }
+
+.fold { border: 1px solid var(--line); border-radius: 14px; margin: .75rem 0; background: var(--surface); }
+.fold summary {
+  cursor: pointer; list-style: none; padding: .9rem 1.1rem; font-weight: 700; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "+"; font: 700 1.4rem/1 "Inter", sans-serif; color: var(--section); }
+.fold[open] summary::after { content: "−"; }
+.fold-body { padding: 0 1.1rem 1rem; }
+.fold-body > :first-child { margin-top: 0; }
+.fold-body ul { padding-left: 1.2rem; margin: 0; }
+.fold-body li { margin-bottom: .35rem; }
+.fold .timeline { margin-bottom: 0; }
+
+.mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.mosaic .tile { min-height: 11rem; padding: 1.4rem; }
+.mosaic .tile strong { font-size: 1.5rem; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+.figures div { background: var(--soft); border-radius: 14px; padding: .9rem 1rem; }
+.figures strong { display: block; font: 800 1.6rem/1.1 var(--title); color: var(--section); }
+.figures span { font-size: .88rem; color: var(--muted); line-height: 1.4; display: block; margin-top: .2rem; }
+.install-card { margin-block: 0; }
+.body-text { margin-top: .75rem; }

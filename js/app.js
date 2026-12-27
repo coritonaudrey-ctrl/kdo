@@ -9,11 +9,7 @@
 
   const list = (items) => "<ul>" + items.map((i) => `<li>${esc(i)}</li>`).join("") + "</ul>";
 
-  const sourcesBlock = (sources) => `
-    <h3>Sources</h3>
-    <ul class="sources">${sources.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
-
-  /* ---------- Rubriques : couleur, icône, place dans le parcours ---------- */
+  /* ---------- Rubriques : 4 sections, chacune avec ses onglets ---------- */
 
   const ICONS = {
     accueil: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
@@ -24,8 +20,7 @@
     quiz: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01",
     atelier: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
     sources: "M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V4.5M20 19v3H6.5",
-    courants: "M5 21V4M5 4h11l-2 4 2 4H5",
-    plus: "M5 12h.01M12 12h.01M19 12h.01"
+    courants: "M5 21V4M5 4h11l-2 4 2 4H5"
   };
 
   const icon = (name, size = 24) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24"
@@ -33,59 +28,46 @@
     aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 
   const SECTIONS = [
-    { id: "comprendre", label: "Comprendre", color: "#e0412c", step: 1,
-      desc: "Déconstruire 7 idées reçues sur l'économie, faits et sources à l'appui." },
-    { id: "alternatives", label: "Alternatives", color: "#0f8a5f", step: 2,
-      desc: "12 organisations qui fonctionnent déjà autrement, avec leurs limites." },
-    { id: "agir", label: "Agir", color: "#d6246e", step: 3,
-      desc: "Passer de la réflexion à l'action, seul ou à plusieurs." },
-    { id: "courants", label: "Courants", color: "#0e7490",
-      desc: "Socialisme, marxisme, anarchisme, syndicalisme… les grands mouvements et leur histoire." },
-    { id: "carte", label: "Carte", color: "#2463d6",
-      desc: "Trouver des exemples et des pistes près de chez soi." },
-    { id: "quiz", label: "Quiz", color: "#7442d8",
-      desc: `${QUIZ.length} questions pour tester ses connaissances.` },
-    { id: "atelier", label: "Atelier", color: "#b45309",
-      desc: "Animer une séance de 45 minutes en groupe, pas à pas." },
-    { id: "sources", label: "Sources", color: "#475569",
-      desc: "Une bibliographie pour aller plus loin." }
+    { id: "apprendre", label: "Apprendre", color: "#e0412c", icon: "comprendre",
+      desc: "Les idées reçues sur l'économie, et l'histoire des grands courants de gauche.",
+      tabs: [{ id: "comprendre", label: "Idées reçues" }, { id: "courants", label: "Grands courants" }] },
+    { id: "alternatives", label: "Alternatives", color: "#0f8a5f", icon: "alternatives",
+      desc: "Ce qui fonctionne déjà autrement, en fiches et sur une carte.",
+      tabs: [{ id: "alternatives", label: "Les fiches" }, { id: "carte", label: "La carte" }] },
+    { id: "quiz", label: "Quiz", color: "#7442d8", icon: "quiz",
+      desc: `${QUIZ.length} questions pour tester ses connaissances.`, tabs: [] },
+    { id: "agir", label: "Agir", color: "#d6246e", icon: "agir",
+      desc: "Passer à l'action, animer un atelier, aller plus loin.",
+      tabs: [{ id: "agir", label: "Passer à l'action" }, { id: "atelier", label: "Animer un atelier" }, { id: "sources", label: "Pour aller plus loin" }] }
   ];
-  const sec = (id) => SECTIONS.find((s) => s.id === id);
-  const PATH = SECTIONS.filter((s) => s.step);
+  /* Une clé de page (comprendre, carte, atelier…) mène à sa section */
+  const sec = (key) => SECTIONS.find((s) => s.id === key || s.tabs.some((t) => t.id === key));
+  const tabOf = (key) => { const s = sec(key); return s ? s.tabs.find((t) => t.id === key) : null; };
+  const homeOf = (s) => (s.tabs.length ? s.tabs[0].id : s.id);
 
-  /* Bandeau en haut de chaque page : où suis-je ? */
-  function band(id, title, lead, crumbs = []) {
-    const s = sec(id);
-    const trail = [`<a href="#accueil">Accueil</a>`, ...(crumbs.length ? [`<a href="#${s.id}">${esc(s.label)}</a>`] : []), ...crumbs.map(esc)];
-    const step = s.step ? `<span class="band-step">Étape ${s.step} sur 3 du parcours</span>` : "";
+  /* Bandeau de page : titre, et onglets de la section (ou fil d'Ariane sur une fiche) */
+  function band(key, title, lead, detail) {
+    const s = sec(key), t = tabOf(key);
+    const trail = [`<a href="#accueil">Accueil</a>`, `<a href="#${homeOf(s)}">${esc(s.label)}</a>`];
+    if (t && s.tabs.length > 1) trail.push(`<a href="#${t.id}">${esc(t.label)}</a>`);
+    const tabs = !detail && s.tabs.length > 1 ? `
+      <nav class="tabs" aria-label="${esc(s.label)}">
+        ${s.tabs.map((x) => `<a href="#${x.id}"${x.id === key ? ` class="on" aria-current="page"` : ""}>${esc(x.label)}</a>`).join("")}
+      </nav>` : "";
     return `
       <header class="band" style="--c:${s.color}">
         <div class="wrap">
-          <nav class="crumbs" aria-label="Fil d'Ariane">${trail.join(`<span aria-hidden="true">›</span>`)}</nav>
-          <div class="band-row">
-            <span class="band-ico">${icon(id, 34)}</span>
-            <div>
-              ${step}
-              <h1>${esc(title)}</h1>
-              ${lead ? `<p class="band-lead">${esc(lead)}</p>` : ""}
-            </div>
-          </div>
+          ${detail ? `<nav class="crumbs" aria-label="Fil d'Ariane">${trail.join(`<span aria-hidden="true">›</span>`)}</nav>` : ""}
+          <h1>${esc(title)}</h1>
+          ${lead ? `<p class="band-lead">${esc(lead)}</p>` : ""}
+          ${tabs}
         </div>
       </header>`;
   }
 
-  /* Le parcours en 3 étapes, rappelé sous le bandeau */
-  function pathBar(current) {
-    return `
-      <ol class="pathbar" aria-label="Parcours">
-        ${PATH.map((s) => `
-          <li class="${s.id === current ? "here" : ""}" style="--c:${s.color}">
-            <a href="#${s.id}"${s.id === current ? ` aria-current="page"` : ""}>
-              <b>${s.step}</b><span>${esc(s.label)}</span>
-            </a>
-          </li>`).join("")}
-      </ol>`;
-  }
+  /* Bloc repliable « En savoir plus » */
+  const fold = (title, body) => `<details class="fold"><summary>${esc(title)}</summary><div class="fold-body">${body}</div></details>`;
+  const sourcesList = (sources) => `<ul class="sources">${sources.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
   /* Liens précédent / suivant entre fiches */
   function pager(items, index, base, noun) {
@@ -98,13 +80,16 @@
       </nav>`;
   }
 
-  const sectionTile = (s, big) => `
-    <a class="tile${big ? " big" : ""}" href="#${s.id}" style="--c:${s.color}">
-      ${s.step ? `<b class="tile-step">${s.step}</b>` : ""}
-      ${icon(s.id, big ? 40 : 30)}
+  const sectionTile = (s) => `
+    <a class="tile" href="#${homeOf(s)}" style="--c:${s.color}">
+      ${icon(s.icon, 34)}
       <strong>${esc(s.label)}</strong>
       <span>${esc(s.desc)}</span>
     </a>`;
+
+  const nextCard = (key, href, small, strong, attrs = "") => `
+    <a class="next-card" href="${href}" ${attrs} style="--c:${sec(key).color}">
+      ${icon(key, 28)}<span><small>${esc(small)}</small><strong>${esc(strong)}</strong></span></a>`;
 
   /* ---------- Pages ---------- */
 
@@ -114,68 +99,43 @@
         <div class="wrap hero-grid">
           <div>
             <p class="hero-kicker">Éducation populaire</p>
-            <h1>L'économie, ça se discute. D'autres modèles existent déjà.</h1>
-            <p class="hero-lead">Comprendre comment fonctionne l'économie capitaliste, questionner les idées reçues
-            et découvrir des organisations qui marchent selon d'autres règles.</p>
+            <h1>L'économie, ça se discute.</h1>
+            <p class="hero-lead">D'autres façons de produire, de se loger, de se soigner et de décider existent déjà.
+            Kdo vous aide à les comprendre, à en débattre et à les faire vivre.</p>
             <div class="cta-row">
-              <a class="btn light" href="#comprendre">Commencer le parcours →</a>
-              <a class="btn ghost" href="#atelier">Animer un atelier</a>
+              <a class="btn light" href="#comprendre">Commencer →</a>
             </div>
           </div>
-          <div class="mosaic" aria-label="Rubriques">
-            ${SECTIONS.map((s) => sectionTile(s)).join("")}
-          </div>
+          <div class="mosaic" aria-label="Rubriques">${SECTIONS.map(sectionTile).join("")}</div>
         </div>
       </section>
-
-      <section class="wrap block">
-        <h2>Le parcours en 3 étapes</h2>
-        <p class="lead">Suivez-les dans l'ordre, ou piochez ce qui vous intéresse.</p>
-        <div class="path-cards">
-          ${PATH.map((s) => sectionTile(s, true)).join(`<span class="path-arrow" aria-hidden="true">→</span>`)}
-        </div>
-      </section>
-
-      <section class="stats-band">
-        <div class="wrap stats">
-          ${STATS.map((s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}
-        </div>
-      </section>
-
       ${document.documentElement.classList.contains("standalone") ? "" : `
-      <section class="wrap block install-card">
-        <div>
-          <h2>Kdo sur votre téléphone</h2>
-          <p>Installez l'appli sur votre écran d'accueil : elle s'ouvre en plein écran et fonctionne même sans connexion, pratique en atelier.</p>
-          <div id="install-help" class="install-help" hidden>
-            <p><strong>Sur iPhone ou iPad (Safari) :</strong> touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p>
-            <p><strong>Sur Android (Chrome) :</strong> ouvrez le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
-            <p><strong>Sur ordinateur (Chrome, Edge) :</strong> cliquez sur l'icône d'installation à droite de la barre d'adresse.</p>
-          </div>
-        </div>
-        <button class="btn" data-install>Installer l'appli</button>
-      </section>`}
-
       <section class="wrap block">
-        <h2>Les outils</h2>
-        <div class="tools">
-          ${SECTIONS.filter((s) => !s.step).map((s) => sectionTile(s)).join("")}
+        <div class="install-card">
+          <div>
+            <h2>Kdo sur votre téléphone</h2>
+            <p>Installez l'appli sur votre écran d'accueil : elle fonctionne même sans connexion.</p>
+            <div id="install-help" class="install-help" hidden>
+              <p><strong>Sur iPhone ou iPad (Safari) :</strong> touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p>
+              <p><strong>Sur Android (Chrome) :</strong> ouvrez le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+              <p><strong>Sur ordinateur (Chrome, Edge) :</strong> cliquez sur l'icône d'installation à droite de la barre d'adresse.</p>
+            </div>
+          </div>
+          <button class="btn" data-install>Installer l'appli</button>
         </div>
-      </section>`;
+      </section>`}`;
   }
 
   function notionsList() {
-    return band("comprendre", "Comprendre",
-      "Les idées reçues sur l'économie passent souvent pour des lois naturelles. Ces fiches les confrontent aux faits et à la recherche.") + `
+    return band("comprendre", "Apprendre",
+      "Sept idées reçues sur l'économie, confrontées aux faits et à la recherche.") + `
       <div class="wrap block">
-        ${pathBar("comprendre")}
         <div class="grid">
           ${NOTIONS.map((n, i) => `
-            <a class="card link-card" href="#comprendre/${n.id}" style="--c:${sec("comprendre").color}">
+            <a class="card link-card" href="#comprendre/${n.id}">
               <span class="num">${i + 1}</span>
               <h3>${esc(n.title)}</h3>
               <p class="myth-line">${esc(n.myth)}</p>
-              <span class="more">Lire la fiche →</span>
             </a>`).join("")}
         </div>
       </div>`;
@@ -186,21 +146,64 @@
     if (i < 0) return notFound();
     const n = NOTIONS[i];
     const alt = ALTERNATIVES.find((a) => a.id === n.alt);
-    return band("comprendre", n.title, n.summary, [n.title]) + `
+    return band("comprendre", n.title, n.summary, true) + `
       <div class="wrap block">
         <div class="cols">
           <div class="box myth"><h3>L'idée reçue</h3><p class="quote">${esc(n.myth)}</p></div>
           <div class="box reality"><h3>Ce que disent les faits</h3>${list(n.reality)}</div>
         </div>
-        <div class="question"><strong>Pour en débattre :</strong> ${esc(n.question)}</div>
+        ${fold("Pour en débattre", `<p>${esc(n.question)}</p>`)}
+        ${fold("Sources", sourcesList(n.sources))}
         <div class="next-up">
-          ${alt ? `<a class="next-card" href="#alternatives/${alt.id}" style="--c:${sec("alternatives").color}">
-            ${icon("alternatives", 28)}<span><small>Et ensuite ? Une alternative liée</small><strong>${esc(alt.title)}</strong></span></a>` : ""}
-          <a class="next-card" href="#atelier/${n.id}" style="--c:${sec("atelier").color}">
-            ${icon("atelier", 28)}<span><small>En groupe</small><strong>Animer cette fiche en atelier</strong></span></a>
+          ${alt ? nextCard("alternatives", `#alternatives/${alt.id}`, "Une alternative liée", alt.title) : ""}
+          ${nextCard("atelier", `#atelier/${n.id}`, "En groupe", "Animer cette fiche en atelier")}
         </div>
-        ${sourcesBlock(n.sources)}
         ${pager(NOTIONS, i, "comprendre", "Fiche")}
+      </div>`;
+  }
+
+  function courantsList() {
+    return band("courants", "Apprendre",
+      "Socialisme, marxisme, anarchisme, syndicalisme, communisme… leurs idées, leurs conquêtes et leurs pages sombres.") + `
+      <div class="wrap block">
+        <div class="grid">
+          ${COURANTS.map((k) => `
+            <a class="card link-card" href="#courants/${k.id}">
+              <span class="period">${esc(k.period)}</span>
+              <h3>${esc(k.title)}</h3>
+              <p>${esc(k.summary)}</p>
+            </a>`).join("")}
+        </div>
+        ${fold("Frise chronologique", `<ol class="timeline">
+          ${TIMELINE.map(([y, t, id]) => `<li><a href="#courants/${id}"><b>${y}</b><span>${esc(t)}</span></a></li>`).join("")}
+        </ol>`)}
+      </div>`;
+  }
+
+  function courantDetail(id) {
+    const i = COURANTS.findIndex((x) => x.id === id);
+    if (i < 0) return notFound();
+    const k = COURANTS[i];
+    const alt = ALTERNATIVES.find((a) => a.id === k.alt);
+    const dates = TIMELINE.filter((t) => t[2] === k.id);
+    const place = PLACES.find((p) => p.link === "courants/" + k.id);
+    return band("courants", k.title, k.summary, true) + `
+      <div class="wrap block">
+        <span class="period">${esc(k.period)}</span>
+        <div class="box ideas" style="margin-top:1rem"><h3>Les idées clés</h3>${list(k.ideas)}</div>
+        <div class="cols">
+          <div class="box plus"><h3>Ce qui a été obtenu</h3>${list(k.legacy)}</div>
+          <div class="box limits"><h3>Débats et pages sombres</h3>${list(k.debates)}</div>
+        </div>
+        ${fold("Quelques figures", list(k.figures))}
+        ${dates.length ? fold("Dates clés", `<ul>${dates.map(([y, t]) => `<li><strong>${y}</strong> : ${esc(t)}</li>`).join("")}</ul>`) : ""}
+        ${fold("Pour en débattre", `<p>${esc(k.question)}</p>`)}
+        ${fold("Sources", sourcesList(k.sources))}
+        <div class="next-up">
+          ${alt ? nextCard("alternatives", `#alternatives/${alt.id}`, "Une alternative héritière", alt.title) : ""}
+          ${place ? nextCard("carte", "#carte", "Sur la carte", `${place.name}, ${place.town}`, `data-focus-place="${place.id}"`) : ""}
+        </div>
+        ${pager(COURANTS, i, "courants", "Fiche")}
       </div>`;
   }
 
@@ -211,20 +214,21 @@
     const items = currentCategory === "Toutes"
       ? ALTERNATIVES
       : ALTERNATIVES.filter((a) => a.category === currentCategory);
-    return band("alternatives", "Des alternatives qui fonctionnent",
-      "Ces organisations existent, emploient des gens et rendent des services, parfois depuis des décennies. Chaque fiche présente aussi leurs limites.") + `
+    return band("alternatives", "Alternatives",
+      "Des organisations qui fonctionnent déjà autrement, avec leurs forces et leurs limites.") + `
       <div class="wrap block">
-        ${pathBar("alternatives")}
+        <div class="figures">
+          ${STATS.map((s) => `<div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}
+        </div>
         <div class="filters" role="group" aria-label="Filtrer par thème">
           ${categories.map((c) => `<button class="chip${c === currentCategory ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
         </div>
         <div class="grid">
           ${items.map((a) => `
-            <a class="card link-card" href="#alternatives/${a.id}" style="--c:${sec("alternatives").color}">
+            <a class="card link-card" href="#alternatives/${a.id}">
               <span class="tag">${esc(a.category)}</span>
               <h3>${esc(a.title)}</h3>
               <p>${esc(a.summary)}</p>
-              <span class="more">Découvrir →</span>
             </a>`).join("")}
         </div>
       </div>`;
@@ -236,82 +240,21 @@
     const a = ALTERNATIVES[i];
     const notions = NOTIONS.filter((n) => n.alt === a.id);
     const places = PLACES.filter((p) => p.link === "alternatives/" + a.id);
-    return band("alternatives", a.title, a.summary, [a.title]) + `
+    return band("alternatives", a.title, a.summary, true) + `
       <div class="wrap block">
         <span class="tag">${esc(a.category)}</span>
-        <h2>Comment ça marche ?</h2>
         <p class="body-text">${esc(a.how)}</p>
         <div class="cols">
           <div class="box plus"><h3>Points forts</h3>${list(a.plus)}</div>
           <div class="box limits"><h3>Limites et débats</h3>${list(a.limits)}</div>
         </div>
+        ${fold("Sources", sourcesList(a.sources))}
         <div class="next-up">
-          ${notions.map((n) => `<a class="next-card" href="#comprendre/${n.id}" style="--c:${sec("comprendre").color}">
-            ${icon("comprendre", 28)}<span><small>L'idée reçue que ça bouscule</small><strong>${esc(n.title)}</strong></span></a>`).join("")}
-          ${places.length ? `<a class="next-card" href="#carte" data-focus-place="${places[0].id}" style="--c:${sec("carte").color}">
-            ${icon("carte", 28)}<span><small>Voir sur la carte</small><strong>${esc(places.map((p) => p.town).join(", "))}</strong></span></a>` : ""}
-          <a class="next-card" href="#agir" style="--c:${sec("agir").color}">
-            ${icon("agir", 28)}<span><small>Étape 3</small><strong>Comment agir ?</strong></span></a>
+          ${notions.map((n) => nextCard("comprendre", `#comprendre/${n.id}`, "L'idée reçue que ça bouscule", n.title)).join("")}
+          ${places.length ? nextCard("carte", "#carte", "Sur la carte", places.map((p) => p.town).join(", "), `data-focus-place="${places[0].id}"`) : ""}
+          ${nextCard("agir", "#agir", "Et maintenant ?", "Comment agir")}
         </div>
-        ${sourcesBlock(a.sources)}
         ${pager(ALTERNATIVES, i, "alternatives", "Fiche")}
-      </div>`;
-  }
-
-  function courantsList() {
-    const c = sec("courants").color;
-    return band("courants", "Les grands courants",
-      "Socialisme, marxisme, anarchisme, syndicalisme, communisme… D'où viennent ces mouvements, que proposent-ils, qu'ont-ils obtenu, et quelles sont leurs pages sombres ?") + `
-      <div class="wrap block">
-        <div class="grid">
-          ${COURANTS.map((k) => `
-            <a class="card link-card" href="#courants/${k.id}" style="--c:${c}">
-              <span class="period">${esc(k.period)}</span>
-              <h3>${esc(k.title)}</h3>
-              <p>${esc(k.summary)}</p>
-              <span class="more">Lire la fiche →</span>
-            </a>`).join("")}
-        </div>
-        <h2 style="margin-top:2.5rem">Frise chronologique</h2>
-        <p class="lead">Touchez un événement pour ouvrir la fiche du courant correspondant.</p>
-        <ol class="timeline">
-          ${TIMELINE.map(([y, t, id]) => `
-            <li><a href="#courants/${id}"><b>${y}</b><span>${esc(t)}</span></a></li>`).join("")}
-        </ol>
-        <div class="note"><strong>Une démarche critique.</strong> Chaque fiche présente les idées, les acquis, mais aussi les
-        débats internes et les pages sombres. Comprendre une histoire, c'est aussi regarder ses échecs en face.</div>
-      </div>`;
-  }
-
-  function courantDetail(id) {
-    const i = COURANTS.findIndex((x) => x.id === id);
-    if (i < 0) return notFound();
-    const k = COURANTS[i];
-    const alt = ALTERNATIVES.find((a) => a.id === k.alt);
-    const dates = TIMELINE.filter((t) => t[2] === k.id);
-    return band("courants", k.title, k.summary, [k.title]) + `
-      <div class="wrap block">
-        <span class="period">${esc(k.period)}</span>
-        <div class="cols">
-          <div class="box ideas"><h3>Les idées clés</h3>${list(k.ideas)}</div>
-          <div class="box people"><h3>Quelques figures</h3>${list(k.figures)}</div>
-        </div>
-        <div class="cols">
-          <div class="box plus"><h3>Ce qu'il en reste, ce qui a été obtenu</h3>${list(k.legacy)}</div>
-          <div class="box limits"><h3>Débats et pages sombres</h3>${list(k.debates)}</div>
-        </div>
-        ${dates.length ? `<ol class="timeline mini">${dates.map(([y, t]) => `<li><span><b>${y}</b> ${esc(t)}</span></li>`).join("")}</ol>` : ""}
-        <div class="question"><strong>Pour en débattre :</strong> ${esc(k.question)}</div>
-        <div class="next-up">
-          ${alt ? `<a class="next-card" href="#alternatives/${alt.id}" style="--c:${sec("alternatives").color}">
-            ${icon("alternatives", 28)}<span><small>Une alternative héritière</small><strong>${esc(alt.title)}</strong></span></a>` : ""}
-          ${PLACES.filter((p) => p.link === "courants/" + k.id).slice(0, 1).map((p) => `<a class="next-card" href="#carte" data-focus-place="${p.id}" style="--c:${sec("carte").color}">
-            ${icon("carte", 28)}<span><small>Un lieu de cette histoire</small><strong>${esc(p.name)}, ${esc(p.town)}</strong></span></a>`).join("")}
-          <a class="next-card" href="#quiz" style="--c:${sec("quiz").color}">
-            ${icon("quiz", 28)}<span><small>Testez-vous</small><strong>Faire le quiz</strong></span></a>
-        </div>
-        ${sourcesBlock(k.sources)}
-        ${pager(COURANTS, i, "courants", "Fiche")}
       </div>`;
   }
 
@@ -409,24 +352,21 @@
 
   function act() {
     return band("agir", "Agir",
-      "Les alternatives ne tombent pas du ciel : elles sont construites par des gens ordinaires. Voici des pistes, du plus simple au plus engageant.") + `
+      "Les alternatives sont construites par des gens ordinaires. Voici des pistes, du plus simple au plus engageant.") + `
       <div class="wrap block">
-        ${pathBar("agir")}
         <ol class="steps">
           ${ACTIONS.map((a) => `<li><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></li>`).join("")}
         </ol>
         <div class="next-up">
-          <a class="next-card" href="#carte" style="--c:${sec("carte").color}">
-            ${icon("carte", 28)}<span><small>Près de chez vous</small><strong>Ouvrir la carte</strong></span></a>
-          <a class="next-card" href="#atelier" style="--c:${sec("atelier").color}">
-            ${icon("atelier", 28)}<span><small>En groupe</small><strong>Animer un atelier</strong></span></a>
+          ${nextCard("carte", "#carte", "Près de chez vous", "Ouvrir la carte")}
+          ${nextCard("atelier", "#atelier", "En groupe", "Animer un atelier")}
         </div>
       </div>`;
   }
 
   function sources() {
-    return band("sources", "Pour aller plus loin",
-      "Kdo est un point de départ. Ces lectures permettent d'approfondir, et parfois de se contredire entre elles.") + `
+    return band("sources", "Agir",
+      "Des lectures pour approfondir, et parfois se contredire. L'esprit critique s'applique aussi aux alternatives.") + `
       <div class="wrap block">
         <div class="grid">
           ${READINGS.map((r) => `
@@ -588,7 +528,7 @@
   function mapPage() {
     const categories = ["Toutes", ...Object.keys(CATEGORY_COLORS)];
     const cityName = mapState.me && mapState.me.city ? mapState.me.name : "";
-    return band("carte", "La carte des alternatives",
+    return band("carte", "Alternatives",
       `${PLACES.length} lieux emblématiques : coopératives, monnaies locales, villes en transition, lieux de l'histoire ouvrière… et des pistes pour trouver ce qui existe près de chez vous.`) + `
       <div class="wrap block">
       <div class="map-controls">
@@ -739,24 +679,22 @@
   }
 
   function workshopPicker() {
-    return band("atelier", "Mode atelier",
-      "Animez une séance d'éducation populaire d'environ 45 minutes à partir d'une fiche, en plein écran, avec un minuteur et des consignes.") + `
+    return band("atelier", "Agir",
+      "Animez une séance de 45 minutes à partir d'une fiche, en plein écran, avec un minuteur et des consignes.") + `
       <div class="wrap block">
         <ol class="flow">
           ${["L'idée reçue", "Les faits", "Débat", "Une alternative", "Et nous ?"].map((t, i) =>
             `<li><b>${i + 1}</b>${t}</li>`).join("")}
         </ol>
-        <h2>Choisissez un sujet</h2>
         <div class="grid">
           ${NOTIONS.map((n) => `
-            <a class="card link-card" href="#atelier/${n.id}" style="--c:${sec("atelier").color}">
+            <a class="card link-card" href="#atelier/${n.id}">
               <h3>${esc(n.title)}</h3>
               <p>${esc(n.summary)}</p>
               <span class="more">Lancer l'atelier →</span>
             </a>`).join("")}
         </div>
-        <div class="note"><strong>Raccourcis clavier :</strong> → étape suivante, ← étape précédente,
-        T démarrer ou arrêter le minuteur, F plein écran, Échap quitter.</div>
+        ${fold("Raccourcis clavier", "<p>→ étape suivante, ← étape précédente, T démarrer ou arrêter le minuteur, F plein écran, Échap quitter.</p>")}
       </div>`;
   }
 
@@ -867,6 +805,7 @@
     const [page, id] = hash.split("/");
     const pages = {
       accueil: home,
+      apprendre: notionsList,
       comprendre: () => (id ? notionDetail(id) : notionsList()),
       alternatives: () => (id ? alternativeDetail(id) : alternativesList()),
       quiz: quiz,
@@ -883,11 +822,10 @@
     const s = sec(page);
     document.documentElement.style.setProperty("--section", s ? s.color : "#e0412c");
     document.querySelectorAll("[data-nav]").forEach((a) => {
-      const on = a.dataset.nav === page || (a.dataset.nav === "plus" && MORE.includes(page));
+      const on = !!s && a.dataset.nav === s.id;
       a.classList.toggle("active", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    closeMore();
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
@@ -997,31 +935,12 @@
 
   /* ---------- Navigation ---------- */
 
-  const TABS = ["accueil", "comprendre", "alternatives"];
-  const MORE = ["courants", "agir", "carte", "quiz", "atelier", "sources"];
-  const navLink = (id, label, cls) =>
-    `<a href="#${id}" data-nav="${id}" class="${cls}" style="--c:${sec(id) ? sec(id).color : "#16161d"}">${icon(id, 20)}<span>${label}</span></a>`;
-
-  document.querySelector(".nav").innerHTML = SECTIONS.map((s) => navLink(s.id, s.label, "nav-link")).join("");
-  document.querySelector(".tabbar").innerHTML =
-    TABS.map((id) => navLink(id, id === "accueil" ? "Accueil" : sec(id).label, "tab")).join("") +
-    `<button class="tab" data-nav="plus" aria-expanded="false" aria-controls="more">${icon("plus", 20)}<span>Plus</span></button>`;
-  document.querySelector("#more").innerHTML = MORE.map((id) => sectionTile(sec(id))).join("");
-  document.querySelector(".footer-links").innerHTML =
-    [`<a href="#accueil">Accueil</a>`, ...SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`)].join("");
-
-  const moreBtn = document.querySelector("[data-nav=plus]");
-  const moreSheet = document.querySelector("#more");
-  function closeMore() {
-    moreSheet.hidden = true;
-    moreBtn.setAttribute("aria-expanded", "false");
-  }
-  moreBtn.addEventListener("click", () => {
-    const open = moreSheet.hidden;
-    moreSheet.hidden = !open;
-    moreBtn.setAttribute("aria-expanded", String(open));
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !moreSheet.hidden) closeMore(); });
+  const navLink = (s, cls) =>
+    `<a href="#${homeOf(s)}" data-nav="${s.id}" class="${cls}" style="--c:${s.color}">${icon(s.icon, 20)}<span>${esc(s.label)}</span></a>`;
+  document.querySelector(".nav").innerHTML = SECTIONS.map((s) => navLink(s, "nav-link")).join("");
+  document.querySelector(".tabbar").innerHTML = SECTIONS.map((s) => navLink(s, "tab")).join("");
+  document.querySelector(".footer-links").innerHTML = [`<a href="#accueil">Accueil</a>`,
+    ...SECTIONS.flatMap((s) => s.tabs.length ? s.tabs.map((t) => `<a href="#${t.id}">${esc(t.label)}</a>`) : [`<a href="#${s.id}">${esc(s.label)}</a>`])].join("");
 
   /* ---------- Application installable ---------- */
 
