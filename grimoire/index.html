@@ -706,12 +706,55 @@ footer b{color:var(--ink)}
 [data-mode=nuit] [fill="#ece7f6"],[data-mode=nuit] [fill="#f7efe0"]{fill:#15111f}
 [data-mode=nuit] [fill="#fff"]{fill:#0b0912}
 [data-mode=nuit] .ring-svg [stroke="#e7cf98"]{stroke:#e7cf98}
+
+/* ====== bienvenue et rappels ====== */
+.nudges{display:grid;gap:10px;margin-top:14px}.nudges:empty{display:none}
+.nudge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid rgba(168,119,46,.3);box-shadow:0 10px 28px -20px rgba(43,35,56,.4)}
+.nudge p{margin:0;flex:1 1 200px}.nudge .brow{margin:0}
+.onb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(43,35,56,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.onb[hidden]{display:none}
+body.onb-open{overflow:hidden}
+.onb-card{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--bg);border-radius:26px;padding:28px 24px 24px;box-shadow:0 30px 80px -30px rgba(43,35,56,.6);border:1px solid rgba(168,119,46,.25)}
+.onb-card h2{margin:0 0 10px;font-size:34px}.onb-card h2::after{display:none}
+.onb-card p{color:var(--mut);margin:0 0 16px}
+.onb-card label{display:grid;gap:6px;font-weight:600;margin:0 0 14px}
+.onb-moon{width:56px;height:56px;margin-bottom:10px}
+.onb-dots{display:flex;gap:6px;margin-bottom:18px}.onb-dots i{width:22px;height:4px;border-radius:4px;background:rgba(70,50,110,.12)}.onb-dots i.on{background:var(--gold)}
+[data-mode=nuit] .nudge{background:rgba(255,255,255,.05);border-color:rgba(231,212,170,.25);box-shadow:none}
+[data-mode=nuit] .onb{background:rgba(0,0,0,.55)}
+[data-mode=nuit] .onb-card{background:#130f1d;border-color:rgba(231,212,170,.2)}
+[data-mode=nuit] .onb-dots i{background:rgba(255,255,255,.12)}[data-mode=nuit] .onb-dots i.on{background:var(--gold)}
 </style>
 </head>
 <body>
 
 <nav class="tabs" role="tablist" aria-label="Onglets du grimoire"><button type="button" role="tab" id="t-accueil" aria-controls="accueil" aria-selected="false" tabindex="-1">Accueil</button><button type="button" role="tab" id="t-jour" aria-controls="jour" aria-selected="false" tabindex="-1">Mon jour</button><button type="button" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false" tabindex="-1">Lune et cycle</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1">Oracle</button><button type="button" role="tab" id="t-rituels" aria-controls="rituels" aria-selected="false" tabindex="-1">Rituels</button><button type="button" role="tab" id="t-yoga" aria-controls="yoga" aria-selected="false" tabindex="-1">Yoga</button><button type="button" role="tab" id="t-cuisine" aria-controls="cuisine" aria-selected="false" tabindex="-1">Cuisine</button><button type="button" role="tab" id="t-potions" aria-controls="potions" aria-selected="false" tabindex="-1">Potions</button><button type="button" role="tab" id="t-sabbats" aria-controls="sabbats" aria-selected="false" tabindex="-1">Sabbats</button><button type="button" role="tab" id="t-carnet" aria-controls="carnet" aria-selected="false" tabindex="-1">Carnet</button></nav>
 
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onb-h" hidden>
+ <div class="onb-card">
+  <div class="onb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section data-step="0">
+   <svg viewBox="0 0 64 64" class="onb-moon" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#a8772e" stroke-width="1"/><path d="M38 12a20 20 0 1 0 0 40 16 16 0 0 1 0-40z" fill="#a8772e"/></svg>
+   <h2 id="onb-h">Bienvenue, sorcière</h2>
+   <p>Ton grimoire suit la lune et ton cycle pour te proposer, chaque jour, une carte, un rituel, un soin et une recette. Deux questions et il est prêt.</p>
+   <div class="brow"><button class="btn solid" type="button" data-onb="1">Commencer</button><button class="btn" type="button" data-onb="end">Plus tard</button></div>
+  </section>
+  <section data-step="1" hidden>
+   <h2>Ton cycle</h2>
+   <p>Pour accorder ta saison intérieure avec la lune. Tu pourras changer ça à tout moment.</p>
+   <label>Premier jour de tes dernières règles<input type="date" id="onb-last"></label>
+   <label>Durée habituelle de ton cycle<input type="number" id="onb-len" min="20" max="45" value="28" inputmode="numeric"></label>
+   <p class="note">Enregistré pour toi seule. Ce n'est ni un avis médical ni une méthode de contraception.</p>
+   <div class="brow"><button class="btn solid" type="button" data-onb="2">Continuer</button><button class="btn" type="button" data-onb="2" data-skip>Je ne sais pas</button></div>
+  </section>
+  <section data-step="2" hidden>
+   <h2>Ton heure de rituel</h2>
+   <p>À partir de cette heure, l'accueil te rappelle les gestes qu'il te reste pour la journée.</p>
+   <label>Chaque soir à<select id="onb-h2"><option value="17">17 h</option><option value="18">18 h</option><option value="19">19 h</option><option value="20">20 h</option><option value="21" selected>21 h</option><option value="22">22 h</option><option value="23">23 h</option></select></label>
+   <div class="brow"><button class="btn solid" type="button" data-onb="end" data-save>C'est parti</button></div>
+  </section>
+ </div>
+</div>
 <nav class="bnav" aria-label="Navigation principale"><button type="button" data-g="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/></svg><span>Accueil</span></button><button type="button" data-g="jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg><span>Mon jour</span></button><button type="button" data-g="lune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8.5l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/></svg><span>Lune</span></button><button type="button" data-g="soins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M10.5 3v5.5C7 10 5 12.6 5 15.5a7 7 0 0 0 14 0c0-2.9-2-5.5-5.5-7V3"/><path d="M6 15h12"/></svg><span>Soins</span></button><button type="button" data-g="carnet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Carnet</span></button></nav>
 <div class="panel" id="accueil" role="tabpanel" aria-labelledby="t-accueil">
 <header class="band">
@@ -721,6 +764,7 @@ footer b{color:var(--ink)}
    <p class="greet" id="greet">&nbsp;</p>
    <h1>Mon <em>grimoire</em></h1>
    <p class="date" id="today">&nbsp;</p>
+   <div class="nudges" id="nudges" aria-live="polite"></div>
    <ul class="facts">
     <li><b id="f-moon">…</b><span id="f-moon-t">Lune du jour</span><small id="f-moon-s">&nbsp;</small></li>
     <li><b id="f-sea">…</b><span id="f-sea-t">Saison intérieure</span><small id="f-sea-s">&nbsp;</small></li>
@@ -1977,8 +2021,9 @@ $('faim').addEventListener('click', e => {
  });
 }
 /* ---------- sauvegarde ---------- */
+const bkMark = () => { try { localStorage.setItem('grimoire-bk-last', Date.now()); } catch {} window.drawNudges?.(); };
 {
- const SKIP = /swipe|notif|remh|theme/, keys = () => Object.keys(localStorage).filter(k => k.startsWith('grimoire-') && !SKIP.test(k));
+ const SKIP = /swipe|notif|remh|theme|bk-|bienvenue/, keys = () => Object.keys(localStorage).filter(k => k.startsWith('grimoire-') && !SKIP.test(k));
  let pending = null;
  const say = t => { $('bk-m').textContent = t; };
  $('bk-save').addEventListener('click', async () => {
@@ -1986,10 +2031,10 @@ $('faim').addEventListener('click', e => {
   if (!Object.keys(data).length) { say('Il n\'y a encore rien à sauvegarder.'); return; }
   const d = new Date(), name = `grimoire-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
   const blob = new Blob([JSON.stringify({app: 'grimoire', v: 1, date: d.toISOString(), data})], {type: 'application/json'});
-  try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({filename: name, data: blob}); say(`Fichier « ${name} » enregistré.`); return; } } catch (er) { say('Le fichier n\'a pas été enregistré.'); return; }
-  try { const f = new File([blob], name, {type: 'application/json'}); if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f], title: 'Sauvegarde de mon grimoire'}); say('Sauvegarde prête. Garde ce fichier précieusement.'); return; } } catch (er) { if (er?.name === 'AbortError') return; }
+  try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({filename: name, data: blob}); say(`Fichier « ${name} » enregistré.`); bkMark(); return; } } catch (er) { say('Le fichier n\'a pas été enregistré.'); return; }
+  try { const f = new File([blob], name, {type: 'application/json'}); if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f], title: 'Sauvegarde de mon grimoire'}); say('Sauvegarde prête. Garde ce fichier précieusement.'); bkMark(); return; } } catch (er) { if (er?.name === 'AbortError') return; }
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
-  say(`Fichier « ${name} » téléchargé.`);
+  say(`Fichier « ${name} » téléchargé.`); bkMark();
  });
  $('bk-load').addEventListener('click', () => $('bk-file').click());
  $('bk-file').addEventListener('change', async e => {
@@ -2490,6 +2535,45 @@ window.drawHome = () => {
 $('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) HOMEGO[+b.dataset.h]?.(); });
 
 setTimeout(() => drawHome(), 0);
+
+/* ---------- rappels de l'accueil ---------- */
+const LSget = k => { try { return localStorage.getItem(k); } catch { return null; } };
+window.drawNudges = () => {
+ const out = [], now = Date.now(), d = day(TODAY), done = tasksNow.filter(t => d.ticks.includes(t.id)).length, left = tasksNow.length - done;
+ if (new Date().getHours() >= REMH && left > 0) out.push(`<div class="nudge"><p><b>C'est l'heure de ton rituel.</b> Il te reste ${left} geste${left > 1 ? 's' : ''} aujourd'hui.</p><button class="btn solid" type="button" data-nd="rit">Y aller</button></div>`);
+ const has = ['grimoire-jours', 'grimoire-carnet', 'grimoire-cycle'].some(k => (LSget(k) || '').length > 20);
+ const nm = now - age(now) * DAY, last = +(LSget('grimoire-bk-last') || 0), snz = +(LSget('grimoire-bk-snooze') || 0);
+ if (has && last < nm && now > snz) out.push(`<div class="nudge"><p><b>${age(now) < 3 ? 'Nouvelle lune' : 'Nouvelle lunaison'} :</b> pense à sauvegarder ton grimoire.</p><div class="brow"><button class="btn solid" type="button" data-nd="bk">Sauvegarder</button><button class="btn" type="button" data-nd="later">Plus tard</button></div></div>`);
+ $('nudges').innerHTML = out.join('');
+};
+$('nudges').addEventListener('click', e => {
+ const b = e.target.closest('[data-nd]'); if (!b) return; const k = b.dataset.nd;
+ if (k === 'rit') { setSub('accueil', 'jour'); show('jour'); }
+ else if (k === 'bk') $('bk-save').click();
+ else { try { localStorage.setItem('grimoire-bk-snooze', Date.now() + 3 * DAY); } catch {} drawNudges(); }
+});
+{ const dh = window.drawHome; window.drawHome = () => { dh(); drawNudges(); }; }
+/* ---------- bienvenue ---------- */
+{
+ const step = n => { $('onb').querySelectorAll('[data-step]').forEach(x => x.hidden = +x.dataset.step !== n); $('onb').querySelectorAll('.onb-dots i').forEach((x, i) => x.classList.toggle('on', i <= n)); $('onb').querySelector(`[data-step="${n}"] input, [data-step="${n}"] select, [data-step="${n}"] .btn`)?.focus(); };
+ const close = () => { $('onb').hidden = true; document.body.classList.remove('onb-open'); try { localStorage.setItem('grimoire-bienvenue', '1'); } catch {} drawHome(); };
+ $('onb').addEventListener('click', e => {
+  const b = e.target.closest('[data-onb]'); if (!b) return; const to = b.dataset.onb;
+  if (to === '2' && !b.hasAttribute('data-skip') && $('onb-last').value) {
+   const d0 = parseDate($('onb-last').value);
+   if (d0 > midnight(new Date())) { $('onb-last').setCustomValidity('Choisis une date passée'); $('onb-last').reportValidity(); return; }
+   $('cy-last').value = $('onb-last').value; $('cy-len').value = Math.min(45, Math.max(20, parseInt($('onb-len').value) || 28)); $('cy-last').dispatchEvent(new Event('input'));
+  }
+  if (b.hasAttribute('data-save')) { REMH = +$('onb-h2').value; try { localStorage.setItem('grimoire-remh', REMH); } catch {} if ($('rem-h')) $('rem-h').value = REMH; }
+  if (to === 'end') close(); else step(+to);
+ });
+ $('onb-last').addEventListener('input', e => e.target.setCustomValidity(''));
+ $('onb').addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+ setTimeout(() => {
+  if (LSget('grimoire-bienvenue') || $('cy-last').value || (LSget('grimoire-carnet') || '[]').length > 2) return;
+  $('onb').hidden = false; document.body.classList.add('onb-open'); $('onb-h2').value = String(Math.min(23, Math.max(17, REMH || 21))); step(0);
+ }, 1500);
+}
 
 }
 
