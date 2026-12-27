@@ -34,6 +34,11 @@ Après une modification des fichiers de `public/`, changez `VERSION` dans `publi
 - Les coordonnées des villes sont envoyées à Open-Meteo pour la météo ; la recherche de ville aussi.
 - Les appels passent directement d'un appareil à l'autre, avec un serveur STUN de Google pour se trouver.
 
+## Copie et import
+
+Dans *Nous → Réglages*, « Télécharger une copie » exporte tout en JSON lisible. « Importer un fichier » ajoute à l'espace
+ce qui manque dans un tel fichier, sans rien remplacer ; l'importer deux fois ne crée pas de doublon.
+
 ## Limites connues
 
 - Sans serveur relais (TURN), un appel peut échouer sur certains réseaux d'entreprise ou mobiles.

@@ -12,8 +12,8 @@ export const dare = (day) => pick(DEFIS, day, 7);
 
 /* ---- La fleur : cinq pétales, un par geste ---- */
 export const PETALES = [
-  ["pensee", "Une pensée", "#f0304f"], ["rb", "La blague", "#ffb300"], ["qj", "La question", "#ff6fa3"],
-  ["df", "Le défi", "#8a5cf0"], ["hum", "L'humeur", "#2f86f0"],
+  ["pensee", "Une pensée", "#e2453a"], ["rb", "La blague", "#ffd166"], ["qj", "La question", "#f2958b"],
+  ["df", "Le défi", "#8c2f3c"], ["hum", "L'humeur", "#3f97ad"],
 ];
 const utcDay = (t) => new Date(t).toISOString().slice(0, 10);
 /* jour → geste → personnes. Déduit de ce qui existe déjà : rien à stocker. */
@@ -31,7 +31,7 @@ export const bloomed = (g) => new Set(Object.values(g ?? {}).flatMap((s) => [...
 
 export const Flower = ({ g = {}, size = 88 }) => html`<svg class="flower" width=${size} height=${size} viewBox="-50 -50 100 100" aria-hidden="true">
   ${PETALES.map(([t, , c], i) => { const n = g[t]?.size ?? 0; return html`<path key=${t} transform=${`rotate(${i * 72})`} d="M0-6C-25-18-23-47 0-47S25-18 0-6Z" fill=${n ? c : "none"} fill-opacity=${n > 1 ? 1 : 0.45} stroke=${n ? c : "currentColor"} stroke-opacity=${n ? 1 : 0.35} stroke-width="2" stroke-dasharray=${n ? "none" : "4 4"} />`; })}
-  <circle r="11" fill="#ffd23f" />${bloomed(g) && html`<path d="M-4.5-1.5v.1M4.5-1.5v.1M-4 3.2q4 3.5 8 0" stroke="#4a0f2a" stroke-width="2.2" fill="none" stroke-linecap="round" />`}</svg>`;
+  <circle r="11" fill="#fff1c9" />${bloomed(g) && html`<path d="M-4.5-1.5v.1M4.5-1.5v.1M-4 3.2q4 3.5 8 0" stroke="#3a0d12" stroke-width="2.2" fill="none" stroke-linecap="round" />`}</svg>`;
 
 export function Today() {
   const { you } = duo();

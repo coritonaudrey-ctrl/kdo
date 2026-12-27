@@ -1,3 +1,4 @@
+import { Carte } from "../carte.js";
 import { abandon, all, connect, keepSession, put, session, status } from "../store.js";
 import { Avatar, Field, Form, html, useState } from "../ui.js";
 import { cleanCode, newCode } from "../crypto.js";
@@ -8,7 +9,7 @@ export function Arrivee({ done }) {
   const [step, setStep] = useState(invited ? "join" : "start");
   const [created, setCreated] = useState(false);
   const back = async () => { await abandon(); setStep("start"); };
-  const wrap = (x) => html`<div class="welcome"><div class="panel"><div class="duskline" aria-hidden="true"><i></i></div>${x}</div></div>`;
+  const wrap = (x) => html`<div class="welcome"><div class="panel"><${Carte} />${x}</div></div>`;
 
   if (step === "start") return wrap(html`<h1>Mi-chemin</h1><p>L'endroit où vous vous retrouvez entre deux retrouvailles. Vos messages, vos appels, vos jeux, vos projets : un espace pour deux, chiffré, sans compte ni publicité.</p>
     <button type="button" class="btn" onClick=${async () => { await connect(newCode()); setCreated(true); setStep("profile"); }}>Créer notre espace</button>

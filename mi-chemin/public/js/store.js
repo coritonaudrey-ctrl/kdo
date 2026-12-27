@@ -212,8 +212,7 @@ async function unpackBlob(text) {
   const all = await openBytes(space.key, text);
   return new Blob([all.subarray(1 + all[0])], { type: new TextDecoder().decode(all.subarray(1, 1 + all[0])) });
 }
-export async function addMedia(blob) {
-  const id = randomId(20);
+export async function addMedia(blob, id = randomId(20)) {
   await tx(["medias", "attente"], "readwrite", (m, a) => { m.put(blob, id); a.put(1, `media:${id}`); });
   mediaOut.add(id);
   return id;
@@ -297,6 +296,33 @@ export async function exportAll() {
     } catch { medias[id] = null; }
   }
   return { app: "mi-chemin", version: 1, date: new Date().toISOString(), fiches: [...db.values()].filter((r) => !r.x), medias };
+}
+
+/* Champs indispensables par type : une fiche incomplète est ignorée plutôt que de casser un écran.
+ * Profils, appels et accusés de lecture ne s'importent pas. */
+const IMPORTABLE = {
+  msg: [], re: ["m", "e"], pensee: ["e"], hum: ["jour", "e"], qj: ["jour", "r", "q"], rb: ["jour", "e"], df: ["jour"],
+  ev: ["titre", "jour"], trip: ["titre", "arrivee", "depart"], val: ["trip", "texte"], dep: ["trip", "montant"], epg: ["trip", "montant"],
+  souvenir: ["titre", "date"], lettre: ["quand", "texte"], item: ["liste", "texte"], page: ["titre", "url"],
+  tp: ["i", "v"], qn: ["i", "v"], p4: ["coups", "premier"], trait: ["p", "k", "w"], cfg: [],
+};
+/* Ajoute ce qui manque, sans jamais remplacer ni ressusciter une fiche existante. */
+export async function importAll(file) {
+  if (file?.app !== "mi-chemin" || !Array.isArray(file.fiches)) throw new Error("format");
+  const people = new Set(all("moi").map((p) => p.id.slice(4)));
+  let added = 0, known = 0;
+  for (const r of file.fiches) {
+    const need = Object.hasOwn(IMPORTABLE, r?.t) && IMPORTABLE[r.t];
+    if (!need || typeof r.i !== "string" || r.i.length > 120 || !r.d || need.some((k) => r.d[k] == null)) continue;
+    if (db.has(r.i)) { known++; continue; }
+    for (const id of [r.d.media, r.d.photo]) {
+      const data = file.medias?.[id];
+      if (typeof id === "string" && /^[a-z0-9]{8,40}$/.test(id) && typeof data === "string" && data.startsWith("data:")) await addMedia(await (await fetch(data)).blob(), id);
+    }
+    write({ i: r.i, t: r.t, by: people.has(r.by) ? r.by : session.me, d: { ...r.d, c: r.d.c ?? now() } }, true);
+    added++;
+  }
+  return { added, known };
 }
 
 /* ---- Notifications ---- */

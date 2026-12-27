@@ -1,5 +1,5 @@
-import { exportAll, forget, get, local, pending, pushOff, pushOn, pushState, put, session, status, wipe, now } from "../store.js";
-import { CityField, duo, Field, Form, Head, html, Icon, toast, useEffect, useState } from "../ui.js";
+import { exportAll, forget, importAll, get, local, pending, pushOff, pushOn, pushState, put, session, status, wipe, now } from "../store.js";
+import { CityField, duo, Field, Form, Head, html, Icon, plural, toast, useEffect, useState } from "../ui.js";
 import { dateIn, deviceTz } from "../time.js";
 
 export const inviteUrl = () => `${location.origin}${location.pathname}#rejoindre=${session.code}`;
@@ -45,6 +45,14 @@ export function Reglages() {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(await exportAll())], { type: "application/json" }));
     a.download = `mi-chemin-${dateIn(now(), tz)}.json`; a.click();
   };
+  const restore = async (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    try {
+      const { added, known } = await importAll(JSON.parse(await f.text()));
+      toast(added ? `${plural(added, "élément ajouté", "éléments ajoutés")} pour vous deux` : known ? "Tout était déjà là." : "Ce fichier ne contient rien à importer.");
+    } catch (x) { console.warn(x); toast("Ce fichier ne vient pas de Mi-chemin, ou il est abîmé."); }
+  };
   const leave = async () => {
     const wait = pending() ? "Attention : des éléments ne sont pas encore envoyés et seront perdus. " : "";
     if (!confirm(`${wait}Déconnecter cet appareil ? Pour revenir, il te faudra le code de l'espace.`)) return;
@@ -68,6 +76,6 @@ export function Reglages() {
         <${Notifs} />
         <section class="card stack"><h2>Apparence</h2><div class="chips">${[["auto", "Automatique"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([k, l]) => html`<button type="button" class="chip" aria-pressed=${k === theme} onClick=${() => local("theme", k)}>${l}</button>`)}</div></section>
         <section class="card stack"><h2>Tes données</h2><p class="soft">Tout est chiffré sur ton téléphone avant l'envoi. Le serveur garde des paquets illisibles. ${pending() ? "Des éléments attendent d'être envoyés." : status.online ? "Tout est synchronisé." : "Hors connexion pour l'instant."}</p>
-          <div class="row wrap"><button type="button" class="btn quiet" onClick=${download}>Télécharger une copie</button><button type="button" class="btn quiet" onClick=${leave}>Déconnecter cet appareil</button></div>
+          <div class="row wrap"><button type="button" class="btn quiet" onClick=${download}>Télécharger une copie</button><label class="btn quiet pick">Importer un fichier<input type="file" accept=".json,application/json" onChange=${restore} /></label><button type="button" class="btn quiet" onClick=${leave}>Déconnecter cet appareil</button></div>
           <div><button type="button" class="btn danger" onClick=${destroy}>Effacer l'espace pour vous deux</button></div></section></div></div>`;
 }
