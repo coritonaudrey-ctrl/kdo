@@ -740,6 +740,60 @@ footer b{color:var(--ink)}
 .bnav button[aria-current]{color:var(--gold2);background:rgba(168,119,46,.1)}
 .bnav button:focus-visible{outline:1.5px solid var(--gold);outline-offset:0}
 
+/* ====== six changements ====== */
+.ringnav{display:none}
+.ringwrap{max-width:440px}
+.ring-svg{overflow:visible}
+.dfold{background:#fff;border:1px solid rgba(70,50,110,.08);border-radius:18px;margin:16px 0;box-shadow:0 1px 2px rgba(43,35,56,.04),0 14px 34px -22px rgba(43,35,56,.22)}
+.dfold>summary{cursor:pointer;list-style:none;padding:18px 22px;font:500 24px 'Cormorant Garamond',serif;color:var(--ink);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.dfold>summary::-webkit-details-marker{display:none}
+.dfold>summary::after{content:'';width:9px;height:9px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .25s;margin-left:14px}
+.dfold[open]>summary::after{transform:rotate(-135deg)}
+.dfold>:not(summary){margin-inline:clamp(12px,2.5vw,22px)}
+.dfold>:last-child{margin-bottom:18px}
+.dfold .cbox,.dfold .tips li{box-shadow:none;background:#faf7f2}
+.phg.solo{grid-template-columns:minmax(0,1fr)}
+.cbox[hidden]{display:none}
+.regl{display:grid;gap:8px;margin:4px 0 12px}.regl .btn{justify-self:start}.regl .msg:empty{display:none}.regl .msg{margin:0;color:var(--ink)}
+.regl .ftog{display:inline;padding:0 0 0 6px;min-height:0}
+#bk-ask{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(168,119,46,.08)}#bk-ask[hidden]{display:none}#bk-ask p{margin:0}
+.bkp{margin-top:22px}
+.hero>div:first-child{position:relative}
+.modeb{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:6px;padding:7px 13px 7px 10px;min-height:38px;border-radius:999px;border:1px solid rgba(168,119,46,.4);background:rgba(255,255,255,.7);color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.modeb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* ====== mode nuit ====== */
+:root[data-mode=nuit]{color-scheme:dark;--bg:#0b0912;--deep:rgba(0,0,0,.25);--ink:#eee8f4;--mut:#a69eb7;--card:rgba(255,255,255,.045);--line:rgba(231,212,170,.16);--leaf:#e7cf98;--ember:#e7cf98;--gold:#e7cf98;--gold2:#e7cf98;--moon:#f4ecd8}
+[data-mode=nuit] body{background:#0b0912}
+[data-mode=nuit] body::before{background:radial-gradient(45% 35% at 10% 0%,rgba(141,110,255,.2),transparent 70%),radial-gradient(40% 30% at 95% 10%,rgba(242,166,138,.12),transparent 70%),radial-gradient(55% 45% at 80% 100%,rgba(90,200,170,.1),transparent 70%)}
+[data-mode=nuit] body::after{opacity:.7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23f4ecd8'%3E%3Ccircle cx='20' cy='30' r='.7'/%3E%3Ccircle cx='140' cy='18' r='.5'/%3E%3Ccircle cx='200' cy='90' r='.8'/%3E%3Ccircle cx='70' cy='120' r='.4'/%3E%3Ccircle cx='170' cy='170' r='.6'/%3E%3Ccircle cx='30' cy='200' r='.5'/%3E%3Ccircle cx='110' cy='220' r='.7'/%3E%3C/g%3E%3C/svg%3E")}
+[data-mode=nuit] :is(.tcardx,.season,.s4,.sabd,.pot,.yhead,.cuhead,.rec,.prep,form,.entry,.inst,.rit,.player,.breath,.mine,.whys div,.empty,.tile,.cbox,.plate,.tips li,.dfold){background:rgba(255,255,255,.045);border-color:rgba(231,212,170,.14);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[data-mode=nuit] :is(.season,.s4,.sabd,.cuhead,.prep){background:linear-gradient(175deg,color-mix(in srgb,var(--sc) 14%,transparent),rgba(255,255,255,.03) 60%)}
+[data-mode=nuit] .rit{background:linear-gradient(175deg,color-mix(in srgb,var(--ic) 14%,transparent),rgba(255,255,255,.03) 60%)}
+[data-mode=nuit] :is(.tasks li,.week li,.ilist li,.bfig div,.ph,.liphase,.poses>li,.heir,.pot .prec,.dbar,.sabd .prep,.dfold .cbox,.dfold .tips li){background:rgba(0,0,0,.22);border-color:rgba(231,212,170,.1)}
+[data-mode=nuit] :is(input,select,textarea){background:rgba(0,0,0,.28);color:var(--ink);border-color:rgba(231,212,170,.2)}
+[data-mode=nuit] :is(.chips button,.advice .sugg button,.ilist .st button,.go,.btn,.jump a,.modeb){background:transparent;color:var(--gold);border-color:rgba(231,212,170,.35)}
+[data-mode=nuit] .chips button{color:var(--ink)}
+[data-mode=nuit] :is(.chips button[aria-pressed=true],.ilist .st button[aria-pressed=true]){background:rgba(231,207,152,.14);border-color:var(--gold);color:var(--gold)}
+[data-mode=nuit] .btn.solid,[data-mode=nuit] .ringnav .bd{background:linear-gradient(135deg,#f7e6bd,#cfa865);color:#1a130a;border-color:transparent}
+[data-mode=nuit] :is(.subnav,.gnav){background:rgba(255,255,255,.05);border-color:rgba(231,212,170,.12)}
+[data-mode=nuit] :is(.subnav button[aria-selected=true],.gnav button[aria-pressed=true]){background:rgba(255,255,255,.12);color:var(--ink);box-shadow:none}
+[data-mode=nuit] .bnav{background:rgba(16,12,26,.86);border-color:rgba(231,212,170,.14)}
+[data-mode=nuit] .bnav button[aria-current]{background:rgba(231,207,152,.12)}
+[data-mode=nuit] .tile .ic{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+[data-mode=nuit] :is(.tag,.rec .meta span,.pot .tags span){background:rgba(255,255,255,.07);color:var(--ink)}
+[data-mode=nuit] .tag{color:color-mix(in srgb,var(--sc) 55%,#fff)}
+[data-mode=nuit] .hero h1 em{background-image:linear-gradient(100deg,#e7cf98 10%,#fff3d4 40%,#e7cf98 60%,#b4a6ff 100%)}
+[data-mode=nuit] #bk-ask{background:rgba(231,207,152,.08)}
+[data-mode=nuit] .swtoast{background:rgba(16,12,26,.9)}
+[data-mode=nuit] :is([fill="#2b2338"]){fill:#eee8f4}
+[data-mode=nuit] [fill="#6c6479"]{fill:#a69eb7}
+[data-mode=nuit] [stroke="#2b2338"]{stroke:#eee8f4}
+[data-mode=nuit] [stroke="#a8772e"]{stroke:#e7cf98}
+[data-mode=nuit] [fill="#a8772e"]{fill:#e7cf98}
+[data-mode=nuit] [fill="#ece7f6"],[data-mode=nuit] [fill="#f7efe0"]{fill:#15111f}
+[data-mode=nuit] [fill="#fff"]{fill:#0b0912}
+[data-mode=nuit] .ring-svg [stroke="#e7cf98"]{stroke:#e7cf98}
+
 /* application : zones sûres */
 html{background:#f6f2eb}
 body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
@@ -759,6 +813,7 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 <header class="band">
  <div class="in hero">
   <div>
+   <button type="button" class="modeb" id="mode-b" aria-label="Changer le mode jour ou nuit"></button>
    <p class="greet" id="greet">&nbsp;</p>
    <h1>Mon <em>grimoire</em></h1>
    <p class="date" id="today">&nbsp;</p>
@@ -770,8 +825,8 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
    <div class="appbar" id="appbar" hidden></div>
   </div>
   <div class="ringwrap">
-  <svg class="ring-svg" viewBox="0 0 600 600" role="img" aria-labelledby="scene-t">
-   <title id="scene-t">La lune du jour au centre, entourée des pages du grimoire</title>
+  <svg class="ring-svg" viewBox="110 110 380 380" role="img" aria-labelledby="scene-t">
+   <title id="scene-t">La lune du jour et ses huit phases</title>
    <defs>
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="42"/></filter>
     <radialGradient id="mglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4ecd8" stop-opacity=".1"/><stop offset="1" stop-color="#f4ecd8" stop-opacity="0"/></radialGradient>
@@ -828,6 +883,7 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
     <div class="chips nrg" id="ck-nrg" role="group" aria-label="Énergie de 1 à 5"></div>
     <button class="ftog" type="button" aria-expanded="false" id="sym-tog">Mon corps</button>
     <div class="chips sym" id="ck-sym" role="group" aria-label="Ce que ressent ton corps" hidden></div>
+    <div class="regl"><button class="btn" type="button" data-regles>Mes règles ont commencé</button><p class="msg" data-regles-m role="status"></p></div>
     <div id="faim"><button class="btn" type="button" id="faim-b" aria-expanded="false" aria-controls="faim-p">J'ai hyper faim</button><div id="faim-p" aria-live="polite" hidden></div></div>
     <div class="advice" id="ck-adv" aria-live="polite"></div>
    </article>
@@ -909,6 +965,7 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
       <label>Durée du cycle<input type="number" id="cy-len" min="20" max="45" value="28" inputmode="numeric"></label>
       <label>Durée des règles<input type="number" id="cy-dur" min="2" max="10" value="5" inputmode="numeric"></label>
      </div>
+     <div class="regl"><button class="btn solid" type="button" data-regles>Mes règles ont commencé aujourd'hui</button><p class="msg" data-regles-m role="status"></p></div>
      <p class="out" id="cy-out" aria-live="polite">Indique la date de tes dernières règles pour voir où tu en es, à côté de la lune.</p>
      <p class="note" style="margin-top:8px">Enregistré pour toi seule. Les dates sont des estimations à partir de ces durées : ce n'est ni un avis médical ni une méthode de contraception.</p>
     </div>
@@ -1068,24 +1125,14 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
  <div class="in">
   <h2>La cuisine du cycle</h2>
   <p class="lead">Des repas végétariens rapides, ta liste de courses et les recettes de ta saison.</p>
-  <div class="subnav" role="tablist" aria-label="Sections de la cuisine" data-p="cuisine"><button type="button" role="tab" data-s="vite" aria-selected="true">Vite fait</button><button type="button" role="tab" data-s="courses" aria-selected="false">Courses</button><button type="button" role="tab" data-s="photo" aria-selected="false">Mon assiette</button><button type="button" role="tab" data-s="aide" aria-selected="false">Ce qui aide</button><button type="button" role="tab" data-s="saison" aria-selected="false">Par saison</button></div>
+  <div class="subnav" role="tablist" aria-label="Sections de la cuisine" data-p="cuisine"><button type="button" role="tab" data-s="vite" aria-selected="true">Vite fait</button><button type="button" role="tab" data-s="saison" aria-selected="false">Par saison</button><button type="button" role="tab" data-s="courses" aria-selected="false">Courses</button></div>
   <div class="sub" data-sub="cuisine:vite">
    <div class="plate"><svg viewBox="0 0 120 120" role="img" aria-label="Assiette : moitié légumes, un quart féculents, un quart protéines"><path d="M60 60V6a54 54 0 0 0 0 108z" fill="#2c9a78" opacity=".75"/><path d="M60 60V6a54 54 0 0 1 54 54z" fill="#c4951c" opacity=".85"/><path d="M60 60h54a54 54 0 0 1-54 54z" fill="#d46d4b" opacity=".85"/><circle cx="60" cy="60" r="57" fill="none" stroke="#a8772e" stroke-width="1.5"/></svg><div><h3>Ton assiette repère</h3><p><b>La moitié en légumes</b>, un quart de féculents, un quart de protéines. Et ta portion de fromage du jour : environ 30 g, la taille de deux pouces.</p></div></div>
    <div class="chips" id="vf-f" role="group" aria-label="Filtrer les repas"></div>
    <div class="recs" id="vf"></div>
    <p class="msg" id="vf-m" role="status"></p>
    <p class="note">Quantités pour une personne, à ajuster selon ta faim. Certains fromages, comme le parmesan, contiennent de la présure animale : regarde l'étiquette si c'est important pour toi.</p>
-  </div>
-  <div class="sub" data-sub="cuisine:courses" hidden>
-   <div class="shopg">
-    <div class="cbox"><h3>Mes repas de la semaine</h3><p>Choisis combien de fois tu veux chaque repas. La liste se calcule toute seule.</p><ul class="steps" id="co-m"></ul></div>
-    <div class="cbox"><h3>Ma liste de courses</h3><p id="co-n">&nbsp;</p><div id="co-l"></div>
-     <form class="addf" id="co-f"><label for="co-in" class="sr">Ajouter un article</label><input id="co-in" maxlength="60" placeholder="Ajouter un article"><button class="btn" type="submit">Ajouter</button></form>
-     <div class="brow"><button class="btn solid" type="button" id="co-c">Copier la liste</button><button class="btn" type="button" id="co-r">Tout décocher</button></div>
-     <p class="msg" id="co-msg" role="status"></p><p class="note">Coche aussi ce que tu as déjà chez toi. Les marques distributeur font très bien l'affaire.</p></div>
-   </div>
-  </div>
-  <div class="sub" data-sub="cuisine:photo" hidden>
+   <details class="dfold" id="ph-fold"><summary>Regarder mon assiette</summary>
    <div class="phg">
     <div class="cbox"><h3>Prends ton assiette en photo</h3><p>Claude regarde l'équilibre du repas et te propose un seul petit ajout. Pas de calories, pas de note.</p>
      <input type="file" id="ph-i" accept="image/*" class="sr"><button class="btn solid" type="button" id="ph-b">Choisir ou prendre une photo</button>
@@ -1095,17 +1142,27 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
      <p class="msg" id="ph-m" role="status"></p><p class="note">La photo est envoyée à Claude pour cette lecture, et n'est pas gardée dans le grimoire. Une photo ne montre ni l'huile ni les quantités exactes : c'est un avis approximatif.</p></div>
     <div class="cbox" id="ph-r" aria-live="polite"><h3>Ou sans photo</h3><p>Touche ce qu'il y a dans ton assiette.</p><div class="chips" id="ph-c" role="group" aria-label="Dans mon assiette"></div><p id="ph-t" style="color:var(--ink)"></p><div id="ph-o"></div></div>
    </div>
-  </div>
-  <div class="sub" data-sub="cuisine:aide" hidden>
+   </details>
+   <details class="dfold"><summary>Ce qui aide vraiment</summary>
    <ul class="tips" id="tips"></ul>
    <div class="cbox"><h3>Ce qui ne vaut pas ton énergie</h3><p><b>Le jeûne intermittent comme solution miracle.</b> Il ne fait guère mieux que des conseils alimentaires classiques, d'après la <a href="https://www.cochrane.org/fr/evidence/CD015610_intermittent-fasting-adults-overweight-or-obesity">revue Cochrane de 2026</a>.</p><p><b>Les thés détox, brûle-graisses et régimes très stricts.</b> Ils coûtent cher ou ne tiennent pas dans la durée. La <a href="https://www.has-sante.fr/jcms/p_3408871/fr/">Haute Autorité de santé</a> conseille plutôt des changements modérés et personnalisés.</p></div>
    <div class="cbox"><h3>Quand demander de l'aide</h3><p>Si tu as l'impression de perdre le contrôle en mangeant, si tu te prives pour compenser, ou si tu es souvent très fatiguée, parles-en à ton médecin. Végétarienne, tu peux aussi lui demander si vérifier ton fer et ta vitamine B12 serait utile.</p></div>
+   </details>
   </div>
   <div class="sub" data-sub="cuisine:saison" hidden>
   <div class="chips" id="cu-f" role="group" aria-label="Saison du cycle"></div>
   <div class="cuhead" id="cuhead"></div>
   <div class="recs" id="recs"></div>
   <p class="note">La cuisine selon le cycle est une approche de bien-être, et la recherche scientifique sur le sujet reste limitée. Les nutriments indiqués sont bien présents dans ces aliments ; pour le reste, mange selon ta faim et tes envies. Si tu suis un régime particulier ou as des carences, demande l'avis d'un professionnel de santé.</p>
+  </div>
+  <div class="sub" data-sub="cuisine:courses" hidden>
+   <div class="shopg">
+    <div class="cbox"><h3>Mes repas de la semaine</h3><p>Choisis combien de fois tu veux chaque repas. La liste se calcule toute seule.</p><ul class="steps" id="co-m"></ul></div>
+    <div class="cbox"><h3>Ma liste de courses</h3><p id="co-n">&nbsp;</p><div id="co-l"></div>
+     <form class="addf" id="co-f"><label for="co-in" class="sr">Ajouter un article</label><input id="co-in" maxlength="60" placeholder="Ajouter un article"><button class="btn" type="submit">Ajouter</button></form>
+     <div class="brow"><button class="btn solid" type="button" id="co-c">Copier la liste</button><button class="btn" type="button" id="co-r">Tout décocher</button></div>
+     <p class="msg" id="co-msg" role="status"></p><p class="note">Coche aussi ce que tu as déjà chez toi. Les marques distributeur font très bien l'affaire.</p></div>
+   </div>
   </div>
  </div>
 </section>
@@ -1136,6 +1193,13 @@ html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
     </div>
     <div class="list" id="list"></div>
    </div>
+  </div>
+  <div class="cbox bkp">
+   <h3>Sauvegarder mes données</h3>
+   <p>Ton carnet, tes humeurs, ton cycle, tes intentions et ta liste de courses dans un seul fichier. Garde-le dans tes fichiers ou envoie-le-toi par mail, pour le retrouver si tu changes de téléphone.</p>
+   <div class="brow"><button class="btn solid" type="button" id="bk-save">Sauvegarder</button><button class="btn" type="button" id="bk-load">Restaurer une sauvegarde</button><input type="file" id="bk-file" accept=".json,application/json" class="sr"></div>
+   <div id="bk-ask" hidden><p id="bk-ask-t"></p><div class="brow"><button class="btn solid" type="button" id="bk-yes">Oui, remplacer</button><button class="btn" type="button" id="bk-no">Annuler</button></div></div>
+   <p class="msg" id="bk-m" role="status"></p>
   </div>
  </div>
 </section>
@@ -1936,6 +2000,7 @@ drawPc();
 let phBlob = null, phUrl = '', phBusy = false, phSeq = 0, phLast = null;
 const phSay = t => { $('ph-m').textContent = t; };
 const sampReady = (async () => { try { return await window.claude?.use?.('sample') || null; } catch { return null; } })();
+sampReady.then(sv => { if (!sv) { const b = $('ph-b').closest('.cbox'); b.hidden = true; b.parentElement.classList.add('solo'); $('ph-r').querySelector('h3').textContent = 'Ton assiette'; } });
 $('ph-b').addEventListener('click', () => $('ph-i').click());
 $('ph-i').addEventListener('change', async e => {
  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const q = ++phSeq; phSay('Je prépare ta photo…');
@@ -1961,7 +2026,7 @@ Précision donnée par elle : ${JSON.stringify(note || 'aucune')}
 Réponds uniquement avec ce JSON : {"repas":true ou false,"vu":"une phrase sur ce que tu vois","legumes":"oui|peu|non|incertain","proteines":"oui|peu|non|incertain","feculents":"oui|peu|non|incertain","fromage":"oui|peu|non|incertain","bien":"une phrase sur le point fort","ajout":"une phrase ou vide","doute":"une phrase ou vide"}`}], {images:[phBlob], modelTier:'default', cache:false});
   if (q !== phSeq) return;
   if (!r || r.repas === false) { $('ph-o').innerHTML = ''; phSay("Je ne vois pas de repas sur cette photo. Essaie d'un peu plus haut, avec plus de lumière."); return; }
-  phLast = r; phSay('');
+  phLast = r; phSay(''); $('ph-fold').open = true;
   $('ph-o').innerHTML = `<h3 style="margin-top:20px">Ce que je vois</h3><p>${esc(r.vu)}</p><ul class="phr">${[['Légumes','legumes'],['Protéines','proteines'],['Féculents','feculents'],['Fromage','fromage']].map(([l,k]) => `<li><span>${l}</span><b>${LV3[r[k]] || LV3.incertain}</b></li>`).join('')}</ul><p><b>Bien joué :</b> ${esc(r.bien)}</p>${r.ajout ? `<p><b>Pour tenir plus longtemps :</b> ${esc(r.ajout)}</p>` : "<p><b>Rien à changer, régale-toi.</b></p>"}${r.doute ? `<p class="hint">${esc(r.doute)}</p>` : ''}<p class="hint">Je me trompe ? Précise ce qui ne se voit pas et relance.</p><div class="brow"><button class="btn" type="button" id="ph-k">Noter dans mon carnet</button></div>`;
   $('ph-r').scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'});
  } catch (e) { phSay(e?.code === 'rate_limited' ? "Tu as atteint la limite pour l'instant. Réessaie un peu plus tard." : e?.code === 'not_granted' ? "Sans ton accord, je ne peux pas lire la photo. Les boutons « Ou sans photo » marchent toujours." : "La lecture n'a pas marché. Réessaie, ou utilise les boutons « Ou sans photo »."); }
@@ -1997,6 +2062,89 @@ $('faim').addEventListener('click', e => {
 });
 { const h = window.claude?.hot, F = ['co-in','ph-n']; h?.snapshot?.(() => Object.fromEntries(F.map(i => [i, $(i).value]))); h?.ready?.(d => F.forEach(i => { if (d?.[i] && !$(i).value) $(i).value = d[i]; })); }
 
+
+/* ---------- mes règles ont commencé ---------- */
+{
+ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+ let undo = null;
+ const sayR = h => document.querySelectorAll('[data-regles-m]').forEach(m => m.innerHTML = h);
+ const save = () => ['cy-last'].forEach(id => $(id).dispatchEvent(new Event('input')));
+ document.addEventListener('click', e => {
+  const b = e.target.closest('[data-regles],[data-regles-undo]'); if (!b) return;
+  if (b.hasAttribute('data-regles-undo')) { if (!undo) return; cyHist = undo.hist; $('cy-last').value = undo.last; $('cy-len').value = undo.len; undo = null; save(); sayR('C\'est annulé.'); return; }
+  const t = ymd(new Date());
+  undo = {hist: cyHist.slice(), last: $('cy-last').value, len: $('cy-len').value};
+  if (!cyHist.length && $('cy-last').value && $('cy-last').value < t) cyHist.push($('cy-last').value);
+  cyHist = cyHist.filter(x => x !== t && Math.abs((parseDate(t) - parseDate(x)) / DAY) > 10);
+  cyHist.push(t); cyHist.sort();
+  const gaps = cyHist.slice(1).map((x, i) => Math.round((parseDate(x) - parseDate(cyHist[i])) / DAY)).filter(g => g >= 20 && g <= 45).slice(-6);
+  if (gaps.length) $('cy-len').value = Math.round(gaps.reduce((a, g) => a + g, 0) / gaps.length);
+  $('cy-last').value = t; save();
+  sayR(`C'est noté : jour 1, ton hiver commence. Prends soin de toi.${gaps.length ? ` Ton cycle moyen : <b>${$('cy-len').value} jours</b>, calculé sur ${gaps.length} cycle${gaps.length > 1 ? 's' : ''}.` : ''} <button type="button" class="ftog" data-regles-undo>Annuler</button>`);
+ });
+}
+/* ---------- sauvegarde ---------- */
+{
+ const SKIP = /swipe|notif|remh|theme/, keys = () => Object.keys(localStorage).filter(k => k.startsWith('grimoire-') && !SKIP.test(k));
+ let pending = null;
+ const say = t => { $('bk-m').textContent = t; };
+ $('bk-save').addEventListener('click', async () => {
+  const data = {}; try { keys().forEach(k => data[k] = localStorage.getItem(k)); } catch {}
+  if (!Object.keys(data).length) { say('Il n\'y a encore rien à sauvegarder.'); return; }
+  const d = new Date(), name = `grimoire-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+  const blob = new Blob([JSON.stringify({app: 'grimoire', v: 1, date: d.toISOString(), data})], {type: 'application/json'});
+  try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({filename: name, data: blob}); say(`Fichier « ${name} » enregistré.`); return; } } catch (er) { say('Le fichier n\'a pas été enregistré.'); return; }
+  try { const f = new File([blob], name, {type: 'application/json'}); if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f], title: 'Sauvegarde de mon grimoire'}); say('Sauvegarde prête. Garde ce fichier précieusement.'); return; } } catch (er) { if (er?.name === 'AbortError') return; }
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  say(`Fichier « ${name} » téléchargé.`);
+ });
+ $('bk-load').addEventListener('click', () => $('bk-file').click());
+ $('bk-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (j?.app !== 'grimoire' || typeof j.data !== 'object') throw 0; pending = j; }
+  catch { say('Ce fichier n\'est pas une sauvegarde du grimoire.'); return; }
+  $('bk-ask-t').textContent = `Remplacer tes données actuelles par la sauvegarde du ${fmt(new Date(pending.date), {day: 'numeric', month: 'long', year: 'numeric'})} ?`;
+  $('bk-ask').hidden = false; say(''); $('bk-yes').focus();
+ });
+ $('bk-no').addEventListener('click', () => { pending = null; $('bk-ask').hidden = true; });
+ $('bk-yes').addEventListener('click', async () => {
+  if (!pending) return;
+  try {
+   Object.entries(pending.data).forEach(([k, v]) => { if (k.startsWith('grimoire-') && typeof v === 'string') localStorage.setItem(k, v); });
+   if (db) {
+    const J = k => { try { return JSON.parse(pending.data[k] || 'null'); } catch { return null; } };
+    const w = []; const cy = J('grimoire-cycle'), co = J('grimoire-courses'), cn = J('grimoire-carnet');
+    if (cy) w.push(db.doc('reglages/cycle').set(cy)); if (co) w.push(db.doc('reglages/courses').set(co));
+    if (Array.isArray(cn)) cn.forEach(x => x?.id && w.push(db.doc('carnet/' + x.id).set(x)));
+    await Promise.allSettled(w);
+   }
+  } catch { say('La restauration n\'a pas marché.'); return; }
+  say('Sauvegarde restaurée. Le grimoire se recharge…'); setTimeout(() => location.reload(), 900);
+ });
+}
+/* ---------- mode nuit automatique ---------- */
+{
+ const LST = 'grimoire-theme', rad = Math.PI / 180;
+ const sun = d => {
+  const n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / DAY), lat = 48.1, lon = -1.7;
+  const B = rad * 360 / 365 * (n - 81), dec = 23.44 * Math.sin(B), eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const H = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec * rad)) / (Math.cos(lat * rad) * Math.cos(dec * rad))) / rad / 15;
+  const noon = 12 - lon / 15 - eot / 60, base = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return [base + (noon - H) * 36e5, base + (noon + H) * 36e5];
+ };
+ let pref = 'auto'; try { pref = localStorage.getItem(LST) || 'auto'; } catch {}
+ const LB = {auto: 'Auto', jour: 'Jour', nuit: 'Nuit'};
+ const apply = () => {
+  const d = new Date(), [r, st] = sun(d), night = pref === 'nuit' || (pref === 'auto' && (d < r || d > st));
+  document.documentElement.dataset.mode = night ? 'nuit' : 'jour';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', night ? '#0b0912' : '#f6f2eb');
+  const ic = night ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  $('mode-b').innerHTML = `${ic}<span>${LB[pref]}</span>`;
+  $('mode-b').title = pref === 'auto' ? `Auto : nuit après le coucher du soleil (${new Date(st).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})})` : `Mode ${LB[pref].toLowerCase()}`;
+ };
+ $('mode-b').addEventListener('click', () => { pref = {auto: 'jour', jour: 'nuit', nuit: 'auto'}[pref]; try { localStorage.setItem(LST, pref); } catch {} apply(); });
+ apply(); setInterval(apply, 5 * 60e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
+}
 /* ---------- aujourd'hui : guide de vie ---------- */
 const pad = n => String(n).padStart(2, '0');
 const dk = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -2358,8 +2506,9 @@ document.addEventListener('click', e => {
 addEventListener('claude:export', e => e.detail.setRows('#list', entries.map(x => ({Titre: x.title, Type: TYPES[x.type] || 'Note', Intention: x.int || '', Date: new Date(x.at).toLocaleDateString('fr-FR'), Lune: x.moon || '', Texte: x.text || ''}))));
 
 /* cycle : chargement et enregistrement */
-const cyVals = () => ({last: $('cy-last').value, len: $('cy-len').value, dur: $('cy-dur').value});
-const cyApply = v => { if (!v) return; if (v.last != null) $('cy-last').value = v.last; if (v.len) $('cy-len').value = v.len; if (v.dur) $('cy-dur').value = v.dur; calcCycle(); };
+let cyHist = [];
+const cyVals = () => ({last: $('cy-last').value, len: $('cy-len').value, dur: $('cy-dur').value, hist: cyHist.slice(-13)});
+const cyApply = v => { if (!v) return; if (Array.isArray(v.hist)) cyHist = v.hist.filter(x => parseDate(x)); if (v.last != null) $('cy-last').value = v.last; if (v.len) $('cy-len').value = v.len; if (v.dur) $('cy-dur').value = v.dur; calcCycle(); };
 let cyTimer = null, cyLoaded = false;
 ['cy-last','cy-len','cy-dur'].forEach(id => $(id).addEventListener('input', () => {
  calcCycle();
