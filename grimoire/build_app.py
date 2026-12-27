@@ -27,11 +27,11 @@ fonts = (app / 'fonts' / 'fonts.css').read_text().replace('url(fonts/', 'url(fon
 rep('<style>', '<style>\n' + fonts + '\n')
 # en-tête d'application
 rep('<meta name="viewport" content="width=device-width, initial-scale=1">', '''<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0912">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f6f2eb">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Grimoire">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,9 +40,9 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">', '''<
 # encoches et barre d'état
 rep('</style>', '''
 /* application : zones sûres */
-html{background:#0b0912}
+html{background:#f6f2eb}
 body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-.tabs{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.band.panel,#aujourdhui{padding-top:calc(clamp(30px,4.5vw,64px) + env(safe-area-inset-top,0px))}
 header.band{padding-top:calc(clamp(30px,4.5vw,64px) + env(safe-area-inset-top,0px))}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 .swtoast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
@@ -74,8 +74,8 @@ s = s.replace('<title>Mon grimoire</title>', '<title>Grimoire</title>')
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0b0912",
- "theme_color": "#0b0912",
+ "background_color": "#f6f2eb",
+ "theme_color": "#f6f2eb",
  "icons": [
   {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
   {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
