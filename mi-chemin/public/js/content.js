@@ -345,3 +345,111 @@ Rio de Janeiro|Brésil|-22.91|-43.17|America/Sao_Paulo`.split("\n").map((l) => {
   const [nom, pays, lat, lon, tz] = l.split("|");
   return { nom, pays, lat: +lat, lon: +lon, tz };
 });
+
+/* Une blague par jour : question|chute */
+export const BLAGUES = `Quel est le comble pour un électricien ?|Ne pas être au courant.
+Que fait une fraise sur un cheval ?|Tagada, tagada, tagada.
+Pourquoi les plongeurs plongent-ils toujours en arrière ?|Parce que sinon ils tombent dans le bateau.
+Que dit une imprimante dans l'eau ?|J'ai papier !
+Quel est le fruit préféré des profs d'histoire ?|Les dates.
+Que fait un crocodile quand il rencontre une superbe femelle ?|Il Lacoste.
+Quelle est la femelle du hamster ?|L'Amsterdam.
+Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ?|Un chat-peint de Noël.
+Que dit un escargot sur le dos d'une tortue ?|Hiiiii-haaaa !
+Pourquoi les canards sont-ils toujours à l'heure ?|Parce qu'ils sont dans l'étang.
+Quel est le comble pour un jardinier ?|Raconter des salades.
+Que prend un éléphant dans un bar ?|De la place.
+Pourquoi les abeilles bourdonnent-elles ?|Parce qu'elles ne connaissent pas les paroles.
+Qu'est-ce qui est jaune et qui attend ?|Jonathan.
+Qu'est-ce qui est vert et qui monte et qui descend ?|Un petit pois dans un ascenseur.
+Comment s'appelle un boomerang qui ne revient pas ?|Un bâton.
+Que se disent deux chiens à Tokyo ?|Rien, ils jappent au nez.
+Quel est le sport préféré des insectes ?|Le cricket.
+Pourquoi le livre de maths est-il triste ?|Parce qu'il a trop de problèmes.
+Que dit un zéro à un huit ?|Jolie, ta ceinture !
+Que fait un geek quand il a peur ?|Il URL.
+Quelle est la danse préférée des chats ?|Le cha-cha-cha.
+Quel café boit-on dans un aquarium ?|Un café poulpe.
+Que dit une mère à son fils geek quand le dîner est prêt ?|Alt Tab !
+Comment appelle-t-on un squelette bavard ?|Un os-parleur.
+Quel est le comble pour un miroir ?|Manquer de réflexion.
+Quel est le comble pour un boulanger ?|Être dans le pétrin.
+Pourquoi les fantômes sont-ils de mauvais menteurs ?|Parce qu'on voit à travers eux.
+Quel est l'animal le plus heureux ?|Le hibou, parce que sa femme est chouette.
+Que dit un citron qui braque une banque ?|Pas un zeste !
+Quel est l'arbre préféré du chômeur ?|Le bouleau.
+Pourquoi les oiseaux volent-ils vers le sud en hiver ?|Parce qu'à pied, c'est trop loin.
+Que dit un mur à un autre mur ?|On se retrouve au coin.
+Pourquoi le vélo ne tient-il pas debout tout seul ?|Parce qu'il est deux fois trop crevé.
+Comment appelle-t-on un lapin sourd ?|LAPIIIIN !
+Quel est le comble pour un coiffeur ?|Couper les cheveux en quatre.
+Pourquoi la tomate est-elle devenue rouge ?|Parce qu'elle a vu la salade se déshabiller.
+Quel est le comble pour un horloger ?|Ne jamais avoir le temps.
+Quelle est la lettre la plus fraîche ?|Le T glacé.
+Quelle lettre se boit chaude ?|Le T.
+Quel est le comble pour un pompier ?|Déclarer sa flamme.
+Quel est le comble pour un astronaute amoureux ?|Avoir besoin d'espace.
+Comment deux aimants se disent-ils « je t'aime » ?|« Tu m'attires. »
+Pourquoi le Wi-Fi est-il romantique ?|Parce qu'il cherche toujours la connexion.
+Que dit un GPS amoureux ?|« Faites demi-tour, vous avez oublié un bisou. »
+Que dit une bougie à une autre bougie ?|« On sort ensemble ce soir ? »
+Que dit une couverture à un lit ?|« T'inquiète, je te couvre. »
+Pourquoi les avocats font-ils de bons couples ?|Ils partagent toujours le même noyau.
+Que dit un café à un sucre ?|« Sans toi, ma vie est amère. »
+Que dit une prise à son chargeur ?|« Entre nous, le courant passe. »
+Quel est le comble pour deux escargots en couple à distance ?|Se dire « j'arrive tout de suite ».
+Pourquoi le pain et le beurre se sont-ils mariés ?|Ils n'arrivaient plus à se décoller.
+Que dit un train à son amoureuse ?|« Avec toi, je ne perds jamais le rail. »
+Quelle est la planète la plus fidèle ?|Saturne : elle garde toujours son anneau.
+Que dit une chaussure gauche à la droite ?|« Sans toi, je ne fais pas un pas. »
+Que dit une valise à une autre ?|« Toi, tu me transportes. »
+Pourquoi les nuages sont-ils de grands romantiques ?|Ils ont le coup de foudre facile.
+Que fait un pingouin quand il est amoureux ?|Il brise la glace.
+Quel est le légume le plus amoureux ?|Le chou, évidemment.
+Que dit une fourchette à un couteau ?|« T'es tranchant, mais je te pique quand même. »
+Pourquoi le calendrier est-il inquiet ?|Parce que ses jours sont comptés.
+Quel est le comble pour un dentiste ?|Habiter un palais.
+Quel est le comble pour un cuisinier ?|Ne pas être dans son assiette.
+Pourquoi la plage est-elle si polie ?|Parce que la mer lui fait toujours signe avec une vague.
+Que dit une fenêtre à une porte ?|« Arrête de claquer, ça me brise. »
+Quel est le comble pour une girafe ?|Être en retard au cou d'envoi.
+Que dit une pile à une autre ?|« Avec toi, je vois la vie du côté positif. »
+Quel est le comble pour un oreiller ?|Faire une nuit blanche.
+Pourquoi les moutons ne s'ennuient-ils jamais ?|Parce qu'il y en a toujours un pour raconter des histoires à dormir debout.
+Que fait une chèvre qui n'a plus de batterie ?|Elle cherche une prise de bêêê.
+Quel est le comble pour un pêcheur ?|Avoir un métier sans prise.
+Que dit une horloge timide ?|« Je n'ose pas faire le premier tic. »
+Quel est le comble pour un facteur amoureux ?|Livrer son cœur et oublier le code postal.`.split("\n").map((l) => l.split("|"));
+
+/* Un petit geste par jour, faisable en deux minutes et à distance. */
+export const DEFIS = `Envoie-lui une photo de ton ciel, là, maintenant.
+Dis-lui une chose précise que tu as aimée chez l'autre cette semaine.
+Envoie un vocal de dix secondes, juste pour dire bonjour.
+Retrouve une vieille photo de vous et envoie-la.
+Envoie la chanson que tu as dans la tête.
+Écris un message avec uniquement des émojis. L'autre doit deviner.
+Photographie ton repas comme un grand chef.
+Donne-lui un nouveau surnom, valable vingt-quatre heures.
+Raconte le meilleur moment de ta journée en une phrase.
+Ajoute une envie à votre liste.
+Envoie un selfie sans te recoiffer.
+Dessine un cœur dans « Dessin à deux ».
+Dis merci pour une petite chose que tu n'avais jamais relevée.
+Envoie une photo de tes chaussures du jour.
+Choisis un film pour votre prochaine soirée.
+Imite un animal en vocal. L'autre doit trouver lequel.
+Trouve quelque chose en forme de cœur et photographie-le.
+Raconte un rêve, même incomplet, même absurde.
+Envoie trois mots qui décrivent votre couple.
+Fredonne votre chanson en vocal.
+Dis-lui ce que tu ferais si l'autre était là ce soir.
+Envoie une photo de l'endroit où tu voudrais l'embrasser.
+Écris deux lignes d'une lettre « ouvre quand… ».
+Fais-lui un compliment qui ne parle pas de son physique.
+Joue un coup au puissance 4.
+Envoie la photo la plus moche de ton téléphone.
+Propose une idée pour vos prochaines retrouvailles.
+Dis « je t'aime » dans une langue que tu ne parles pas.
+Envoie une photo de quelque chose de rouge.
+Raconte à l'autre ce que tu as pensé la première fois.
+Souhaite-lui bonne nuit en vocal, tout doucement.`.split("\n");

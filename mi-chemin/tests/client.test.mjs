@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cleanCode, newCode, openSpace, seal, unseal } from "../public/js/crypto.js";
 import { addDays, commonSlots, dayGrid, distanceKm, hm, nextYearly, sunTimes, tzGap, wallToTime } from "../public/js/time.js";
-import { PREFERENCES, QUESTIONS, VILLES } from "../public/js/content.js";
+import { BLAGUES, DEFIS, PREFERENCES, QUESTIONS, VILLES } from "../public/js/content.js";
 
 test("le code ouvre le même espace partout, et rien d'autre", async () => {
   const code = newCode();
@@ -47,6 +47,10 @@ test("dates, distances et soleil", () => {
 test("le contenu est bien formé", () => {
   assert.equal(new Set(QUESTIONS).size, QUESTIONS.length);
   assert.ok(QUESTIONS.length % 37 !== 0 && QUESTIONS.length > 90);
+  assert.ok(BLAGUES.every((b) => b.length === 2 && b[0] && b[1]) && new Set(BLAGUES.map((b) => b[0])).size === BLAGUES.length);
+  /* Toute la liste passe avant une répétition : pas et longueur premiers entre eux. */
+  const cycle = (n, step) => new Set(Array.from({ length: n }, (_, d) => (d * step) % n)).size === n;
+  assert.ok(cycle(BLAGUES.length, 32) && cycle(DEFIS.length, 7) && cycle(QUESTIONS.length, 37));
   assert.ok(PREFERENCES.every((p) => p.length === 2));
   for (const v of VILLES) { assert.ok(v.nom && Math.abs(v.lat) <= 90 && Math.abs(v.lon) <= 180); new Intl.DateTimeFormat("fr", { timeZone: v.tz }); }
 });

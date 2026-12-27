@@ -9,6 +9,7 @@ const MENU = [
   ["lettres", "letter", "Lettres « ouvre quand… »", "À écrire maintenant, à lire au bon moment"],
   ["listes", "list", "Listes", "Envies, films, lieux, idées de cadeaux"],
   ["pages", "eye", "Nos pages", "Vos autres pages à deux, à portée de main"],
+  ["jardin", "flower", "Votre jardin", "Une fleur par jour partagé"],
   ["humeurs", "smile", "Humeurs", "Comment vous allez, jour après jour"],
   ["reglages", "gear", "Réglages", "Profil, invitation, notifications, données"],
 ];

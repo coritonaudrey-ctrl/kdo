@@ -2,10 +2,11 @@ import { add, all, get, now, session, status } from "../store.js";
 import { Avatar, duo, Head, html, Icon, plural, toast, trips, useEffect, useState, useTick, de } from "../ui.js";
 import { PENSEES } from "../content.js";
 import { DAY, dateIn, daysBetween, distanceKm, hm, nextYearly, niceDate, parts, shortDay, sunTimes, tzGap } from "../time.js";
-import { today as todayQuestion, streak } from "./question.js";
+import { today as todayQuestion } from "./question.js";
 import { MoodModal } from "./humeur.js";
 import { upcoming } from "./agenda.js";
 import { pages } from "./nous.js";
+import { Dare, Joke, Today } from "./jour.js";
 
 /* ---- Météo : Open-Meteo, gardée 30 minutes ---- */
 const weather = new Map();
@@ -61,12 +62,15 @@ export function countdown(ms) {
   return d ? [[d, d > 1 ? "jours" : "jour"], [h, "h"]] : [[h, "h"], [m % 60, "min"]];
 }
 
+const Heart = ({ children }) => html`<div class="heart"><svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 174C38 130 6 96 6 56 6 27 28 7 55 7c19 0 35 10 45 27C110 17 126 7 145 7c27 0 49 20 49 49 0 40-32 74-94 118z" /><path class="shine" d="M27 57c0-17 11-29 26-30" /></svg><p>${children}</p></div>`;
+const HELLO = (h) => (h < 5 ? "Encore debout" : h < 12 ? "Bonjour" : h < 18 ? "Coucou" : h < 23 ? "Bonsoir" : "Douce nuit");
+
 function Count({ tz }) {
   const { current, next } = trips();
-  if (current) return html`<div class="count"><h2>Vous êtes ensemble</h2><p class="soft">${current.titre}, jusqu'au ${shortDay(current.depart - 1, tz)}. Posez les téléphones.</p></div>`;
-  if (!next) return html`<div class="count"><h2>Quand vous revoyez-vous ?</h2><p class="soft">Même une date approximative change tout.</p><a class="btn" style="margin-top:12px" href="#/voyages/nouveau">Prévoir des retrouvailles</a></div>`;
+  if (current) return html`<div class="count"><${Heart}><span class="word">Enfin<br />ensemble</span><//><p>${current.titre}, jusqu'au ${shortDay(current.depart - 1, tz)}. Posez les téléphones.</p></div>`;
+  if (!next) return html`<div class="count"><${Heart}><span class="word">À<br />bientôt</span><//><p>Quand vous revoyez-vous ? Même une date approximative change tout.</p><a class="btn" style="margin-top:12px" href="#/voyages/nouveau">Prévoir des retrouvailles</a></div>`;
   return html`<a class="count" style="display:block;color:inherit;text-decoration:none" href=${`#/voyages/${next.id}`}>
-    <p class="big">${countdown(next.arrivee - now()).map(([n, u]) => html`${n}<span>${u}</span>`)}</p>
+    <${Heart}>${countdown(next.arrivee - now()).map(([n, u], i) => html`<span class=${i ? "small" : "big"}>${n} ${u}</span>`)}<//>
     <p>avant <b>${next.titre}</b>${next.lieu && !next.titre.includes(next.lieu) && ` à ${next.lieu}`}, ${shortDay(next.arrivee, tz)}</p></a>`;
 }
 
@@ -84,9 +88,8 @@ export function Home() {
   const old = all("souvenir").filter((s) => s.date.slice(5) === here.slice(5) && s.date < here);
   const sealed = all("lettre").filter((l) => l.by !== session.me && !l.ouverte && (!l.des || l.des <= here)).length;
   const gap = you && tzGap(tz, you.ville.tz, t);
-  const run = streak();
 
-  return html`<section class="sky"><h1 class="sr">Accueil</h1>
+  return html`<h1 class="hello">${HELLO(parts(t, tz).h)} ${me.nom}</h1><section class="sky">
       <${Half} p=${me} self onMood=${() => setMood(true)} /><${Half} p=${you} /></section>
     <${Count} tz=${tz} />
     <p class="facts">
@@ -96,19 +99,20 @@ export function Home() {
       ${cfg.depuis && daysBetween(here, nextYearly(cfg.depuis, here)) < 31 && html`<span>anniversaire le <b>${niceDate(nextYearly(cfg.depuis, here), { day: "numeric", month: "long" })}</b></span>`}
     </p>
 
-    <section class="sec card"><div class="sec-head"><h2>Je pense à toi</h2><small>${got || sent ? `Aujourd'hui : ${got} reçue${got > 1 ? "s" : ""}, ${sent} envoyée${sent > 1 ? "s" : ""}` : "Un geste suffit"}</small></div>
+    <section class="sec card think-card"><div class="sec-head"><h2>Je pense à toi</h2><small>${got || sent ? `Aujourd'hui : ${got} reçue${got > 1 ? "s" : ""}, ${sent} envoyée${sent > 1 ? "s" : ""}` : "Un geste suffit"}</small></div>
       <div class="think">${PENSEES.map((e) => html`<button type="button" onClick=${() => send(e)} aria-label=${`Envoyer ${e}`}>${e}</button>`)}</div></section>
 
-    <div class="cols sec">
-      <a class="card" style="color:inherit;text-decoration:none" href="#/question"><small>Question du jour${run > 1 ? `, ${run} jours d'affilée` : ""}</small>
-        <p class="quest" style="font-size:1.3rem">${q.texte}</p>
-        <p class="soft" style="margin-top:8px">${qMine && qYours ? "Vous avez répondu tous les deux : va lire." : qMine ? `En attente de la réponse ${de(you?.nom ?? "ton amour")}.` : qYours ? `${you.nom} a répondu. Réponds pour découvrir sa réponse.` : "Personne n'a encore répondu."}</p></a>
-      <div class="stack">
+    <div class="sec daily"><${Today} /><${Joke} />
+      <a class="card ask" href="#/question"><p class="kick">La question du jour</p>
+        <p class="quest">${q.texte}</p>
+        <p>${qMine && qYours ? "Vous avez répondu tous les deux : va lire." : qMine ? `En attente de la réponse ${de(you?.nom ?? "ton amour")}.` : qYours ? `${you.nom} a répondu. Réponds pour découvrir sa réponse.` : "Personne n'a encore répondu."}</p></a><${Dare} /></div>
+    <section class="sec"><h2 style="margin-bottom:10px">À ne pas oublier</h2>
+      <div class="nexts">
         ${sealed > 0 && html`<a class="ev" href="#/lettres"><${Icon} n="letter" /><p><b>${plural(sealed, "lettre")} à ouvrir</b><br /><span class="soft">Quand ce sera le bon moment</span></p></a>`}
         ${old.map((s) => html`<a class="ev" href="#/souvenirs"><${Icon} n="photo" /><p><b>${s.titre}</b><br /><span class="soft">Il y a ${plural(+here.slice(0, 4) - +s.date.slice(0, 4), "an")}, jour pour jour</span></p></a>`)}
         ${next.map((e) => html`<a class="ev" href="#/agenda"><${Icon} n="cal" /><p><b>${e.titre}</b><br /><span class="soft">${e.quand}</span></p></a>`)}
         ${pages().slice(-3).map((p) => html`<a class="ev" key=${p.id} href=${p.url} target="_blank" rel="noopener noreferrer"><${Icon} n="share" /><p><b>${p.titre}</b><br /><span class="soft">Votre page épinglée</span></p></a>`)}
         ${!next.length && html`<a class="ev" href="#/agenda"><${Icon} n="cal" /><p><b>Caler un appel</b><br /><span class="soft">Voir vos heures libres en commun</span></p></a>`}
-      </div></div>
+      </div></section>
     ${mood && html`<${MoodModal} close=${() => setMood(false)} />`}`;
 }

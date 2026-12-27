@@ -5,7 +5,7 @@ import { addDays, DAY, niceDate } from "../time.js";
 
 /* La question change à minuit UTC pour être la même des deux côtés du monde. */
 const at = (jour) => ({ jour, texte: QUESTIONS[(Math.floor(Date.parse(`${jour}T00:00:00Z`) / DAY) * 37) % QUESTIONS.length] });
-const todayKey = () => new Date(now()).toISOString().slice(0, 10);
+export const todayKey = () => new Date(now()).toISOString().slice(0, 10);
 export const today = () => at(todayKey());
 
 function byDay() {
