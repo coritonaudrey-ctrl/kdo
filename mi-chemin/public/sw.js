@@ -1,10 +1,10 @@
 /* Changez VERSION à chaque mise à jour pour rafraîchir les appareils. */
-const VERSION = "mi-chemin-v4";
+const VERSION = "mi-chemin-v5";
 const SHELL = [
   "./", "./manifest.webmanifest", "./css/app.css", "./fonts/yeseva.woff2", "./fonts/dmsans.woff2",
   "./icons/icon.svg", "./icons/icon-192.png",
   ...["app", "store", "crypto", "time", "ui", "content", "carte", "vendor/preact-htm"].map((f) => `./js/${f}.js`),
-  ...["home", "jour", "chat", "question", "ensemble", "agenda", "nous", "humeur", "reglages", "arrivee", "call"].map((f) => `./js/views/${f}.js`),
+  ...["home", "jour", "bons", "chat", "question", "ensemble", "agenda", "nous", "humeur", "reglages", "arrivee", "call"].map((f) => `./js/views/${f}.js`),
 ];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(

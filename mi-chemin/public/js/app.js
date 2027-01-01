@@ -10,6 +10,7 @@ import { Humeurs } from "./views/humeur.js";
 import { Reglages } from "./views/reglages.js";
 import { Arrivee } from "./views/arrivee.js";
 import { Jardin } from "./views/jour.js";
+import { Bons } from "./views/bons.js";
 import { Call } from "./views/call.js";
 
 const ROUTES = {
@@ -17,7 +18,7 @@ const ROUTES = {
   ensemble: [Ensemble, "ensemble"], question: [Question, "ensemble"], cine: [Cine, "ensemble"], dessin: [Dessin, "ensemble"],
   puissance4: [Puissance4, "ensemble"], preferes: [Preferes, "ensemble"], qui: [Qui, "ensemble"], defis: [Defis, "ensemble"],
   nous: [Nous, "nous"], voyages: [Voyages, "nous"], souvenirs: [Souvenirs, "nous"], lettres: [Lettres, "nous"],
-  listes: [Listes, "nous"], humeurs: [Humeurs, "nous"], pages: [Pages, "nous"], jardin: [Jardin, "nous"], reglages: [Reglages, "nous"],
+  listes: [Listes, "nous"], humeurs: [Humeurs, "nous"], pages: [Pages, "nous"], jardin: [Jardin, "nous"], bons: [Bons, "nous"], reglages: [Reglages, "nous"],
 };
 const NAV = [["", "home", "Accueil"], ["messages", "chat", "Messages"], ["ensemble", "play", "Ensemble"], ["agenda", "cal", "Agenda"], ["nous", "duo", "Nous"]];
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
@@ -35,6 +36,7 @@ const ARRIVE = {
   rb: (r, n) => [`${n} a lu la blague du jour : ${r.d.e}`, ""],
   df: (r, n) => [`${n} a relevé le défi du jour`, ""],
   page: (r, n) => [`${n} a épinglé une page : ${r.d.titre}`, "pages"],
+  bon: (r, n) => [r.d.utilise ? `${n} a utilisé un bon : ${r.d.titre}` : `Nouveau bon : ${r.d.titre}`, "bons"],
   moi: (r, n) => [`${n} est là`, ""],
 };
 function Arrivals() {
@@ -52,7 +54,7 @@ function Arrivals() {
         setTimeout(() => setHearts([]), 4600);
         toast(thoughts.length > 1 ? `${n} a pensé à toi ${thoughts.length} fois` : `${n} pense à toi ${e[0]}`);
       }
-      const rest = news.filter((r) => ARRIVE[r.t] && !r.x && r.at - r.d.c < 5000 && ARRIVE[r.t](r, n)[1] !== here);
+      const rest = news.filter((r) => ARRIVE[r.t] && !r.x && r.at - (r.d.utilise ?? r.d.c) < 5000 && ARRIVE[r.t](r, n)[1] !== here);
       if (rest.length === 1) { const [text, to] = ARRIVE[rest[0].t](rest[0], n); toast(text, `#/${to}`); }
       else if (rest.length > 1) toast(`${rest.length} nouveautés de ${n}`, rest.every((r) => r.t === "msg") ? "#/messages" : "#/");
     };

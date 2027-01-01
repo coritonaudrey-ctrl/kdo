@@ -7,6 +7,7 @@ import { today as todayQuestion } from "./question.js";
 import { MoodModal } from "./humeur.js";
 import { upcoming } from "./agenda.js";
 import { pages } from "./nous.js";
+import { Bon, mesBons } from "./bons.js";
 import { Dare, Joke, Today } from "./jour.js";
 
 /* ---- Météo : Open-Meteo, gardée 30 minutes ---- */
@@ -85,6 +86,7 @@ export function Home() {
   const next = upcoming(tz, 3);
   const old = all("souvenir").filter((s) => s.date.slice(5) === here.slice(5) && s.date < here);
   const sealed = all("lettre").filter((l) => l.by !== session.me && !l.ouverte && (!l.des || l.des <= here)).length;
+  const tickets = mesBons();
   const together = !!trips().current;
   const gap = you && tzGap(tz, you.ville.tz, t);
 
@@ -116,6 +118,7 @@ export function Home() {
       <a class="card ask" href="#/question"><p class="kick">La question du jour</p>
         <p class="quest">${q.texte}</p>
         <p>${qMine && qYours ? "Vous avez répondu tous les deux : va lire." : qMine ? `En attente de la réponse ${de(you?.nom ?? "ton amour")}.` : qYours ? `${you.nom} a répondu. Réponds pour découvrir sa réponse.` : "Personne n'a encore répondu."}</p></a><${Dare} /></div>
+    ${tickets.length > 0 && html`<section class="sec"><div class="sec-head"><h2>Tes bons à utiliser</h2><a href="#/bons">${tickets.length > 2 ? `Voir les ${tickets.length}` : "Tous les bons"}</a></div><div class="bons">${tickets.slice(0, 2).map((b) => html`<${Bon} key=${b.id} b=${b} court />`)}</div></section>`}
     ${!together && agenda}
     ${mood && html`<${MoodModal} close=${() => setMood(false)} />`}`;
 }

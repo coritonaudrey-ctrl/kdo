@@ -303,7 +303,7 @@ export async function exportAll() {
 const IMPORTABLE = {
   msg: [], re: ["m", "e"], pensee: ["e"], hum: ["jour", "e"], qj: ["jour", "r", "q"], rb: ["jour", "e"], df: ["jour"],
   ev: ["titre", "jour"], trip: ["titre", "arrivee", "depart"], val: ["trip", "texte"], dep: ["trip", "montant"], epg: ["trip", "montant"],
-  souvenir: ["titre", "date"], lettre: ["quand", "texte"], item: ["liste", "texte"], page: ["titre", "url"],
+  souvenir: ["titre", "date"], lettre: ["quand", "texte"], item: ["liste", "texte"], page: ["titre", "url"], bon: ["titre", "pour"],
   tp: ["i", "v"], qn: ["i", "v"], p4: ["coups", "premier"], trait: ["p", "k", "w"], cfg: [],
 };
 /* Ajoute ce qui manque, sans jamais remplacer ni ressusciter une fiche existante. */

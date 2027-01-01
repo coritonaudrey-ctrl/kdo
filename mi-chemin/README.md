@@ -4,7 +4,7 @@ L'application des couples à distance : un espace privé pour deux, sur téléph
 
 ## Ce qu'elle fait
 
-- **Accueil** : l'heure, la météo et l'humeur de chacun, le compte à rebours des retrouvailles, la distance, « Je pense à toi », la blague, la question et le défi du jour, et une fleur qui pousse à deux.
+- **Accueil** : l'heure, la météo et l'humeur de chacun, le compte à rebours des retrouvailles, la distance, « Je pense à toi », la blague, la question et le défi du jour, une fleur qui pousse à deux, et des bons à barrer.
 - **Messages** : textes, photos, vocaux, réactions, accusés de lecture. Appels audio et vidéo.
 - **Ensemble** : question du jour, ciné synchronisé, dessin à deux, puissance 4, « Tu préfères ? », « Qui de nous deux ? », action ou vérité.
 - **Agenda** : rendez-vous convertis dans les deux fuseaux, créneaux libres en commun, export `.ics`.

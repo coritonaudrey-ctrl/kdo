@@ -7,6 +7,7 @@ const MENU = [
   ["voyages", "bag", "Retrouvailles", "Dates, trajets, budget, valise"],
   ["souvenirs", "photo", "Souvenirs", "Votre histoire en photos"],
   ["lettres", "letter", "Lettres « ouvre quand… »", "À écrire maintenant, à lire au bon moment"],
+  ["bons", "ticket", "Nos bons", "Vos « bon pour… », à barrer une fois utilisés"],
   ["listes", "list", "Listes", "Envies, films, lieux, idées de cadeaux"],
   ["pages", "eye", "Nos pages", "Vos autres pages à deux, à portée de main"],
   ["jardin", "flower", "Votre jardin", "Une fleur par jour partagé"],
