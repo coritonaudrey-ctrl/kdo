@@ -6,6 +6,7 @@
  * déchiffrement ne quitte jamais les téléphones.
  *
  * `store` : { list(prefix), get(key), set(key, texte), setNew(key, texte), del(key) }
+ * et, si le stockage sait grouper : getMany(clés), delAll(prefix), list(prefix, àPartirDe).
  */
 import { createHash, randomBytes } from "node:crypto";
 import { newKeys, validEndpoint, wake } from "./push.mjs";
@@ -33,6 +34,7 @@ class Bad extends Error {
 
 export function createApi(store, { now = Date.now, wakeUp = wake } = {}) {
   let keys;
+  const getMany = store.getMany ?? ((list) => Promise.all(list.map((k) => store.get(k))));
   async function pushKeys() {
     if (keys) return keys;
     let raw = await store.get("config/vapid");
@@ -52,7 +54,7 @@ export function createApi(store, { now = Date.now, wakeUp = wake } = {}) {
       const days = [];
       for (let d = from; d <= t; d += DAY) days.push(day(d));
       if (!days.includes(day(t))) days.push(day(t));
-      found = (await Promise.all(days.map((d) => store.list(`r/${s}/${d}/`)))).flat();
+      found = (await Promise.all(days.map((d) => store.list(`r/${s}/${d}/`, `r/${s}/${d}/${d === day(from) ? Math.max(0, from) : ""}`)))).flat();
     }
     return found.filter((k) => stamp(k) >= from).sort((a, b) => stamp(a) - stamp(b) || (a < b ? -1 : 1));
   }
@@ -85,10 +87,8 @@ export function createApi(store, { now = Date.now, wakeUp = wake } = {}) {
       if (beat && ID.test(me || "")) {
         await store.set(`p/${s}/${me}`, String(now()));
         presence = {};
-        for (const k of await store.list(`p/${s}/`)) {
-          const who = k.split("/")[2];
-          if (who !== me) presence[who] = Number(await store.get(k)) || 0;
-        }
+        const others = (await store.list(`p/${s}/`)).filter((k) => k.split("/")[2] !== me).slice(0, 20);
+        (await getMany(others)).forEach((v, i) => { presence[others[i].split("/")[2]] = Number(v) || 0; });
       }
 
       const known = new Set(have);
@@ -101,7 +101,7 @@ export function createApi(store, { now = Date.now, wakeUp = wake } = {}) {
       for (let i = 0; i < todo.length; i += 25) {
         if (size > PAGE_BYTES || i >= PAGE_KEYS) { more = true; cursor = stamp(todo[i - 1]); break; }
         const part = todo.slice(i, i + 25);
-        const texts = await Promise.all(part.map((k) => store.get(k)));
+        const texts = await getMany(part);
         texts.forEach((x, j) => {
           if (x == null) return;
           size += x.length;
@@ -138,6 +138,7 @@ export function createApi(store, { now = Date.now, wakeUp = wake } = {}) {
 
     async wipe({ s }) {
       for (const kind of ["r", "m", "p", "n"]) {
+        if (store.delAll) { await store.delAll(`${kind}/${s}/`); continue; }
         const all = await store.list(`${kind}/${s}/`);
         for (let i = 0; i < all.length; i += 50) await Promise.all(all.slice(i, i + 50).map((k) => store.del(k)));
       }

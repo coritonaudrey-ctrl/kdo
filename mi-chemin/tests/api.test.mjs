@@ -90,9 +90,9 @@ test("le serveur ne peut appeler que de vrais services de notification", () => {
     assert.ok(!validEndpoint(e), e);
 });
 
-test("la signature VAPID est valide", () => {
+test("la signature VAPID est valide", async () => {
   const keys = newKeys();
-  const [, jwt] = vapidHeader("https://fcm.googleapis.com/x", keys, "https://exemple.test").match(/t=([^,]+)/);
+  const [, jwt] = await (await vapidHeader("https://fcm.googleapis.com/x", keys, "https://exemple.test")).match(/t=([^,]+)/);
   const [h, b, sig] = jwt.split(".");
   const { x, y, crv, kty } = keys.jwk;
   assert.ok(verify("sha256", Buffer.from(`${h}.${b}`), { key: createPublicKey({ key: { x, y, crv, kty }, format: "jwk" }), dsaEncoding: "ieee-p1363" }, Buffer.from(sig, "base64url")));

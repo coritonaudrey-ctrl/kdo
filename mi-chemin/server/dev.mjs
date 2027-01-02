@@ -12,7 +12,7 @@ const root = join(here, "public");
 const port = Number(process.env.PORT) || 8080;
 const api = createApi(fileStore(process.env.DONNEES || join(here, ".donnees")));
 /* Mêmes en-têtes de sécurité qu'en ligne, pour repérer un blocage dès le développement. */
-const csp = (await readFile(join(here, "netlify.toml"), "utf8")).match(/Content-Security-Policy = "(.+)"/)[1];
+const csp = (await readFile(join(root, "_headers"), "utf8")).match(/Content-Security-Policy: (.+)/)[1];
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2",

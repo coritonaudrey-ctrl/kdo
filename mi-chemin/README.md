@@ -21,9 +21,11 @@ Pour jouer les deux personnes, ouvrez une fenêtre normale et une fenêtre priv�
 
 ## Mettre en ligne
 
-L'application a besoin de son serveur : GitHub Pages ou Netlify Drop ne suffisent pas. Sur Netlify, importez le dépôt et
-choisissez `mi-chemin` comme *Base directory* ; `netlify.toml` règle le reste (fonction et stockage Netlify Blobs).
-Après une modification des fichiers de `public/`, changez `VERSION` dans `public/sw.js`.
+L'application a besoin de son serveur : GitHub Pages ou Netlify Drop ne suffisent pas.
+
+- **Cloudflare Workers** (gratuit, limites par jour) : importez le dépôt, nommez le projet `mi-chemin` et choisissez
+  `mi-chemin` comme *Root directory*. `wrangler.toml` règle le reste ; la base D1 se crée toute seule.
+- **Netlify** : importez le dépôt et choisissez `mi-chemin` comme *Base directory*. Chaque mise en ligne consomme des crédits.
 
 ## Vie privée
 

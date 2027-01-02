@@ -11,5 +11,10 @@
   "dependencies": {
     "@netlify/blobs": "^11.1.15"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
 }
